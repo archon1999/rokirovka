@@ -124,6 +124,7 @@ export interface TrainingHistory {
   url: string;
 }
 export interface Dashboard {
+  learning_plan?: LearningPlan;
   completed_lessons: number;
   total_lessons: number;
   puzzles_solved: number;
@@ -144,4 +145,24 @@ export interface Dashboard {
   games_played: number;
   drills_played: number;
   storm_best: number;
+}
+
+export interface LearningPlan {
+  date: string;
+  basis: string;
+  steps: {
+    title: string;
+    description: string;
+    url: string;
+    kind: string;
+    done: boolean;
+  }[];
+  topics: {
+    key: string;
+    title: string;
+    attempts: number;
+    solved: number;
+    accuracy: number;
+    enough: boolean;
+  }[];
 }

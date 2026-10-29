@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useToast } from "../../app/providers/Toast";
+import { uzbekDate } from "../../shared/date";
 import { Link } from "react-router";
 import { Button, Alert, TextField, Paper, MenuItem } from "@mui/material";
 import { useSession } from "../../app/Session";
@@ -15,6 +17,7 @@ import { Icon } from "../../shared/Icon";
 import type { Dashboard } from "../../shared/types";
 import { post, api } from "../../shared/api";
 import { trainingName } from "../../shared/training";
+import { LearningPlanCard } from "../../shared/LearningPlanCard";
 
 export default function DashboardPage() {
   const {
@@ -25,9 +28,8 @@ export default function DashboardPage() {
     refresh,
   } = useSession();
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
+  const notify = useToast();
   const [displayName, setDisplayName] = useState("");
-  const [profileSaved, setProfileSaved] = useState(false);
   const { data, loading, error, reload } = useResource<Dashboard>(
     user ? "/dashboard/" : null,
     user?.id || 0,
@@ -37,7 +39,7 @@ export default function DashboardPage() {
     try {
       await ensureUser();
     } catch (e) {
-      setMessage((e as Error).message);
+      notify((e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -70,7 +72,6 @@ export default function DashboardPage() {
             Akkauntga kirish
           </Button>
         </div>
-        <ErrorMessage message={message} />
       </>
     );
   const stats = [
@@ -103,25 +104,6 @@ export default function DashboardPage() {
     !!data &&
     data.total_lessons > 0 &&
     data.completed_lessons >= data.total_lessons;
-  const topicNames: Record<string, string> = {
-    fork: "Qo‘sh hujum",
-    pin: "Bog‘lash",
-    mateIn1: "Bir yurishda mot",
-    mateIn2: "Ikki yurishda mot",
-    endgame: "Endshpil",
-    hangingPiece: "Himoyasiz dona",
-    discoveredAttack: "Ochilgan hujum",
-    skewer: "Shish hujum",
-    promotion: "Piyodaning aylanishi",
-  };
-  const topicCounts: Record<string, number> = {};
-  for (const mistake of data?.mistakes || [])
-    for (const topic of mistake.puzzle__themes) {
-      if (topicNames[topic]) topicCounts[topic] = (topicCounts[topic] || 0) + 1;
-    }
-  const weakTopics = Object.entries(topicCounts)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3);
   return (
     <>
       <PageIntro
@@ -154,14 +136,12 @@ export default function DashboardPage() {
           ochish uchun akkaunt yarating.
         </Alert>
       )}
-      <ErrorMessage
-        message={error || message}
-        onRetry={error ? reload : undefined}
-      />
+      <ErrorMessage message={error} onRetry={error ? reload : undefined} />
       {loading ? (
         <Loading count={4} />
       ) : error ? null : (
         <>
+          <LearningPlanCard plan={data?.learning_plan} />
           <div className="stats-grid">
             {stats.map(([icon, title, value, note]) => (
               <Paper component="div" className="stat-card" key={String(title)}>
@@ -271,28 +251,6 @@ export default function DashboardPage() {
               </Button>
             </Paper>
           </div>
-          {weakTopics.length > 0 && (
-            <Paper component="section" className="panel weak-topics">
-              <SectionTitle
-                eyebrow="SO‘NGGI XATOLARINGIZDAN"
-                title="Qayta mashq qilish"
-              />
-              {weakTopics.map(([topic, count]) => (
-                <Link
-                  className="simple-row"
-                  key={topic}
-                  to={`/puzzles?mode=practice&theme=${topic}`}
-                >
-                  <Icon name="Target" />
-                  <span>
-                    {topicNames[topic]}
-                    <small>So‘nggi 20 xato ichida {count} marta uchradi</small>
-                  </span>
-                  <Icon name="ArrowUpRight" size={16} />
-                </Link>
-              ))}
-            </Paper>
-          )}
           <Paper component="section" className="panel activity-panel">
             <SectionTitle
               eyebrow="SO‘NGGI 28 KUN"
@@ -354,7 +312,7 @@ export default function DashboardPage() {
                     <span>
                       {trainingName(r.mode)}
                       <small>
-                        {new Date(r.date).toLocaleDateString("uz-UZ")} ·{" "}
+                        {uzbekDate(r.date)} ·{" "}
                         {r.finished ? "Yakunlangan" : "Davom ettirish"}
                       </small>
                     </span>
@@ -376,8 +334,6 @@ export default function DashboardPage() {
                 className="profile-name"
                 onSubmit={async (event) => {
                   event.preventDefault();
-                  setProfileSaved(false);
-                  setMessage("");
                   try {
                     await api("/preferences/", {
                       method: "PATCH",
@@ -385,9 +341,9 @@ export default function DashboardPage() {
                     });
                     await refresh();
                     setDisplayName("");
-                    setProfileSaved(true);
+                    notify("Ismingiz saqlandi.", "success");
                   } catch (error) {
-                    setMessage((error as Error).message);
+                    notify((error as Error).message);
                   }
                 }}
               >
@@ -421,7 +377,7 @@ export default function DashboardPage() {
                     });
                     await refresh();
                   } catch (err) {
-                    setMessage((err as Error).message);
+                    notify((err as Error).message);
                   }
                 }}
               >
@@ -438,7 +394,7 @@ export default function DashboardPage() {
                     await post("/auth/logout/");
                     setUser(null);
                   } catch (error) {
-                    setMessage((error as Error).message);
+                    notify((error as Error).message);
                   }
                 }}
               >
@@ -446,9 +402,6 @@ export default function DashboardPage() {
                 <Icon name="LogOut" size={16} />
               </Button>
             </div>
-            {profileSaved && (
-              <Alert severity="success">Ismingiz saqlandi.</Alert>
-            )}
           </section>
         </>
       )}

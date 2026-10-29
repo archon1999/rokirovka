@@ -1,0 +1,32 @@
+.MuiSnackbar-root.app-toast {
+  bottom: max(24px, env(safe-area-inset-bottom));
+  max-width: min(480px, calc(100% - 32px));
+}
+.MuiAlert-root.app-toast-content {
+  width: 100%;
+  align-items: center;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: var(--shadow-popover);
+  font: 400 13px/1.6 var(--font-ui);
+}
+.app-toast-content .MuiAlert-message {
+  overflow-wrap: anywhere;
+}
+.app-toast-content .MuiAlert-icon {
+  padding-block: 5px;
+  font-size: 21px;
+}
+.app-toast-content .MuiAlert-action {
+  padding-top: 0;
+  align-self: center;
+}
+@media (max-width: 599px) {
+  .MuiSnackbar-root.app-toast {
+    left: 16px;
+    right: 16px;
+    width: fit-content;
+    margin-inline: auto;
+  }
+}

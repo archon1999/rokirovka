@@ -41,7 +41,14 @@ def catalog(request):
 def begin(request):
     user = member(request)
     return Response(
-        run_payload(start_run(user, request.data.get("mode", "practice"), request.data.get("theme", ""))),
+        run_payload(
+            start_run(
+                user,
+                request.data.get("mode", "practice"),
+                request.data.get("theme", ""),
+                request.data.get("count"),
+            )
+        ),
         status=201,
     )
 

@@ -1,6 +1,4 @@
 .main-container.play-main {
-  width: min(1180px, calc(100% - 48px));
-  max-width: 1180px;
   min-height: 100dvh;
   padding: 12px 0 24px;
 }
@@ -9,8 +7,7 @@
   align-items: center;
   gap: 10px;
   min-height: 52px;
-  max-width: 1080px;
-  margin: 0 auto 18px;
+  margin: 0 0 18px;
 }
 .focus-header h1 {
   font: 600 17px/1.4 var(--font-ui);
@@ -315,7 +312,6 @@
 }
 @media (max-width: 900px) {
   .main-container.play-main {
-    width: calc(100% - 32px);
     padding-top: 6px;
   }
   .focus-header {
@@ -383,9 +379,6 @@
   }
 }
 @media (max-width: 400px) {
-  .main-container.play-main {
-    width: calc(100% - 24px);
-  }
   .focus-header h1 {
     font-size: 15px;
   }

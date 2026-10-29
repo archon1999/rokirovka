@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "uzbek-wins",
+    "title": "O‘zbekiston shaxmatchilarining g‘alabalari",
+    "description": "Olti shaxmatchining turli uslublarini solishtiring: hujum, qarshi o‘yin va endshpil.",
+    "goal": "Har partiyadan oldin muhim vaziyatni mustaqil yechib ko‘ring.",
+    "games": [
+      "abdusattorov-carlsen-2021-rapid",
+      "gukesh-abdusattorov-2022-olympiad",
+      "wei-yi-sindarov-2025-world-cup-final",
+      "yakubboev-donchenko-2025-world-cup",
+      "sasikiran-vokhidov-2022-olympiad",
+      "khamdamova-nurgaliyeva-2024-world-youth",
+      "kasimdzhanov-adams-2004-final2"
+    ]
+  },
+  {
+    "slug": "sacrifices",
+    "title": "Qurbonlikdan keyingi hisob",
+    "description": "Material berilgandan keyingi majburiy davomni ko‘ring: shohni ochish, himoyachini chalg‘itish va mot to‘ri.",
+    "goal": "Qurbonlik oldida to‘xtang va raqibning eng kuchli javobini hisoblang.",
+    "games": [
+      "morphy-opera-1858",
+      "lasker-bauer-1889",
+      "rotlewi-rubinstein-1907",
+      "kasparov-topalov-1999",
+      "anderssen-kieseritzky-1851",
+      "anderssen-dufresne-1852"
+    ]
+  },
+  {
+    "slug": "championship-finals",
+    "title": "Chempionlikni hal qilgan partiyalar",
+    "description": "Klassik final va rapid tay-breklardagi muhim qarorlar.",
+    "goal": "Xavf va aniqlik o‘rtasidagi tanlovni partiya vaziyati bilan birga baholang.",
+    "games": [
+      "kasimdzhanov-adams-2004-final2",
+      "adams-kasimdzhanov-2004-rapid1",
+      "carlsen-karjakin-2016-rapid4",
+      "carlsen-nepomniachtchi-2021-g6",
+      "nepomniachtchi-ding-2023-rapid4",
+      "ding-gukesh-2024-g14",
+      "wei-yi-sindarov-2025-world-cup-final"
+    ]
+  },
+  {
+    "slug": "fast-chess",
+    "title": "Rapid va blitsdagi qarorlar",
+    "description": "Tezkor partiyalarda ham chuqur hisob, himoya va endshpil texnikasi qanday ishlashini kuzating.",
+    "goal": "Vaqt kamligida avval tekshirilishi kerak bo‘lgan nomzod yurishlarni ajrating.",
+    "games": [
+      "abdusattorov-carlsen-2021-rapid",
+      "carlsen-vokhidov-2018-rapid",
+      "wei-yi-sindarov-2025-world-cup-final",
+      "adams-kasimdzhanov-2004-rapid1",
+      "nepomniachtchi-ding-2023-rapid4",
+      "carlsen-karjakin-2016-rapid4",
+      "carlsen-nepomniachtchi-2024-blitz-final4",
+      "niemann-carlsen-2024-blitz-quarter4"
+    ]
+  }
+]

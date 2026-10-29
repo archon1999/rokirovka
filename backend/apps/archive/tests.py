@@ -17,7 +17,7 @@ class ArchiveTests(TestCase):
         call_command("seed_archive", verbosity=0)
 
     def test_every_curated_result_links_to_primary_source(self):
-        self.assertEqual(Player.objects.count(), 6)
+        self.assertEqual(Player.objects.count(), 9)
         self.assertEqual(Event.objects.count(), 24)
         for event in Event.objects.prefetch_related("results"):
             self.assertLessEqual(event.start_date, event.end_date)
@@ -28,7 +28,7 @@ class ArchiveTests(TestCase):
 
     def test_public_archive_returns_real_profiles_and_replayable_game(self):
         data = self.client.get("/api/uzbekistan/").json()
-        self.assertEqual(len(data["players"]), 6)
+        self.assertEqual(len(data["players"]), 9)
         self.assertEqual(data["players"][0]["fide_id"], "14204118")
         verified_lichess = {
             "14204118": "ChessWarrior04",
@@ -40,6 +40,11 @@ class ArchiveTests(TestCase):
         }
         for player in data["players"]:
             details = player["details"]
+            if player["fide_id"] not in verified_lichess:
+                self.assertEqual(details["source_url"], player["fide_url"])
+                self.assertEqual(details["accounts"], [])
+                self.assertTrue(details["highlights"])
+                continue
             self.assertTrue(details["photo"]["url"].startswith("/players/"))
             self.assertEqual(details["photo"]["source_url"], player["fide_url"])
             self.assertTrue(details["highlights"])

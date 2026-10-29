@@ -71,3 +71,49 @@ class DrillAttempt(models.Model):
     score = models.PositiveIntegerField(default=0)
     finished = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
+
+
+class StudyLesson(models.Model):
+    slug = models.SlugField(unique=True)
+    title = models.CharField(max_length=180)
+    summary = models.TextField()
+    kind = models.CharField(max_length=20, choices=[("master", "Partiya"), ("endgame", "Endshpil")])
+    game = models.OneToOneField(
+        "archive.MasterGame", null=True, blank=True, on_delete=models.SET_NULL, related_name="study_lesson"
+    )
+    checkpoints = models.JSONField(default=list)
+    topics = models.JSONField(default=list)
+    source_url = models.URLField(max_length=700, blank=True)
+    order = models.PositiveSmallIntegerField(default=0)
+    is_published = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["order", "pk"]
+
+
+class StudySession(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    lesson = models.ForeignKey(StudyLesson, null=True, blank=True, on_delete=models.SET_NULL)
+    source_game = models.ForeignKey("play.Game", null=True, blank=True, on_delete=models.CASCADE)
+    title = models.CharField(max_length=180)
+    checkpoints = models.JSONField(default=list)
+    answers = models.JSONField(default=list)
+    index = models.PositiveSmallIntegerField(default=0)
+    finished = models.BooleanField(default=False)
+    review_due = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
+class GameReview(models.Model):
+    game = models.ForeignKey("play.Game", on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    signature = models.CharField(max_length=64)
+    items = models.JSONField(default=list)
+    analysed_positions = models.PositiveSmallIntegerField(default=0)
+    total_positions = models.PositiveSmallIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["game", "user"], name="unique_personal_game_review")]

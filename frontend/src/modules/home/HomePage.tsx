@@ -4,10 +4,16 @@ import { Button, IconButton, Tooltip, Paper } from "@mui/material";
 import { Chess } from "chess.js";
 import Board from "../../shared/Board";
 import { Icon } from "../../shared/Icon";
-import { ErrorMessage, ProgressBar, SectionTitle } from "../../shared/ui";
+import {
+  ErrorMessage,
+  PageIntro,
+  ProgressBar,
+  SectionTitle,
+} from "../../shared/ui";
 import { useSession } from "../../app/Session";
 import { useResource } from "../../shared/useResource";
-import type { Stage, TrainingCatalog } from "../../shared/types";
+import type { Dashboard, Stage, TrainingCatalog } from "../../shared/types";
+import { LearningPlanCard } from "../../shared/LearningPlanCard";
 import type { Archive, MasterGameCatalog } from "../archive/types";
 import { MasterGameRow } from "../archive/UzbekistanPage";
 import type { GuideSummary } from "../guides/types";
@@ -41,6 +47,11 @@ const modes = [
 ];
 export default function HomePage() {
   const { user } = useSession();
+  const {
+    data: dashboard,
+    error: planError,
+    reload: reloadPlan,
+  } = useResource<Dashboard>(user ? "/dashboard/" : null, user?.id || 0);
   const {
     data: stages,
     error: lessonError,
@@ -95,91 +106,122 @@ export default function HomePage() {
   };
   return (
     <>
-      <section className="home-hero">
-        <div className="hero-copy">
-          <span className="hero-kicker">Darslar, mashqlar va partiyalar</span>
-          <h1>
-            Shaxmatni <span>o‘zbekcha</span> o‘rganing.
-          </h1>
-          <p>
-            Qoidalardan boshlab partiya tahliligacha. Darsni o‘qing, doskada
-            mashq qiling va o‘rganganingizni o‘yinda sinang.
-          </p>
-          <div className="hero-buttons">
-            <Button
-              component={Link}
-              to={user ? "/dashboard" : "/learn"}
-              size="large"
-              variant="contained"
-            >
-              {user ? "Mashg‘ulotlarim" : "Darslarni ochish"}
-              <Icon name="ArrowRight" size={18} />
-            </Button>
-            <Button component={Link} to="/play" size="large" variant="outlined">
-              <Icon name="Swords" size={18} />
-              O‘ynash
-            </Button>
-          </div>
-          <Link className="hero-quiet-link" to="/puzzles?mode=daily">
-            <Icon name="Sun" size={16} />
-            Bugungi puzzle
-            <Icon name="ArrowUpRight" size={14} />
-          </Link>
-        </div>
-        <div className="hero-art">
-          <span className="hero-art-caption">Avval bitta vaziyatni sinang</span>
-          <Paper component="div" className="hero-board-shell">
-            <div className="hero-board-title">
-              <span>
-                <span className={solved ? "sample-success-dot" : "white-dot"} />
-                {solved ? "Mot qo‘yildi" : "Oq yuradi"}
-              </span>
-              <span>1 yurishda mot</span>
+      {user && (
+        <>
+          <PageIntro
+            eyebrow="MENING MASHG‘ULOTIM"
+            title="Bugungi mashg‘ulot"
+            description="Qolgan joyingizdan davom eting yoki bugungi rejangizdagi vazifani tanlang."
+            action={
+              <Button component={Link} to="/dashboard">
+                Barcha natijalar
+                <Icon name="ArrowRight" size={16} />
+              </Button>
+            }
+          />
+          <ErrorMessage message={planError} onRetry={reloadPlan} />
+          <LearningPlanCard plan={dashboard?.learning_plan} />
+        </>
+      )}
+      {!user && (
+        <section className="home-hero">
+          <div className="hero-copy">
+            <span className="hero-kicker">Darslar, mashqlar va partiyalar</span>
+            <h1>
+              Shaxmatni <span>o‘zbekcha</span> o‘rganing.
+            </h1>
+            <p>
+              Qoidalardan boshlab partiya tahliligacha. Darsni o‘qing, doskada
+              mashq qiling va o‘rganganingizni o‘yinda sinang.
+            </p>
+            <div className="hero-buttons">
+              <Button
+                component={Link}
+                to={user ? "/dashboard" : "/learn"}
+                size="large"
+                variant="contained"
+              >
+                {user ? "Mashg‘ulotlarim" : "Darslarni ochish"}
+                <Icon name="ArrowRight" size={18} />
+              </Button>
+              <Button
+                component={Link}
+                to="/play"
+                size="large"
+                variant="outlined"
+              >
+                <Icon name="Swords" size={18} />
+                O‘ynash
+              </Button>
             </div>
-            <Board
-              fen={sample}
-              onMove={trySample}
-              disabled={solved}
-              label="Bir yurishdagi mot namunasi"
-            />
-            <div className="hero-board-note" aria-live="polite">
-              <span>
-                <Icon name={solved ? "CheckCircle2" : "Lightbulb"} size={18} />
-                {feedback || "Farzinni yurgizib, mot qo‘yib ko‘ring."}
-              </span>
-              <Tooltip title={solved ? "Qayta sinash" : "Ishora"}>
-                <IconButton
-                  aria-label={
-                    solved ? "Namunani qayta boshlash" : "Namunaga ishora"
-                  }
-                  onClick={() => {
-                    if (solved) {
-                      setSample(SAMPLE);
-                      setSolved(false);
-                      setFeedback("");
-                    } else
-                      setFeedback(
-                        "Farzin g7 ga borsa, shohning barcha yo‘llari yopiladi.",
-                      );
-                  }}
-                >
-                  <Icon
-                    name={solved ? "RotateCcw" : "ArrowUpRight"}
-                    size={17}
-                  />
-                </IconButton>
-              </Tooltip>
-            </div>
-          </Paper>
-          <div className="hero-art-footer">
-            <span>O‘quv namunasi</span>
-            <Link to="/puzzles">
-              Yana ko‘proq vaziyat
+            <Link className="hero-quiet-link" to="/puzzles?mode=daily">
+              <Icon name="Sun" size={16} />
+              Bugungi puzzle
               <Icon name="ArrowUpRight" size={14} />
             </Link>
           </div>
-        </div>
-      </section>
+          <div className="hero-art">
+            <span className="hero-art-caption">
+              Avval bitta vaziyatni sinang
+            </span>
+            <Paper component="div" className="hero-board-shell">
+              <div className="hero-board-title">
+                <span>
+                  <span
+                    className={solved ? "sample-success-dot" : "white-dot"}
+                  />
+                  {solved ? "Mot qo‘yildi" : "Oq yuradi"}
+                </span>
+                <span>1 yurishda mot</span>
+              </div>
+              <Board
+                fen={sample}
+                onMove={trySample}
+                disabled={solved}
+                label="Bir yurishdagi mot namunasi"
+              />
+              <div className="hero-board-note" aria-live="polite">
+                <span>
+                  <Icon
+                    name={solved ? "CheckCircle2" : "Lightbulb"}
+                    size={18}
+                  />
+                  {feedback || "Farzinni yurgizib, mot qo‘yib ko‘ring."}
+                </span>
+                <Tooltip title={solved ? "Qayta sinash" : "Ishora"}>
+                  <IconButton
+                    aria-label={
+                      solved ? "Namunani qayta boshlash" : "Namunaga ishora"
+                    }
+                    onClick={() => {
+                      if (solved) {
+                        setSample(SAMPLE);
+                        setSolved(false);
+                        setFeedback("");
+                      } else
+                        setFeedback(
+                          "Farzin g7 ga borsa, shohning barcha yo‘llari yopiladi.",
+                        );
+                    }}
+                  >
+                    <Icon
+                      name={solved ? "RotateCcw" : "ArrowUpRight"}
+                      size={17}
+                    />
+                  </IconButton>
+                </Tooltip>
+              </div>
+            </Paper>
+            <div className="hero-art-footer">
+              <span>O‘quv namunasi</span>
+              <Link to="/puzzles">
+                Yana ko‘proq vaziyat
+                <Icon name="ArrowUpRight" size={14} />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
       <nav className="home-catalog-line" aria-label="O‘quv materiallari">
         <Link to="/learn">
           <strong>{total ?? "…"}</strong>

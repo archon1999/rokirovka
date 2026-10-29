@@ -7,6 +7,7 @@ from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
 from apps.accounts.models import Account
+from common.api import integer
 
 from .models import Puzzle, PuzzleAttempt, TrainingRun
 
@@ -127,10 +128,15 @@ def run_payload(run):
 
 
 @transaction.atomic
-def start_run(user, mode, theme=""):
+def start_run(user, mode, theme="", count=None):
     if mode not in ("practice", "storm", "streak", "daily", "review"):
         raise ValidationError("Mashq rejimi noto‘g‘ri.")
     ids = select_puzzles(user, mode, theme)
+    if count is not None:
+        count = integer(count)
+        if mode not in ("practice", "review") or not 1 <= count <= 20:
+            raise ValidationError("Qisqa mashq 1–20 ta vaziyatdan iborat bo‘lsin.")
+        ids = ids[:count]
     if mode == "daily":
         ordered = list(Puzzle.objects.order_by("key").values_list("id", flat=True))
         ids = [ordered[timezone.localdate().toordinal() % len(ordered)]]

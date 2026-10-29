@@ -1,5 +1,7 @@
+import json
 from datetime import timedelta
 
+from django.conf import settings
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.decorators import api_view
@@ -66,6 +68,7 @@ def event_data(event):
 def game_data(game, include_moves=False):
     players = list(game.players.all())
     details = game.details
+    study = getattr(game, "study_lesson", None)
     data = {
         "slug": game.slug,
         "white": game.white,
@@ -80,6 +83,7 @@ def game_data(game, include_moves=False):
         "collection": "uzbek" if players else "world",
         "players": [{"slug": p.slug, "name": p.name} for p in players],
         "details": details,
+        "study_slug": study.slug if study and study.is_published else None,
     }
     if include_moves:
         data.update(parse_pgn(game.pgn))
@@ -106,7 +110,7 @@ def overview(request):
                 game_data(g)
                 for g in MasterGame.objects.filter(players__isnull=False)
                 .distinct()
-                .select_related("event")
+                .select_related("event", "study_lesson")
                 .prefetch_related("players")
                 .order_by("-year", "-date")[:6]
             ],
@@ -135,7 +139,9 @@ def player_detail(request, slug):
     ]
     data["games"] = [
         game_data(g)
-        for g in player.games.select_related("event").prefetch_related("players").order_by("-year", "-date")
+        for g in player.games.select_related("event", "study_lesson")
+        .prefetch_related("players")
+        .order_by("-year", "-date")
     ]
     return Response(data)
 
@@ -143,7 +149,10 @@ def player_detail(request, slug):
 @api_view(["GET"])
 def event_detail(request, slug):
     event = get_object_or_404(
-        Event.objects.prefetch_related("results__player", "games__event", "games__players"), slug=slug
+        Event.objects.prefetch_related(
+            "results__player", "games__event", "games__players", "games__study_lesson"
+        ),
+        slug=slug,
     )
     return Response({**event_data(event), "games": [game_data(g) for g in event.games.all()]})
 
@@ -153,7 +162,8 @@ def master_game(request, slug):
     return Response(
         game_data(
             get_object_or_404(
-                MasterGame.objects.select_related("event").prefetch_related("players"), slug=slug
+                MasterGame.objects.select_related("event", "study_lesson").prefetch_related("players"),
+                slug=slug,
             ),
             True,
         )
@@ -162,11 +172,14 @@ def master_game(request, slug):
 
 @api_view(["GET"])
 def master_games(request):
-    games = MasterGame.objects.select_related("event").prefetch_related("players")
+    games = MasterGame.objects.select_related("event", "study_lesson").prefetch_related("players")
     ordered = sorted(games, key=lambda g: (g.details.get("order", 1000), g.slug))
     return Response(
         {
             "games": [game_data(g) for g in ordered],
+            "collections": json.loads(
+                (settings.BASE_DIR.parent / "content/game-collections.json").read_text(encoding="utf-8")
+            ),
             "players": [
                 {"slug": p.slug, "name": p.name}
                 for p in Player.objects.filter(games__isnull=False).distinct()

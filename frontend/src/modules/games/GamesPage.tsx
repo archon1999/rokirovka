@@ -8,6 +8,7 @@ import {
   Paper,
 } from "@mui/material";
 import { useSession } from "../../app/Session";
+import { useToast } from "../../app/providers/Toast";
 import { useResource } from "../../shared/useResource";
 import { PageIntro, ErrorMessage, Loading } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
@@ -103,6 +104,7 @@ interface Challenge {
 export default function GamesPage() {
   const [params, setParams] = useSearchParams();
   const { ensureUser, user } = useSession();
+  const notify = useToast();
   const [statsRevision, setStatsRevision] = useState(0);
   const {
     data: stats,
@@ -187,7 +189,7 @@ export default function GamesPage() {
       setChallenge(c);
       setParams({ attempt: c.id });
     } catch (e) {
-      setError((e as Error).message);
+      notify((e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -203,9 +205,14 @@ export default function GamesPage() {
         step: challenge.step,
       });
       setChallenge(updated);
+      if (updated.feedback && !updated.finished)
+        notify(
+          updated.feedback.message,
+          updated.feedback.correct ? "success" : "warning",
+        );
       if (updated.finished) setStatsRevision((value) => value + 1);
     } catch (e) {
-      setError((e as Error).message);
+      notify((e as Error).message);
     } finally {
       answering.current = false;
       setBusy(false);
@@ -345,7 +352,7 @@ export default function GamesPage() {
                 {challenge.kind === "knight" ? challenge.step : challenge.score}
               </strong>
             </div>
-            {challenge.feedback && (
+            {challenge.feedback && challenge.finished && (
               <div
                 className={
                   "focus-feedback" +

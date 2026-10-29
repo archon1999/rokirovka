@@ -8,6 +8,7 @@ const groups = [
     title: "Ta’lim",
     links: [
       ["/learn", "Darslar va yo‘l xaritasi"],
+      ["/studies", "Interaktiv darslar"],
       ["/guides", "Qo‘llanmalar"],
       ["/library", "Kutubxona"],
       ["/glossary", "Shaxmat atamalari"],

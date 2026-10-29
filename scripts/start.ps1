@@ -42,7 +42,7 @@ if ($Setup) {
     try { & npm.cmd ci; if ($LASTEXITCODE -ne 0) { throw 'npm ci failed.' } } finally { Pop-Location }
     Push-Location $chessBackend
     try {
-        foreach ($chessCommand in @('migrate', 'seed_academy', 'seed_archive', 'collectstatic')) {
+        foreach ($chessCommand in @('migrate', 'seed_academy', 'seed_archive', 'seed_studies', 'collectstatic')) {
             $chessArguments = @('manage.py', $chessCommand)
             if ($chessCommand -in @('migrate', 'collectstatic')) { $chessArguments += '--noinput' }
             & $chessPython @chessArguments

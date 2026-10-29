@@ -4,9 +4,9 @@ from django.urls import path
 from apps.academy import views as academy
 from apps.accounts import views as accounts
 from apps.archive import views as archive
-from apps.play import tournaments
+from apps.play import reviews, tournaments
 from apps.play import views as play
-from apps.training import drills, races
+from apps.training import drills, races, studies
 from apps.training import views as training
 from common.health import health
 
@@ -43,6 +43,12 @@ urlpatterns = [
     path("api/games/<uuid:pk>/action/", play.action),
     path("api/games/<uuid:pk>/pgn/", play.pgn),
     path("api/analysis/", play.analyze),
+    path("api/studies/", studies.catalog),
+    path("api/studies/<slug:slug>/", studies.lesson_detail),
+    path("api/study-sessions/<uuid:pk>/", studies.session_detail),
+    path("api/study-sessions/<uuid:pk>/play/", studies.play_position),
+    path("api/games/<uuid:pk>/review/", reviews.review_game),
+    path("api/games/<uuid:pk>/review/practice/", reviews.practice_review),
     path("api/pgn/import/", play.import_pgn),
     path("api/matchmaking/", play.matchmaking),
     path("api/uzbekistan/", archive.overview),

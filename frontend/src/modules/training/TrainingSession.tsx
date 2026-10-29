@@ -16,6 +16,7 @@ import {
 } from "@mui/material";
 import { Chess } from "chess.js";
 import { ErrorMessage, Loading } from "../../shared/ui";
+import { useToast } from "../../app/providers/Toast";
 import { Icon } from "../../shared/Icon";
 import { FocusHeader } from "../../shared/FocusHeader";
 import { useResource } from "../../shared/useResource";
@@ -57,6 +58,10 @@ export function TrainingSession({
   const [autoNext, setAutoNext] = useState(readAutoNext);
   const [showSolution, setShowSolution] = useState(false);
   const { refresh } = useSession();
+  const notify = useToast();
+  useEffect(() => {
+    if (moveError) notify(moveError);
+  }, [moveError, notify]);
   const expired = useRef(false);
   const requestPending = useRef(false);
   const timed = run?.mode === "storm" || run?.mode === "race";
@@ -380,7 +385,11 @@ export function TrainingSession({
             )}
             <span>{status}</span>
           </div>
-          <ErrorMessage message={moveError} onRetry={reload} />
+          {moveError && (
+            <Button size="small" onClick={reload}>
+              <Icon name="RotateCcw" size={15} /> Qayta yuklash
+            </Button>
+          )}
           {run.finished ? (
             <div className="focus-result-actions">
               <Button

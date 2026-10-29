@@ -4,7 +4,7 @@
   gap: 85px;
   align-items: center;
   min-height: 0;
-  padding: 38px 28px 44px;
+  padding: 38px 0 44px;
   position: relative;
 }
 .hero-copy {
@@ -142,7 +142,7 @@
   font-size: 12px;
 }
 .home-main > .home-section {
-  padding: 0 28px;
+  padding: 0;
 }
 .home-main > .home-section:first-of-type {
   margin-top: 54px;
@@ -285,7 +285,7 @@
   height: 125px;
 }
 .home-uzbek-section {
-  margin: 60px 28px 0;
+  margin: 60px 0 0;
   background: var(--hero);
   padding: 40px;
   border-radius: 21px;
@@ -548,7 +548,7 @@
 }
 @media (max-width: 1150px) {
   .home-hero {
-    padding: 36px 20px;
+    padding: 36px 0;
     gap: 55px;
     min-height: 0;
   }
@@ -577,7 +577,7 @@
 @media (max-width: 900px) {
   .home-hero {
     gap: 30px;
-    padding: 32px 5px;
+    padding: 32px 0;
     min-height: 0;
   }
   .hero-copy h1 {

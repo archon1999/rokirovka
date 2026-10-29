@@ -87,7 +87,9 @@ class DrillTests(TestCase):
         data = self.start("guess")
         self.assertEqual(len(data["choices"]), 3)
         self.assertNotIn("answer", data)
-        self.assertTrue(data["source_url"].startswith("https://lichess.org/"))
+        from apps.archive.models import MasterGame
+
+        self.assertTrue(MasterGame.objects.filter(source_url=data["source_url"]).exists())
         attempt = DrillAttempt.objects.get(challenge_id=data["id"])
         answer = attempt.challenge["questions"][0]["answer"]
         result = self.client.post(

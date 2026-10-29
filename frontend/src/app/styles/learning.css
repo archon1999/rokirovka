@@ -166,11 +166,27 @@
 .course-section > h2 {
   margin: 0;
 }
-.course-section-toggle {
+.lesson-explanation {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.lesson-explanation > svg {
+  color: var(--green);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.lesson-explanation > p {
+  margin: 0;
+}
+.MuiButtonBase-root.course-section-toggle {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 22px 24px;
+  padding: 20px 24px;
   background: transparent;
   border: 0;
   width: 100%;
@@ -183,7 +199,8 @@
   height: 45px;
   width: 45px;
   border-radius: 13px;
-  color: #36543d;
+  background: color-mix(in srgb, var(--green) 9%, var(--surface));
+  color: var(--green);
   flex-shrink: 0;
 }
 .course-section-toggle > span:nth-child(2) {
@@ -193,7 +210,7 @@
 .course-section-toggle small {
   display: block;
   font-size: 12px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   line-height: 1.5;
   color: var(--muted);
   font-family: var(--font-body);
@@ -202,9 +219,9 @@
 }
 .course-section-toggle strong {
   display: block;
-  font-size: 20px;
-  letter-spacing: -0.035em;
-  font-weight: 650;
+  font-size: 18px;
+  letter-spacing: -0.025em;
+  font-weight: 600;
   line-height: 1.35;
 }
 .course-stage-count {
@@ -666,7 +683,7 @@
   .course-continue h2 {
     font-size: 19px;
   }
-  .course-section-toggle {
+  .MuiButtonBase-root.course-section-toggle {
     padding: 20px;
   }
   .course-section-toggle strong {
@@ -838,7 +855,7 @@
     margin-left: 56px;
     font-size: 12px;
   }
-  .course-section-toggle {
+  .MuiButtonBase-root.course-section-toggle {
     padding: 18px 16px;
     gap: 12px;
   }

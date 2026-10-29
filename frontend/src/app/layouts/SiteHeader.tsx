@@ -7,8 +7,6 @@ import {
   Menu,
   MenuItem,
   Tooltip,
-  Snackbar,
-  Alert,
   ButtonBase,
 } from "@mui/material";
 import { Brand } from "../../shared/Brand";
@@ -18,6 +16,7 @@ import { authLink } from "../../shared/navigation";
 import { post } from "../../shared/api";
 import { useSession } from "../Session";
 import { exploreNavigation, primaryNavigation } from "../navigation";
+import { useToast } from "../providers/Toast";
 
 export function SiteHeader({ onSearch }: { onSearch: () => void }) {
   const { user, setUser } = useSession();
@@ -26,21 +25,14 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
   const [drawer, setDrawer] = useState(false);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [explore, setExplore] = useState<HTMLElement | null>(null);
-  const [raised, setRaised] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [accountError, setAccountError] = useState("");
+  const notify = useToast();
   const next = location.pathname + location.search;
   useEffect(() => {
     setDrawer(false);
     setAnchor(null);
     setExplore(null);
   }, [location.key]);
-  useEffect(() => {
-    const scroll = () => setRaised(window.scrollY > 12);
-    scroll();
-    window.addEventListener("scroll", scroll, { passive: true });
-    return () => window.removeEventListener("scroll", scroll);
-  }, []);
   const logout = async () => {
     setBusy(true);
     try {
@@ -49,24 +41,14 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
       setAnchor(null);
       navigate("/");
     } catch (e) {
-      setAccountError((e as Error).message);
+      notify((e as Error).message);
     } finally {
       setBusy(false);
     }
   };
   return (
     <>
-      <Snackbar
-        open={!!accountError}
-        autoHideDuration={7000}
-        onClose={() => setAccountError("")}
-        anchorOrigin={{ vertical: "top", horizontal: "right" }}
-      >
-        <Alert severity="error" onClose={() => setAccountError("")}>
-          {accountError}
-        </Alert>
-      </Snackbar>
-      <header className={"site-header" + (raised ? " is-raised" : "")}>
+      <header className="site-header">
         <div className="header-inner">
           <Brand />
           <nav className="desktop-nav" aria-label="Asosiy navigatsiya">

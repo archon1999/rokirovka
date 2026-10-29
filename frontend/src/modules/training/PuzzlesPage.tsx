@@ -13,6 +13,7 @@ import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { useResource } from "../../shared/useResource";
 import { useSession } from "../../app/Session";
+import { useToast } from "../../app/providers/Toast";
 import { post } from "../../shared/api";
 import type { Dashboard, Run, TrainingCatalog } from "../../shared/types";
 import { trainingName as modeName } from "../../shared/training";
@@ -105,6 +106,7 @@ const topicDetails: Record<string, string[]> = {
 export default function PuzzlesPage() {
   const [params, setParams] = useSearchParams();
   const { ensureUser, user, loading: sessionLoading } = useSession();
+  const notify = useToast();
   const { data, loading, error, reload } =
     useResource<TrainingCatalog>("/training/");
   const theme = params.get("theme") || "all";
@@ -116,7 +118,6 @@ export default function PuzzlesPage() {
   };
   const [busy, setBusy] = useState(false);
   const starting = useRef(false);
-  const [startError, setStartError] = useState("");
   const selected = modes.some((mode) => mode.key === params.get("mode"))
     ? params.get("mode")!
     : "practice";
@@ -144,20 +145,23 @@ export default function PuzzlesPage() {
     if (starting.current) return;
     starting.current = true;
     setBusy(true);
-    setStartError("");
     try {
       await ensureUser();
       const run = await post<Run>("/training/start/", {
         mode,
         theme: activeTheme,
+        ...(mode === "practice" && params.get("count")
+          ? { count: Number(params.get("count")) }
+          : {}),
       });
       setParams({
         mode,
         run: run.id,
+        ...(params.get("count") ? { count: params.get("count")! } : {}),
         ...(activeTheme === "all" ? {} : { theme: activeTheme }),
       });
     } catch (e) {
-      setStartError((e as Error).message);
+      notify((e as Error).message);
     } finally {
       starting.current = false;
       setBusy(false);
@@ -172,10 +176,14 @@ export default function PuzzlesPage() {
           const run = await post<Run>("/training/start/", {
             mode,
             theme: activeTheme,
+            ...(mode === "practice" && params.get("count")
+              ? { count: Number(params.get("count")) }
+              : {}),
           });
           setParams({
             mode,
             run: run.id,
+            ...(params.get("count") ? { count: params.get("count")! } : {}),
             ...(activeTheme === "all" ? {} : { theme: activeTheme }),
           });
         }}
@@ -214,7 +222,6 @@ export default function PuzzlesPage() {
             value={selected}
             disabled={busy}
             onChange={(mode) => {
-              setStartError("");
               setParams({
                 mode,
                 ...(activeTheme === "all" ? {} : { theme: activeTheme }),
@@ -278,7 +285,6 @@ export default function PuzzlesPage() {
                 label="Mavzu"
                 value={activeTheme}
                 onChange={(event) => {
-                  setStartError("");
                   setTheme(event.target.value);
                 }}
                 size="small"
@@ -311,7 +317,6 @@ export default function PuzzlesPage() {
                   </div>
                 </div>
               )}
-            <ErrorMessage message={startError} />
           </div>
           <div className="setup-footer">
             <div className="setup-selection-summary">
@@ -331,7 +336,9 @@ export default function PuzzlesPage() {
                       ? "Oldingi xatolaringizdan"
                       : selected === "daily"
                         ? "Barcha uchun bir xil"
-                        : `${(topic?.count || data?.total || 0).toLocaleString("uz-UZ")} ta vaziyat`}
+                        : selected === "practice" && params.get("count")
+                          ? `${params.get("count")} ta vaziyat · qisqa mashq`
+                          : `${(topic?.count || data?.total || 0).toLocaleString("uz-UZ")} ta vaziyat`}
                 </span>
               </div>
             </div>

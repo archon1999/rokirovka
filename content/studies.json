@@ -1,0 +1,820 @@
+[
+  {
+    "slug": "master-morphy-opera-1858",
+    "game_slug": "morphy-opera-1858",
+    "title": "Morphy: barcha donalar hujumda",
+    "summary": "Rivojlanish, ochiq chiziq va yakuniy qurbonlikni uch vaziyatda toping.",
+    "topics": [
+      "development",
+      "attack",
+      "sacrifice"
+    ],
+    "kind": "master",
+    "checkpoints": [
+      {
+        "ply": 14,
+        "prompt": "Oqning hujumga hali qo‘shilmagan donasini faol katakka chiqaring.",
+        "hint": "Farzin qanotidagi otning markazga chiqishini tekshiring.",
+        "explanation": "Nc3 otni markazga chiqaradi, d5 katagini nazorat qiladi va uzun rokirovkaga yo‘l ochadi. Hujumni faqat farzin bilan davom ettirish shart emas.",
+        "fen": "rn2kb1r/ppp1qppp/5n2/4p3/2B1P3/1Q6/PPP2PPP/RNB1K2R w KQkq - 4 8",
+        "accepted": [
+          "b1c3",
+          "b3b7"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 22,
+        "prompt": "Shohni xavfsizroq joyga olib, ruxni ochiq chiziqqa olib chiqing.",
+        "hint": "Bitta yurish bilan shoh va ruxni bir vaqtda faollashtirish mumkin.",
+        "explanation": "O-O-O bilan shoh markazdan chiqadi, a1 dagi rux esa d chizig‘iga keladi. Qora shoh markazda qolganida temp ayniqsa qimmatli.",
+        "fen": "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R w KQkq - 1 12",
+        "accepted": [
+          "e1c1"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 30,
+        "prompt": "Qora shohga qarshi majburiy yakunni toping.",
+        "hint": "Farzin qurbonligidan keyin d chizig‘idagi rux nimani bajaradi?",
+        "explanation": "Qb8+ otni b8 ga chalg‘itadi. Nxb8 dan keyin Rd8# keladi: qora shohning qochish kataklarini fil va rux birga yopadi.",
+        "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+        "accepted": [
+          "b3b8"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "master-gukesh-abdusattorov-2022-olympiad",
+    "game_slug": "gukesh-abdusattorov-2022-olympiad",
+    "title": "Abdusattorov: qarshi imkoniyat izlash",
+    "summary": "Vazirli endshpilda shoh berishlar va raqib donalarining joylashuvini hisoblang.",
+    "topics": [
+      "endgame",
+      "calculation"
+    ],
+    "kind": "master",
+    "checkpoints": [
+      {
+        "ply": 117,
+        "prompt": "Qora yuradi. Oq otning faol joylashuviga qanday javob berasiz?",
+        "hint": "Markazdagi piyoda otga temp bilan hujum qila oladimi?",
+        "explanation": "f6 g5 dagi otga hujum qiladi. Vazirli endshpilda piyoda olishdan oldin raqib donasini noqulay katakka majburlash imkonini tekshiring.",
+        "fen": "6k1/5p2/6p1/5bN1/1pPK3p/1P2QP1P/6q1/8 b - - 1 59",
+        "accepted": [
+          "f7f6",
+          "g8f8"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 127,
+        "prompt": "Qora vazir uchun temp bilan faol katak toping.",
+        "hint": "Shah berib, oq shohning harakatini cheklashni hisoblang.",
+        "explanation": "Qe3+ bilan vazir faollashadi. Shahli davom raqibga o‘z rejasini erkin davom ettirish imkonini bermaydi; har bir javobdan keyin yangi shahlarni qayta hisoblang.",
+        "fen": "8/5N2/5Qp1/2K2b1k/1pP4p/1P3q1P/8/8 b - - 0 64",
+        "accepted": [
+          "f3e3",
+          "f3f2"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 143,
+        "prompt": "Oq shoh va otning joylashuvidan foydalaning.",
+        "hint": "Raqib shohiga yon tomondan shah beruvchi katakni qidiring.",
+        "explanation": "Qb7+ oq shohga temp bilan hujum qiladi va qora vazirning faol joylashuvini saqlaydi. Uzoq endshpilda raqib shohini tekshirib turish passiv himoyadan ko‘ra ko‘proq imkoniyat yaratadi.",
+        "fen": "3Q4/6q1/6p1/5b1k/1KP4p/1P3N2/8/8 b - - 13 72",
+        "accepted": [
+          "g7b7"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "master-wei-yi-sindarov-2025-world-cup-final",
+    "game_slug": "wei-yi-sindarov-2025-world-cup-final",
+    "title": "Sindarov: o‘tuvchi piyoda va faol ruxlar",
+    "summary": "Piyoda bilan makon oling, keyin og‘ir donalar uchun kirish yo‘llarini toping.",
+    "topics": [
+      "attack",
+      "strategy"
+    ],
+    "kind": "master",
+    "checkpoints": [
+      {
+        "ply": 61,
+        "prompt": "Qora qanotdagi makondan foydalanishi kerak. Davomni toping.",
+        "hint": "c piyodasi oldinga yursa, oqning qaysi tayanchlari buziladi?",
+        "explanation": "c4 oqning b3 va d3 piyodalariga bosim o‘tkazadi. Qanotdagi piyoda yurishi faqat makon olish emas, ruxlar uchun chiziq ochish vositasi ham bo‘lishi mumkin.",
+        "fen": "2q2rk1/4r1p1/p2bpn1p/1pp1p2P/P2pP3/1P1P3Q/2PBRPPN/R5K1 b - - 1 31",
+        "accepted": [
+          "c5c4",
+          "e7c7",
+          "e7f7"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 67,
+        "prompt": "Qora o‘tuvchi piyodani kuchaytiradigan yurishni toping.",
+        "hint": "Oqning b piyodasi doskadan ketdi. c piyodasi qayergacha bora oladi?",
+        "explanation": "c3 o‘tuvchi piyodani raqib hududiga olib kiradi. Oq endi uning aylanishi va og‘ir donalarning kirib kelishini birga hisobga olishi kerak.",
+        "fen": "2q2rk1/4r1p1/3bpn1p/4p2P/2ppP1N1/3P3Q/2PBRPP1/R5K1 b - - 1 34",
+        "accepted": [
+          "c4c3",
+          "f6g4",
+          "g8h7",
+          "g8h8",
+          "e7b7"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 113,
+        "prompt": "Oq shoh ochiq qoldi. Qora qanday temp oladi?",
+        "hint": "Vazirni shah bilan faollashtiring.",
+        "explanation": "Qh4+ oq shohni himoyadan ajratadi. Faol rux va vazir birga ishlaganda, raqibning material olishi uning shohini xavfsiz qilmaydi.",
+        "fen": "6k1/4q1p1/4p2p/4P2P/3R2P1/2pP2K1/2P1Q3/7r b - - 0 57",
+        "accepted": [
+          "e7h4"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "master-yakubboev-donchenko-2025-world-cup",
+    "game_slug": "yakubboev-donchenko-2025-world-cup",
+    "title": "Yoqubboyev: markazdan shohgacha",
+    "summary": "O‘tuvchi piyodalar bilan raqibni band qilib, shoh qanotidagi yakunni toping.",
+    "topics": [
+      "attack",
+      "sacrifice",
+      "calculation"
+    ],
+    "kind": "master",
+    "checkpoints": [
+      {
+        "ply": 62,
+        "prompt": "Oq markazdagi piyodalarini qanday ishlatadi?",
+        "hint": "d piyodasining oldinga yurishi raqib donalariga qanday majburiyat yuklaydi?",
+        "explanation": "d6 markazdagi o‘tuvchi piyodani aylanish katagiga yaqinlashtiradi. Qora uning oldini to‘sishga dona ajratadi; shu payt oqning boshqa donalari faollashadi.",
+        "fen": "2b1k3/5p2/pnP3p1/3Pp3/1r2P3/2N1QP2/2K1B2q/R7 w - - 3 32",
+        "accepted": [
+          "d5d6",
+          "e3c5",
+          "e3g1"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 76,
+        "prompt": "Oq rux uchun shoh qanotida faol nishon toping.",
+        "hint": "g chizig‘idagi piyoda va qora shohning xavfsizligini birga baholang.",
+        "explanation": "Rxg6 qora shoh qanotini ochadi. Rux endi faqat markazda ishlamaydi: vazirning shahli kirishlari bilan birga hujum yaratadi.",
+        "fen": "5k2/2r2p2/3R2p1/2nQp3/4P3/2N2P2/2K1B2q/8 w - - 7 39",
+        "accepted": [
+          "d6g6"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 84,
+        "prompt": "Oqning shoh beruvchi majburiy davomini toping.",
+        "hint": "Rux qurbonligidan keyin qora shoh qaysi donani himoyasiz qoldiradi?",
+        "explanation": "Rg8+ qora shohni g8 ga tortadi. Kxg8 dan keyin Qxe8+ keladi: shohni chalg‘itish qora ruxni olishga yo‘l ochadi.",
+        "fen": "1Q2rk2/8/4np2/4p3/4P1R1/2N2P2/2K1B2q/8 w - - 2 43",
+        "accepted": [
+          "g4g8"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "master-sasikiran-vokhidov-2022-olympiad",
+    "game_slug": "sasikiran-vokhidov-2022-olympiad",
+    "title": "Vohidov: o‘tuvchi piyodaning kuchi",
+    "summary": "Ruxli og‘ir vaziyatda markaz va uzoq o‘tuvchi piyodadan foydalaning.",
+    "topics": [
+      "endgame",
+      "strategy"
+    ],
+    "kind": "master",
+    "checkpoints": [
+      {
+        "ply": 123,
+        "prompt": "Qora markazdagi faolligini oshirishi kerak. Yurishni toping.",
+        "hint": "f piyodasi bilan oq markaziga temp bilan ta’sir qilish mumkin.",
+        "explanation": "f5 markazni ochishga urinadi. exf5 dan keyin Rxf5 bilan rux faollashadi; piyoda yurishini keyingi dona faolligi bilan birga hisoblang.",
+        "fen": "5r1k/4r1p1/2b1qp1p/2P1p3/1B1pP3/P2Q2RP/6PK/4R3 b - - 41 62",
+        "accepted": [
+          "f6f5"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 129,
+        "prompt": "Qora markazdagi piyodalarini qanday kuchaytiradi?",
+        "hint": "Oq vazirning joylashuvi e piyodasini oldinga surishga imkon beradimi?",
+        "explanation": "e4 oq donalariga temp bilan ta’sir qiladi va e piyodasini oldinga yuritish rejasini boshlaydi. Uzoq a piyodasiga javob izlayotganda markazdagi qarshi xavfni ham unutmaslik kerak.",
+        "fen": "7k/4r1p1/2b2q1p/P1P1pr2/1B1p4/3Q2RP/6PK/4R3 b - - 0 65",
+        "accepted": [
+          "e5e4"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 137,
+        "prompt": "Qora kuchli o‘tuvchi piyodasi bilan qanday davom etadi?",
+        "hint": "Piyodani yettinchi qatorga olib chiqqandan keyin oq ruxning vazifasini o‘ylang.",
+        "explanation": "e2 oq ruxni aylanish katagining himoyasiga bog‘laydi. O‘tuvchi piyodaning qiymati faqat aylanishida emas: u raqib donalarining erkinligini ham cheklaydi.",
+        "fen": "2Q5/4r1pk/P1b2q1p/2P5/1B1p4/4p1RP/5rPK/6R1 b - - 2 69",
+        "accepted": [
+          "e3e2",
+          "f2a2"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "master-khamdamova-nurgaliyeva-2024-world-youth",
+    "game_slug": "khamdamova-nurgaliyeva-2024-world-youth",
+    "title": "Hamdamova: faol donadan o‘tuvchi piyodagacha",
+    "summary": "Ochiq chiziq, qulay almashish va uzoq o‘tuvchi piyodani uch vaziyatda o‘rganing.",
+    "topics": [
+      "strategy",
+      "endgame"
+    ],
+    "kind": "master",
+    "checkpoints": [
+      {
+        "ply": 36,
+        "prompt": "Oqning rivojlanishini tugatib, ruxni faol chiziqqa qo‘ying.",
+        "hint": "d chizig‘i bo‘ylab raqib markaziga bosimni tekshiring.",
+        "explanation": "Rd1 ruxni ochiq d chizig‘iga qo‘yadi. Hujumchi yengil donalarga rux ham qo‘shilganda markazdagi bosim ortadi.",
+        "fen": "r4rk1/pb1pb1pp/1pn1p1q1/1NP2n2/5P2/1N2BB2/PP4PP/R3QR1K w - - 12 19",
+        "accepted": [
+          "a1d1",
+          "e3g1",
+          "c5b6",
+          "e3f2",
+          "f3e4"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 80,
+        "prompt": "Oqning ustunligini qulayroq vaziyatga aylantiring.",
+        "hint": "Qaysi ruxni almashtirish uzoq a piyodasining yurishini osonlashtiradi?",
+        "explanation": "Rxd8+ bir juft ruxni almashtiradi. Kamroq og‘ir dona qolishi oqning uzoq o‘tuvchi piyodasini ilgari surishni osonlashtiradi.",
+        "fen": "R2r2k1/3rn1pp/3pp1q1/P7/2PQ1P2/6B1/6PP/4R2K w - - 1 41",
+        "accepted": [
+          "a8d8"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 90,
+        "prompt": "Oq g‘alaba rejasini qanday davom ettiradi?",
+        "hint": "a piyodasi bir qadam oldinga borsa, qora rux qayerga bog‘lanadi?",
+        "explanation": "a7 piyodani aylanishdan bir qadam nariga olib keladi. Qora rux a8 ni ushlashga majbur bo‘ladi, oq esa o‘z ruxini yordamga olib keladi.",
+        "fen": "4r1k1/1Q4pp/P2ppq2/5n2/2P2P2/8/5BPP/4R2K w - - 3 46",
+        "accepted": [
+          "a6a7",
+          "b7c6"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "master-kasimdzhanov-adams-2004-final2",
+    "game_slug": "kasimdzhanov-adams-2004-final2",
+    "title": "Qosimjonov: ikki qanotda o‘ynash",
+    "summary": "Uzoq o‘tuvchi piyoda, shoh faolligi va ikkinchi piyoda xavfini toping.",
+    "topics": [
+      "endgame",
+      "strategy"
+    ],
+    "kind": "master",
+    "checkpoints": [
+      {
+        "ply": 82,
+        "prompt": "Oq vazir qanotidagi piyodalaridan qanday foydalanadi?",
+        "hint": "Almashishdan keyin qaysi piyoda o‘tuvchi bo‘lib qoladi?",
+        "explanation": "b6 dan keyin axb6 va axb6 kelishi mumkin. Natijada oqning b piyodasi o‘tuvchi bo‘ladi va qora donalar uni to‘xtatish bilan band qoladi.",
+        "fen": "2r5/p3r1kp/4b3/PPp1N1p1/3n1P2/2R3P1/5K2/1R3B2 w - - 0 42",
+        "accepted": [
+          "b5b6",
+          "a5a6",
+          "f1g2"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 100,
+        "prompt": "Oq shohni endshpilda faolroq joylashtiring.",
+        "hint": "Vazirlar yo‘q: shoh piyodalarga yordam berishi mumkin.",
+        "explanation": "Ke4 shohni markazga olib kiradi. Endshpilda shohning faolligi uzoq piyodaga rux yordam berishi uchun qo‘shimcha tayanch yaratadi.",
+        "fen": "8/1r3rkp/1P6/2R1P3/8/4K3/8/1R6 w - - 0 51",
+        "accepted": [
+          "e3e4",
+          "b1g1",
+          "c5c6",
+          "e3d4"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 104,
+        "prompt": "Oq ikkinchi xavfni qanday yaratadi?",
+        "hint": "Qora ruxlar b piyodasi bilan band. Markazdagi piyodani tekshiring.",
+        "explanation": "e6 bilan ikkinchi o‘tuvchi piyoda oldinga yuradi. Bir qanotdagi xavfga bog‘langan himoyachi boshqa tomondagi piyodaga qarshi ulgurmay qolishi mumkin.",
+        "fen": "5k2/1r1r3p/1PR5/4P3/4K3/8/8/1R6 w - - 4 53",
+        "accepted": [
+          "e5e6",
+          "b1f1",
+          "b1b2"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "master-kasparov-topalov-1999",
+    "game_slug": "kasparov-topalov-1999",
+    "title": "Kasparov: shohni markazga tortish",
+    "summary": "Qurbonlikdan keyingi shahlar va sokin yurishlarni hisoblang.",
+    "topics": [
+      "sacrifice",
+      "attack",
+      "calculation"
+    ],
+    "kind": "master",
+    "checkpoints": [
+      {
+        "ply": 46,
+        "prompt": "Oq qora shohga hujumni qanday boshlaydi?",
+        "hint": "d4 piyodasini rux bilan olishdan keyingi e chizig‘ini hisoblang.",
+        "explanation": "Rxd4 material beradi, ammo cxd4 dan keyin Re7+ keladi. Qurbonlikni baholashda olingan material bilan birga shohning xavfsizligi va faol donalarni hisoblash zarur.",
+        "fen": "b2r3r/k4p1p/p2q1np1/NppP4/3p1Q2/P4PPB/1PP4P/1K1RR3 w - - 1 24",
+        "accepted": [
+          "d1d4",
+          "a5c6"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 52,
+        "prompt": "Qora shohni yana bir noqulay katakka majburlang.",
+        "hint": "Piyoda yurishi ham shah berishi mumkin.",
+        "explanation": "b4+ qora shohning orqaga qaytishini cheklaydi. Hujumda piyoda ham yo‘lni yopish va shohni kerakli yo‘nalishga tortish vazifasini bajaradi.",
+        "fen": "b2r3r/4Rp1p/p2q1np1/kp1P4/3Q4/P4PPB/1PP4P/1K6 w - - 0 27",
+        "accepted": [
+          "b2b4"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      },
+      {
+        "ply": 54,
+        "prompt": "Oqning sokin, lekin majburiy xavf yaratadigan yurishini toping.",
+        "hint": "Har bir kuchli yurish shah bo‘lishi shart emas. Vazirni shoh atrofidagi kataklarga yaqinlashtiring.",
+        "explanation": "Qc3 qora shoh atrofida yangi xavflar yaratadi. Uzluksiz shahlar orasidagi sokin yurish ba’zan hujumning eng muhim bog‘ini bo‘ladi.",
+        "fen": "b2r3r/4Rp1p/p2q1np1/1p1P4/kP1Q4/P4PPB/2P4P/1K6 w - - 1 28",
+        "accepted": [
+          "d4c3",
+          "d4e3",
+          "e7a7"
+        ],
+        "verification": {
+          "engine": "Stockfish 19",
+          "nodes": 100000,
+          "note": "Historical move plus engine-checked alternatives; evaluations are approximate."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "endgame-basic-mates",
+    "kind": "endgame",
+    "title": "Asosiy motlar: qochish kataklari",
+    "summary": "Farzin yoki rux bilan shohga yordam berib, bir yurishdagi motni toping.",
+    "topics": [
+      "endgame"
+    ],
+    "source_url": "https://handbook.fide.com/chapter/E012023",
+    "checkpoints": [
+      {
+        "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 0 1",
+        "accepted": [
+          "g6g7"
+        ],
+        "prompt": "Oq yuradi. Bir yurishda mot qo‘ying.",
+        "hint": "Qora shohning g8, g7 va h7 kataklarini kim nazorat qilayotganini tekshiring.",
+        "explanation": "Qg7# da farzin oq shoh himoyasida turadi. Motda shoh berishning o‘zi yetmaydi: barcha qochish kataklari ham yopiq bo‘lishi kerak.",
+        "verification": {
+          "method": "legal checkmate validation"
+        }
+      },
+      {
+        "fen": "6k1/8/6K1/8/8/8/8/R7 w - - 0 1",
+        "accepted": [
+          "a1a8"
+        ],
+        "prompt": "Rux va shoh bilan bir yurishda mot qo‘ying.",
+        "hint": "Oq shoh yettinchi qatordagi kataklarni yopib turibdi.",
+        "explanation": "Ra8# sakkizinchi qatorni egallaydi. Oq shoh f7, g7 va h7 ni yopgani uchun qora shoh pastga qocholmaydi.",
+        "verification": {
+          "method": "legal checkmate validation"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "endgame-opposition",
+    "kind": "endgame",
+    "title": "Oppozitsiya: yurish navbati",
+    "summary": "Shohlar orasidagi masofani va yurish navbatini boshqarib, natijani saqlang.",
+    "topics": [
+      "endgame"
+    ],
+    "source_url": "https://lichess.org/practice/pawn-endgames/practicestnamopposition/A4ujYOer",
+    "checkpoints": [
+      {
+        "fen": "8/2k5/8/8/2PK4/8/8/8 w - - 0 1",
+        "accepted": [
+          "d4c5"
+        ],
+        "prompt": "Oq yuradi. G‘alabani saqlaydigan shoh yurishini toping.",
+        "hint": "Shohlar orasida bitta katak qoldiradigan yurishni tekshiring.",
+        "explanation": "Kc5 bilan oq shoh qora shohning oldinga yurishini cheklaydi. Piyodani shoshirib surishdan oldin shohga kirish yo‘lini tayyorlang.",
+        "verification": {
+          "method": "Syzygy",
+          "category": "win",
+          "checked_on": "2026-10-30"
+        }
+      },
+      {
+        "fen": "8/8/8/4p3/4k3/8/8/4K3 w - - 0 1",
+        "accepted": [
+          "e1e2"
+        ],
+        "prompt": "Oq himoyada. Durangni saqlaydigan davomni toping.",
+        "hint": "Piyodaning oldiga shoh bilan yetib boring.",
+        "explanation": "Himoyachi shoh piyodaning yo‘lida turishi kerak. Yurish navbati oppozitsiyani qaysi tomonga berishini har safar qayta tekshiring.",
+        "verification": {
+          "method": "Syzygy",
+          "category": "draw",
+          "checked_on": "2026-10-30"
+        }
+      },
+      {
+        "fen": "8/4k3/8/8/2P1K3/8/8/8 w - - 0 1",
+        "accepted": [
+          "e4e5"
+        ],
+        "prompt": "Oq yuradi. Shohni oldinga olib borib g‘alabani saqlang.",
+        "hint": "Faqat piyodani emas, uning oldidagi kirish kataklarini ham hisoblang.",
+        "explanation": "Faol shoh piyoda uchun yo‘l ochadi. Qora shoh qaysi tomonga chekinsa, oq shoh bo‘shagan tomondan kirishi mumkin.",
+        "verification": {
+          "method": "Syzygy",
+          "category": "win",
+          "checked_on": "2026-10-30"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "endgame-key-squares",
+    "kind": "endgame",
+    "title": "Asosiy kataklar: piyodaga yo‘l ochish",
+    "summary": "Piyoda oldidagi muhim katakka shoh bilan yetib boring. Har vaziyatda g‘alabani saqlang.",
+    "topics": [
+      "endgame"
+    ],
+    "source_url": "https://lichess.org/practice/pawn-endgames/practicestnamkeysquares/xebrDvFe",
+    "checkpoints": [
+      {
+        "fen": "8/8/8/1k6/8/4K3/2P5/8 w - - 0 1",
+        "accepted": [
+          "e3d4",
+          "e3d3"
+        ],
+        "prompt": "Oq shoh uchun g‘alabani saqlaydigan katak toping.",
+        "hint": "c piyodasining oldidagi d4 katagiga yo‘lni tekshiring.",
+        "explanation": "Shoh piyodaning oldiga chiqsa, raqib shohini uzoqda tutadi. Piyoda ikkinchi qatorda turganda uning oldidagi asosiy kataklarga shohni yetkazish muhim.",
+        "verification": {
+          "method": "Syzygy",
+          "category": "win",
+          "checked_on": "2026-10-30"
+        }
+      },
+      {
+        "fen": "4k3/8/8/8/8/1KP5/8/8 w - - 0 1",
+        "accepted": [
+          "b3b4",
+          "b3c4",
+          "b3a4",
+          "b3a3"
+        ],
+        "prompt": "Oq yuradi. G‘alaba rejasini davom ettiring.",
+        "hint": "Piyodani surishdan oldin shohning markazga kirishini hisoblang.",
+        "explanation": "Shohning markazga yaqinlashishi piyodani himoya qiladi va qora shohga joy qoldirmaydi. Bitta tayyor piyoda yurishi zaxira temp bo‘lib qolishi mumkin.",
+        "verification": {
+          "method": "Syzygy",
+          "category": "win",
+          "checked_on": "2026-10-30"
+        }
+      },
+      {
+        "fen": "8/8/k7/4K3/2P5/8/8/8 w - - 0 1",
+        "accepted": [
+          "c4c5",
+          "e5d6",
+          "e5d5",
+          "e5e6",
+          "e5d4",
+          "e5e4"
+        ],
+        "prompt": "Oq yuradi. Shoh va piyoda hamkorligidan foydalanib g‘alabani saqlang.",
+        "hint": "Oq shoh piyodadan oldinda qolishi kerak.",
+        "explanation": "Piyoda to‘rtinchi qatorda bo‘lganda oltinchi qatordagi asosiy kataklar muhim. Shohni faol tutish piyodani yolg‘iz surishdan kuchliroq reja beradi.",
+        "verification": {
+          "method": "Syzygy",
+          "category": "win",
+          "checked_on": "2026-10-30"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "endgame-lucena",
+    "kind": "endgame",
+    "title": "Lucena: rux bilan ko‘prik qurish",
+    "summary": "Yettinchi qatordagi piyodani aylantirish uchun shohga shahlar orasidan yo‘l oching.",
+    "topics": [
+      "endgame"
+    ],
+    "source_url": "https://lichess.org/practice/rook-endgames/practicestnambasicrookendgames/pqUSUw8Y",
+    "checkpoints": [
+      {
+        "fen": "6K1/4k1P1/8/8/8/7r/8/5R2 w - - 0 1",
+        "accepted": [
+          "f1e1",
+          "f1f4",
+          "f1a1",
+          "f1b1",
+          "f1c1",
+          "f1d1",
+          "f1g1",
+          "f1f2",
+          "f1f7",
+          "f1f5",
+          "f1f8"
+        ],
+        "prompt": "Oq yuradi. Qora shohni piyodadan uzoqlashtirib, g‘alabani saqlang.",
+        "hint": "e chizig‘idan shah berishni hisoblang.",
+        "explanation": "Re1+ qora shohni piyodadan uzoqlashtiradi. Keyingi reja ruxni to‘rtinchi qatorga olib chiqib, oq shohni yon shahlar orasidan chiqarishdir.",
+        "verification": {
+          "method": "Syzygy",
+          "category": "win",
+          "checked_on": "2026-10-30"
+        }
+      },
+      {
+        "fen": "6K1/3k2P1/8/8/8/7r/8/4R3 w - - 2 2",
+        "accepted": [
+          "e1e4",
+          "e1e5",
+          "e1e2",
+          "e1a1",
+          "e1b1",
+          "e1c1",
+          "e1d1",
+          "e1f1",
+          "e1g1",
+          "g8f7",
+          "g8f8"
+        ],
+        "prompt": "Oq rux shohga qanday yordam bera oladi? G‘alabani saqlang.",
+        "hint": "Ruxni keyin shahni to‘sishga ishlatish uchun to‘rtinchi qatorni ko‘ring.",
+        "explanation": "Re4 ko‘prik qurish rejasini tayyorlaydi: oq shoh tashqariga chiqadi, keyin rux yon shahni to‘sadi. Boshqa g‘alabali usullar ham qabul qilinadi.",
+        "verification": {
+          "method": "Syzygy",
+          "category": "win",
+          "checked_on": "2026-10-30"
+        }
+      },
+      {
+        "fen": "6K1/6P1/3k4/8/4R3/7r/8/8 w - - 4 3",
+        "accepted": [
+          "g8f7",
+          "g8f8",
+          "e4e1",
+          "e4e2",
+          "e4a4",
+          "e4b4",
+          "e4f4",
+          "e4g4",
+          "e4c4",
+          "e4d4",
+          "e4e8"
+        ],
+        "prompt": "Oq shohni piyodaning oldidan chiqaring. G‘alabani saqlang.",
+        "hint": "Rux tayyor. Endi shoh f chizig‘idan chiqishi mumkin.",
+        "explanation": "Kf7 shohni piyoda oldidan olib chiqadi. Raqib yon tomondan shah berganda shoh oldinga yuradi, oq rux esa kerakli paytda shah yo‘lini to‘sadi.",
+        "verification": {
+          "method": "Syzygy",
+          "category": "win",
+          "checked_on": "2026-10-30"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "endgame-philidor",
+    "kind": "endgame",
+    "title": "Philidor: rux bilan durang himoyasi",
+    "summary": "Himoyachi ruxning joylashuvi va piyoda oltinchi qatorga chiqqandan keyingi rejani toping.",
+    "topics": [
+      "endgame"
+    ],
+    "source_url": "https://lichess.org/practice/rook-endgames/practicestnambasicrookendgames/pqUSUw8Y",
+    "checkpoints": [
+      {
+        "fen": "1r2k3/R7/8/4PK2/8/8/8/8 b - - 0 1",
+        "accepted": [
+          "b8b6",
+          "b8b1",
+          "b8b2",
+          "b8b3",
+          "b8b4"
+        ],
+        "prompt": "Qora yuradi. Durangni saqlaydigan rux yurishini toping.",
+        "hint": "Oq shohning oltinchi qatorga chiqishini to‘sish usulini tekshiring.",
+        "explanation": "Rb6 oltinchi qatorni nazorat qilib, oq shohni oldinga o‘tkazmaydi. Oq piyoda e6 ga chiqqach, qora rux orqadan shah berishga o‘tishi mumkin.",
+        "verification": {
+          "method": "Syzygy",
+          "category": "draw",
+          "checked_on": "2026-10-30"
+        }
+      },
+      {
+        "fen": "4k3/R7/1r2P3/5K2/8/8/8/8 b - - 0 2",
+        "accepted": [
+          "b6b1",
+          "b6b2",
+          "b6b3",
+          "b6b4"
+        ],
+        "prompt": "Oq piyoda oltinchi qatorga chiqdi. Qora durangni qanday saqlaydi?",
+        "hint": "Endi ruxni orqaga olib, shohga orqadan shahlar tayyorlang.",
+        "explanation": "Piyoda e6 da turganda oq shoh uning orqasiga yashirina olmaydi. Qora rux birinchi yoki ikkinchi qatorga tushib, uzoqdan shah berish bilan himoyalanadi.",
+        "verification": {
+          "method": "Syzygy",
+          "category": "draw",
+          "checked_on": "2026-10-30"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "endgame-pawn-race",
+    "kind": "endgame",
+    "title": "Piyoda poygasi: kim birinchi aylanadi?",
+    "summary": "Ikki qanotdagi piyodalar uchun templarni sanang va aylanishdagi shahni tekshiring.",
+    "topics": [
+      "endgame"
+    ],
+    "source_url": "https://handbook.fide.com/chapter/E012023",
+    "checkpoints": [
+      {
+        "fen": "7k/8/8/P7/7p/8/8/K7 w - - 0 1",
+        "accepted": [
+          "a5a6"
+        ],
+        "prompt": "Oq yuradi. G‘alabaga olib boradigan davomni toping.",
+        "hint": "a piyodasi aylanganda qora shohga shah berishini hisobga oling.",
+        "explanation": "Piyodalar poygasida yurishlar sonidan tashqari aylanishning shah bilan kelishi ham muhim. a piyodasi oqning asosiy imkoniyati; shoh bilan behuda temp sarflamang.",
+        "verification": {
+          "method": "Syzygy",
+          "category": "win",
+          "checked_on": "2026-10-30"
+        }
+      },
+      {
+        "fen": "7k/8/8/7p/P7/8/8/K7 b - - 0 1",
+        "accepted": [
+          "h5h4"
+        ],
+        "prompt": "Endi qora yuradi. Qaysi davom g‘alabani saqlaydi?",
+        "hint": "h piyodasi aylanadigan katakdan oq shohga ochiladigan chiziqni ko‘ring.",
+        "explanation": "h piyodasining aylanishi oq shohga shah beradi. Qanotlar almashganda ham tamoyil o‘sha: navbat, aylanish masofasi va majburiy shahlarni birga sanang.",
+        "verification": {
+          "method": "Syzygy",
+          "category": "win",
+          "checked_on": "2026-10-30"
+        }
+      }
+    ]
+  }
+]

@@ -31,6 +31,7 @@ export const primaryNavigation = [
   },
 ];
 export const exploreNavigation = [
+  { to: "/studies", label: "Interaktiv darslar", icon: "GraduationCap" },
   { to: "/master-games", label: "Mashhur partiyalar", icon: "Crown" },
   { to: "/ratings", label: "Live reyting", icon: "BarChart3" },
   { to: "/guides", label: "Qo‘llanmalar", icon: "Compass" },
@@ -40,6 +41,8 @@ export const exploreNavigation = [
   { to: "/glossary", label: "Atamalar", icon: "BookOpen" },
 ];
 export const pageTitles: Record<string, string> = {
+  "/studies": "Interaktiv darslar",
+  "/review": "Partiya tahlili",
   "/": "O‘zbekcha shaxmat",
   "/ratings": "Jahon reytingi",
   "/master-games": "Mashhur partiyalar",

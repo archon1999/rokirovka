@@ -38,11 +38,11 @@
     "checked_on": "2026-10-30",
     "results": [
       {
-        "name": "Muhiddin Madaminov",
         "rank": 1,
         "score": "5½ / 9",
         "award": "G‘olib",
-        "category": "Masters"
+        "category": "Masters",
+        "player_slug": "madaminov"
       },
       {
         "player_slug": "vokhidov",
@@ -282,18 +282,18 @@
         "category": "Ochiq yo‘nalish"
       },
       {
-        "name": "Umida Omonova",
         "rank": 1,
         "score": "Final: 1½–½",
         "award": "O‘zbekiston chempioni",
-        "category": "Ayollar"
+        "category": "Ayollar",
+        "player_slug": "omonova"
       },
       {
-        "name": "Nodira Nodirjonova",
         "rank": 2,
         "score": "Final: ½–1½",
         "award": "Kumush medal",
-        "category": "Ayollar"
+        "category": "Ayollar",
+        "player_slug": "nadirjanova"
       },
       {
         "player_slug": "khamdamova",
@@ -358,11 +358,11 @@
         "category": "Ochiq yo‘nalish · 4-doska"
       },
       {
-        "name": "Nodira Nodirjonova",
         "rank": 2,
         "score": "",
         "award": "Kumush medal",
-        "category": "Ayollar · zaxira doska"
+        "category": "Ayollar · zaxira doska",
+        "player_slug": "nadirjanova"
       }
     ]
   },
@@ -547,11 +547,11 @@
         "category": "Erkaklar · rapid"
       },
       {
-        "name": "Umida Omonova",
         "rank": 2,
         "score": "6½ / 9",
         "award": "Kumush medal",
-        "category": "Ayollar · rapid"
+        "category": "Ayollar · rapid",
+        "player_slug": "omonova"
       }
     ]
   },
@@ -574,11 +574,11 @@
         "category": "Ochiq yo‘nalish"
       },
       {
-        "name": "Muhiddin Madaminov",
         "rank": 8,
         "score": "6 / 9",
         "award": "8-o‘rin",
-        "category": "Ochiq yo‘nalish"
+        "category": "Ochiq yo‘nalish",
+        "player_slug": "madaminov"
       },
       {
         "player_slug": "khamdamova",

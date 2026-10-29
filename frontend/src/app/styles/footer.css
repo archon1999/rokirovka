@@ -1,6 +1,5 @@
 .site-footer {
-  max-width: 1240px;
-  width: calc(100% - 80px);
+  width: min(var(--content-max-width), calc(100% - var(--content-gutter) * 2));
   margin: 88px auto 0;
   padding: 48px 0 0;
   color: var(--ink);
@@ -98,7 +97,6 @@
 }
 @media (max-width: 680px) {
   .site-footer {
-    width: calc(100% - 36px);
     margin-top: 60px;
     padding-top: 24px;
   }

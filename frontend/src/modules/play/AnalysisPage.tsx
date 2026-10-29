@@ -47,6 +47,7 @@ interface AnalysisSource {
     | "year"
     | "players"
     | "collection"
+    | "study_slug"
   >;
 }
 interface AnalysisSnapshot {
@@ -138,6 +139,7 @@ export default function AnalysisPage() {
         year?: number;
         players?: MasterGame["players"];
         collection?: MasterGame["collection"];
+        study_slug?: string | null;
       }
     >(gameId ? `/games/${gameId}/` : `/master-games/${masterId}/`, {
       signal: controller.signal,
@@ -171,6 +173,7 @@ export default function AnalysisPage() {
                   year: data.year || 0,
                   players: data.players || [],
                   collection: data.collection || "world",
+                  study_slug: data.study_slug,
                 }
               : undefined,
         });
@@ -634,6 +637,15 @@ export default function AnalysisPage() {
           {source?.master && (
             <Paper component="section" className="panel master-study-note">
               <h2>Partiya haqida</h2>
+              {source.master.study_slug && (
+                <Button
+                  component={Link}
+                  to={`/studies/${source.master.study_slug}`}
+                  variant="contained"
+                >
+                  <Icon name="Target" size={16} /> Ustaning yurishini toping
+                </Button>
+              )}
               <p>{source.master.summary}</p>
               {source.master.details.media_note && (
                 <p className="master-card-media">

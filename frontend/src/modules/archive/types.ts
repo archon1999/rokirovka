@@ -91,6 +91,7 @@ export interface Event {
   games?: MasterGame[];
 }
 export interface MasterGame {
+  study_slug?: string | null;
   slug: string;
   white: string;
   black: string;
@@ -125,6 +126,13 @@ export interface MasterGameDetails {
   context_sources?: { title: string; url: string }[];
 }
 export interface MasterGameCatalog {
+  collections?: {
+    slug: string;
+    title: string;
+    description: string;
+    goal: string;
+    games: string[];
+  }[];
   games: MasterGame[];
   players: { slug: string; name: string }[];
   topics: { slug: string; title: string }[];

@@ -35,6 +35,7 @@ export function GlobalSearch({
       : null,
   );
   const icons: Record<string, string> = {
+    "Interaktiv dars": "GraduationCap",
     "Bo‘lim": "Grid2X2",
     Dars: "GraduationCap",
     "Qo‘llanma": "Compass",

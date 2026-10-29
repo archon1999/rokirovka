@@ -22,6 +22,8 @@ import { authLink } from "../../shared/navigation";
 
 import { SetupModePicker, type SetupMode } from "../../shared/SetupModePicker";
 import { initialTimeControl, timePresets } from "./time-controls";
+import { useToast } from "../../app/providers/Toast";
+import { uzbekDate } from "../../shared/date";
 
 const playModes: SetupMode[] = [
   {
@@ -78,7 +80,7 @@ export default function PlayPage() {
   const creating = useRef(false);
   const [busy, setBusy] = useState(false);
   const [waiting, setWaiting] = useState(false);
-  const [error, setError] = useState("");
+  const notify = useToast();
   const history = useResource<Game[]>(user ? "/games/" : null, user?.id || 0);
   const config = { mode, color, level, minutes, increment };
   useEffect(() => {
@@ -96,7 +98,7 @@ export default function PlayPage() {
         }
       } catch (e) {
         if (!cancelled) {
-          setError((e as Error).message);
+          notify((e as Error).message);
           setWaiting(false);
         }
       }
@@ -105,7 +107,7 @@ export default function PlayPage() {
       cancelled = true;
       clearInterval(timer);
     };
-  }, [waiting, minutes, increment, navigate]);
+  }, [waiting, minutes, increment, navigate, notify]);
   const start = async () => {
     if (creating.current || sessionLoading) return;
     if (mode === "rated" && (!user || user.is_guest)) {
@@ -124,7 +126,6 @@ export default function PlayPage() {
     }
     creating.current = true;
     setBusy(true);
-    setError("");
     try {
       await ensureUser();
       if (mode === "rated") {
@@ -136,7 +137,7 @@ export default function PlayPage() {
         navigate(`/play/${game.id}`);
       }
     } catch (e) {
-      setError((e as Error).message);
+      notify((e as Error).message);
     } finally {
       creating.current = false;
       setBusy(false);
@@ -163,7 +164,6 @@ export default function PlayPage() {
             value={mode}
             disabled={busy || waiting}
             onChange={(value) => {
-              setError("");
               setParams({ mode: value });
             }}
           />
@@ -366,7 +366,6 @@ export default function PlayPage() {
                 Reytingli partiya uchun akkauntga kiring.
               </Typography>
             )}
-            <ErrorMessage message={error} />
           </div>
           {waiting ? (
             <div className="setup-match-waiting" role="status">
@@ -385,7 +384,7 @@ export default function PlayPage() {
                     await api("/matchmaking/", { method: "DELETE" });
                     setWaiting(false);
                   } catch (e) {
-                    setError((e as Error).message);
+                    notify((e as Error).message);
                   }
                 }}
               >
@@ -458,8 +457,8 @@ export default function PlayPage() {
                     {game.white.name} — {game.black.name}
                   </strong>
                   <small>
-                    {new Date(game.created_at).toLocaleDateString("uz-UZ")} ·{" "}
-                    {game.san.length} yarim yurish
+                    {uzbekDate(game.created_at)} · {game.san.length} yarim
+                    yurish
                   </small>
                 </div>
                 <Pill>

@@ -17,6 +17,7 @@ cd ../backend
 .venv/Scripts/python.exe manage.py migrate
 .venv/Scripts/python.exe manage.py seed_academy
 .venv/Scripts/python.exe manage.py seed_archive
+.venv/Scripts/python.exe manage.py seed_studies
 .venv/Scripts/python.exe manage.py install_engine
 .venv/Scripts/python.exe manage.py runserver 127.0.0.1:8026
 ```
@@ -45,8 +46,11 @@ Stockfish o‘rnatish buyrug‘i rasmiy GitHub relizini yuklaydi va e’lon qili
 - 15 o‘zbekcha qo‘llanma: qoidalar, notatsiya, taktika, piyoda tuzilmalari, endshpil va amaliy mashg‘ulot. 18 doskali misol — 16 yurishma-yurish davom va 2 diagramma; 15 tekshiruv savoli, mundarija va shaxsiy saqlash. Maxsus yurishlar qo‘llanmasida rokirovka, yo‘lakay olish va patdan saqlaydigan aylanish solishtiriladi.
 - 7 kitob, 2 video va 3 bepul interaktiv manba; har bir kitob uchun ko‘rinib turadigan o‘qish topshirig‘i va mos o‘zbekcha qo‘llanma. Kutubxonada kitoblar, interaktiv mashqlar va videolar alohida ro‘yxatlarda; muallif, til, daraja va rasmiy manba ko‘rsatilgan.
 - Tugallanmagan shaxsiy mashqni profildan davom ettirish, mashq tarixidan haqiqiy natijani ochish va puzzle yechimini tahlil doskasida sinash. Storm taymeri davom etadi; muddati tugagan mashqlar davom ettirishga taklif qilinmaydi.
-- Olti O‘zbekiston shaxmatchisining rasmiy portretlari, manbali tarjimai holi va natijalari, tasdiqlangan Chess.com va shaxsiy Lichess akkauntlari. Klassik/rapid/blits saralovi, davr tanlanadigan reyting tarixi va mavsumlar arxivi.
-- `/master-games` — 1851–2026-yillardan 35 ta mashhur partiya: 22 ta jahon shaxmati namunasi va O‘zbekiston vakillari qatnashgan 13 ta o‘yin. Zamonaviy mediabop o‘yinlar, klassik/rapid/blits filtrlari, asl PGN, o‘zbekcha izoh, o‘quv savoli va muhim vaziyatdan to‘liq partiyani ochish. Har bir shaxmatchi profilida kamida ikki partiya bor.
+- To‘qqiz O‘zbekiston shaxmatchisining manbali profili va 216 ta oylik reyting qaydi. Dastlabki olti profilda rasmiy portretlar, tasdiqlangan Chess.com va shaxsiy Lichess akkauntlari bor; Madaminov, Omonova va Nadirjanova uchun tasdiqlanmagan akkauntlar yoki suratlar qo‘shilmagan. Klassik/rapid/blits saralovi, davr tanlanadigan reyting tarixi va mavsumlar arxivi.
+- `/master-games` — 1851–2026-yillardan 35 ta mashhur partiya: 22 ta jahon shaxmati namunasi va O‘zbekiston vakillari qatnashgan 13 ta o‘yin. To‘rtta mavzuli to‘plam, zamonaviy mediabop o‘yinlar, klassik/rapid/blits filtrlari, asl PGN, o‘zbekcha izoh va muhim vaziyatdan to‘liq partiyani ochish. Dastlabki olti shaxmatchi profilida kamida ikki partiya bor.
+- `/studies` — 14 ta interaktiv dars, 39 ta serverda tekshiriladigan vaziyat: mashhur partiyalardan sakkizta dars va oltita endshpil darsi. Ishora, muqobil kuchli yurishlar, izoh, davom ettirish va takrorlash; yakunlangan endshpil vaziyatidan kompyuter bilan o‘ynash.
+- Yakunlangan o‘z partiyangizdan Stockfish tanlagan uchtagacha vaziyatni shaxsiy mashqqa aylantirish. Har bir ishtirokchining tahlili va mashqi o‘ziga tegishli; uzun partiyalarda tekshirilgan qarorlar soni ko‘rsatiladi.
+- Bosh sahifa va profilda uch qadamli kunlik reja: dars, beshta puzzle va ustaning qarorini topish. Mavzu tavsiyasi so‘nggi 30 kundagi vaqtsiz urinishlar ulushiga asoslanadi; beshtadan kam turli vaziyat kuchsiz mavzu deb belgilanmaydi.
 - `/ratings` — ochiq va ayollar FIDE Top 100 ro‘yxatlari; klassik, rapid va blits, ism/FIDE ID/federatsiya qidiruvi va sahifalash. Rasmiy oylik reyting hamda FIDE’ning kutilayotgan qiymatlari alohida ko‘rsatiladi; manba 15 daqiqada qayta tekshiriladi.
 - Alohida `/login` va `/register`, mehmon progressini akkauntga ko‘chirish, xavfsiz qaytish manzili; mobil/desktop, yorug‘/qorong‘i ko‘rinish, klaviatura boshqaruvi va Ctrl K qidiruvi. Source Serif 4 sarlavhalar va Inter matnlar uchun mahalliy yuklanadi; asosiy boshqaruvlar, kartalar va jadvallar MUI komponentlarida.
 
@@ -60,6 +64,7 @@ cd backend
 .venv/Scripts/python.exe manage.py export_content
 .venv/Scripts/python.exe manage.py seed_academy
 .venv/Scripts/python.exe manage.py seed_archive
+.venv/Scripts/python.exe manage.py seed_studies
 .venv/Scripts/python.exe manage.py createsuperuser
 ```
 
@@ -90,6 +95,8 @@ Puzzle oqimi va o‘yin ekranlari bo‘yicha ko‘rik: [focused gameplay review]
 
 O‘yin va mashq sozlamalari: [setup screens review](docs/setup-screens-review.md).
 
+Interaktiv darslar, shaxsiy partiya mashqlari, kunlik reja, bir xil kontent kengligi va toastlar: [guided studies review](docs/guided-studies-review.md).
+
 ## Docker va server
 
 `.env.example` dan `.env` yarating va yangi maxfiy qiymatlarni tanlang:
@@ -99,6 +106,7 @@ docker compose build
 docker compose run --rm backend python manage.py migrate
 docker compose run --rm backend python manage.py seed_academy
 docker compose run --rm backend python manage.py seed_archive
+docker compose run --rm backend python manage.py seed_studies
 docker compose up -d
 ```
 

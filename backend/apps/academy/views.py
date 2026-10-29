@@ -233,7 +233,8 @@ def guide_detail(request, slug):
 @api_view(["GET"])
 def dashboard(request):
     from apps.play.models import Game
-    from apps.training.models import DrillAttempt, PuzzleAttempt, TrainingRun
+    from apps.training.learning_plan import learning_plan
+    from apps.training.models import DrillAttempt, PuzzleAttempt, StudySession, TrainingRun
 
     user = member(request)
     today = timezone.localdate()
@@ -246,6 +247,9 @@ def dashboard(request):
         completed.values_list("completed_at__date", flat=True)
     )
     all_dates |= set(finished_drills.values_list("created_at__date", flat=True))
+    all_dates |= set(
+        StudySession.objects.filter(user=user, finished=True).values_list("updated_at__date", flat=True)
+    )
     all_dates |= {
         day for day in games.filter(status="finished").values_list("ended_at__date", flat=True) if day
     }
@@ -321,6 +325,7 @@ def dashboard(request):
             "history": history,
             "continue_training": history_item(active_run) if active_run else None,
             "mistakes": mistakes,
+            "learning_plan": learning_plan(user, next_lesson),
             "review_lessons": [
                 lesson_summary(p.lesson)
                 for p in completed.select_related("lesson__stage").filter(review_due__lte=timezone.now())
@@ -340,8 +345,13 @@ def search(request):
     if len(query) < 2:
         return Response([])
     from apps.archive.models import Event, MasterGame, Player
+    from apps.training.models import StudyLesson
 
     results = []
+    for study in StudyLesson.objects.filter(search_fields(["title", "summary"], query), is_published=True)[
+        :6
+    ]:
+        results.append({"title": study.title, "kind": "Interaktiv dars", "url": f"/studies/{study.slug}"})
     for guide in Guide.objects.filter(search_fields(["title", "summary"], query), is_published=True)[:8]:
         results.append({"title": guide.title, "kind": "Qo‘llanma", "url": f"/guides/{guide.slug}"})
     for lesson in Lesson.objects.filter(search_fields(["title", "summary"], query), is_published=True)[:12]:

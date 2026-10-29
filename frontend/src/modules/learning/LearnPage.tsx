@@ -152,6 +152,13 @@ export default function LearnPage() {
               </span>
               <Icon name="ArrowUpRight" size={15} />
             </Link>
+            <Link to="/studies" className="course-glossary-link">
+              <Icon name="Target" size={18} />
+              <span>
+                Doskada mashq qiling<strong>Interaktiv darslar</strong>
+              </span>
+              <Icon name="ArrowUpRight" size={15} />
+            </Link>
           </aside>
           <div className="curriculum-content">
             <div className="course-lesson-search">
@@ -254,10 +261,7 @@ export default function LearnPage() {
                         aria-expanded={open}
                         aria-controls={"stage-" + stage.slug}
                       >
-                        <span
-                          className="course-stage-icon"
-                          style={{ background: stage.color }}
-                        >
+                        <span className="course-stage-icon">
                           <Icon name={stage.icon} size={23} />
                         </span>
                         <span>

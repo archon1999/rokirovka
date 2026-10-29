@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
-import { Alert, Button, Paper } from "@mui/material";
+import { Button, Paper } from "@mui/material";
+import { useToast } from "../../app/providers/Toast";
 import { Chess } from "chess.js";
 import { useResource } from "../../shared/useResource";
 import { ErrorMessage, Loading, Pill, ProgressBar } from "../../shared/ui";
@@ -30,7 +31,7 @@ export default function LessonPage() {
   const [feedback, setFeedback] = useState("");
   const [correct, setCorrect] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
-  const [requestError, setRequestError] = useState("");
+  const notify = useToast();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [reviewSaved, setReviewSaved] = useState(false);
   const exercise = lesson?.exercises[index];
@@ -44,12 +45,10 @@ export default function LessonPage() {
     setFen(exercise?.fen || "");
     setFeedback("");
     setCorrect(null);
-    setRequestError("");
   }, [exercise]);
   const move = async (uci: string) => {
     if (!lesson || !exercise || busy || correct) return;
     setBusy(true);
-    setRequestError("");
     try {
       await ensureUser();
       const data = await post<{
@@ -59,7 +58,8 @@ export default function LessonPage() {
         completed: boolean;
       }>(`/lessons/${slug}/answer/`, { exercise_id: exercise.id, move: uci });
       setCorrect(data.correct);
-      setFeedback(data.explanation);
+      setFeedback(data.correct ? data.explanation : "");
+      if (!data.correct) notify(data.explanation, "warning");
       if (data.correct) {
         const game = new Chess(exercise.fen);
         game.move({
@@ -72,7 +72,7 @@ export default function LessonPage() {
         setAnswers((prev) => ({ ...prev, [exercise.id]: uci }));
       }
     } catch (e) {
-      setRequestError((e as Error).message);
+      notify((e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -83,7 +83,7 @@ export default function LessonPage() {
       await post(`/lessons/${slug}/review/`, { answers });
       setReviewSaved(true);
     } catch (e) {
-      setRequestError((e as Error).message);
+      notify((e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -233,11 +233,14 @@ export default function LessonPage() {
                   disabled={busy || correct === true}
                 />
               )}
-              <ErrorMessage message={requestError} />
               {feedback && (
-                <Alert severity={correct ? "success" : "info"} sx={{ mt: 2 }}>
-                  {feedback}
-                </Alert>
+                <div className="lesson-explanation" role="status">
+                  <Icon
+                    name={correct ? "CheckCircle2" : "Lightbulb"}
+                    size={19}
+                  />
+                  <p>{feedback}</p>
+                </div>
               )}
               <div className="exercise-controls">
                 <Button

@@ -79,6 +79,16 @@ function GameCard({
         )}
       </div>
       <div className="master-card-actions">
+        {game.study_slug && (
+          <Button
+            component={Link}
+            to={`/studies/${game.study_slug}`}
+            variant="contained"
+            size="small"
+          >
+            <Icon name="Target" size={16} /> O‘zingiz yuring
+          </Button>
+        )}
         <Button
           component={Link}
           to={masterGameLink(game)}
@@ -115,6 +125,9 @@ export default function MasterGamesPage() {
     ? params.get("collection")!
     : "all";
   const q = params.get("q") || "";
+  const series = data?.collections?.find(
+    (item) => item.slug === params.get("series"),
+  );
   const era = eras.some((e) => e.value === params.get("era"))
     ? params.get("era")!
     : "all";
@@ -130,8 +143,10 @@ export default function MasterGamesPage() {
   const order = ["oldest", "newest"].includes(params.get("order") || "")
     ? params.get("order")!
     : "curated";
-  const filtered = (data?.games || []).filter((game) =>
-    gameMatches(game, { q, collection, player, era, topic, speed }),
+  const filtered = (data?.games || []).filter(
+    (game) =>
+      gameMatches(game, { q, collection, player, era, topic, speed }) &&
+      (!series || series.games.includes(game.slug)),
   );
   if (order !== "curated")
     filtered.sort(
@@ -159,6 +174,7 @@ export default function MasterGamesPage() {
   );
   const showFeature =
     featured &&
+    !series &&
     !q &&
     collection === "all" &&
     topic === "all" &&
@@ -179,6 +195,37 @@ export default function MasterGamesPage() {
         }
       />
       <ErrorMessage message={error} onRetry={reload} />
+      {!!data?.collections?.length && (
+        <section
+          className="master-collections"
+          aria-label="Mavzuli partiya to‘plamlari"
+        >
+          <div className="master-collection-options">
+            {data.collections.map((item) => (
+              <ButtonBase
+                key={item.slug}
+                aria-pressed={series?.slug === item.slug}
+                onClick={() =>
+                  update(
+                    "series",
+                    series?.slug === item.slug ? "all" : item.slug,
+                  )
+                }
+              >
+                <span>{item.title}</span>
+                <small>{item.games.length} partiya</small>
+              </ButtonBase>
+            ))}
+          </div>
+          {series && (
+            <div className="master-collection-intro">
+              <h2>{series.title}</h2>
+              <p>{series.description}</p>
+              <small>{series.goal}</small>
+            </div>
+          )}
+        </section>
+      )}
       {loading && <Loading count={2} />}
       {showFeature && (
         <Paper
@@ -353,6 +400,7 @@ export default function MasterGamesPage() {
                 ` · ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, filtered.length)} ko‘rsatilmoqda`}
             </p>
             {(q ||
+              series ||
               collection !== "all" ||
               player !== "all" ||
               era !== "all" ||

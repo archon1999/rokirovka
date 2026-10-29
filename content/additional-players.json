@@ -1,0 +1,614 @@
+[
+  {
+    "slug": "madaminov",
+    "fide_id": "14210703",
+    "name": "Muhiddin Madaminov",
+    "title": "GM",
+    "born": 2006,
+    "color": "#b7c9dc",
+    "bio": "2026-yilgi UzChess Cup Masters g‘olibi va Samarqand olimpiadasida O‘zbekiston oltin jamoasi a’zosi. Rasmiy xalqaro ismi — Mukhiddin Madaminov.",
+    "order": 6,
+    "details": {
+      "official_name": "Madaminov, Mukhiddin",
+      "intro": "2026-yilgi UzChess Cup Masters g‘olibi va Samarqand olimpiadasida O‘zbekiston oltin jamoasi a’zosi. Rasmiy xalqaro ismi — Mukhiddin Madaminov.",
+      "accounts": [],
+      "lichess_fide_url": "https://lichess.org/fide/14210703",
+      "highlights": [
+        {
+          "year": 2026,
+          "title": "UzChess Cup Masters g‘olibi",
+          "text": "Asosiy turnirda 5½/9 ochko to‘pladi va Shamsiddin Vohidovga qarshi tay-brekni 2–0 hisobida yutdi.",
+          "source_url": "https://www.fide.com/mukhiddin-madaminov-triumphs-in-uzchess-cup-masters/",
+          "event_slug": "uzchess-cup-2026"
+        },
+        {
+          "year": 2023,
+          "title": "Osiyo chempionatida sakkizinchi",
+          "text": "Ochiq yo‘nalishda 6/9 ochko bilan sakkizinchi o‘rinni egalladi.",
+          "source_url": "https://www.fide.com/2023-asian-championship-vohidov-and-deshmukh-clinch-titles/",
+          "event_slug": "asian-continental-2023"
+        }
+      ],
+      "source_url": "https://ratings.fide.com/profile/14210703",
+      "checked_on": "2026-10-30"
+    },
+    "ratings": [
+      {
+        "period": "2026-10-01",
+        "standard": 2612,
+        "rapid": 2492,
+        "blitz": 2596,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2026-09-01",
+        "standard": 2611,
+        "rapid": 2492,
+        "blitz": 2576,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2026-08-01",
+        "standard": 2611,
+        "rapid": 2497,
+        "blitz": 2576,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2026-07-01",
+        "standard": 2611,
+        "rapid": 2501,
+        "blitz": 2540,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2026-06-01",
+        "standard": 2586,
+        "rapid": 2500,
+        "blitz": 2523,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2026-05-01",
+        "standard": 2586,
+        "rapid": 2500,
+        "blitz": 2523,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2026-04-01",
+        "standard": 2586,
+        "rapid": 2500,
+        "blitz": 2523,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2026-03-01",
+        "standard": 2567,
+        "rapid": 2500,
+        "blitz": 2523,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2026-02-01",
+        "standard": 2567,
+        "rapid": 2500,
+        "blitz": 2523,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2026-01-01",
+        "standard": 2567,
+        "rapid": 2500,
+        "blitz": 2523,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2025-12-01",
+        "standard": 2552,
+        "rapid": 2465,
+        "blitz": 2514,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2025-11-01",
+        "standard": 2552,
+        "rapid": 2465,
+        "blitz": 2514,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2025-10-01",
+        "standard": 2552,
+        "rapid": 2465,
+        "blitz": 2514,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2025-09-01",
+        "standard": 2560,
+        "rapid": 2458,
+        "blitz": 2486,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2025-08-01",
+        "standard": 2560,
+        "rapid": 2458,
+        "blitz": 2486,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2025-07-01",
+        "standard": 2553,
+        "rapid": 2458,
+        "blitz": 2486,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2025-06-01",
+        "standard": 2536,
+        "rapid": 2458,
+        "blitz": 2486,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2025-05-01",
+        "standard": 2520,
+        "rapid": 2461,
+        "blitz": 2493,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2025-04-01",
+        "standard": 2536,
+        "rapid": 2461,
+        "blitz": 2493,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2025-03-01",
+        "standard": 2550,
+        "rapid": 2461,
+        "blitz": 2493,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2025-02-01",
+        "standard": 2521,
+        "rapid": 2461,
+        "blitz": 2493,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2025-01-01",
+        "standard": 2521,
+        "rapid": 2461,
+        "blitz": 2493,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2024-12-01",
+        "standard": 2501,
+        "rapid": 2456,
+        "blitz": 2471,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      },
+      {
+        "period": "2024-11-01",
+        "standard": 2501,
+        "rapid": 2456,
+        "blitz": 2471,
+        "source_url": "https://ratings.fide.com/profile/14210703"
+      }
+    ]
+  },
+  {
+    "slug": "omonova",
+    "fide_id": "14210363",
+    "name": "Umida Omonova",
+    "title": "WGM",
+    "born": 2006,
+    "color": "#dbbfca",
+    "bio": "2025-yilgi O‘zbekiston ayollar chempioni. 2023-yilgi Osiyo o‘yinlarining individual rapid musobaqasida kumush medal olgan.",
+    "order": 7,
+    "details": {
+      "official_name": "Omonova, Umida",
+      "intro": "2025-yilgi O‘zbekiston ayollar chempioni. 2023-yilgi Osiyo o‘yinlarining individual rapid musobaqasida kumush medal olgan.",
+      "accounts": [],
+      "lichess_fide_url": "https://lichess.org/fide/14210363",
+      "highlights": [
+        {
+          "year": 2025,
+          "title": "O‘zbekiston ayollar chempioni",
+          "text": "Finalda Nodira Nodirjonovani 1½–½ hisobida yengdi.",
+          "source_url": "https://www.fide.com/2025-uzbekistan-championship-nodirbek-yakubboev-and-umida-omonova-win-titles/",
+          "event_slug": "uzbekistan-championship-2025"
+        },
+        {
+          "year": 2023,
+          "title": "Osiyo o‘yinlarida rapid kumushi",
+          "text": "6½/9 ochko bilan ayollar individual rapid musobaqasida ikkinchi bo‘ldi.",
+          "source_url": "https://www.fide.com/asian-games-wei-yi-and-zhu-jiner-clinch-individual-titles/",
+          "event_slug": "asian-games-rapid-2023"
+        }
+      ],
+      "source_url": "https://ratings.fide.com/profile/14210363",
+      "checked_on": "2026-10-30"
+    },
+    "ratings": [
+      {
+        "period": "2026-10-01",
+        "standard": 2310,
+        "rapid": 2285,
+        "blitz": 2398,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2026-09-01",
+        "standard": 2297,
+        "rapid": 2285,
+        "blitz": 2398,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2026-08-01",
+        "standard": 2287,
+        "rapid": 2285,
+        "blitz": 2406,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2026-07-01",
+        "standard": 2328,
+        "rapid": 2263,
+        "blitz": 2381,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2026-06-01",
+        "standard": 2328,
+        "rapid": 2276,
+        "blitz": 2346,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2026-05-01",
+        "standard": 2357,
+        "rapid": 2276,
+        "blitz": 2346,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2026-04-01",
+        "standard": 2358,
+        "rapid": 2276,
+        "blitz": 2346,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2026-03-01",
+        "standard": 2346,
+        "rapid": 2276,
+        "blitz": 2346,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2026-02-01",
+        "standard": 2334,
+        "rapid": 2276,
+        "blitz": 2346,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2026-01-01",
+        "standard": 2334,
+        "rapid": 2276,
+        "blitz": 2346,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2025-12-01",
+        "standard": 2294,
+        "rapid": 2289,
+        "blitz": 2278,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2025-11-01",
+        "standard": 2289,
+        "rapid": 2277,
+        "blitz": 2278,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2025-10-01",
+        "standard": 2289,
+        "rapid": 2277,
+        "blitz": 2278,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2025-09-01",
+        "standard": 2252,
+        "rapid": 2265,
+        "blitz": 2259,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2025-08-01",
+        "standard": 2252,
+        "rapid": 2265,
+        "blitz": 2259,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2025-07-01",
+        "standard": 2211,
+        "rapid": 2215,
+        "blitz": 2259,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2025-06-01",
+        "standard": 2211,
+        "rapid": 2215,
+        "blitz": 2259,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2025-05-01",
+        "standard": 2235,
+        "rapid": 2205,
+        "blitz": 2282,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2025-04-01",
+        "standard": 2263,
+        "rapid": 2205,
+        "blitz": 2282,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2025-03-01",
+        "standard": 2242,
+        "rapid": 2205,
+        "blitz": 2282,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2025-02-01",
+        "standard": 2228,
+        "rapid": 2205,
+        "blitz": 2282,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2025-01-01",
+        "standard": 2228,
+        "rapid": 2205,
+        "blitz": 2282,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2024-12-01",
+        "standard": 2168,
+        "rapid": 2205,
+        "blitz": 2282,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      },
+      {
+        "period": "2024-11-01",
+        "standard": 2168,
+        "rapid": 2205,
+        "blitz": 2282,
+        "source_url": "https://ratings.fide.com/profile/14210363"
+      }
+    ]
+  },
+  {
+    "slug": "nadirjanova",
+    "fide_id": "14201232",
+    "name": "Nodira Nodirjonova",
+    "title": "WIM",
+    "born": 1990,
+    "color": "#c8ccac",
+    "bio": "O‘zbekiston ayollar terma jamoasi shaxmatchisi, ayollar xalqaro ustasi. Budapesht 2024 olimpiadasida zaxira doskasining kumush medalini olgan.",
+    "order": 8,
+    "details": {
+      "official_name": "Nadirjanova, Nodira",
+      "intro": "O‘zbekiston ayollar terma jamoasi shaxmatchisi, ayollar xalqaro ustasi. Budapesht 2024 olimpiadasida zaxira doskasining kumush medalini olgan.",
+      "accounts": [],
+      "lichess_fide_url": "https://lichess.org/fide/14201232",
+      "highlights": [
+        {
+          "year": 2025,
+          "title": "O‘zbekiston chempionatida kumush",
+          "text": "Ayollar musobaqasining finaliga chiqdi. Finalda Umida Omonova g‘olib bo‘ldi.",
+          "source_url": "https://www.fide.com/2025-uzbekistan-championship-nodirbek-yakubboev-and-umida-omonova-win-titles/",
+          "event_slug": "uzbekistan-championship-2025"
+        },
+        {
+          "year": 2024,
+          "title": "Olimpiadada individual kumush",
+          "text": "Ayollar musobaqasida zaxira doskasining ikkinchi o‘rnini egalladi.",
+          "source_url": "https://www.fide.com/triumphant-moments-celebrating-the-winners-of-45th-chess-olympiad/",
+          "event_slug": "olympiad-2024"
+        }
+      ],
+      "source_url": "https://ratings.fide.com/profile/14201232",
+      "checked_on": "2026-10-30"
+    },
+    "ratings": [
+      {
+        "period": "2026-10-01",
+        "standard": 2155,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2026-09-01",
+        "standard": 2155,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2026-08-01",
+        "standard": 2155,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2026-07-01",
+        "standard": 2155,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2026-06-01",
+        "standard": 2155,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2026-05-01",
+        "standard": 2155,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2026-04-01",
+        "standard": 2155,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2026-03-01",
+        "standard": 2155,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2026-02-01",
+        "standard": 2155,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2026-01-01",
+        "standard": 2155,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2025-12-01",
+        "standard": 2155,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2025-11-01",
+        "standard": 2155,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2025-10-01",
+        "standard": 2155,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2025-09-01",
+        "standard": 2155,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2025-08-01",
+        "standard": 2160,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2025-07-01",
+        "standard": 2160,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2025-06-01",
+        "standard": 2160,
+        "rapid": 2015,
+        "blitz": 2018,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2025-05-01",
+        "standard": 2130,
+        "rapid": 2015,
+        "blitz": 1996,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2025-04-01",
+        "standard": 2128,
+        "rapid": 2015,
+        "blitz": 1996,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2025-03-01",
+        "standard": 2156,
+        "rapid": 2015,
+        "blitz": 1996,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2025-02-01",
+        "standard": 2156,
+        "rapid": 2015,
+        "blitz": 1996,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2025-01-01",
+        "standard": 2156,
+        "rapid": 2015,
+        "blitz": 1996,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2024-12-01",
+        "standard": 2137,
+        "rapid": 2015,
+        "blitz": 2013,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      },
+      {
+        "period": "2024-11-01",
+        "standard": 2137,
+        "rapid": 2015,
+        "blitz": 2013,
+        "source_url": "https://ratings.fide.com/profile/14201232"
+      }
+    ]
+  }
+]

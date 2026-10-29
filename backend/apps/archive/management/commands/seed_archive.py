@@ -11,6 +11,7 @@ from django.utils.dateparse import parse_datetime
 from apps.archive.competitions import link_competition_games, seed_competitions
 from apps.archive.master_games import seed_master_games
 from apps.archive.models import Event, MasterGame, Player, RatingSnapshot, WorldRatingList
+from apps.archive.profiles import seed_additional_profiles
 
 PLAYERS = [
     (
@@ -106,6 +107,7 @@ class Command(BaseCommand):
                     "order": i,
                 },
             )
+        players.update(seed_additional_profiles(content_dir / "additional-players.json"))
         events = seed_competitions(content_dir / "events.json", players)
         pgn_path = settings.BASE_DIR.parent / "content" / "candidates-2026-round14.pgn"
         if pgn_path.exists():

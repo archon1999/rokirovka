@@ -21,10 +21,12 @@ import { clockText, replayFen } from "./chess-utils";
 import type { Game } from "./types";
 import { usePageTitle } from "../../shared/usePageTitle";
 import { FocusHeader } from "../../shared/FocusHeader";
+import { useToast } from "../../app/providers/Toast";
 
 export default function GamePage() {
   const { id } = useParams();
   const { user, ensureUser, refresh } = useSession();
+  const notify = useToast();
   const [game, setGame] = useState<Game | null>(null);
   usePageTitle(game ? `${game.white.name} — ${game.black.name}` : undefined);
   const [error, setError] = useState("");
@@ -33,12 +35,12 @@ export default function GamePage() {
   const [offset, setOffset] = useState(0);
   const [index, setIndex] = useState<number | null>(null);
   const [flipped, setFlipped] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const moving = useRef(false);
   const terminal = useRef(false);
   const latest = useRef({ id: "", revision: -1 });
   const receive = useCallback((incoming: Game) => {
+    setError("");
     if (
       latest.current.id === incoming.id &&
       incoming.revision < latest.current.revision
@@ -92,7 +94,7 @@ export default function GamePage() {
       );
       setIndex(null);
     } catch (e) {
-      setError((e as Error).message);
+      notify((e as Error).message);
     } finally {
       moving.current = false;
       setBusy(false);
@@ -107,7 +109,7 @@ export default function GamePage() {
       setConfirm(false);
       await refresh();
     } catch (e) {
-      setError((e as Error).message);
+      notify((e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -118,7 +120,7 @@ export default function GamePage() {
       await ensureUser();
       receive(await post<Game>(`/games/${id}/join/`));
     } catch (e) {
-      setError((e as Error).message);
+      notify((e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -267,13 +269,13 @@ export default function GamePage() {
                         await navigator.clipboard.writeText(
                           window.location.href,
                         );
-                        setCopied(true);
+                        notify("Havola nusxalandi.", "success");
                       } catch {
-                        setError("Havolani manzil satridan nusxalang.");
+                        notify("Havolani manzil satridan nusxalang.", "info");
                       }
                     }}
                   >
-                    {copied ? "Havola nusxalandi" : "Havolani nusxalash"}
+                    Havolani nusxalash
                     <Icon name="Copy" size={16} />
                   </Button>
                   <Button fullWidth onClick={() => act("cancel")}>
@@ -319,10 +321,15 @@ export default function GamePage() {
               </p>
               <Button
                 component={Link}
-                to={`/analysis?game=${id}`}
+                to={`/review/${id}`}
                 variant="contained"
                 fullWidth
+                disabled={!game.viewer_color || game.result === "*"}
               >
+                Xatolardan mashq qilish
+                <Icon name="Target" size={17} />
+              </Button>
+              <Button component={Link} to={`/analysis?game=${id}`} fullWidth>
                 Partiyani tahlil qilish
                 <Icon name="Focus" size={17} />
               </Button>

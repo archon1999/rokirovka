@@ -7,6 +7,7 @@ import {
   TableCell,
   TableBody,
   Paper,
+  useMediaQuery,
 } from "@mui/material";
 import { useResource } from "../../shared/useResource";
 import {
@@ -24,6 +25,7 @@ import { usePageTitle } from "../../shared/usePageTitle";
 
 export default function EventPage() {
   const { slug } = useParams();
+  const mobile = useMediaQuery("(max-width:600px)");
   const {
     data: event,
     loading,
@@ -77,43 +79,28 @@ export default function EventPage() {
         </span>
       </div>
       <SectionTitle title="O‘zbekiston natijalari" />
-      <DataTable label="O‘zbekiston musobaqa natijalari">
-        <Table className="results-table">
-          <TableHead>
-            <TableRow>
-              <TableCell>O‘rin</TableCell>
-              <TableCell>Ishtirokchi / jamoa</TableCell>
-              <TableCell>Yo‘nalish</TableCell>
-              <TableCell>Ochko / hisob</TableCell>
-              <TableCell>Natija</TableCell>
-              <TableCell>Manba</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {event.results.map((result, i) => (
-              <TableRow key={i}>
-                <TableCell>
+      {mobile ? (
+        <>
+          <Paper
+            component="ol"
+            className="event-mobile-results"
+            aria-label="O‘zbekiston musobaqa natijalari"
+          >
+            {event.results.map((result, index) => (
+              <li key={index}>
+                <div className="event-mobile-player">
                   <span className={`rank-badge rank-${result.rank}`}>
                     {result.rank || "—"}
                   </span>
-                </TableCell>
-                <TableCell>
-                  {result.player_slug ? (
-                    <Link to={`/uzbekistan/players/${result.player_slug}`}>
-                      {result.name}
-                    </Link>
-                  ) : (
-                    result.name
-                  )}
-                </TableCell>
-                <TableCell>{result.category}</TableCell>
-                <TableCell className="event-result-score">
-                  {result.score || "—"}
-                </TableCell>
-                <TableCell>
-                  {result.award ? <Pill>{result.award}</Pill> : "—"}
-                </TableCell>
-                <TableCell>
+                  <strong>
+                    {result.player_slug ? (
+                      <Link to={`/uzbekistan/players/${result.player_slug}`}>
+                        {result.name}
+                      </Link>
+                    ) : (
+                      result.name
+                    )}
+                  </strong>
                   <a
                     href={result.source_url}
                     target="_blank"
@@ -122,12 +109,24 @@ export default function EventPage() {
                   >
                     <Icon name="ExternalLink" size={16} />
                   </a>
-                </TableCell>
-              </TableRow>
+                </div>
+                <div className="event-mobile-facts">
+                  <span>{result.category}</span>
+                  {result.score && <b>{result.score}</b>}
+                  {result.award && <Pill>{result.award}</Pill>}
+                </div>
+              </li>
             ))}
-          </TableBody>
-        </Table>
-      </DataTable>
+          </Paper>
+          <details className="event-complete-results">
+            <summary>To‘liq jadvalni ochish</summary>
+            <EventResultsTable event={event} />
+          </details>
+        </>
+      ) : (
+        <EventResultsTable event={event} />
+      )}
+
       {!!event.games?.length && (
         <section className="home-section">
           <SectionTitle title="Turnir partiyalari" />
@@ -146,5 +145,61 @@ export default function EventPage() {
         </p>
       </div>
     </>
+  );
+}
+
+function EventResultsTable({ event }: { event: Event }) {
+  return (
+    <DataTable label="O‘zbekiston musobaqa natijalari">
+      <Table className="results-table">
+        <TableHead>
+          <TableRow>
+            <TableCell>O‘rin</TableCell>
+            <TableCell>Ishtirokchi / jamoa</TableCell>
+            <TableCell>Yo‘nalish</TableCell>
+            <TableCell>Ochko / hisob</TableCell>
+            <TableCell>Natija</TableCell>
+            <TableCell>Manba</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {event.results.map((result, i) => (
+            <TableRow key={i}>
+              <TableCell>
+                <span className={`rank-badge rank-${result.rank}`}>
+                  {result.rank || "—"}
+                </span>
+              </TableCell>
+              <TableCell>
+                {result.player_slug ? (
+                  <Link to={`/uzbekistan/players/${result.player_slug}`}>
+                    {result.name}
+                  </Link>
+                ) : (
+                  result.name
+                )}
+              </TableCell>
+              <TableCell>{result.category}</TableCell>
+              <TableCell className="event-result-score">
+                {result.score || "—"}
+              </TableCell>
+              <TableCell>
+                {result.award ? <Pill>{result.award}</Pill> : "—"}
+              </TableCell>
+              <TableCell>
+                <a
+                  href={result.source_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${result.name} natijasining manbasi`}
+                >
+                  <Icon name="ExternalLink" size={16} />
+                </a>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </DataTable>
   );
 }

@@ -45,9 +45,9 @@
 .guide-reader-grid {
   display: grid;
   grid-template-columns: minmax(0, 760px) 270px;
-  gap: 75px;
-  max-width: 1110px;
-  margin: 30px auto 0;
+  justify-content: space-between;
+  gap: 64px;
+  margin: 30px 0 0;
 }
 .guide-article {
   min-width: 0;

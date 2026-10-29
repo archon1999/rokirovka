@@ -55,6 +55,7 @@ export function Layout() {
   const playing =
     /^\/(play\/[^/]+|puzzles\/race\/[^/]+)$/.test(location.pathname) ||
     (location.pathname === "/puzzles" && !!params.get("run")) ||
+    (location.pathname.startsWith("/studies/") && !!params.get("run")) ||
     (location.pathname === "/games" && !!params.get("attempt"));
   return (
     <>

@@ -59,9 +59,11 @@ h4 {
   font-size: 21px;
 }
 .site-header {
-  top: 12px;
   margin: 12px auto 0;
-  width: min(1344px, calc(100% - 48px));
+  width: min(
+    calc(var(--content-max-width) + var(--header-inset) * 2),
+    calc(100% - (var(--content-gutter) - var(--header-inset)) * 2)
+  );
   height: 64px;
   border: 1px solid var(--line);
   border-radius: 15px;
@@ -70,7 +72,7 @@ h4 {
   backdrop-filter: none;
 }
 .header-inner {
-  width: calc(100% - 32px);
+  width: calc(100% - var(--header-inset) * 2);
   gap: 20px;
 }
 .brand {
@@ -85,7 +87,8 @@ h4 {
   font-size: 13px;
 }
 .desktop-nav > a > svg {
-  display: none;
+  display: block;
+  flex-shrink: 0;
 }
 .desktop-nav a.active {
   background: var(--subtle);
@@ -272,14 +275,9 @@ html[data-theme="dark"] .rank-3 {
 }
 @media (max-width: 768px) {
   .site-header {
-    top: 8px;
     margin-top: 8px;
-    width: calc(100% - 24px);
     height: 60px;
     border-radius: 13px;
-  }
-  .header-inner {
-    width: calc(100% - 24px);
   }
   .main-container {
     padding-top: 28px;
