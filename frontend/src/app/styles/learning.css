@@ -232,7 +232,7 @@
 }
 .course-section-toggle > svg:last-child {
   color: var(--muted);
-  transition: transform 0.2s;
+  transition: transform var(--motion-duration) var(--motion-easing);
 }
 .course-section.is-open .course-section-toggle > svg:last-child {
   transform: rotate(180deg);

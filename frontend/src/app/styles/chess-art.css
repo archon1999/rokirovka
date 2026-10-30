@@ -1,0 +1,99 @@
+#root { position: relative; isolation: isolate; min-height: 100dvh; }
+.chess-backdrop { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.chess-backdrop-grid {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 90deg, var(--green) 25%, transparent 0 50%, var(--green) 0 75%, transparent 0) 0 0 / 96px 96px;
+  opacity: .035;
+  mask-image: linear-gradient(90deg, #000, transparent 22%, transparent 78%, #000);
+}
+.chess-backdrop > svg { position: absolute; stroke: var(--green); stroke-width: 1.1; opacity: .065; }
+.chess-backdrop-knight { top: 190px; left: -64px; width: 220px; transform: rotate(-13deg); }
+.chess-backdrop-rook { top: 880px; right: -62px; width: 240px; transform: rotate(13deg); }
+html[data-theme="dark"] .chess-backdrop-grid { opacity: .035; }
+html[data-theme="dark"] .chess-backdrop > svg { opacity: .06; }
+
+.chess-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--green);
+  overflow: visible;
+}
+.chess-art-halo { fill: color-mix(in srgb, var(--green) 6%, transparent); }
+.chess-art-board { fill: color-mix(in srgb, var(--green) 9%, var(--surface)); stroke: color-mix(in srgb, var(--green) 15%, transparent); }
+.chess-piece-solid { color: var(--green); fill: currentColor; }
+.chess-piece-pale { color: color-mix(in srgb, var(--green) 40%, var(--surface)); fill: currentColor; }
+.chess-piece-shadow { fill: var(--green); opacity: .13; }
+.chess-piece-highlight { fill: none; stroke: var(--surface); stroke-width: 2; stroke-linecap: round; opacity: .65; }
+.chess-piece-eye { fill: var(--surface); }
+.chess-art-route, .chess-art-target, .chess-art-speed, .chess-art-spark {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .45;
+}
+.chess-art-route { stroke-dasharray: 4 5; }
+.chess-art-accent { fill: color-mix(in srgb, var(--green) 24%, var(--lime)); }
+.chess-art-lead, .chess-art-speed {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition: transform var(--motion-duration) var(--motion-easing);
+}
+.home-training-card { min-height: 280px; }
+.home-training-illustration {
+  position: absolute;
+  width: 155px;
+  height: 100px;
+  right: 5px;
+  bottom: 12px;
+  pointer-events: none;
+}
+.home-training-card h3 { z-index: 1; }
+.home-training-card p { max-width: 68%; z-index: 1; min-height: 64px; }
+.home-training-card .training-card-link { position: relative; z-index: 1; }
+.home-training-card.storm, .home-training-card.streak { background: var(--surface); }
+.guide-card-icon { width: 76px; height: 66px; background: transparent; border-radius: 0; }
+.guide-card-icon .chess-illustration { width: 100%; height: 100%; }
+.guide-card-footer { padding-left: 113px; }
+.home-guide-grid .guide-card-main { display: block; padding: 0; }
+.home-guide-grid .guide-card-icon {
+  width: 100%;
+  height: 120px;
+  background: color-mix(in srgb, var(--green) 4%, var(--surface));
+  border-radius: var(--panel-radius) var(--panel-radius) 0 0;
+  overflow: hidden;
+}
+.home-guide-grid .guide-card-icon .chess-illustration { width: 210px; height: 126px; }
+.home-guide-grid .guide-card-copy { padding: 20px 23px 8px; }
+.home-guide-grid .guide-card-footer { padding: 4px 18px 16px 23px; }
+.setup-card-header { position: relative; min-height: 96px; padding-right: 150px; }
+.setup-chess-illustration { position: absolute; right: -3px; top: -10px; width: 142px; height: 94px; pointer-events: none; }
+
+@media (max-width: 1050px) and (min-width: 701px) {
+  .home-training-illustration { width: 122px; height: 82px; right: 0; bottom: 6px; }
+  .home-training-card p { max-width: 84%; padding-bottom: 16px; }
+  .setup-card-header { padding-right: 115px; }
+  .setup-chess-illustration { width: 110px; height: 78px; }
+}
+@media (max-width: 700px) {
+  .chess-backdrop-grid { background-size: 64px 64px; mask-image: linear-gradient(90deg, #000, transparent 18%, transparent 82%, #000); opacity: .025; }
+  .chess-backdrop-knight { width: 140px; left: -85px; top: 230px; }
+  .chess-backdrop-rook { width: 150px; right: -98px; }
+  .home-training-card { min-height: 255px; }
+  .home-training-illustration { width: 155px; bottom: 10px; }
+  .home-training-card p { max-width: 68%; min-height: 56px; }
+  .guide-card-icon { width: 62px; height: 58px; }
+  .guide-card-footer { padding-left: 92px; }
+  .home-guide-grid .guide-card-copy { padding: 19px 21px 8px; }
+  .home-guide-grid .guide-card-footer { padding-left: 21px; }
+  .setup-card-header { min-height: 90px; padding-right: 105px; }
+  .setup-chess-illustration { top: -2px; width: 105px; height: 80px; }
+}
+@media (max-width: 400px) {
+  .setup-card-header { padding-right: 80px; }
+  .setup-chess-illustration { width: 82px; height: 70px; }
+  .home-training-illustration { width: 130px; }
+}

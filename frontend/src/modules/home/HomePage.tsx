@@ -13,6 +13,7 @@ import { Button, IconButton, Tooltip, Paper } from "@mui/material";
 import { Chess } from "chess.js";
 import Board from "../../shared/Board";
 import { Icon } from "../../shared/Icon";
+import { ChessIllustration, type ChessScene } from "../../shared/ChessIllustration";
 import {
   ErrorMessage,
   PageIntro,
@@ -38,6 +39,7 @@ const modes = [
     text: "Vaqtsiz o‘ylang. Eng kuchli davomni toping.",
     icon: "Target",
     tag: "REYTINGLI",
+    scene: "strategy" as ChessScene,
   },
   {
     key: "storm",
@@ -45,6 +47,7 @@ const modes = [
     text: "Uch daqiqada ko‘proq masala yeching. Xato vaqtni kamaytiradi.",
     icon: "Zap",
     tag: "3 DAQIQA",
+    scene: "storm" as ChessScene,
   },
   {
     key: "streak",
@@ -52,6 +55,7 @@ const modes = [
     text: "Birinchi xatogacha qancha uzoqqa borasiz?",
     icon: "Flame",
     tag: "BIR IMKONIYAT",
+    scene: "streak" as ChessScene,
   },
 ];
 export default function HomePage() {
@@ -390,6 +394,7 @@ export default function HomePage() {
               className={"home-training-card " + mode.key}
               key={mode.key}
             >
+              <ChessIllustration variant={mode.scene} className="home-training-illustration" />
               <div className="home-training-top">
                 <span className="home-training-icon">
                   <Icon name={mode.icon} size={23} />

@@ -396,8 +396,8 @@
   background: currentColor;
   box-shadow: 0 0 0 0 transparent;
   transition:
-    box-shadow 140ms,
-    transform 140ms;
+    box-shadow var(--motion-duration) var(--motion-easing),
+    transform var(--motion-duration) var(--motion-easing);
 }
 .rating-chart-point:is(:hover, :focus-visible, .Mui-focusVisible) > span {
   transform: scale(1.2);

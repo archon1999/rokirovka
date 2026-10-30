@@ -118,8 +118,8 @@ h4 {
   font-weight: 500;
   white-space: nowrap;
   transition:
-    background-color 0.15s,
-    color 0.15s;
+    background-color var(--motion-duration) var(--motion-easing),
+    color var(--motion-duration) var(--motion-easing);
 }
 .segmented-control > button[aria-pressed="true"] {
   background: var(--surface);

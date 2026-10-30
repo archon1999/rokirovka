@@ -9,6 +9,8 @@ import { pageTitles } from "./navigation";
 import { SiteFooter } from "./layouts/SiteFooter";
 import { usePageNavigation } from "./usePageNavigation";
 import { RouteSkeleton } from "./RouteSkeleton";
+import { ChessBackdrop } from "../shared/ChessBackdrop";
+import { usePageMotion } from "./usePageMotion";
 
 export function Layout() {
   const { error } = useSession();
@@ -52,8 +54,10 @@ export function Layout() {
     (location.pathname === "/puzzles" && !!params.get("run")) ||
     (location.pathname.startsWith("/studies/") && !!params.get("run")) ||
     (location.pathname === "/games" && !!params.get("attempt"));
+  usePageMotion(location.pathname, focused);
   return (
     <>
+      {!focused && <ChessBackdrop />}
       <a className="skip-link" href="#main">
         Asosiy kontentga o‘tish
       </a>

@@ -566,8 +566,8 @@
   gap: 14px;
   border-radius: 12px;
   transition:
-    background 0.18s,
-    border-color 0.18s;
+    background var(--motion-duration) var(--motion-easing),
+    border-color var(--motion-duration) var(--motion-easing);
 }
 .puzzle-mode-option:hover {
   background: var(--subtle);

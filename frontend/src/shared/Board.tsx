@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Chessboard } from "react-chessboard";
 import { Chess, type Square } from "chess.js";
 import { Dialog, DialogContent, DialogTitle, Button } from "@mui/material";
+import { motion } from "../app/theme/motion";
 
 interface Props {
   fen: string;
@@ -158,7 +159,7 @@ export default function Board({
             hidePieces ||
             window.matchMedia("(prefers-reduced-motion: reduce)").matches
               ? 0
-              : 160,
+              : motion.duration,
           darkSquareStyle: { backgroundColor: "#789780" },
           lightSquareStyle: { backgroundColor: "#eef0dc" },
           darkSquareNotationStyle: { color: "#eef0dc", fontSize: 11 },

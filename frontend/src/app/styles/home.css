@@ -162,8 +162,8 @@
   min-height: 220px;
   overflow: hidden;
   transition:
-    transform 0.2s,
-    border-color 0.2s;
+    transform var(--motion-duration) var(--motion-easing),
+    border-color var(--motion-duration) var(--motion-easing);
   isolation: isolate;
 }
 .home-training-card:hover {

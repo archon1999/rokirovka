@@ -888,8 +888,8 @@
   background: transparent;
   border-radius: 12px;
   transition:
-    background 0.18s,
-    border-color 0.18s;
+    background var(--motion-duration) var(--motion-easing),
+    border-color var(--motion-duration) var(--motion-easing);
 }
 .play-mode:hover {
   background: var(--subtle);
@@ -976,8 +976,8 @@
   font-size: 12px;
   min-height: 76px;
   transition:
-    background 0.2s,
-    border-color 0.2s;
+    background var(--motion-duration) var(--motion-easing),
+    border-color var(--motion-duration) var(--motion-easing);
 }
 .color-select > button > span {
   font-size: 28px;

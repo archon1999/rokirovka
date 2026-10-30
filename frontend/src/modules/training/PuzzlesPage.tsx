@@ -1,4 +1,5 @@
 import { pageIntros } from "../../shared/pageIntros";
+import { ChessIllustration } from "../../shared/ChessIllustration";
 import { useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import {
@@ -249,6 +250,7 @@ export default function PuzzlesPage() {
           }}
         >
           <div className="setup-card-header">
+            <ChessIllustration variant={selected === "storm" ? "storm" : selected === "streak" ? "streak" : "strategy"} className="setup-chess-illustration" />
             <Typography component="h2" id="puzzle-setup-title">
               {modeName(selected)}
             </Typography>

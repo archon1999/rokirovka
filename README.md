@@ -76,6 +76,10 @@ Admin: `/admin/`. Standart administrator yoki parol yuborilmaydi. Tahririyat foy
 
 Atamalar, FIDE unvonlari va interfeys tili: [terminologiya ko‘rigi](docs/terminology-review.md).
 
+## Harakat va illustratsiyalar
+
+CSS va MUI transitionlari `frontend/src/app/theme/motion.ts` ichidagi bitta 300 ms vaqt va easing’dan foydalanadi. Light/dark almashuvi tugma markazidan aylana bo‘lib ochiladi; View Transition API bo‘lmagan brauzerda ranglar shu vaqtda almashadi. `prefers-reduced-motion` holatida effektlar o‘chadi. Sahifa bloklari ko‘ringanda ochiladi, kartalar va ulardagi shaxmat donalari hover’da yengil harakatlanadi. Fon naqshlari va besh xil SVG sahna rang sxemasiga moslashadi; faol doska ekranida fon naqshlari va sahifa effektlari qo‘llanmaydi.
+
 ## Tekshiruvlar
 
 ```powershell
@@ -122,7 +126,7 @@ Mahalliy Docker manzili: http://localhost:8086. PostgreSQL doimiy volume’da sa
 
 Production nusxasi `193.164.17.34` serverida `/opt/rokirovka` ichida ishga tushirildi. Alohida `deploy/compose.production.yaml` PostgreSQL va Gunicorn’ni, host Nginx esa frontend va HTTPS’ni boshqaradi. Stockfish 17 distributiv paketi oddiy foydalanuvchi ostida ishlaydi. Kundalik backup va alohida bazaga tiklash tekshirildi. Mahalliy foydalanuvchi bazasi serverga ko‘chirilmadi. FIDE profil tarixi va jahon ro‘yxatlari har dushanba Toshkent vaqti bilan 05:00 dan keyingi o‘n daqiqada server timeri orqali yangilanadi.
 
-Ahost’da Cloudflare nameserverlari saqlandi; Cloudflare’da apex A va www CNAME proxied, TLS rejimi Full (Strict). DNS tayyorligini tekshirish va HTTPS’ni faollashtirish uchun vaqtinchalik server timeri mavjud. Joriy holat, DNS sozlamalari va server boshqaruvi: [production runbook](docs/production-deployment.md). GitHub Actions’dagi masofaviy CI bu deploy davomida bajarilmadi.
+Ahost’da Cloudflare nameserverlari saqlandi; Cloudflare’da apex A va www CNAME proxied, TLS rejimi Full (Strict). HTTPS faol; HTTP/www yo‘naltirishlari va sertifikatni avtomatik yangilash sinovi o‘tdi. Domen faollashishini kutgan vaqtinchalik timer o‘chirilgan. Joriy holat, DNS sozlamalari va server boshqaruvi: [production runbook](docs/production-deployment.md). GitHub Actions’dagi masofaviy CI bu deploy davomida bajarilmadi.
 
 ## Tuzilma
 

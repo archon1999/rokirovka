@@ -815,7 +815,7 @@
   border-radius: 12px;
   background: var(--surface);
   min-width: 0;
-  transition: border-color 0.18s;
+  transition: border-color var(--motion-duration) var(--motion-easing);
 }
 .player-entry:hover {
   border-color: var(--green);

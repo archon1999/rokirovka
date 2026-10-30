@@ -59,7 +59,7 @@
   height: 100%;
   background: #9dc575;
   border-radius: 4px;
-  transition: width 0.3s;
+  transition: width var(--motion-duration) var(--motion-easing);
 }
 .info-callout {
   display: flex;

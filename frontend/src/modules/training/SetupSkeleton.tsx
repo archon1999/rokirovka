@@ -74,6 +74,7 @@ export function SetupSkeleton({ puzzle = false }: { puzzle?: boolean }) {
         </aside>
         <Paper className="setup-card">
           <div className="setup-card-header">
+            <span className="setup-chess-illustration"><SkBlock width="100%" height="100%" /></span>
             <h2>
               <SkText width="65%" />
             </h2>

@@ -1,9 +1,28 @@
 import { createTheme } from "@mui/material/styles";
 import { palettes, typography } from "./palette";
+import { motion, surfaceTransition } from "./motion";
 
-export function createAppTheme(dark: boolean) {
+export function createAppTheme(dark: boolean, reducedMotion = false) {
   const p = palettes[dark ? "dark" : "light"];
+  const duration = reducedMotion ? 0 : motion.duration;
   return createTheme({
+    transitions: {
+      duration: {
+        shortest: duration,
+        shorter: duration,
+        short: duration,
+        standard: duration,
+        complex: duration,
+        enteringScreen: duration,
+        leavingScreen: duration,
+      },
+      easing: {
+        easeInOut: motion.easing,
+        easeOut: motion.easing,
+        easeIn: motion.easing,
+        sharp: motion.easing,
+      },
+    },
     palette: {
       mode: dark ? "dark" : "light",
       primary: { main: p.green, contrastText: dark ? "#17261b" : "#fff" },
@@ -60,6 +79,8 @@ export function createAppTheme(dark: boolean) {
             "--font-body": typography.body,
             "--font-ui": typography.body,
             "--font-display": typography.display,
+            "--motion-duration": `${duration}ms`,
+            "--motion-easing": motion.easing,
           },
         },
       },
@@ -82,8 +103,7 @@ export function createAppTheme(dark: boolean) {
             borderRadius: 10,
             padding: "10px 17px",
             gap: 8,
-            transition:
-              "background-color .18s, border-color .18s, box-shadow .18s",
+            transition: surfaceTransition,
           },
           sizeSmall: { minHeight: 34, padding: "6px 12px", fontSize: 13 },
           sizeLarge: { minHeight: 48, padding: "12px 22px", fontSize: 14 },
@@ -106,6 +126,7 @@ export function createAppTheme(dark: boolean) {
             height: 40,
             borderRadius: 11,
             color: p.muted,
+            transition: surfaceTransition,
             "&:hover": { backgroundColor: p.subtle, color: p.green },
           },
         },
@@ -118,6 +139,7 @@ export function createAppTheme(dark: boolean) {
             borderRadius: 10,
             backgroundColor: p.surface,
             boxShadow: "var(--shadow-control)",
+            transition: surfaceTransition,
             "&:hover:not(.Mui-focused) .MuiOutlinedInput-notchedOutline": {
               borderColor: "transparent",
             },
@@ -155,9 +177,18 @@ export function createAppTheme(dark: boolean) {
       MuiLinearProgress: {
         styleOverrides: {
           root: { height: 5, borderRadius: 5, backgroundColor: p.line },
-          bar: { borderRadius: 5, backgroundColor: p.green },
+          bar: {
+            borderRadius: 5,
+            backgroundColor: p.green,
+            transition: "transform var(--motion-duration) var(--motion-easing)",
+          },
         },
       },
+      MuiCollapse: { defaultProps: { timeout: duration } },
+      MuiAccordion: {
+        defaultProps: { slotProps: { transition: { timeout: duration } } },
+      },
+      MuiPopover: { defaultProps: { transitionDuration: duration } },
       MuiTableCell: {
         styleOverrides: {
           root: {
@@ -195,7 +226,7 @@ export function createAppTheme(dark: boolean) {
       },
       MuiDialogContent: { styleOverrides: { root: { padding: 24 } } },
       MuiMenu: {
-        defaultProps: { disableScrollLock: true },
+        defaultProps: { disableScrollLock: true, transitionDuration: duration },
         styleOverrides: {
           paper: {
             border: 0,
@@ -211,7 +242,10 @@ export function createAppTheme(dark: boolean) {
         },
       },
       MuiTooltip: {
-        defaultProps: { enterDelay: 500 },
+        defaultProps: {
+          enterDelay: 500,
+          slotProps: { transition: { timeout: duration } },
+        },
         styleOverrides: {
           tooltip: {
             borderRadius: 8,

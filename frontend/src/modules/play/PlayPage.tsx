@@ -1,4 +1,5 @@
 import { pageIntros } from "../../shared/pageIntros";
+import { ChessIllustration } from "../../shared/ChessIllustration";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import {
@@ -193,6 +194,7 @@ export default function PlayPage() {
           aria-labelledby="play-setup-title"
         >
           <div className="setup-card-header">
+            <ChessIllustration variant={mode === "computer" ? "strategy" : "castle"} className="setup-chess-illustration" />
             <Typography component="h2" id="play-setup-title">
               {playTitles[mode]}
             </Typography>

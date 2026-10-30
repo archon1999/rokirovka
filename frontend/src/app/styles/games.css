@@ -187,8 +187,8 @@
 .educational-game {
   border-radius: 17px;
   transition:
-    border-color 0.2s,
-    transform 0.2s;
+    border-color var(--motion-duration) var(--motion-easing),
+    transform var(--motion-duration) var(--motion-easing);
 }
 .educational-game:hover {
   border-color: color-mix(in srgb, var(--green) 40%, var(--line));

@@ -1,0 +1,128 @@
+/* CSS, MUI and the theme reveal share the motion tokens from theme/motion.ts. */
+body,
+#root,
+:where(a, button, input, textarea, select, .MuiPaper-root, .MuiInputBase-root, .MuiChip-root, .MuiTableCell-root, .MuiAccordionSummary-root) {
+  transition:
+    color var(--motion-duration) var(--motion-easing),
+    background-color var(--motion-duration) var(--motion-easing),
+    border-color var(--motion-duration) var(--motion-easing),
+    box-shadow var(--motion-duration) var(--motion-easing),
+    transform var(--motion-duration) var(--motion-easing);
+}
+.MuiPaper-root:is(.home-training-card, .guide-card, .educational-game, .player-entry, .event-card, .setup-topic-card),
+.MuiButtonBase-root.setup-mode {
+  transition:
+    color var(--motion-duration) var(--motion-easing),
+    background-color var(--motion-duration) var(--motion-easing),
+    border-color var(--motion-duration) var(--motion-easing),
+    box-shadow var(--motion-duration) var(--motion-easing),
+    opacity var(--motion-duration) var(--motion-easing),
+    transform var(--motion-duration) var(--motion-easing);
+}
+html[data-theme-transition="fade"] *,
+html[data-theme-transition="fade"] *::before,
+html[data-theme-transition="fade"] *::after {
+  transition-property: color, background-color, border-color, box-shadow, fill, stroke !important;
+  transition-duration: var(--motion-duration) !important;
+  transition-timing-function: var(--motion-easing) !important;
+}
+html[data-theme-transition="reveal"] *,
+html[data-theme-transition="reveal"] *::before,
+html[data-theme-transition="reveal"] *::after {
+  transition: none !important;
+}
+::view-transition { pointer-events: none; }
+::view-transition-group(root) {
+  animation-duration: var(--motion-duration);
+  animation-timing-function: var(--motion-easing);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+.theme-toggle.MuiIconButton-root {
+  overflow: hidden;
+  isolation: isolate;
+}
+.theme-toggle-orbit {
+  display: block;
+  position: relative;
+  width: 21px;
+  height: 21px;
+}
+.theme-toggle-sun,
+.theme-toggle-moon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    transform var(--motion-duration) var(--motion-easing),
+    opacity var(--motion-duration) var(--motion-easing);
+}
+.theme-toggle-sun {
+  transform: rotate(-90deg) scale(.45);
+  opacity: 0;
+}
+.theme-toggle-moon { transform: rotate(0) scale(1); opacity: 1; }
+.theme-toggle[data-mode="dark"] .theme-toggle-sun { transform: rotate(0) scale(1); opacity: 1; }
+.theme-toggle[data-mode="dark"] .theme-toggle-moon { transform: rotate(90deg) scale(.45); opacity: 0; }
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--green) 22%, transparent);
+  border-radius: 50%;
+  transform: scale(.7);
+  opacity: 0;
+  transition: transform var(--motion-duration) var(--motion-easing), opacity var(--motion-duration) var(--motion-easing);
+}
+.theme-toggle:is(:hover, :focus-visible)::after { transform: scale(1); opacity: 1; }
+
+@keyframes page-arrive {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.main-container:not(.workspace-main) > :is(.page-intro, .home-hero, .activity-setup) {
+  animation: page-arrive var(--motion-duration) var(--motion-easing) both;
+}
+[data-scroll-reveal] {
+  transition: opacity var(--motion-duration) var(--motion-easing), transform var(--motion-duration) var(--motion-easing), box-shadow var(--motion-duration) var(--motion-easing);
+}
+[data-scroll-reveal="pending"] { opacity: 0; transform: translateY(16px); }
+[data-scroll-reveal="visible"] { opacity: 1; transform: none; }
+[data-scroll-reveal="pending"]:focus-within { opacity: 1; transform: none; }
+
+@media (hover: hover) {
+  :is(.home-training-card, .guide-card, .educational-game, .player-entry, .event-card, .setup-topic-card):hover {
+    transform: translateY(-4px);
+  }
+  :is(.home-training-card, .guide-card, .setup-card):hover .chess-art-lead {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+  :is(.home-training-card, .guide-card, .setup-card):hover .chess-art-speed { transform: translateX(-7px); }
+  .text-link:hover > svg,
+  .training-card-link:hover > svg,
+  .home-training-card:hover .training-card-link > svg { transform: translateX(4px); }
+}
+.text-link > svg,
+.training-card-link > svg { transition: transform var(--motion-duration) var(--motion-easing); }
+.MuiButton-root:active:not(:disabled) { transform: translateY(1px); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-duration: 0ms; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+  }
+  [data-scroll-reveal="pending"] { opacity: 1; transform: none; }
+  :is(.home-training-card, .guide-card, .educational-game, .player-entry, .event-card, .setup-topic-card):hover,
+  .chess-art-lead,
+  .chess-art-speed { transform: none !important; }
+}

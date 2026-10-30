@@ -159,6 +159,7 @@ export function HomeSkeleton({ member = false }: { member?: boolean }) {
         <div className="home-training-grid">
           {[0, 1, 2].map((i) => (
             <Paper className="home-training-card" key={i}>
+              <span className="home-training-illustration"><SkBlock width="100%" height="100%" /></span>
               <div className="home-training-top">
                 <SkBlock width={44} height={44} />
                 <SkText width={90} />

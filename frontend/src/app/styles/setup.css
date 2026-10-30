@@ -34,8 +34,8 @@
   color: var(--ink);
   text-align: left;
   transition:
-    background-color 150ms,
-    box-shadow 150ms;
+    background-color var(--motion-duration) var(--motion-easing),
+    box-shadow var(--motion-duration) var(--motion-easing);
 }
 .MuiButtonBase-root.setup-mode:hover {
   background: var(--subtle);

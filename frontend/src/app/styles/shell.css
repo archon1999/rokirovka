@@ -5,7 +5,7 @@
   background: color-mix(in srgb, var(--page) 90%, transparent);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
-  transition: box-shadow 0.2s;
+  transition: box-shadow var(--motion-duration) var(--motion-easing);
 }
 .header-inner {
   width: min(1440px, calc(100% - 64px));
@@ -66,8 +66,8 @@
   white-space: nowrap;
   color: var(--muted);
   transition:
-    color 0.18s,
-    background-color 0.18s;
+    color var(--motion-duration) var(--motion-easing),
+    background-color var(--motion-duration) var(--motion-easing);
 }
 .desktop-nav .nav-more {
   background: transparent;
@@ -288,7 +288,7 @@
   gap: 12px;
   border-radius: 10px;
   padding: 11px 10px;
-  transition: background 0.15s;
+  transition: background var(--motion-duration) var(--motion-easing);
 }
 .search-results > a:hover {
   background: var(--subtle);

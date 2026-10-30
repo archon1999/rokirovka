@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { IconButton, Tooltip, Paper } from "@mui/material";
 import { Icon } from "../../shared/Icon";
+import { ChessIllustration, guideChessScene } from "../../shared/ChessIllustration";
 import { post } from "../../shared/api";
 import { useSession } from "../../app/Session";
 import { useToast } from "../../app/providers/Toast";
@@ -39,7 +40,7 @@ export function GuideCard({
     <Paper component="article" className="guide-card">
       <Link to={"/guides/" + guide.slug} className="guide-card-main">
         <span className="guide-card-icon">
-          <Icon name={guide.icon} size={22} />
+          <ChessIllustration variant={guideChessScene(guide.slug)} />
         </span>
         <div className="guide-card-copy">
           <span className="guide-category">{guide.category}</span>
