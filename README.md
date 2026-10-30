@@ -97,6 +97,8 @@ O‘yin va mashq sozlamalari: [setup screens review](docs/setup-screens-review.m
 
 Interaktiv darslar, shaxsiy partiya mashqlari, kunlik reja, bir xil kontent kengligi va toastlar: [guided studies review](docs/guided-studies-review.md).
 
+Sahifalarni interaktiv kezish, Back/Forward, saqlash, mobil menyu va jadvallar, poyga/turnir hamda akkaunt oqimi: [navigation and responsive review](docs/navigation-design-review.md).
+
 ## Docker va server
 
 `.env.example` dan `.env` yarating va yangi maxfiy qiymatlarni tanlang:

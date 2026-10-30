@@ -33,7 +33,7 @@ export const primaryNavigation = [
 export const exploreNavigation = [
   { to: "/studies", label: "Interaktiv darslar", icon: "GraduationCap" },
   { to: "/master-games", label: "Mashhur partiyalar", icon: "Crown" },
-  { to: "/ratings", label: "Live reyting", icon: "BarChart3" },
+  { to: "/ratings", label: "Jahon reytingi", icon: "BarChart3" },
   { to: "/guides", label: "Qo‘llanmalar", icon: "Compass" },
   { to: "/games", label: "O‘quv o‘yinlari", icon: "Grid2X2" },
   { to: "/analysis", label: "Tahlil doskasi", icon: "Focus" },

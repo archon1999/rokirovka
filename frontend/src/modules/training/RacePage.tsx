@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { Button, Paper } from "@mui/material";
 import { useSession } from "../../app/Session";
-import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
+import { PageIntro, ErrorMessage, Loading, Pill } from "../../shared/ui";
+import { useToast } from "../../app/providers/Toast";
 import { Icon } from "../../shared/Icon";
 import { FocusHeader } from "../../shared/FocusHeader";
 import { api, post } from "../../shared/api";
@@ -27,7 +28,7 @@ export default function RacePage() {
   const [room, setRoom] = useState<Room | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const notify = useToast();
   useEffect(() => {
     if (!id) {
       setRoom(null);
@@ -66,7 +67,7 @@ export default function RacePage() {
       setRoom(r);
       if (kind === "create") navigate(`/puzzles/race/${r.id}`);
     } catch (e) {
-      setError((e as Error).message);
+      notify((e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -77,7 +78,7 @@ export default function RacePage() {
         <FocusHeader
           title="Puzzle poygasi"
           backTo="/puzzles/race"
-          backLabel="Barcha poygalar"
+          backLabel="Poyga sahifasi"
         >
           {room && <Pill>{room.players.length} kishi</Pill>}
         </FocusHeader>
@@ -91,120 +92,117 @@ export default function RacePage() {
       <ErrorMessage message={error} />
       {!id ? (
         <Paper component="div" className="race-create panel">
-          <Icon name="Users" size={50} />
-          <h2>Poyga tartibi</h2>
-          <p>
-            2–8 ishtirokchi. Umumiy boshlanish vaqti. Har bir to‘g‘ri vaziyat —
-            bir ochko.
-          </p>
+          <span className="race-create-icon">
+            <Icon name="Users" size={26} />
+          </span>
+          <div>
+            <h2>Yangi poyga xonasi</h2>
+            <p>
+              Xona yarating va havolani do‘stlaringizga ulashing. Kamida ikki
+              kishi yig‘ilgach, poygani boshlaysiz.
+            </p>
+          </div>
           <Button
             variant="contained"
             size="large"
             onClick={() => action("create")}
             disabled={busy}
           >
-            Poyga xonasini yaratish
-            <Icon name="ArrowUpRight" />
+            Xona yaratish
+            <Icon name="ArrowRight" size={18} />
           </Button>
         </Paper>
+      ) : !room ? (
+        !error && <Loading count={2} />
       ) : (
-        room && (
-          <>
-            {!room.starts_at ? (
-              <Paper component="div" className="race-lobby panel">
-                <Pill>ISHTIROKCHILAR KUTILMOQDA</Pill>
-                <h2>{room.players.length} kishi tayyor.</h2>
-                <p>
-                  Havolani do‘stlaringizga ulashing. Xona egasi poygani hamma
-                  uchun bir paytda boshlaydi.
-                </p>
-                <div className="race-scoreboard">
+        <>
+          {!room.starts_at ? (
+            <Paper component="div" className="race-lobby panel">
+              <Pill>ISHTIROKCHILAR KUTILMOQDA</Pill>
+              <h2>{room.players.length} kishi tayyor.</h2>
+              <p>
+                Havolani do‘stlaringizga ulashing. Xona egasi poygani hamma
+                uchun bir paytda boshlaydi.
+              </p>
+              <div className="race-scoreboard">
+                {room.players.map((p, i) => (
+                  <div className={p.id === user?.id ? "own" : ""} key={p.id}>
+                    <span>{i + 1}</span>
+                    <strong title={p.name}>{p.name}</strong>
+                    <b>{p.score}</b>
+                  </div>
+                ))}
+              </div>
+              <div className="invite-url">{window.location.href}</div>
+              <Button
+                variant="outlined"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(window.location.href);
+                    notify("Poyga havolasi nusxalandi.", "success");
+                  } catch {
+                    notify("Havolani manzil satridan nusxalang.", "info");
+                  }
+                }}
+              >
+                Havolani nusxalash
+                <Icon name="Copy" size={16} />
+              </Button>
+              {!room.run_id ? (
+                <Button
+                  variant="contained"
+                  onClick={() => action("join")}
+                  disabled={busy}
+                >
+                  Poygaga qo‘shilish
+                </Button>
+              ) : room.owner_id === user?.id ? (
+                <Button
+                  variant="contained"
+                  onClick={() => action("start")}
+                  disabled={busy || room.players.length < 2}
+                >
+                  Poygani boshlash
+                  <Icon name="Zap" size={17} />
+                </Button>
+              ) : (
+                <p className="muted">Xona egasi boshlashini kuting.</p>
+              )}
+            </Paper>
+          ) : room.run_id ? (
+            <TrainingSession
+              key={room.run_id}
+              id={room.run_id}
+              embedded
+              onRestart={() => navigate("/puzzles/race")}
+              standings={
+                <div className="focus-standings" aria-label="Poyga jadvali">
+                  <span className="focus-note">Poyga jadvali</span>
                   {room.players.map((p, i) => (
                     <div className={p.id === user?.id ? "own" : ""} key={p.id}>
                       <span>{i + 1}</span>
-                      <strong title={p.name}>{p.name}</strong>
+                      <strong title={p.name}>
+                        {p.name}
+                        {p.id === user?.id ? " · siz" : ""}
+                      </strong>
                       <b>{p.score}</b>
                     </div>
                   ))}
                 </div>
-                <div className="invite-url">{window.location.href}</div>
-                <Button
-                  variant="outlined"
-                  onClick={async () => {
-                    try {
-                      await navigator.clipboard.writeText(window.location.href);
-                      setCopied(true);
-                    } catch {
-                      setError("Havolani manzil satridan nusxalang.");
-                    }
-                  }}
-                >
-                  {copied ? "Nusxalandi" : "Havolani nusxalash"}
-                  <Icon name="Copy" size={16} />
-                </Button>
-                {!room.run_id ? (
-                  <Button
-                    variant="contained"
-                    onClick={() => action("join")}
-                    disabled={busy}
-                  >
-                    Poygaga qo‘shilish
-                  </Button>
-                ) : room.owner_id === user?.id ? (
-                  <Button
-                    variant="contained"
-                    onClick={() => action("start")}
-                    disabled={busy || room.players.length < 2}
-                  >
-                    Poygani boshlash
-                    <Icon name="Zap" size={17} />
-                  </Button>
-                ) : (
-                  <p className="muted">Xona egasi boshlashini kuting.</p>
-                )}
-              </Paper>
-            ) : room.run_id ? (
-              <TrainingSession
-                key={room.run_id}
-                id={room.run_id}
-                embedded
-                onRestart={() => navigate("/puzzles/race")}
-                standings={
-                  <div className="focus-standings" aria-label="Poyga jadvali">
-                    <span className="focus-note">Poyga jadvali</span>
-                    {room.players.map((p, i) => (
-                      <div
-                        className={p.id === user?.id ? "own" : ""}
-                        key={p.id}
-                      >
-                        <span>{i + 1}</span>
-                        <strong title={p.name}>
-                          {p.name}
-                          {p.id === user?.id ? " · siz" : ""}
-                        </strong>
-                        <b>{p.score}</b>
-                      </div>
-                    ))}
-                  </div>
-                }
-              />
-            ) : (
-              <Paper component="div" className="panel">
-                <h3>
-                  {room.finished
-                    ? "Poyga yakunlangan."
-                    : "Poyga davom etmoqda."}
-                </h3>
-                <p className="muted">
-                  Yangi poyga uchun alohida xona yarating.
-                </p>
-                <Button onClick={() => navigate("/puzzles/race")}>
-                  Yangi poyga
-                </Button>
-              </Paper>
-            )}
-          </>
-        )
+              }
+            />
+          ) : (
+            <Paper component="div" className="panel">
+              <h3>
+                {room.finished ? "Poyga yakunlangan." : "Poyga davom etmoqda."}
+              </h3>
+              <p className="muted">Yangi poyga uchun alohida xona yarating.</p>
+              <Button onClick={() => navigate("/puzzles/race")}>
+                Yangi poyga
+              </Button>
+            </Paper>
+          )}
+        </>
       )}
     </>
   );

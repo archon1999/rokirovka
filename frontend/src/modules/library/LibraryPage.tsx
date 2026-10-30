@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router";
 import { Button } from "@mui/material";
 import { useResource } from "../../shared/useResource";
 import { useSession } from "../../app/Session";
+import { useToast } from "../../app/providers/Toast";
 import {
   PageIntro,
   ErrorMessage,
@@ -33,23 +34,18 @@ const resourceKinds: Record<string, string> = {
   video: "Videodarslar",
 };
 export default function LibraryPage() {
-  const { user, ensureUser } = useSession();
-  const [revision, setRevision] = useState(0);
-  const { data, loading, error, reload } = useResource<Resource[]>(
-    "/resources/",
-    `${user?.id || 0}:${revision}`,
-  );
-  const guides = useResource<GuideSummary[]>(
-    "/guides/",
-    `${user?.id || 0}:${revision}`,
-  );
+  const { ensureUser } = useSession();
+  const notify = useToast();
+  const [saved, setSaved] = useState<Record<string, boolean>>({});
+  const { data, loading, error, reload } =
+    useResource<Resource[]>("/resources/");
+  const guides = useResource<GuideSummary[]>("/guides/");
   const [params, setParams] = useSearchParams();
   const requestedTab = params.get("tab") || "all";
   const filter = tabs.some((tab) => tab.key === requestedTab)
     ? requestedTab
     : "all";
   const query = params.get("q") || "";
-  const [message, setMessage] = useState("");
   const [saving, setSaving] = useState<string | null>(null);
   const match = (text: string) => searchText(text).includes(searchText(query));
   const matchResource = (resource: Resource) =>
@@ -58,14 +54,22 @@ export default function LibraryPage() {
     );
   const matchGuide = (guide: GuideSummary) =>
     match(guide.title + " " + guide.summary + " " + guide.category);
-  const resources = data?.filter(
+  const allResources = data?.map((item) => ({
+    ...item,
+    saved: saved[`resource:${item.slug}`] ?? item.saved,
+  }));
+  const allGuides = guides.data?.map((item) => ({
+    ...item,
+    saved: saved[`guide:${item.slug}`] ?? item.saved,
+  }));
+  const resources = allResources?.filter(
     (resource) =>
       (filter === "all" ||
         (filter === "saved" && resource.saved) ||
         filter === resource.kind) &&
       matchResource(resource),
   );
-  const readings = guides.data?.filter(
+  const readings = allGuides?.filter(
     (guide) =>
       (filter === "all" ||
         filter === "guide" ||
@@ -77,17 +81,22 @@ export default function LibraryPage() {
     if (tab === "all") next.delete("tab");
     else next.set("tab", tab);
     setParams(next);
-    window.scrollTo({ top: 0, behavior: "instant" });
   };
   const save = async (resource: Resource) => {
-    setMessage("");
+    if (saving) return;
     setSaving(resource.slug);
     try {
       await ensureUser();
-      await post("/bookmarks/", { kind: "resource", slug: resource.slug });
-      setRevision((value) => value + 1);
+      const result = await post<{ saved: boolean }>("/bookmarks/", {
+        kind: "resource",
+        slug: resource.slug,
+      });
+      setSaved((current) => ({
+        ...current,
+        [`resource:${resource.slug}`]: result.saved,
+      }));
     } catch (e) {
-      setMessage((e as Error).message);
+      notify((e as Error).message);
     } finally {
       setSaving(null);
     }
@@ -142,14 +151,14 @@ export default function LibraryPage() {
               {tab.title}
               {!loading && !guides.loading && (
                 <span className="filter-count">
-                  {(data?.filter(
+                  {(allResources?.filter(
                     (item) =>
                       (tab.key === "all" ||
                         tab.key === item.kind ||
                         (tab.key === "saved" && item.saved)) &&
                       matchResource(item),
                   ).length || 0) +
-                    (guides.data?.filter(
+                    (allGuides?.filter(
                       (item) =>
                         (tab.key === "all" ||
                           tab.key === "guide" ||
@@ -178,7 +187,7 @@ export default function LibraryPage() {
         </p>
       )}
       <ErrorMessage
-        message={error || guides.error || message}
+        message={error || guides.error}
         onRetry={
           error || guides.error
             ? () => {
@@ -218,7 +227,12 @@ export default function LibraryPage() {
                   <GuideCard
                     guide={guide}
                     key={guide.slug}
-                    onSaved={() => setRevision((value) => value + 1)}
+                    onSaved={(value) =>
+                      setSaved((current) => ({
+                        ...current,
+                        [`guide:${guide.slug}`]: value,
+                      }))
+                    }
                   />
                 ))}
               </div>
@@ -236,7 +250,7 @@ export default function LibraryPage() {
                     key={resource.slug}
                     resource={resource}
                     index={index}
-                    saving={saving === resource.slug}
+                    saving={saving !== null}
                     onSave={() => save(resource)}
                   />
                 ))}

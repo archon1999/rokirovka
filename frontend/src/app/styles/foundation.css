@@ -25,7 +25,7 @@
   background-color: var(--muted);
 }
 html {
-  scroll-padding-top: 100px;
+  scroll-padding-top: 24px;
   overflow-x: clip;
 }
 body {
@@ -431,7 +431,7 @@ img {
   }
 }
 html {
-  scroll-padding-top: 95px;
+  scroll-padding-top: 24px;
 }
 .guide-article > section:not(.reader-takeaways),
 .exercise-panel {

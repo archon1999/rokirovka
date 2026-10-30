@@ -224,8 +224,7 @@
   padding: 8px 15px;
   background: var(--subtle);
   border-radius: 8px;
-  font:
-    650 27px/1.2 var(--font-ui);
+  font: 650 27px/1.2 var(--font-ui);
   font-variant-numeric: tabular-nums;
   letter-spacing: -1px;
   min-width: 100px;
@@ -775,7 +774,73 @@
 .tournament-toolbar > .MuiButton-root:first-of-type {
   margin-left: auto;
 }
+.MuiPaper-root.tournament-my-game {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-control);
+}
+.tournament-my-game > svg {
+  color: var(--green);
+  flex-shrink: 0;
+}
+.tournament-my-game > div {
+  flex: 1;
+  min-width: 0;
+}
+.tournament-my-game strong {
+  font-size: 15px;
+}
+.tournament-my-game p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tournament-my-game > .MuiButton-root {
+  flex-shrink: 0;
+}
+.standing-mobile-facts {
+  display: none;
+}
+@media (max-width: 600px) {
+  .tournament-standings {
+    table-layout: fixed;
+    width: 100%;
+    min-width: 0;
+  }
+  .tournament-standings .standing-rank {
+    width: 52px;
+  }
+  .tournament-standings :is(th, td) {
+    padding: 14px 10px;
+  }
+  .tournament-standings :is(th, td):nth-child(3) {
+    width: 60px;
+    text-align: right;
+  }
+  .tournament-standings :is(th, td):nth-child(n + 4) {
+    display: none;
+  }
+  .standing-mobile-facts {
+    display: block;
+    color: var(--muted);
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+}
 @media (max-width: 700px) {
+  .MuiPaper-root.tournament-my-game {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 20px;
+  }
+  .tournament-my-game > .MuiButton-root {
+    width: 100%;
+  }
   .tournament-card {
     padding: 20px;
     gap: 15px;

@@ -44,6 +44,46 @@ describe("Session HTTP contract", () => {
     );
     await expect(post("/auth/register/", {})).rejects.toThrow("Email band.");
   });
+  it("uses the current CSRF cookie even when the initial session request could not complete", async () => {
+    const browser = { cookie: "other=value; rokirovka_csrf=current-cookie" };
+    const fetch = vi.fn().mockResolvedValue(new Response("{}"));
+    vi.stubGlobal("document", browser);
+    vi.stubGlobal("fetch", fetch);
+    await post("/auth/login/", {});
+    expect(fetch.mock.calls[0][1].headers["X-CSRFToken"]).toBe(
+      "current-cookie",
+    );
+    browser.cookie = "rokirovka_csrf=rotated-cookie";
+    fetch.mockResolvedValueOnce(new Response("{}"));
+    await post("/preferences/", {});
+    expect(fetch.mock.calls[1][1].headers["X-CSRFToken"]).toBe(
+      "rotated-cookie",
+    );
+  });
+  it("distinguishes a session verification failure from a network interruption", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          new Response("<html>Forbidden</html>", { status: 403 }),
+        ),
+    );
+    await expect(post("/auth/login/", {})).rejects.toThrow(
+      "Sessiyani tekshirib bo‘lmadi.",
+    );
+  });
+  it("explains rate limiting in Uzbek without exposing an untranslated upstream message", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ detail: "Request was throttled." }), {
+          status: 429,
+        }),
+      ),
+    );
+    await expect(api("/session/")).rejects.toThrow("So‘rovlar juda ko‘paydi.");
+  });
   it("handles a non-JSON upstream failure with an actionable error", async () => {
     vi.stubGlobal(
       "fetch",

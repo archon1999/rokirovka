@@ -20,15 +20,19 @@ interface SessionState {
 }
 const SessionContext = createContext<SessionState | null>(null);
 export function SessionProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUserState] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const setUser = useCallback((value: User | null) => {
+    setUserState(value);
+    setError("");
+  }, []);
   const guestRequest = useRef<Promise<User> | null>(null);
   const ready = useRef<Promise<void> | null>(null);
   const refresh = useCallback(async () => {
     const data = await api<{ user: User | null }>("/session/");
     setUser(data.user);
-  }, []);
+  }, [setUser]);
   useEffect(() => {
     ready.current = refresh()
       .catch((e) => setError(String(e.message)))
@@ -47,7 +51,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           guestRequest.current = null;
         });
     return guestRequest.current;
-  }, [user]);
+  }, [user, setUser]);
   return (
     <SessionContext.Provider
       value={{ user, loading, error, ensureUser, refresh, setUser }}

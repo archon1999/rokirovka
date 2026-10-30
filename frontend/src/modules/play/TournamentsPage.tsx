@@ -8,7 +8,6 @@ import {
   Dialog,
   DialogContent,
   DialogTitle,
-  Alert,
   Paper,
   Table,
   TableHead,
@@ -26,6 +25,7 @@ import {
 } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { useSession } from "../../app/Session";
+import { useToast } from "../../app/providers/Toast";
 import { useResource } from "../../shared/useResource";
 import { DataTable } from "../../shared/DataTable";
 import { api, post } from "../../shared/api";
@@ -81,7 +81,7 @@ export default function TournamentsPage() {
   const [rounds, setRounds] = useState(3);
   const [minutes, setMinutes] = useState(5);
   const [increment, setIncrement] = useState(3);
-  const [copied, setCopied] = useState(false);
+  const notify = useToast();
   useEffect(() => {
     if (!id) {
       setTournament(null);
@@ -91,7 +91,10 @@ export default function TournamentsPage() {
     const load = () =>
       api<Tournament>(`/tournaments/${id}/`)
         .then((t) => {
-          if (active) setTournament(t);
+          if (active) {
+            setTournament(t);
+            setError("");
+          }
         })
         .catch((e) => {
           if (active) setError(e.message);
@@ -126,7 +129,7 @@ export default function TournamentsPage() {
       setCreate(false);
       if (kind === "create") navigate(`/tournaments/${t.id}`);
     } catch (e) {
-      setError((e as Error).message);
+      notify((e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -139,6 +142,11 @@ export default function TournamentsPage() {
         : "Yakunlangan";
   return (
     <>
+      {id && (
+        <Link to="/tournaments" className="back-link">
+          <Icon name="ArrowLeft" size={16} /> Barcha turnirlar
+        </Link>
+      )}
       <PageIntro
         eyebrow="TURNIRLAR"
         title={tournament?.title || "Do‘stona turnirlar."}
@@ -159,13 +167,13 @@ export default function TournamentsPage() {
               onClick={async () => {
                 try {
                   await navigator.clipboard.writeText(window.location.href);
-                  setCopied(true);
+                  notify("Turnir taklif havolasi nusxalandi.", "success");
                 } catch {
-                  setError("Havolani manzil satridan nusxalang.");
+                  notify("Havolani manzil satridan nusxalang.", "info");
                 }
               }}
             >
-              {copied ? "Nusxalandi" : "Taklif havolasi"}
+              Taklif havolasi
               <Icon name="Copy" size={16} />
             </Button>
           )
@@ -254,23 +262,23 @@ export default function TournamentsPage() {
               )}
           </div>
           {tournament.my_game && (
-            <Alert
-              severity="success"
-              action={
-                <Button component={Link} to={`/play/${tournament.my_game}`}>
-                  Partiyaga o‘tish
-                </Button>
-              }
-              sx={{ mb: 3 }}
-            >
-              Sizning partiyangiz tayyor. Soat ishlayapti.
-            </Alert>
+            <Paper className="tournament-my-game" role="status">
+              <Icon name="Swords" size={24} />
+              <div>
+                <strong>Partiyangiz tayyor</strong>
+                <p>Soat ishlayapti. Doskaga o‘tib, o‘yinni boshlang.</p>
+              </div>
+              <Button component={Link} to={`/play/${tournament.my_game}`}>
+                Partiyaga o‘tish
+                <Icon name="ArrowRight" size={17} />
+              </Button>
+            </Paper>
           )}
           <DataTable label="Turnir ishtirokchilari va ochkolari">
-            <Table>
+            <Table className="tournament-standings">
               <TableHead>
                 <TableRow>
-                  <TableCell>O‘rin</TableCell>
+                  <TableCell className="standing-rank">O‘rin</TableCell>
                   <TableCell>Shaxmatchi</TableCell>
                   <TableCell>Ochko</TableCell>
                   <TableCell>Buchholz</TableCell>
@@ -289,6 +297,10 @@ export default function TournamentsPage() {
                     <TableCell>
                       {p.name}
                       {p.user_id === user?.id ? " · siz" : ""}
+                      <small className="standing-mobile-facts">
+                        Buchholz {p.buchholz} · G‘alaba {p.wins}
+                        {p.byes ? ` · Bye ${p.byes}` : ""}
+                      </small>
                     </TableCell>
                     <TableCell>
                       <strong>{p.points}</strong>
@@ -354,6 +366,7 @@ export default function TournamentsPage() {
           >
             <TextField
               label="Turnir nomi"
+              autoFocus
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -403,7 +416,6 @@ export default function TournamentsPage() {
                 </Select>
               </label>
             </div>
-            <ErrorMessage message={error} />
             <Button type="submit" variant="contained" disabled={busy}>
               Turnir yaratish
             </Button>

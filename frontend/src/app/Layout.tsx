@@ -7,6 +7,7 @@ import { GlobalSearch } from "./layouts/GlobalSearch";
 import { RouteErrorBoundary } from "./RouteErrorBoundary";
 import { pageTitles } from "./navigation";
 import { SiteFooter } from "./layouts/SiteFooter";
+import { usePageNavigation } from "./usePageNavigation";
 
 export function Layout() {
   const { error } = useSession();
@@ -20,14 +21,7 @@ export function Layout() {
     params.get("game") ||
     params.get("fen") ||
     "";
-  useLayoutEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-    const frame = requestAnimationFrame(() => {
-      document.getElementById("main")?.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: "instant" });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [location.pathname, workspace]);
+  usePageNavigation(workspace);
   useLayoutEffect(() => {
     const group = Object.keys(pageTitles).find(
       (path) => path !== "/" && location.pathname.startsWith(path + "/"),

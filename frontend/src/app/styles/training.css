@@ -193,8 +193,7 @@
 }
 .training-stat-main > strong {
   display: block;
-  font:
-    650 65px/1.2 var(--font-ui);
+  font: 650 65px/1.2 var(--font-ui);
   letter-spacing: -4px;
   margin-top: 10px;
   font-variant-numeric: tabular-nums;
@@ -1034,6 +1033,56 @@
   }
   .race-countdown p {
     font-size: 12px;
+  }
+}
+.MuiPaper-root.race-create {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  max-width: none;
+  margin: 24px 0;
+  padding: 28px 32px;
+  text-align: left;
+}
+.race-create-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  background: var(--subtle);
+}
+.race-create > div h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+.race-create > div p {
+  max-width: 64ch;
+  margin: 0;
+}
+.race-create > .MuiButton-root {
+  min-height: 46px;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .MuiPaper-root.race-create {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px;
+  }
+  .race-create-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .race-create > div h2 {
+    font-size: 23px;
+  }
+  .race-create > .MuiButton-root {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 4px;
   }
 }
 .puzzle-topic-note {

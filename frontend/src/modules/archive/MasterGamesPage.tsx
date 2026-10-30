@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router";
 import {
   Button,
@@ -23,6 +24,12 @@ import type { MasterGame, MasterGameCatalog } from "./types";
 import { dateLabel } from "./UzbekistanPage";
 
 const PAGE_SIZE = 8;
+const collectionIcons: Record<string, string> = {
+  "uzbek-wins": "Trophy",
+  sacrifices: "Swords",
+  "championship-finals": "Crown",
+  "fast-chess": "Zap",
+};
 
 function GameCard({
   game,
@@ -128,6 +135,13 @@ export default function MasterGamesPage() {
   const series = data?.collections?.find(
     (item) => item.slug === params.get("series"),
   );
+  const collectionOptions = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const list = collectionOptions.current;
+    const selected = list?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (list && selected && list.scrollWidth > list.clientWidth)
+      list.scrollTo({ left: selected.offsetLeft, behavior: "instant" });
+  }, [series?.slug]);
   const era = eras.some((e) => e.value === params.get("era"))
     ? params.get("era")!
     : "all";
@@ -200,10 +214,15 @@ export default function MasterGamesPage() {
           className="master-collections"
           aria-label="Mavzuli partiya to‘plamlari"
         >
-          <div className="master-collection-options">
+          <div className="master-collections-heading">
+            <span>Partiya to‘plamlari</span>
+            <small>{data.collections.length} to‘plam</small>
+          </div>
+          <div className="master-collection-options" ref={collectionOptions}>
             {data.collections.map((item) => (
               <ButtonBase
                 key={item.slug}
+                className="master-collection-choice"
                 aria-pressed={series?.slug === item.slug}
                 onClick={() =>
                   update(
@@ -212,8 +231,17 @@ export default function MasterGamesPage() {
                   )
                 }
               >
-                <span>{item.title}</span>
-                <small>{item.games.length} partiya</small>
+                <Icon name={collectionIcons[item.slug] || "Layers"} size={20} />
+                <span className="master-collection-copy">
+                  <strong>{item.title}</strong>
+                  <small>{item.games.length} partiya</small>
+                </span>
+                <Icon
+                  name={
+                    series?.slug === item.slug ? "CheckCircle2" : "ChevronRight"
+                  }
+                  size={17}
+                />
               </ButtonBase>
             ))}
           </div>

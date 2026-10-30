@@ -708,7 +708,8 @@
   margin-top: 3px;
 }
 .rating-mobile-federation,
-.rating-mobile-change {
+.rating-mobile-change,
+.rating-mobile-baseline {
   display: none;
 }
 .world-ratings-table :is(.rating-value, .rating-change, .rating-baseline) {
@@ -1101,6 +1102,14 @@
     font-size: 11px;
     font-weight: 400;
     margin-top: 2px;
+  }
+  .rating-mobile-baseline {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 400;
+    white-space: nowrap;
   }
   .rating-source-bar {
     font-size: 11px;

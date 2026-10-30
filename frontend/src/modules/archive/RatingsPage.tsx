@@ -214,7 +214,9 @@ export default function RatingsPage() {
                     <Table className="world-ratings-table">
                       <TableHead>
                         <TableRow>
-                          <TableCell scope="col">O‘rin</TableCell>
+                          <TableCell scope="col" className="rating-rank">
+                            O‘rin
+                          </TableCell>
                           <TableCell scope="col">Shaxmatchi</TableCell>
                           <TableCell scope="col">Davlat</TableCell>
                           <TableCell scope="col">
@@ -297,20 +299,27 @@ export default function RatingsPage() {
                                 {ratingNumber(
                                   expected ? row.expected_rating : row.rating,
                                 )}
-                                {expected && difference != null && (
-                                  <small
-                                    className={
-                                      "rating-mobile-change " +
-                                      (difference > 0
-                                        ? "positive"
-                                        : difference < 0
-                                          ? "negative"
-                                          : "muted")
-                                    }
-                                    aria-label={`O‘zgarish: ${difference}`}
-                                  >
-                                    {difference > 0 ? "+" : ""}
-                                    {ratingNumber(difference)}
+                                {expected &&
+                                  difference != null &&
+                                  difference !== 0 && (
+                                    <small
+                                      className={
+                                        "rating-mobile-change " +
+                                        (difference > 0
+                                          ? "positive"
+                                          : difference < 0
+                                            ? "negative"
+                                            : "muted")
+                                      }
+                                      aria-label={`O‘zgarish: ${difference}`}
+                                    >
+                                      {difference > 0 ? "+" : ""}
+                                      {ratingNumber(difference)}
+                                    </small>
+                                  )}
+                                {expected && (
+                                  <small className="rating-mobile-baseline">
+                                    Oylik {row.rating}
                                   </small>
                                 )}
                               </TableCell>

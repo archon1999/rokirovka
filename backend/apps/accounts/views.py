@@ -1,8 +1,6 @@
 import uuid
 
 from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.password_validation import validate_password
-from django.core.validators import validate_email
 from django.db import IntegrityError, transaction
 from django.middleware.csrf import get_token
 from django.views.decorators.csrf import csrf_protect
@@ -14,6 +12,7 @@ from rest_framework.throttling import AnonRateThrottle
 from common.api import integer, member
 
 from .models import Account
+from .validation import signup_email, signup_password
 
 
 class AuthThrottle(AnonRateThrottle):
@@ -64,12 +63,12 @@ def register(request):
     password = str(request.data.get("password", ""))
     if not 2 <= len(name) <= 80:
         raise ValidationError({"name": "Ism 2–80 belgidan iborat bo‘lsin."})
-    validate_email(email)
+    signup_email(email)
     user = request.user if request.user.is_authenticated and request.user.is_guest else Account()
     if request.user.is_authenticated and not request.user.is_guest:
         raise ValidationError("Siz allaqachon akkauntga kirgansiz.")
     user.email, user.first_name = email, name
-    validate_password(password, user)
+    signup_password(password, user)
     if Account.objects.filter(email__iexact=email).exclude(pk=user.pk).exists():
         raise ValidationError({"email": "Bu email bilan akkaunt mavjud."})
     user.username = user.username or f"user_{uuid.uuid4().hex}"

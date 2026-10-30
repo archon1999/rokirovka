@@ -205,27 +205,69 @@
 .master-collections {
   margin-bottom: 32px;
 }
+.master-collections-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.master-collections-heading small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
 .master-collection-options {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
-.master-collection-options > button {
-  padding: 18px;
+.MuiButtonBase-root.master-collection-choice {
+  padding: 16px;
   border-radius: 12px;
   text-align: left;
   background: var(--surface);
-  box-shadow: var(--panel-shadow);
+  box-shadow: var(--shadow-control);
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 17px;
+  align-items: start;
+  gap: 12px;
+  min-height: 112px;
+  font-family: var(--font-ui);
+}
+.master-collection-choice > svg {
+  color: var(--green);
+  margin-top: 3px;
+}
+.master-collection-choice > svg:last-child {
+  align-self: center;
+}
+.master-collection-copy {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
+  height: 100%;
+  gap: 8px;
+  min-width: 0;
+}
+.master-collection-copy strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+.master-collection-copy small {
+  margin-top: auto;
+  font-size: 11px;
+}
+.master-collection-choice:hover {
+  background: var(--subtle);
 }
 .master-collection-options > button[aria-pressed="true"] {
   background: var(--subtle);
   color: var(--green);
-  box-shadow: inset 0 0 0 1px var(--green);
+  box-shadow: var(--shadow-control-hover);
 }
 .master-collection-options small {
   color: var(--muted);
@@ -383,6 +425,11 @@
 .event-complete-results[open] > .data-table {
   margin-top: 12px;
 }
+@media (max-width: 1050px) {
+  .master-collection-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 900px) {
   .study-intro {
     gap: 24px;
@@ -397,11 +444,17 @@
     flex-wrap: wrap;
   }
   .master-collection-options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    gap: 10px;
+    padding-block: 6px 12px;
+    margin-block: -6px -12px;
   }
-  .master-collection-options > button {
-    font-size: 13px;
-    padding: 15px;
+  .MuiButtonBase-root.master-collection-choice {
+    flex: 0 0 260px;
+    scroll-snap-align: start;
+    min-height: 120px;
   }
   .study-catalog-toolbar .segmented-control > button {
     flex: 1;

@@ -87,7 +87,7 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
                 <Icon name="Search" size={19} />
               </IconButton>
             </Tooltip>
-            <ThemeButton />
+            <ThemeButton className="header-theme-toggle" />
             <span className="header-action-separator" />
             {user ? (
               <Tooltip title="Profil">
@@ -190,7 +190,7 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
               <Icon name="X" size={21} />
             </IconButton>
           </div>
-          <span className="nav-section-label">Shaxmat makoni</span>
+          <span className="nav-section-label">Asosiy bo‘limlar</span>
           {primaryNavigation.map((item) => (
             <NavLink key={item.to} to={item.to}>
               <span className="mobile-nav-icon">
@@ -203,7 +203,7 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
               <Icon name="ChevronRight" size={16} />
             </NavLink>
           ))}
-          <span className="nav-section-label">Yana kashf eting</span>
+          <span className="nav-section-label">Boshqa bo‘limlar</span>
           <div className="mobile-explore">
             {exploreNavigation.map((item) => (
               <NavLink key={item.to} to={item.to}>
@@ -211,6 +211,10 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
                 {item.label}
               </NavLink>
             ))}
+          </div>
+          <div className="mobile-menu-appearance">
+            <span>Ko‘rinish</span>
+            <ThemeButton tooltip={false} />
           </div>
           <Button
             component={Link}

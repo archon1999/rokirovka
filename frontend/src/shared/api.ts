@@ -1,5 +1,16 @@
 let csrf = "";
 
+function csrfToken() {
+  if (typeof document !== "undefined") {
+    const token = document.cookie
+      .split(";")
+      .map((value) => value.trim())
+      .find((value) => value.startsWith("rokirovka_csrf="));
+    if (token) return token.slice("rokirovka_csrf=".length);
+  }
+  return csrf;
+}
+
 function errorText(value: unknown): string {
   if (typeof value === "string") return value;
   if (Array.isArray(value)) return value.map(errorText).join(" ");
@@ -19,7 +30,7 @@ export async function api<T>(
       credentials: "same-origin",
       headers: {
         "Content-Type": "application/json",
-        "X-CSRFToken": csrf,
+        "X-CSRFToken": csrfToken(),
         ...options.headers,
       },
     });
@@ -30,13 +41,18 @@ export async function api<T>(
     );
   }
   const data = await response.json().catch(() => ({
-    detail: "Server bilan aloqa uzildi. Qayta urinib ko‘ring.",
+    detail:
+      response.status === 403
+        ? "Sessiyani tekshirib bo‘lmadi. Sahifani yangilab, qayta urinib ko‘ring."
+        : "Server bilan aloqa uzildi. Qayta urinib ko‘ring.",
   }));
   if (!response.ok)
     throw new Error(
       response.status === 404
         ? "Ma’lumot topilmadi. Havolani tekshiring yoki boshqa sahifaga o‘ting."
-        : errorText(data),
+        : response.status === 429
+          ? "So‘rovlar juda ko‘paydi. Birozdan keyin qayta urinib ko‘ring."
+          : errorText(data),
     );
   if (data && typeof data.csrf === "string") csrf = data.csrf;
   return data as T;

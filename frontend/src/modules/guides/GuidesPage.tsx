@@ -18,13 +18,12 @@ import { SearchField } from "../../shared/SearchField";
 import { searchText } from "../../shared/text";
 import { StudyExample } from "./StudyExample";
 import { KnowledgeCheck } from "./KnowledgeCheck";
+import { useToast } from "../../app/providers/Toast";
 
 function GuideCatalog() {
-  const { user } = useSession();
-  const { data, loading, error, reload } = useResource<GuideSummary[]>(
-    "/guides/",
-    user?.id || 0,
-  );
+  const [saved, setSaved] = useState<Record<string, boolean>>({});
+  const { data, loading, error, reload } =
+    useResource<GuideSummary[]>("/guides/");
   const [params, setParams] = useSearchParams();
   const categories = [...new Set(data?.map((guide) => guide.category))];
   const category = categories.includes(params.get("category") || "")
@@ -37,13 +36,15 @@ function GuideCatalog() {
     else next.set("category", value);
     setParams(next);
   };
-  const guides = data?.filter(
-    (guide) =>
-      (category === "all" || guide.category === category) &&
-      searchText(
-        guide.title + " " + guide.summary + " " + guide.category,
-      ).includes(searchText(query)),
-  );
+  const guides = data
+    ?.map((guide) => ({ ...guide, saved: saved[guide.slug] ?? guide.saved }))
+    .filter(
+      (guide) =>
+        (category === "all" || guide.category === category) &&
+        searchText(
+          guide.title + " " + guide.summary + " " + guide.category,
+        ).includes(searchText(query)),
+    );
   return (
     <>
       <PageIntro
@@ -102,7 +103,13 @@ function GuideCatalog() {
       ) : (
         <div className="guides-grid">
           {guides?.map((guide) => (
-            <GuideCard key={guide.slug} guide={guide} />
+            <GuideCard
+              key={guide.slug}
+              guide={guide}
+              onSaved={(value) =>
+                setSaved((current) => ({ ...current, [guide.slug]: value }))
+              }
+            />
           ))}
         </div>
       )}
@@ -131,18 +138,17 @@ function GuideCatalog() {
 }
 
 function GuideReader({ slug }: { slug: string }) {
-  const { user, ensureUser } = useSession();
+  const { ensureUser } = useSession();
+  const notify = useToast();
   const { data, loading, error, reload } = useResource<Guide>(
     "/guides/" + slug + "/",
-    user?.id || 0,
   );
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
-  const [copied, setCopied] = useState(false);
   const [progress, setProgress] = useState(0);
   const [active, setActive] = useState(0);
   const article = useRef<HTMLElement>(null);
+  const mobileToc = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     if (!data?.slug || !/^#chapter-\d+$/.test(window.location.hash)) return;
     const frame = requestAnimationFrame(() =>
@@ -161,11 +167,11 @@ function GuideReader({ slug }: { slug: string }) {
     const update = () => {
       if (!article.current) return;
       const rect = article.current.getBoundingClientRect();
-      const distance = Math.max(1, rect.height - window.innerHeight + 130);
+      const distance = Math.max(1, rect.height - window.innerHeight + 24);
       setProgress(
         Math.max(
           0,
-          Math.min(100, Math.round(((110 - rect.top) / distance) * 100)),
+          Math.min(100, Math.round(((24 - rect.top) / distance) * 100)),
         ),
       );
       const sections = [
@@ -173,7 +179,7 @@ function GuideReader({ slug }: { slug: string }) {
       ];
       const current = sections.reduce(
         (current, section, index) =>
-          section.getBoundingClientRect().top < 180 ? index : current,
+          section.getBoundingClientRect().top < 50 ? index : current,
         -1,
       );
       setActive(Math.max(0, current));
@@ -188,7 +194,6 @@ function GuideReader({ slug }: { slug: string }) {
   }, [data]);
   const save = async () => {
     setBusy(true);
-    setMessage("");
     try {
       await ensureUser();
       const result = await post<{ saved: boolean }>("/bookmarks/", {
@@ -197,7 +202,7 @@ function GuideReader({ slug }: { slug: string }) {
       });
       setSaved(result.saved);
     } catch (e) {
-      setMessage((e as Error).message);
+      notify((e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -261,25 +266,27 @@ function GuideReader({ slug }: { slug: string }) {
                   <Icon name={saved ? "Check" : "Bookmark"} size={19} />
                 </IconButton>
               </Tooltip>
-              <Tooltip title={copied ? "Nusxalandi" : "Havolani nusxalash"}>
+              <Tooltip title="Havolani nusxalash">
                 <IconButton
                   aria-label="Havolani nusxalash"
                   onClick={async () => {
                     try {
                       await navigator.clipboard.writeText(window.location.href);
-                      setCopied(true);
+                      notify("Qo‘llanma havolasi nusxalandi.", "success");
                     } catch {
-                      setMessage("Havolani brauzer manzil satridan nusxalang.");
+                      notify(
+                        "Havolani brauzer manzil satridan nusxalang.",
+                        "info",
+                      );
                     }
                   }}
                 >
-                  <Icon name={copied ? "Check" : "Copy"} size={18} />
+                  <Icon name="Copy" size={18} />
                 </IconButton>
               </Tooltip>
             </div>
           </div>
-          <ErrorMessage message={message} />
-          <details className="reader-mobile-toc">
+          <details className="reader-mobile-toc" ref={mobileToc}>
             <summary>
               <Icon name="Layers" size={17} />
               Qo‘llanma mazmuni
@@ -287,18 +294,30 @@ function GuideReader({ slug }: { slug: string }) {
             </summary>
             <nav>
               {data.sections.map((section, i) => (
-                <a key={section.title} href={"#chapter-" + i}>
+                <a
+                  key={section.title}
+                  href={"#chapter-" + i}
+                  aria-current={active === i ? "location" : undefined}
+                  onClick={() => {
+                    if (mobileToc.current) mobileToc.current.open = false;
+                  }}
+                >
                   {section.title}
                 </a>
               ))}
             </nav>
           </details>
           {data.sections.map((section, i) => (
-            <section id={"chapter-" + i} key={section.title}>
+            <section
+              id={"chapter-" + i}
+              key={section.title}
+              tabIndex={-1}
+              aria-labelledby={"chapter-title-" + i}
+            >
               <span className="chapter-number">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h2>{section.title}</h2>
+              <h2 id={"chapter-title-" + i}>{section.title}</h2>
               {section.text.split("\n\n").map((text) => (
                 <p key={text}>{text}</p>
               ))}
@@ -356,6 +375,7 @@ function GuideReader({ slug }: { slug: string }) {
               {data.sections.map((section, i) => (
                 <a
                   className={active === i ? "active" : ""}
+                  aria-current={active === i ? "location" : undefined}
                   key={section.title}
                   href={"#chapter-" + i}
                 >

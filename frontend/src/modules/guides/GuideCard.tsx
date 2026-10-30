@@ -4,6 +4,7 @@ import { IconButton, Tooltip, Paper } from "@mui/material";
 import { Icon } from "../../shared/Icon";
 import { post } from "../../shared/api";
 import { useSession } from "../../app/Session";
+import { useToast } from "../../app/providers/Toast";
 import type { GuideSummary } from "./types";
 
 export function GuideCard({
@@ -11,16 +12,15 @@ export function GuideCard({
   onSaved,
 }: {
   guide: GuideSummary;
-  onSaved?: () => void;
+  onSaved?: (saved: boolean) => void;
 }) {
   const { user, ensureUser } = useSession();
   const [saved, setSaved] = useState(guide.saved);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const notify = useToast();
   useEffect(() => setSaved(guide.saved && !!user), [guide.saved, user?.id]);
   const save = async () => {
     setBusy(true);
-    setError("");
     try {
       await ensureUser();
       const result = await post<{ saved: boolean }>("/bookmarks/", {
@@ -28,9 +28,9 @@ export function GuideCard({
         slug: guide.slug,
       });
       setSaved(result.saved);
-      onSaved?.();
+      onSaved?.(result.saved);
     } catch (e) {
-      setError((e as Error).message);
+      notify((e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -74,11 +74,6 @@ export function GuideCard({
           </IconButton>
         </Tooltip>
       </div>
-      {error && (
-        <p className="card-error" role="alert">
-          {error}
-        </p>
-      )}
     </Paper>
   );
 }

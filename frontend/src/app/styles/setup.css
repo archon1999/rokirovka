@@ -94,7 +94,7 @@
   box-shadow: var(--shadow-panel);
 }
 #puzzle-setup {
-  scroll-margin-top: 110px;
+  scroll-margin-top: 16px;
 }
 .setup-card-header h2 {
   font: 500 29px/1.25 var(--font-display);
