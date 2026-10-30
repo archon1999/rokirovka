@@ -118,7 +118,9 @@ docker compose up -d
 
 Mahalliy Docker manzili: http://localhost:8086. PostgreSQL doimiy volume’da saqlanadi. Haqiqiy domen uchun tashqi HTTPS reverse proxy, to‘g‘ri `DJANGO_ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DJANGO_COOKIE_SECURE=1` va `DJANGO_SECURE_SSL_REDIRECT=1` ni sozlang. Tashqi proxy `X-Forwarded-Proto` ni ishonchli belgilashi, backend esa to‘g‘ridan-to‘g‘ri internetga ochilmasligi kerak.
 
-Bu repo hozircha hech qanday production domeniga chiqarilmagan. Ushbu kompyuterda Docker o‘rnatilmaganligi sababli container build va PostgreSQL integratsiyasi lokal bajarilmadi. PostgreSQL testlari GitHub Actions’da sozlangan; masofaviy CI hali bajarilmagan. Standart Docker engine’i distributiv paketidan o‘rnatiladi; mahalliy o‘rnatishda rasmiy Stockfish 19 tekshirilgan. Jarayonlar, baza backup/restore va engine resurs chegaralarini server ehtiyojiga moslang.
+Production nusxasi `193.164.17.34` serverida `/opt/rokirovka` ichida ishga tushirildi. Alohida `deploy/compose.production.yaml` PostgreSQL va Gunicorn’ni, host Nginx esa frontend va HTTPS’ni boshqaradi. Serverda 119 ta backend testi PostgreSQL’da va 29 ta haqiqiy API tekshiruvi o‘tdi; Stockfish 17 distributiv paketi oddiy foydalanuvchi ostida ishlaydi. Kundalik backup va alohida bazaga tiklash tekshirildi. Mahalliy foydalanuvchi bazasi serverga ko‘chirilmadi.
+
+`rokirovka.uz` hozir DNS delegatsiyasini kutmoqda; 2026-10-30 tekshiruvida `.uz` authoritative serveri NXDOMAIN qaytardi. Domen va haqiqiy HTTPS hali ommaga ochilmagan. DNS sozlamalari, faollashtirish va server boshqaruvi: [production runbook](docs/production-deployment.md). GitHub Actions’dagi masofaviy CI bu deploy davomida bajarilmadi.
 
 ## Tuzilma
 
