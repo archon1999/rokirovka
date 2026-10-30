@@ -147,7 +147,7 @@ def lesson_detail(request, slug):
 def session_detail(request, pk):
     user = member(request)
     session = get_object_or_404(
-        StudySession.objects.select_for_update().select_related("lesson"), pk=pk, user=user
+        StudySession.objects.select_for_update(of=("self",)).select_related("lesson"), pk=pk, user=user
     )
     if request.method == "GET":
         return Response(session_payload(session))

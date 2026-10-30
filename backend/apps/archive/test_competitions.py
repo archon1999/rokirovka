@@ -98,12 +98,12 @@ class CompetitionCollectionTests(TestCase):
         rating.standard = 2801
         rating.save()
         snapshot = {
-            "users": list(Account.objects.values()),
-            "bookmarks": list(Bookmark.objects.values()),
-            "players": list(Player.objects.values()),
-            "ratings": list(RatingSnapshot.objects.values()),
-            "cache": list(WorldRatingList.objects.values()),
-            "games": list(MasterGame.objects.values()),
+            "users": list(Account.objects.order_by("pk").values()),
+            "bookmarks": list(Bookmark.objects.order_by("pk").values()),
+            "players": list(Player.objects.order_by("pk").values()),
+            "ratings": list(RatingSnapshot.objects.order_by("pk").values()),
+            "cache": list(WorldRatingList.objects.order_by("pk").values()),
+            "games": list(MasterGame.objects.order_by("pk").values()),
         }
         counts = (Season.objects.count(), Event.objects.count(), Result.objects.count())
         for _ in range(2):
@@ -117,7 +117,7 @@ class CompetitionCollectionTests(TestCase):
             ("cache", WorldRatingList),
             ("games", MasterGame),
         ]:
-            self.assertEqual(snapshot[key], list(model.objects.values()), key)
+            self.assertEqual(snapshot[key], list(model.objects.order_by("pk").values()), key)
         self.assertTrue(Bookmark.objects.filter(pk=bookmark.pk).exists())
 
     def test_invalid_collection_does_not_partially_update_existing_results(self):

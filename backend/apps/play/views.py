@@ -46,7 +46,9 @@ def games(request):
 @api_view(["GET"])
 @transaction.atomic
 def detail(request, pk):
-    game = get_object_or_404(Game.objects.select_for_update().select_related("white", "black"), pk=pk)
+    game = get_object_or_404(
+        Game.objects.select_for_update(of=("self",)).select_related("white", "black"), pk=pk
+    )
     expire_clock(game)
     return Response(game_payload(game, request.user))
 

@@ -38,6 +38,15 @@ class PlayTests(TestCase):
         self.assertEqual(joined.white_id, self.black.pk)
         self.assertEqual(joined.status, "active")
 
+    def test_game_detail_accepts_unoccupied_and_computer_sides(self):
+        self.client.force_login(self.white)
+        for mode in ("friend", "local", "computer"):
+            with self.subTest(mode=mode):
+                game = create_game(self.white, {"mode": mode, "color": "white"})
+                response = self.client.get(f"/api/games/{game.pk}/")
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json()["id"], str(game.pk))
+
     def test_owner_cannot_join_opposite_side_and_third_person_cannot_join(self):
         game = create_game(self.white, {"mode": "friend", "color": "white"})
         joined = join_game(self.white, game.id)

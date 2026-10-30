@@ -158,6 +158,15 @@ class PersonalReviewTests(TestCase):
         self.assertEqual(state["source_game"], str(self.game.pk))
         self.assertNotIn("solution", state["current"])
         self.assertNotIn("explanation", state["current"])
+        session_url = f"/api/study-sessions/{state['id']}/"
+        self.assertEqual(self.client.get(session_url).status_code, 200)
+        revealed = self.client.post(
+            session_url,
+            {"action": "reveal", "index": state["index"]},
+            content_type="application/json",
+        )
+        self.assertEqual(revealed.status_code, 200)
+        self.assertTrue(revealed.json()["current"]["resolved"])
 
     def test_active_games_spectators_and_engine_failure_cannot_create_a_review(self):
         self.client.force_login(self.other)
