@@ -48,7 +48,7 @@ Stockfish o‘rnatish buyrug‘i rasmiy GitHub relizini yuklaydi va e’lon qili
 - 15 o‘zbekcha qo‘llanma: qoidalar, notatsiya, taktika, piyoda tuzilmalari, endshpil va amaliy mashg‘ulot. 18 doskali misol — 16 yurishma-yurish davom va 2 diagramma; 15 tekshiruv savoli, mundarija va shaxsiy saqlash. Maxsus yurishlar qo‘llanmasida rokirovka, yo‘lakay olish va patdan saqlaydigan aylanish solishtiriladi.
 - 7 kitob, 2 video va 3 bepul interaktiv manba; har bir kitob uchun ko‘rinib turadigan o‘qish topshirig‘i va mos o‘zbekcha qo‘llanma. Kutubxonada kitoblar, interaktiv mashqlar va videolar alohida ro‘yxatlarda; muallif, til, daraja va rasmiy manba ko‘rsatilgan.
 - Tugallanmagan shaxsiy mashqni profildan davom ettirish, mashq tarixidan haqiqiy natijani ochish va puzzle yechimini tahlil doskasida sinash. Storm taymeri davom etadi; muddati tugagan mashqlar davom ettirishga taklif qilinmaydi.
-- To‘qqiz O‘zbekiston shaxmatchisining manbali profili va 216 ta oylik reyting qaydi. Dastlabki olti profilda rasmiy portretlar, tasdiqlangan Chess.com va shaxsiy Lichess akkauntlari bor; Madaminov, Omonova va Nadirjanova uchun tasdiqlanmagan akkauntlar yoki suratlar qo‘shilmagan. Klassik/rapid/blits saralovi, davr tanlanadigan reyting tarixi va mavsumlar arxivi.
+- To‘qqiz O‘zbekiston shaxmatchisining manbali profili, portreti va oylik reyting tarixi. Dastlabki olti profilda tasdiqlangan Chess.com va shaxsiy Lichess akkauntlari bor. Madaminov, Omonova va Nadirjanova suratlari Wikimedia Commons’dan, muallif va litsenziya havolalari bilan berilgan; tasdiqlanmagan shaxsiy akkauntlar qo‘shilmagan. Klassik/rapid/blits saralovi, davr tanlanadigan reyting tarixi va mavsumlar arxivi.
 - `/master-games` — 1851–2026-yillardan 35 ta mashhur partiya: 22 ta jahon shaxmati namunasi va O‘zbekiston vakillari qatnashgan 13 ta o‘yin. To‘rtta mavzuli to‘plam, zamonaviy mediabop o‘yinlar, klassik/rapid/blits filtrlari, asl PGN, o‘zbekcha izoh va muhim vaziyatdan to‘liq partiyani ochish. Dastlabki olti shaxmatchi profilida kamida ikki partiya bor.
 - `/studies` — 14 ta interaktiv dars, 39 ta serverda tekshiriladigan vaziyat: mashhur partiyalardan sakkizta dars va oltita endshpil darsi. Ishora, muqobil kuchli yurishlar, izoh, davom ettirish va takrorlash; yakunlangan endshpil vaziyatidan kompyuter bilan o‘ynash.
 - Yakunlangan o‘z partiyangizdan Stockfish tanlagan uchtagacha vaziyatni shaxsiy mashqqa aylantirish. Har bir ishtirokchining tahlili va mashqi o‘ziga tegishli; uzun partiyalarda tekshirilgan qarorlar soni ko‘rsatiladi.
@@ -61,7 +61,7 @@ Stockfish o‘rnatish buyrug‘i rasmiy GitHub relizini yuklaydi va e’lon qili
 ```powershell
 cd backend
 .venv/Scripts/python.exe manage.py import_lichess --limit 1800
-.venv/Scripts/python.exe manage.py sync_fide
+.venv/Scripts/python.exe manage.py sync_fide --export
 .venv/Scripts/python.exe manage.py sync_world_ratings --export
 .venv/Scripts/python.exe manage.py export_content
 .venv/Scripts/python.exe manage.py seed_academy

@@ -10,6 +10,15 @@
     "order": 6,
     "details": {
       "official_name": "Madaminov, Mukhiddin",
+      "photo": {
+        "url": "/players/madaminov-v1.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mukhiddin_Madaminov_at_the_46th_FIDE_Chess_Olympiad_(2).jpg",
+        "credit": "TheBoburshokh · Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "Kadrga moslangan.",
+        "checked_on": "2026-10-30"
+      },
       "intro": "2026-yilgi UzChess Cup Masters g‘olibi va Samarqand olimpiadasida O‘zbekiston oltin jamoasi a’zosi. Rasmiy xalqaro ismi — Mukhiddin Madaminov.",
       "accounts": [],
       "lichess_fide_url": "https://lichess.org/fide/14210703",
@@ -214,6 +223,15 @@
     "order": 7,
     "details": {
       "official_name": "Omonova, Umida",
+      "photo": {
+        "url": "/players/omonova-v1.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Umida_Omonova_chess_player_(cropped).jpg",
+        "credit": "Husniddin Ato · Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Kadrga moslangan.",
+        "checked_on": "2026-10-30"
+      },
       "intro": "2025-yilgi O‘zbekiston ayollar chempioni. 2023-yilgi Osiyo o‘yinlarining individual rapid musobaqasida kumush medal olgan.",
       "accounts": [],
       "lichess_fide_url": "https://lichess.org/fide/14210363",
@@ -418,6 +436,15 @@
     "order": 8,
     "details": {
       "official_name": "Nadirjanova, Nodira",
+      "photo": {
+        "url": "/players/nadirjanova-v1.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nodira_Nadirjanova_(cropped).jpg",
+        "credit": "Husniddin Ato · Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Kadrga moslangan.",
+        "checked_on": "2026-10-30"
+      },
       "intro": "O‘zbekiston ayollar terma jamoasi shaxmatchisi, ayollar xalqaro ustasi. Budapesht 2024 olimpiadasida zaxira doskasining kumush medalini olgan.",
       "accounts": [],
       "lichess_fide_url": "https://lichess.org/fide/14201232",

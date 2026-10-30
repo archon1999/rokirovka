@@ -1,0 +1,15 @@
+[Unit]
+Description=Refresh Rokirovka FIDE profile histories and world rating lists
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=1h
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+ExecStart=/opt/rokirovka/current/deploy/sync-fide.sh
+TimeoutStartSec=15min
+Restart=on-failure
+RestartSec=15min
+UMask=0077

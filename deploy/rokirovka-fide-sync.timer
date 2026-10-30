@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly Rokirovka FIDE rating refresh
+
+[Timer]
+OnCalendar=Mon *-*-* 05:00:00 Asia/Tashkent
+Persistent=true
+RandomizedDelaySec=600
+Unit=rokirovka-fide-sync.service
+
+[Install]
+WantedBy=timers.target

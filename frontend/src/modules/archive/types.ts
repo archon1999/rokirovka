@@ -21,6 +21,9 @@ export interface PlayerPhotoData {
   source_url: string;
   credit: string;
   checked_on: string;
+  license?: string;
+  license_url?: string;
+  changes?: string;
 }
 export interface PlayerDetails {
   official_name?: string;

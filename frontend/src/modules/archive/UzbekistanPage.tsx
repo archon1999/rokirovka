@@ -400,9 +400,9 @@ export default function UzbekistanPage() {
       <div className="info-callout">
         <Icon name="Shield" />
         <p>
-          Portretlar va oylik reytinglar FIDE profillaridan olingan. Bu
-          tanlangan musobaqalar arxivi; har bir natijaning manbasi turnir
-          sahifasida berilgan.
+          Oylik reytinglar FIDE profillaridan olingan. Portret muallifi va
+          manbasi shaxmatchi sahifasida berilgan. Har bir musobaqa natijasining
+          manbasi turnir sahifasida ko‘rsatilgan.
         </p>
         <a
           href="https://ratings.fide.com/download_lists.phtml"

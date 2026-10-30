@@ -57,6 +57,19 @@ export default function PlayerPage() {
                 Foto: {details.photo.credit}{" "}
                 <Icon name="ExternalLink" size={11} />
               </a>
+              {details.photo.license_url && (
+                <>
+                  {" · "}
+                  <a
+                    href={details.photo.license_url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {details.photo.license}
+                  </a>
+                  {details.photo.changes && <> · {details.photo.changes}</>}
+                </>
+              )}
             </figcaption>
           )}
         </figure>
