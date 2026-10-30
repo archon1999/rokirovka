@@ -1,0 +1,11 @@
+[Unit]
+Description=Temporary Rokirovka DNS and HTTPS activation check
+
+[Timer]
+OnActiveSec=30s
+OnUnitInactiveSec=5min
+AccuracySec=15s
+Unit=rokirovka-domain-activation.service
+
+[Install]
+WantedBy=timers.target

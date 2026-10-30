@@ -1,0 +1,11 @@
+[Unit]
+Description=Complete Rokirovka HTTPS once registrar DNS is ready
+Requires=nginx.service docker.service
+After=nginx.service docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/rokirovka/bin/finish-domain.sh
+TimeoutStartSec=10min
+UMask=0077
