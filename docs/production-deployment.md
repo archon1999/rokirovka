@@ -24,14 +24,14 @@ Runtime env faqat serverda yaratilgan. Uni Git’ga qo‘shmang va `docker compo
 
 2026-10-30 Ahost panelida `alina.ns.cloudflare.com` va `boyd.ns.cloudflare.com` nameserverlari saqlandi. Cloudflare Free zonasida quyidagi yozuvlar proxied holatda, TLS rejimi Full (Strict). DNSSEC uchun DS yozuvi topilmadi. Eski Ahost nameserverlari olib tashlandi.
 
-2026-10-30 16:57 Toshkent vaqtidagi tekshiruv: Cloudflare domenni faol deb ko‘rsatmoqda, biroq public resolver javoblari hali barqaror emas. Universal sertifikat `Pending Validation (Error)` holatida: CA `_acme-challenge.rokirovka.uz` TXT so‘rovida `SERVFAIL` olmoqda. Brauzerda ommaviy HTTPS ochilmadi. Origin sertifikati hali olinmagan; vaqtinchalik timer DNS tayyor bo‘lishini tekshiradi. Xavfsizlik ogohlantirishlari chetlab o‘tilmadi.
+2026-10-30 17:21 Toshkent vaqtida domen faollashtirish avtomatik tugadi. Avvalgi DNS `SERVFAIL` holati bartaraf bo‘ldi; Let's Encrypt origin sertifikati olindi va HTTPS konfiguratsiyasi o‘rnatildi. Ommaviy HTTPS brauzerda tekshirildi: profil, atamalar qidiruvi va mashqlar yangi kontentni ko‘rsatmoqda. HTTP hamda www manzillari `308` bilan `https://rokirovka.uz/` ga yo‘naltiriladi. Domenni kutgan vaqtinchalik timer o‘chirilgan.
 
 | Yozuv | Turi | Qiymat |
 | --- | --- | --- |
 | `@` | A | `193.164.17.34` |
 | `www` | CNAME | `rokirovka.uz` |
 
-Serverning o‘z IPv6 manzili qo‘shilmadi; proxied yozuv uchun Cloudflare qaytaradigan IPv6 edge manzilidir. DNS ommaga tarqalgandan keyin qo‘lda faollashtirish:
+Serverning o‘z IPv6 manzili qo‘shilmadi; proxied yozuv uchun Cloudflare qaytaradigan IPv6 edge manzilidir. Faollashtirishni tiklash kerak bo‘lsa:
 
 ```bash
 bash /opt/rokirovka/shared/enable-domain.sh
@@ -41,7 +41,7 @@ Skriptning manbasi `deploy/enable-domain.sh`. U ikkita public resolverda asosiy 
 
 `rokirovka-domain-activation.timer` har besh daqiqada shu preflight’ni bajaradi. DNS hali tayyor bo‘lmasa sertifikat so‘ralmaydi. Domen HTTPS orqali sog‘lom javob berganda timer o‘zini o‘chiradi; 48 soatdan keyin yoki sertifikat/Nginx xatosida ham to‘xtaydi. `journalctl -u rokirovka-domain-activation.service -n 40` bilan sababini ko‘ring. Xato tuzatilgach `systemctl enable --now rokirovka-domain-activation.timer` va `systemctl start rokirovka-domain-activation.service` bilan davom ettirish mumkin.
 
-Faollashgandan keyin tashqi HTTPS, HTTP va www redirectlari, brauzerda mehmon/mashq/o‘yin oqimi hamda `certbot renew --cert-name rokirovka.uz --dry-run` tekshiriladi. Nginx haqiqiy mijoz IP’sini faqat Cloudflare’ning rasmiy tarmoqlaridan kelgan `CF-Connecting-IP` orqali qabul qiladi.
+HTTPS tekshiruv natijalari `/opt/rokirovka/shared/public-https-check.json` ichida saqlanadi. 2026-10-30 18:26 Toshkent vaqtida sertifikatni yangilash sinovi ham o‘tdi. Qo‘lda yangilanish sinovi: `certbot renew --cert-name rokirovka.uz --dry-run --no-random-sleep-on-renew`. Nginx haqiqiy mijoz IP’sini faqat Cloudflare’ning rasmiy tarmoqlaridan kelgan `CF-Connecting-IP` orqali qabul qiladi.
 
 ## Boshqarish
 
@@ -69,7 +69,7 @@ systemctl list-timers rokirovka-backup.timer
 journalctl -u rokirovka-backup.service --no-pager -n 20
 ```
 
-Birinchi nusxa alohida `rokirovka_backup_check` bazasiga to‘liq tiklandi: 30 dars, 1805 puzzle, 35 partiya va 0 foydalanuvchi jonli bazaga mos keldi. Sinov bazasi keyin o‘chirildi. Nusxalar hozir shu serverda saqlanadi; tashqi backup joyi ulanmagan.
+Yangi release nusxasi alohida `rokirovka_verify_d3d2b1d1` bazasiga to‘liq tiklandi: 30 dars, 72 atama, 1805 masala, 35 partiya, profil va natijalar soni hamda foydalanuvchilar soni jonli bazaga mos keldi. Sinov bazasi keyin o‘chirildi. Nusxalar hozir shu serverda saqlanadi; tashqi backup joyi ulanmagan.
 
 Tiklashda avval yangi, alohida baza yarating va `pg_restore --exit-on-error` bilan tekshiring. Jonli bazaga yozishdan oldin yangi backup oling va xizmatni yozishlardan to‘xtating. Oddiy release almashtirish bazani orqaga qaytarmaydi.
 
@@ -95,11 +95,11 @@ Yangilashdan oldin backup oling; PostgreSQL testlari, migratsiyalar, kontent imp
 
 - Mahalliy frontend: 66 test, production build va npm audit o‘tdi.
 - Backend regressiyalari PostgreSQL 17, Linux va production image ichida tekshiriladi. Joriy test soni va natijasi `/opt/rokirovka/shared/postgres-test-result.json` ichida release revision bilan saqlanadi.
-- `20261030T114529Z-f69d7474` release’da 124 ta backend testi, 66 ta frontend testi, production build va 29 ta haqiqiy API tekshiruvi o‘tdi. Yangi backup alohida bazaga tiklandi: 10 ta arxiv profili (9 tasi katalogda), 49 natija, 30 dars, 1805 puzzle, 35 partiya va 0 foydalanuvchi jonli bazaga mos keldi.
-- Shu release uchun haftalik FIDE service’i 2026-10-30 16:55 Toshkent vaqtida muvaffaqiyatli bajarildi: Gulrukhbegim bilan barcha 10 profilning 24 oylik tarixi va oltita Top 100 ro‘yxati yangilandi.
+- `20261030T131258Z-d3d2b1d1` release’da 124 ta backend testi, 66 ta frontend testi, production build va 29 ta haqiqiy API tekshiruvi o‘tdi. Yangi backup alohida bazaga tiklandi: 10 ta arxiv profili (9 tasi katalogda), 49 natija, 30 dars, 72 atama, 1805 masala va 35 partiya jonli bazaga mos keldi. Mavjud foydalanuvchilar saqlandi.
+- Haftalik FIDE service’i oldingi `20261030T114529Z-f69d7474` release’da 2026-10-30 16:55 Toshkent vaqtida muvaffaqiyatli bajarildi: Gulrukhbegim bilan barcha 10 profilning 24 oylik tarixi va oltita Top 100 ro‘yxati yangilandi. Yangi release shu timerdan foydalanadi.
 - Nullable JOIN qatnashgan o‘yin va o‘quv sessiyasi lock’lari PostgreSQL uchun tuzatildi; yangi regressiya tekshiruvi qo‘shildi.
 - `check --deploy --fail-level WARNING` va migratsiya drift tekshiruvi o‘tdi.
-- Gunicorn orqali 29 API tekshiruvi: ochiq kontent, CSRF rad etilishi, Secure/HttpOnly cookie, mehmon, puzzle davom ettirish, interaktiv dars, haqiqiy engine javobi, PGN, tahlil, akkauntga aylantirish, dashboard va logout.
+- Gunicorn orqali 29 API tekshiruvi: ochiq kontent, CSRF rad etilishi, Secure/HttpOnly cookie, mehmon, masalani davom ettirish, interaktiv dars, Stockfish javobi, PGN, tahlil, akkauntga aylantirish, dashboard va logout.
 - Barcha QA akkauntlari faqat o‘z ID/email tekshiruvi bilan olib tashlandi. Mahalliy foydalanuvchilar ko‘chirilmadi.
 - Nginx foydalanuvchisi index va barcha 55 frontend asset’ni o‘qiy oladi. ACME webroot tashqi IP orqali tekshirildi.
 - Backup tiklashdan o‘tdi. Deploydan oldingi boshqa 65 konteyner ishlashda davom etyapti.
