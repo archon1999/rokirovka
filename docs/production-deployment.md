@@ -20,6 +20,10 @@ Ilova serverda alohida Compose loyihasida ishlaydi. Domen Ahost’dan Cloudflare
 
 Runtime env faqat serverda yaratilgan. Uni Git’ga qo‘shmang va `docker compose config` chiqishini saqlamang; tekshirish uchun `config --quiet` ishlating. Standart admin akkaunti yaratilmagan.
 
+2026-10-31 01:24 Toshkent vaqtida frontend `20261030T202347Z-665e7e37` release’iga yangilandi (`665e7e3760e4f37c2bb71b2094201cc9f3833b64`). Variantlar daraxti, barcha shoxlarni saqlaydigan PGN, oddiy masalada qo‘lda davom etish, dona harakati va poyga interfeysi chiqarildi. 89 frontend testi va production build o‘tdi. Jonli tahlil sahifasida uchta shox yaratilib, sahifa o‘lchamlari viewport bilan tengligi va brauzerda xatolar yo‘qligi tekshirildi. Mahalliy ikki kishilik poyga, haqiqiy drag va PGN roundtrip ham tekshirildi. Mahalliy QA ma’lumotlari tozalandi; mavjud akkauntlar va ularga tegishli yozuvlar fingerprintlari o‘zgarmadi.
+
+Backend `20261030T131258Z-d3d2b1d1` release’ida qoldi; uning PostgreSQL’da o‘tgan 124 testi haqidagi dalil saqlandi. Backend, kontent va deploy manbalari bir xilligi release oldidan tekshirildi. Barcha 67 ishlayotgan konteynerning ID’si saqlandi. Ommaviy HTML yangi assetlarga o‘tdi, HTTPS va `/api/health/` tekshiruvi o‘tdi. Ochiq eski tablar uchun oldingi hashli assetlar saqlangan.
+
 ## Domenni ulash
 
 2026-10-30 Ahost panelida `alina.ns.cloudflare.com` va `boyd.ns.cloudflare.com` nameserverlari saqlandi. Cloudflare Free zonasida quyidagi yozuvlar proxied holatda, TLS rejimi Full (Strict). DNSSEC uchun DS yozuvi topilmadi. Eski Ahost nameserverlari olib tashlandi.
