@@ -1,4 +1,7 @@
 /* CSS, MUI and the theme reveal share the motion tokens from theme/motion.ts. */
+/* Pointer movement must follow the hand, independent of surface hover effects.
+   The board library supplies its own inline transition for legal move travel. */
+.chessboard :where(button, [role="button"]) { transition: color var(--motion-duration) var(--motion-easing), background-color var(--motion-duration) var(--motion-easing); }
 body,
 #root,
 :where(a, button, input, textarea, select, .MuiPaper-root, .MuiInputBase-root, .MuiChip-root, .MuiTableCell-root, .MuiAccordionSummary-root) {

@@ -35,6 +35,7 @@ import {
 import {
   AnalysisSkeleton,
   RaceLobbySkeleton,
+  RaceWelcomeSkeleton,
   ReviewSkeleton,
   TournamentDetailSkeleton,
   TournamentListSkeleton,
@@ -209,22 +210,7 @@ export function RouteSkeleton() {
         <SetupSkeleton puzzle={pathname === "/puzzles"} />
       )}
       {pathname === "/tournaments" && <TournamentListSkeleton />}
-      {pathname === "/puzzles/race" && (
-        <Paper className="race-create">
-          <span className="race-create-icon">
-            <SkBlock width={26} height={26} />
-          </span>
-          <div>
-            <h2>
-              <SkText width={260} />
-            </h2>
-            <p>
-              <SkText lines={2} width="80%" />
-            </p>
-          </div>
-          <SkButton width={170} />
-        </Paper>
-      )}
+      {pathname === "/puzzles/race" && <RaceWelcomeSkeleton />}
       {pathname === "/games" && (
         <div className="educational-games">
           {Array.from({ length: 6 }, (_, i) => (

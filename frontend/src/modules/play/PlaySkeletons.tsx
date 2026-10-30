@@ -181,9 +181,8 @@ export function AnalysisSkeleton({ source = true, engine = false }: { intro?: bo
               <span className="analysis-ply-count"><SkText width={40} /></span><SkBlock width={36} height={36} />
             </div>
             <div className="analysis-console-tabs MuiTabs-root"><SkText width={130} /></div>
-            <div className="analysis-console-content"><div className="analysis-notation">
-              {source ? <><div className="analysis-notation-columns"><span><SkText width={12} /></span><span><SkText width={30} /></span><span><SkText width={30} /></span></div>
-              {Array.from({ length: 8 }, (_, i) => <div className="analysis-move-row" key={i}><span className="analysis-move-number"><SkText width={16} /></span><SkText width="60%" /><SkText width="60%" /></div>)}</> : <div className="analysis-empty-moves"><SkBlock width={28} height={28} /><SkText width="65%" /><SkText width="70%" /><SkButton width={180} /></div>}
+            <div className="analysis-console-content"><div className="analysis-notation analysis-tree">
+              {source ? <div className="analysis-tree-line is-mainline">{Array.from({ length: 20 }, (_, i) => <span className="analysis-tree-token" key={i}><span className="analysis-tree-number"><SkText width={12} /></span><span className="analysis-tree-move MuiButtonBase-root"><SkText width={i % 3 === 0 ? 40 : 28} /></span></span>)}</div> : <div className="analysis-empty-moves"><SkBlock width={28} height={28} /><SkText width="65%" /><SkText width="70%" /><SkButton width={180} /></div>}
             </div></div>
             <footer className="analysis-console-footer"><SkText width="85%" /></footer>
           </Paper>
@@ -292,33 +291,26 @@ export function TournamentDetailSkeleton() {
 export function RaceLobbySkeleton() {
   return (
     <SkeletonLayout>
-      <Paper className="race-lobby panel">
-        <SkBlock width={180} height={26} />
-        <h2>
-          <SkText width="50%" />
-        </h2>
-        <p>
-          <SkText lines={2} width="80%" />
-        </p>
-        <div className="race-scoreboard">
-          {[0, 1].map((i) => (
-            <div key={i}>
-              <SkText width={20} />
-              <strong>
-                <SkText width="80%" />
-              </strong>
-              <SkText width={20} />
-            </div>
-          ))}
-        </div>
-        <div className="invite-url">
-          <SkText width="85%" />
-        </div>
-        <div className="sk-inline-actions">
-          <SkButton width={190} />
-          <SkButton width={180} />
-        </div>
+      <Paper className="race-grid-lobby">
+        <div className="race-grid-lobby-heading"><div><SkText width={150} /><h2><SkText width={280} /></h2><p><SkText width={300} /></p></div><SkText width={60} /></div>
+        <div className="race-grid-seats">{Array.from({ length: 8 }, (_, i) => <div className={"race-grid-seat" + (i > 1 ? " is-empty" : "")} key={i}><span className="race-grid-number"><SkText width={16} /></span><span className="race-seat-knight"><SkBlock width={30} height={36} /></span><div><SkText width={120} /><small><SkText width={75} /></small></div></div>)}</div>
+        <div className="race-lobby-invite"><SkBlock width="100%" height={44} /><SkButton width={180} /></div>
+        <p className="race-lobby-note"><SkText width={260} /></p>
       </Paper>
     </SkeletonLayout>
   );
+}
+
+export function RaceWorkspaceSkeleton() {
+  return <SkeletonLayout><div className="focus-layout puzzle-focus-layout race-focus-layout">
+    <div className="training-board-wrap"><div className="board-players focus-board-meta"><SkText width={110} /><SkText width={70} /></div><SkBoard /><div className="focus-board-hint"><SkText width={230} /></div></div>
+    <Paper component="aside" className="focus-panel puzzle-controls race-controls"><div className="race-clock"><div className="race-clock-label"><SkText width={140} /><SkText width={55} /></div><strong><SkText width={110} /></strong><div className="race-time-track"><SkBlock height={4} width="100%" /></div></div>
+      <div className="race-track"><div className="race-track-heading"><SkText width={130} /><SkText width={65} /></div><div className="race-position"><SkText width={45} /><SkText width={150} /></div><div className="race-lanes">{[0, 1].map((i) => <div className="race-lane" key={i}><div className="race-lane-label"><SkText width={14} /><SkText width={130} /><SkText width={30} /></div><div className="race-lane-road"><SkBlock width={26} height={24} /></div></div>)}</div><div className="race-track-scale"><SkText width={15} /><SkText width={110} /><SkText width={15} /></div></div>
+      <div className="focus-stats">{[0, 1].map((i) => <div key={i}><strong><SkText width={24} /></strong><span><SkText width={40} /></span></div>)}</div><div className="focus-feedback"><SkText width="80%" /></div><SkButton width="100%" />
+    </Paper>
+  </div></SkeletonLayout>;
+}
+
+export function RaceWelcomeSkeleton() {
+  return <div className="race-welcome"><Paper className="race-start-card"><div className="race-start-copy"><SkText width={160} /><h2><SkText lines={2} width="85%" /></h2><p><SkText lines={3} width="95%" /></p><SkButton width={180} /><small><SkText width={240} /></small></div><div className="race-start-art"><SkBlock width="85%" height={210} /></div></Paper><div className="race-rules">{[0, 1, 2].map((i) => <div key={i}><span className="race-rule-icon"><SkBlock width={24} height={24} /></span><SkText width={20} /><h3><SkText width={160} /></h3><p><SkText lines={2} width="90%" /></p></div>)}</div></div>;
 }

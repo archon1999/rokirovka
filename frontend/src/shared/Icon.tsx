@@ -24,6 +24,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronDown,
+  ChevronUp,
   Clock3,
   Compass,
   Crown,
@@ -70,8 +71,13 @@ import {
   TrendingUp,
   TrendingDown,
   Camera,
+  GitBranch,
+  MessageSquare,
 } from "lucide-react";
 const icons = {
+  ChevronUp,
+  GitBranch,
+  MessageSquare,
   ArrowLeft,
   ArrowUp,
   LogIn,

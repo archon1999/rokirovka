@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Chessboard } from "react-chessboard";
 import { Chess, type Square } from "chess.js";
 import { Dialog, DialogContent, DialogTitle, Button } from "@mui/material";
-import { motion } from "../app/theme/motion";
+import { PIECE_MOVE_MS, optimisticFen } from "./board-motion";
 
 interface Props {
   fen: string;
@@ -32,17 +32,22 @@ export default function Board({
   const container = useRef<HTMLDivElement>(null);
   const [focusedSquare, setFocusedSquare] = useState("a1");
   const [selected, setSelected] = useState<string | null>(null);
+  const [optimistic, setOptimistic] = useState<string | null>(null);
+  const pending = useRef(false);
+  const submission = useRef(0);
+  const displayFen = optimistic || fen;
   const [promotion, setPromotion] = useState<{
     from: string;
     to: string;
   } | null>(null);
   const game = useMemo(() => {
     try {
-      return new Chess(fen);
+      return new Chess(displayFen);
     } catch {
       return new Chess();
     }
-  }, [fen]);
+  }, [displayFen]);
+  useEffect(() => () => { submission.current += 1; }, []);
   useEffect(() => {
     setSelected(null);
     setPromotion(null);
@@ -58,7 +63,7 @@ export default function Board({
         el.tabIndex = -1;
         el.setAttribute("aria-hidden", "true");
       });
-  }, [fen, hidePieces, disabled]);
+  }, [displayFen, hidePieces, disabled]);
   const styles: Record<string, React.CSSProperties> = {};
   if (lastMove && !hidePieces) {
     for (const square of [lastMove.slice(0, 2), lastMove.slice(2, 4)])
@@ -87,8 +92,29 @@ export default function Board({
       backgroundImage:
         "radial-gradient(ellipse at center, #db6159 0%, #d65b5355 65%, transparent 80%)",
     };
+  const commitMove = (uci: string) => {
+    if (disabled || pending.current || !onMove) return false;
+    const target = optimisticFen(fen, uci);
+    if (!target) return false;
+    setSelected(null);
+    try {
+      const result = onMove(uci);
+      if (result && typeof result.then === "function") {
+        const token = ++submission.current;
+        pending.current = true;
+        setOptimistic(target);
+        const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : PIECE_MOVE_MS + 40;
+        // Keep the player's move visible before animating the server's reply.
+        // Clearing this preview also rolls a rejected request back to the real FEN.
+        void Promise.all([Promise.resolve(result).catch(() => undefined), new Promise((resolve) => window.setTimeout(resolve, duration))]).finally(() => {
+          if (submission.current === token) { pending.current = false; setOptimistic(null); }
+        });
+      }
+      return true;
+    } catch { return false; }
+  };
   const tryMove = (from: string, to: string) => {
-    if (disabled || !onMove) return false;
+    if (disabled || pending.current || !onMove) return false;
     const choices = game
       .moves({ square: from as Square, verbose: true })
       .filter((m) => m.to === to);
@@ -100,12 +126,10 @@ export default function Board({
       setPromotion({ from, to });
       return false;
     }
-    setSelected(null);
-    void onMove(from + to);
-    return false;
+    return commitMove(from + to);
   };
   const clickSquare = (square: string) => {
-    if (disabled) return;
+    if (disabled || pending.current) return;
     if (onSquare) {
       onSquare(square);
       return;
@@ -152,9 +176,9 @@ export default function Board({
       <Chessboard
         options={{
           id: `board-${id}`,
-          position: hidePieces ? "8/8/8/8/8/8/8/8" : fen,
+          position: hidePieces ? "8/8/8/8/8/8/8/8" : displayFen,
           boardOrientation: orientation,
-          allowDragging: !disabled && !!onMove,
+          allowDragging: !disabled && !optimistic && !!onMove,
           allowDrawingArrows: true,
           arrows: bestMove ? [{ startSquare: bestMove.slice(0, 2), endSquare: bestMove.slice(2, 4), color: "#3a8c78b3" }] : undefined,
           animationDurationInMs:
@@ -162,7 +186,7 @@ export default function Board({
             hidePieces ||
             window.matchMedia("(prefers-reduced-motion: reduce)").matches
               ? 0
-              : motion.duration,
+              : PIECE_MOVE_MS,
           darkSquareStyle: { backgroundColor: "#789780" },
           lightSquareStyle: { backgroundColor: "#eef0dc" },
           darkSquareNotationStyle: { color: "#eef0dc", fontSize: 11 },
@@ -188,7 +212,7 @@ export default function Board({
                 data-board-cell={square}
                 role="button"
                 aria-label={`${square}: ${description}`}
-                aria-disabled={disabled || (!onMove && !onSquare)}
+                aria-disabled={disabled || !!optimistic || (!onMove && !onSquare)}
                 aria-pressed={selected === square}
                 tabIndex={focusedSquare === square ? 0 : -1}
                 onFocus={() => setFocusedSquare(square)}
@@ -230,7 +254,7 @@ export default function Board({
                 aria-label={title}
                 onClick={() => {
                   if (promotion)
-                    void onMove?.(promotion.from + promotion.to + piece);
+                    commitMove(promotion.from + promotion.to + piece);
                   setPromotion(null);
                 }}
               >

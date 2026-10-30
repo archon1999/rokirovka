@@ -1,5 +1,5 @@
 import { AnalysisSkeleton } from "./PlaySkeletons";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import {
   Alert,
@@ -17,11 +17,8 @@ import Board from "../../shared/Board";
 import { api } from "../../shared/api";
 import { useSession } from "../../app/Session";
 import {
-  analysisPgn,
-  analysisVariation,
   movePrefix,
   normalizeFen,
-  replayFen,
   replayIndex,
   scoreText,
 } from "./chess-utils";
@@ -34,6 +31,7 @@ import { AnalysisImportDialog } from "./AnalysisImportDialog";
 import { AnalysisSourceNote } from "./AnalysisSourceNote";
 import { evaluationHeight } from "./analysis-model";
 import { useAnalysisSize } from "./useAnalysisSize";
+import { addContinuation, branchCount, createTree, mainPath, selectedPath, selectNode, treeFromMoves, treeFromPgn, treePgn } from "./variation-tree";
 
 export interface AnalysisSource {
   white: string;
@@ -54,14 +52,6 @@ export interface AnalysisSource {
     | "study_slug"
   >;
 }
-interface AnalysisSnapshot {
-  start: string;
-  moves: string[];
-  san: string[];
-  index: number;
-  source: AnalysisSource | null;
-}
-
 export default function AnalysisPage() {
   const [params] = useSearchParams();
   const gameId = params.get("game"),
@@ -76,10 +66,18 @@ export default function AnalysisPage() {
   const importRequest = useRef<AbortController | null>(null);
   const importVersion = useRef(0);
   const { ensureUser } = useSession();
-  const [start, setStart] = useState(new Chess().fen());
-  const [moves, setMoves] = useState<string[]>([]);
-  const [san, setSan] = useState<string[]>([]);
-  const [index, setIndex] = useState(0);
+  const [tree, setTree] = useState(createTree);
+  const path = useMemo(() => selectedPath(tree), [tree]);
+  const main = useMemo(() => mainPath(tree), [tree]);
+  const moves = path.slice(1).map((id) => tree.nodes[id].move);
+  const index = tree.nodes[tree.cursor].ply;
+  const branches = branchCount(tree);
+  const inVariation = !main.includes(tree.cursor);
+  const setIndex = (value: number | ((index: number) => number)) => setTree((current) => {
+    const line = selectedPath(current);
+    const next = typeof value === "function" ? value(current.nodes[current.cursor].ply) : value;
+    return selectNode(current, line[Math.max(0, Math.min(line.length - 1, next))]);
+  });
   const [input, setInput] = useState("");
   const [fenInput, setFenInput] = useState("");
   const [engineResult, setEngineResult] = useState<{
@@ -93,32 +91,26 @@ export default function AnalysisPage() {
   const [flipped, setFlipped] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [engineEnabled, setEngineEnabled] = useState(false);
+  const [engineExpanded, setEngineExpanded] = useState(false);
   const [engineRevision, setEngineRevision] = useState(0);
   const [showArrow, setShowArrow] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [panelTab, setPanelTab] = useState("moves");
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
-  const [alternateLine, setAlternateLine] = useState<AnalysisSnapshot | null>(null);
   const engineCache = useRef(new Map<string, AnalysisLine[]>());
   const [source, setSource] = useState<AnalysisSource | null>(null);
-  const [savedLine, setSavedLine] = useState<AnalysisSnapshot | null>(null);
-  const fen = replayFen(start, moves, index);
+  const fen = tree.nodes[tree.cursor].fen;
   const lines = engineEnabled && engineResult?.fen === fen ? engineResult.lines : [];
   const position = new Chess(fen);
   usePageTitle(
     source ? `${source.white} — ${source.black}: tahlil` : "Tahlil doskasi",
   );
   useEffect(() => {
-    setStart(new Chess().fen());
-    setMoves([]);
-    setSan([]);
-    setIndex(0);
+    setTree(createTree());
     setSource(null);
     setToolsOpen(false);
     setPlaying(false);
     setPanelTab("moves");
-    setAlternateLine(null);
-    setSavedLine(null);
     setError("");
     setNotice("");
     setFenInput(linkedFen || "");
@@ -130,7 +122,7 @@ export default function AnalysisPage() {
     if (!gameId && !masterId) {
       if (linkedFen) {
         try {
-          setStart(normalizeFen(linkedFen));
+          setTree(createTree(normalizeFen(linkedFen)));
         } catch {
           setError("Havoladagi FEN noto‘g‘ri. To‘g‘ri pozitsiyani kiriting.");
         }
@@ -165,10 +157,7 @@ export default function AnalysisPage() {
           );
           return;
         }
-        setStart(data.start_fen);
-        setMoves(data.moves);
-        setSan(data.san);
-        setIndex(replayIndex(linkedPly, data.moves.length));
+        setTree(treeFromMoves(data.start_fen, data.moves, replayIndex(linkedPly, data.moves.length)));
         setSource({
           white: typeof data.white === "string" ? data.white : data.white.name,
           black: typeof data.black === "string" ? data.black : data.black.name,
@@ -287,47 +276,15 @@ export default function AnalysisPage() {
     window.addEventListener("keydown", replayKey);
     return () => window.removeEventListener("keydown", replayKey);
   }, [moves.length, loadingSource, importing]);
-  const rememberLine = () => {
-    if (!savedLine) { setSavedLine({ start, moves, san, index, source }); setAlternateLine(null); }
-  };
-  const restoreLine = () => {
-    if (!savedLine) return;
-    setPlaying(false);
-    setAlternateLine({ start, moves, san, index, source });
-    setStart(savedLine.start);
-    setMoves(savedLine.moves);
-    setSan(savedLine.san);
-    setIndex(savedLine.index);
-    setSource(savedLine.source);
-    setSavedLine(null);
-    setError("");
-    setNotice("");
-  };
-  const resumeLine = () => {
-    if (!alternateLine) return;
-    setPlaying(false);
-    setSavedLine({ start, moves, san, index, source });
-    setStart(alternateLine.start); setMoves(alternateLine.moves); setSan(alternateLine.san);
-    setIndex(alternateLine.index); setSource(alternateLine.source); setAlternateLine(null);
-  };
   const move = (uci: string) => {
     setPlaying(false);
-    if (moves[index] === uci) {
-      setIndex(index + 1);
-      setNotice("");
-      return;
-    }
     try {
-      const next = analysisVariation(start, moves, index, [uci]);
-      if (index < moves.length || source) rememberLine();
-      setMoves(next.moves);
-      setSan(next.san);
-      setIndex(index + 1);
+      const next = addContinuation(tree, [uci]);
+      setTree(next);
       setNotice("");
       setError("");
-      setSource((value) =>
-        value ? { ...value, headers: { ...value.headers, Result: "*" } } : null,
-      );
+      // Exploring a side line does not change the recorded game's result.
+      if (mainPath(next).length > main.length) setSource((value) => value ? { ...value, headers: { ...value.headers, Result: "*" } } : null);
     } catch {
       setError(
         "Variantni davom ettirib bo‘lmadi. Yurish va pozitsiyani tekshiring.",
@@ -339,14 +296,9 @@ export default function AnalysisPage() {
     setPanelTab("moves");
     if (engineResult?.fen !== fen || busy || importing || loadingSource) return;
     try {
-      const next = analysisVariation(start, moves, index, line.moves);
-      rememberLine();
-      setMoves(next.moves);
-      setSan(next.san);
-      setIndex(index + 1);
-      setSource((value) =>
-        value ? { ...value, headers: { ...value.headers, Result: "*" } } : null,
-      );
+      const next = addContinuation(tree, line.moves, true);
+      setTree(next);
+      if (mainPath(next).length > main.length) setSource((value) => value ? { ...value, headers: { ...value.headers, Result: "*" } } : null);
       setError("");
       setNotice("");
     } catch {
@@ -379,21 +331,18 @@ export default function AnalysisPage() {
         signal: controller.signal,
       });
       if (controller.signal.aborted) return;
-      setStart(data.start_fen);
-      setMoves(data.moves);
-      setSan(data.san);
-      setIndex(0);
+      const imported = treeFromPgn(text, data.start_fen, data.moves);
+      setTree(imported);
       setSource({
         white: data.headers.White || "Oq",
         black: data.headers.Black || "Qora",
         headers: data.headers,
       });
-      setSavedLine(null);
       setFenInput(data.start_fen);
       setSourceError(false);
       setError("");
-      setAlternateLine(null); setPlaying(false); setPanelTab("moves"); setToolsOpen(false);
-      setNotice(`PGN ochildi · ${data.moves.length} yarim yurish.`);
+      setPlaying(false); setPanelTab("moves"); setToolsOpen(false);
+      setNotice(`PGN ochildi · ${data.moves.length} yarim yurish${branchCount(imported) ? ` · ${branchCount(imported)} variant` : ""}.`);
     } catch (e) {
       if (!controller.signal.aborted) setError((e as Error).message);
     } finally {
@@ -426,15 +375,11 @@ export default function AnalysisPage() {
   };
   const loadFen = () => {
     try {
-      setStart(normalizeFen(fenInput));
-      setMoves([]);
-      setSan([]);
-      setIndex(0);
+      setTree(createTree(normalizeFen(fenInput)));
       setSource(null);
-      setSavedLine(null);
       setSourceError(false);
       setError("");
-      setAlternateLine(null); setPlaying(false); setPanelTab("moves"); setToolsOpen(false);
+      setPlaying(false); setPanelTab("moves"); setToolsOpen(false);
       setNotice("Pozitsiya ochildi.");
     } catch {
       setError("FEN yozuvi noto‘g‘ri. Shohlar va yurish navbatini tekshiring.");
@@ -462,7 +407,7 @@ export default function AnalysisPage() {
   };
   const download = () => {
     try {
-      const text = analysisPgn(start, moves, {
+      const text = treePgn(tree, {
         ...source?.headers,
         White: source?.white || "Oq",
         Black: source?.black || "Qora",
@@ -477,7 +422,7 @@ export default function AnalysisPage() {
       link.click();
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setNotice("Partiya PGN fayli sifatida saqlandi.");
+      setNotice("Partiya barcha variantlari bilan PGN sifatida saqlandi.");
     } catch {
       setError("PGN faylini tayyorlab bo‘lmadi. Pozitsiyani qayta oching.");
     }
@@ -485,8 +430,8 @@ export default function AnalysisPage() {
   const navigate = (value: number) => { setPlaying(false); setIndex(Math.max(0, Math.min(moves.length, value))); };
   const openImport = () => { setPlaying(false); setError(""); setNotice(""); setToolsOpen(true); setMenuAnchor(null); };
   const resetBoard = () => {
-    setPlaying(false); setStart(new Chess().fen()); setMoves([]); setSan([]); setIndex(0);
-    setSource(null); setSavedLine(null); setAlternateLine(null); setSourceError(false);
+    setPlaying(false); setTree(createTree());
+    setSource(null); setSourceError(false);
     setError(""); setNotice(""); setFenInput(""); setPanelTab("moves"); setMenuAnchor(null);
   };
   const ended = position.isGameOver();
@@ -538,13 +483,14 @@ export default function AnalysisPage() {
           <div className="analysis-console-position">
             {source ? <div className="analysis-matchup">{player("white")}{player("black")}</div> : <div className="analysis-position-label">
               <span className={position.turn() === "w" ? "white-dot" : "black-dot"} />{position.turn() === "w" ? "Oq" : "Qora"} yuradi
-              {savedLine && <strong>Sinov varianti</strong>}
+              {inVariation && <strong>Variant</strong>}
             </div>}
           </div>
-          <section className={"analysis-engine" + (!engineEnabled ? " is-off" : "")} aria-label="Stockfish tahlili">
+          <section className={"analysis-engine" + (!engineEnabled ? " is-off" : "")} data-expanded={engineExpanded} aria-label="Stockfish tahlili">
             <div className="analysis-engine-heading">
               <span className={"analysis-engine-icon" + (engineEnabled ? " is-on" : "")}><Icon name="Cpu" size={21} /></span>
               <div><strong>Stockfish</strong><span aria-live="polite">{busy ? "Hisoblanmoqda…" : engineEnabled ? lines.length ? `Chuqurlik ${lines[0].depth}` : ended ? terminal : "Tahlil tayyorlanmoqda" : "Avtomatik tahlil"}</span></div>
+              {engineEnabled && lines.length > 1 && <Tooltip title={engineExpanded ? "Eng kuchli davomni qoldirish" : "Barcha uchta davomni ko‘rsatish"}><IconButton className="analysis-engine-expand" size="small" aria-label="Barcha Stockfish variantlarini ko‘rsatish" aria-expanded={engineExpanded} onClick={() => setEngineExpanded((value) => !value)}><Icon name={engineExpanded ? "ChevronUp" : "ChevronDown"} size={16} /></IconButton></Tooltip>}
               <Switch size="small" checked={engineEnabled} disabled={disabled || sourceError} onChange={(_, value) => { setError(""); setEngineEnabled(value); }} slotProps={{ input: { "aria-label": "Stockfish tahlilini yoqish" } }} />
             </div>
             <div className="analysis-engine-loading">{busy && <LinearProgress aria-label="Stockfish hisoblamoqda" />}</div>
@@ -572,16 +518,16 @@ export default function AnalysisPage() {
             {source?.master && <Tab value="about" label="Partiya haqida" id="analysis-about-tab" aria-controls="analysis-about-panel" />}
           </Tabs>
           <div className="analysis-console-content" role="tabpanel" hidden={panelTab !== "moves"} id="analysis-moves-panel" aria-labelledby="analysis-moves-tab">
-            {(savedLine || alternateLine) && <div className="analysis-branch-tabs" role="group" aria-label="Tahlil davomi">
-              <ButtonBase aria-pressed={!savedLine} onClick={savedLine ? restoreLine : undefined} disabled={disabled}><Icon name="Layers" size={14} /> Asosiy davom</ButtonBase>
-              <ButtonBase aria-pressed={!!savedLine} onClick={alternateLine ? resumeLine : undefined} disabled={disabled}>Sinov varianti</ButtonBase>
+            {branches > 0 && <div className="analysis-tree-toolbar">
+              <span><Icon name="GitBranch" size={14} />{branches} variant</span>
+              <Button size="small" disabled={disabled || !inVariation} onClick={() => { setPlaying(false); setTree(selectNode(tree, main[Math.min(index, main.length - 1)])); }}>Asosiy davomga</Button>
             </div>}
-            <AnalysisMoveList start={start} san={san} index={index} disabled={disabled} onSelect={navigate} onImport={openImport} />
+            <AnalysisMoveList tree={tree} disabled={disabled} onSelect={(id) => { setPlaying(false); setTree((current) => selectNode(current, id)); }} onImport={openImport} />
           </div>
           {source?.master && <div className="analysis-console-content analysis-about-panel" role="tabpanel" hidden={panelTab !== "about"} id="analysis-about-panel" aria-labelledby="analysis-about-tab">
             <AnalysisSourceNote source={source} disabled={disabled} onSeek={(ply) => {
-              if (savedLine) { const total = savedLine.moves.length; restoreLine(); setIndex(Math.max(0, Math.min(total, ply))); }
-              else navigate(ply);
+              setPlaying(false);
+              setTree(selectNode(tree, main[Math.max(0, Math.min(main.length - 1, ply))]));
               setPanelTab("moves");
             }} />
           </div>}

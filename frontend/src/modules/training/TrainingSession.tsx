@@ -1,4 +1,4 @@
-import { WorkspaceSkeleton } from "../play/PlaySkeletons";
+import { WorkspaceSkeleton, RaceWorkspaceSkeleton } from "../play/PlaySkeletons";
 import {
   useCallback,
   useEffect,
@@ -11,9 +11,7 @@ import {
   Button,
   ButtonBase,
   Collapse,
-  FormControlLabel,
   Paper,
-  Switch,
 } from "@mui/material";
 import { Chess } from "chess.js";
 import { ErrorMessage } from "../../shared/ui";
@@ -28,14 +26,7 @@ import type { Run } from "../../shared/types";
 import { usePageTitle } from "../../shared/usePageTitle";
 import { analysisLink, trainingName } from "../../shared/training";
 import { autoAdvanceDelay } from "./auto-advance";
-
-function readAutoNext() {
-  try {
-    return localStorage.getItem("rokirovka.auto-next") !== "off";
-  } catch {
-    return true;
-  }
-}
+import { RaceClock } from "./RaceTrack";
 
 export function TrainingSession({
   id,
@@ -46,7 +37,7 @@ export function TrainingSession({
   id: string;
   onRestart: (mode: string) => void | Promise<void>;
   embedded?: boolean;
-  standings?: ReactNode;
+  standings?: ReactNode | ((run: Run) => ReactNode);
 }) {
   const { data, loading, error, reload } = useResource<Run>(
     `/training/runs/${id}/`,
@@ -55,8 +46,8 @@ export function TrainingSession({
   const [busy, setBusy] = useState(false);
   const [moveError, setMoveError] = useState("");
   const [remaining, setRemaining] = useState<number | null>(null);
+  const [startsIn, setStartsIn] = useState(3);
   const [step, setStep] = useState<number | null>(null);
-  const [autoNext, setAutoNext] = useState(readAutoNext);
   const [showSolution, setShowSolution] = useState(false);
   const { refresh } = useSession();
   const notify = useToast();
@@ -110,6 +101,10 @@ export function TrainingSession({
       new Date(run.starts_at).getTime() - new Date(run.server_now).getTime(),
     );
     const controller = new AbortController();
+    const began = Date.now();
+    const countdown = () => setStartsIn(Math.max(0, Math.ceil((delay - (Date.now() - began)) / 1000)));
+    countdown();
+    const interval = window.setInterval(countdown, 100);
     const timer = window.setTimeout(
       () =>
         api<Run>(`/training/runs/${id}/`, { signal: controller.signal })
@@ -121,6 +116,7 @@ export function TrainingSession({
     );
     return () => {
       clearTimeout(timer);
+      clearInterval(interval);
       controller.abort();
     };
   }, [run?.starts_at, run?.puzzle, run?.finished, id]);
@@ -148,7 +144,7 @@ export function TrainingSession({
             updated.mode !== "storm" &&
             updated.mode !== "race")
         )
-          await refresh();
+          void refresh().catch(() => undefined);
       } catch (e) {
         setMoveError((e as Error).message);
       } finally {
@@ -159,7 +155,7 @@ export function TrainingSession({
     [id, refresh],
   );
 
-  const nextDelay = autoAdvanceDelay(run, autoNext, showSolution);
+  const nextDelay = autoAdvanceDelay(run, showSolution);
   const clockExpired = !!run?.expires_at && remaining === 0;
   useEffect(() => {
     if (nextDelay === null || busy || moveError || clockExpired) return;
@@ -209,7 +205,7 @@ export function TrainingSession({
     return (
       <>
         {fallbackHeader}
-        <WorkspaceSkeleton header={false} />
+        {embedded ? <RaceWorkspaceSkeleton /> : <WorkspaceSkeleton header={false} />}
       </>
     );
   if (error || !run)
@@ -276,7 +272,7 @@ export function TrainingSession({
           )}
         </FocusHeader>
       )}
-      <div className="focus-layout masala-focus-layout">
+      <div className={"focus-layout puzzle-focus-layout" + (run.mode === "race" ? " race-focus-layout" : "")}>
         <div className="training-board-wrap">
           <div className="board-players focus-board-meta">
             <span>
@@ -285,10 +281,10 @@ export function TrainingSession({
                   run.puzzle?.color === "black" ? "black-dot" : "white-dot"
                 }
               />
-              {run.puzzle?.color === "black" ? "Qora" : "Oq"} yuradi
+              {waiting ? "Startga tayyorlaning" : `${run.puzzle?.color === "black" ? "Qora" : "Oq"} yuradi`}
             </span>
             <span className="puzzle-position">Vaziyat #{run.position}</span>
-            {run.expires_at && !run.finished && (
+            {run.expires_at && !run.finished && !waiting && (
               <span
                 className={
                   "focus-mobile-clock" + (seconds <= 20 ? " time-low" : "")
@@ -302,13 +298,14 @@ export function TrainingSession({
           </div>
           {!fen && waiting && (
             <Paper className="race-countdown">
-              <Icon name="Zap" size={35} />
-              <h2>Poyga boshlanmoqda…</h2>
+              <span className="race-countdown-number" key={startsIn}>{startsIn || "Start!"}</span>
+              <h2>{startsIn ? "Tayyorlaning" : "Poyga boshlandi"}</h2>
               <p>Barcha ishtirokchilar bir vaqtda boshlaydi.</p>
             </Paper>
           )}
           {fen && (
             <Board
+              key={`${run.id}-${run.puzzle?.id}`}
               fen={fen}
               lastMove={
                 step !== null ? run.solution?.moves[step - 1] : run.last_move
@@ -330,11 +327,11 @@ export function TrainingSession({
         </div>
         <Paper
           component="aside"
-          className="focus-panel masala-controls"
+          className={"focus-panel puzzle-controls" + (run.mode === "race" ? " race-controls" : "")}
           aria-label="Mashq boshqaruvi"
           aria-busy={busy}
         >
-          <div className="focus-primary-stat">
+          {run.mode === "race" ? <RaceClock seconds={seconds} finished={run.finished} waiting={waiting} /> : <div className="focus-primary-stat">
             <span>
               {run.expires_at && !run.finished
                 ? "Qolgan vaqt"
@@ -353,7 +350,8 @@ export function TrainingSession({
             >
               {run.expires_at && !run.finished ? clock : run.score}
             </strong>
-          </div>
+          </div>}
+          {run.mode === "race" && (typeof standings === "function" ? standings(run) : standings)}
           <div className="focus-stats">
             <div>
               <strong>{run.score}</strong>
@@ -439,30 +437,6 @@ export function TrainingSession({
               {run.mode === "storm" && <small>−10 s</small>}
             </Button>
           ) : null}
-          {(run.mode === "practice" || run.mode === "review") &&
-            !run.finished && (
-              <FormControlLabel
-                className="auto-next-setting"
-                control={
-                  <Switch
-                    size="small"
-                    checked={autoNext}
-                    onChange={(_, checked) => {
-                      setAutoNext(checked);
-                      try {
-                        localStorage.setItem(
-                          "rokirovka.auto-next",
-                          checked ? "on" : "off",
-                        );
-                      } catch {
-                        // The current session still respects the choice without storage.
-                      }
-                    }}
-                  />
-                }
-                label="Avtomatik keyingisi"
-              />
-            )}
           {!run.finished && !timed && !run.puzzle_done && (
             <small className="focus-note">
               Yechimni ochish xato urinish sifatida saqlanadi.
@@ -529,7 +503,7 @@ export function TrainingSession({
               </Collapse>
             </div>
           )}
-          {standings}
+          {run.mode !== "race" && (typeof standings === "function" ? standings(run) : standings)}
           {embedded && !run.finished && (
             <Button
               fullWidth

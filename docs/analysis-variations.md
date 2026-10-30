@@ -2,6 +2,22 @@
 
 Local improvement pass on 2026-10-29, following the [content review](content-review.md).
 
+## Variation tree, puzzle controls and race update · 2026-10-31
+
+Analysis now keeps a legal move tree rather than a single saved alternative. Playing a different move adds a sibling; nested continuations and separate Stockfish lines remain selectable. The first continuation stays the main line. Branches can be folded, and the active move scrolls inside the notation panel. Arrow keys, Home/End and replay follow the selected branch. Returning to the source's teaching position selects a node on the main line without deleting alternatives.
+
+PGN import retains recursive annotation variations, comments and NAGs after server validation. The client checks its main line against the server's parsed moves and rejects a mismatch. PGN export writes the whole tree, including FEN setup and annotations, regardless of the current cursor. Limits are 600 half-moves per path, 3,000 added nodes and 32 nested imported variations. Drafts remain in page memory: download PGN before leaving or reloading the page. Source games are unchanged.
+
+Ordinary practice, review, daily and Streak sessions wait for **Keyingi masala**. The previous automatic-next preference and switch have been removed, so a stored preference cannot override manual continuation. Storm and races still advance automatically after a completed position.
+
+Legal drops now return acceptance to the board library. Asynchronous moves preview the legal player position while the server responds; the opponent reply then travels separately. Failed requests or incorrect answers restore the authoritative FEN. Piece travel takes 180 ms, independent of the 300 ms theme transition, and respects reduced motion. A new puzzle mounts a fresh board so unrelated positions do not animate into one another. Promotion, castling and en passant use chess.js legal moves.
+
+Race rooms now have a starting grid, eight invitation slots, a synchronized countdown and a compact timer. Actual participant scores move knight markers along a shared score axis; the axis is a count of solved puzzles, not a fixed finish target. Place and distance to the leader use the server's score/mistake ranking. A successful move response updates the local participant before the next room poll. Final standings are shown only after the room has expired.
+
+Verification: **89 frontend tests** and the production build passed. Real-browser checks covered three manually created branches, a nested branch, branch folding/return, two distinct Stockfish continuations, and actual PGN download/reimport retaining all three original branches. A native drag completed the first move of a five-half-move puzzle; both automatic opponent replies and timed continuation worked. An ordinary solved puzzle remained at position 1 for over two minutes, then advanced only when its button was clicked. An incorrect move returned its rook to the server position. A two-person test race showed acknowledged scores and finished standings. The analysis document matched the viewport in both axes at 390×844; the compact engine left 99 px for the variation list. The loading layouts follow the new notation, room grid and race console. QA guests and progress were isolated from existing local accounts.
+
+The sections below are historical records of the earlier layouts and single-variation implementation.
+
 ## Workspace update · 2026-10-31
 
 The analysis workspace now shares the site header's content width. Only the board and evaluation bar occupy the left side. Player names, Stockfish, replay controls, move navigation, board flip and the move list occupy one panel on the right. Import lives in a PGN/FEN dialog; source notes live in the About tab. Move numbers and white/black columns remain correct for a FEN starting with Black on a later full move.
