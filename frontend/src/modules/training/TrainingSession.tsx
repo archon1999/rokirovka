@@ -200,7 +200,7 @@ export function TrainingSession({
 
   const fallbackHeader = !embedded && (
     <FocusHeader
-      title="Puzzle mashqi"
+      title="Masala yechish"
       backTo="/puzzles"
       backLabel="Barcha mashqlar"
     />
@@ -276,7 +276,7 @@ export function TrainingSession({
           )}
         </FocusHeader>
       )}
-      <div className="focus-layout puzzle-focus-layout">
+      <div className="focus-layout masala-focus-layout">
         <div className="training-board-wrap">
           <div className="board-players focus-board-meta">
             <span>
@@ -330,7 +330,7 @@ export function TrainingSession({
         </div>
         <Paper
           component="aside"
-          className="focus-panel puzzle-controls"
+          className="focus-panel masala-controls"
           aria-label="Mashq boshqaruvi"
           aria-busy={busy}
         >
@@ -338,7 +338,7 @@ export function TrainingSession({
             <span>
               {run.expires_at && !run.finished
                 ? "Qolgan vaqt"
-                : "Yechilgan puzzle"}
+                : "Yechilgan masala"}
             </span>
             <strong
               role={run.expires_at && !run.finished ? "timer" : undefined}
@@ -367,7 +367,7 @@ export function TrainingSession({
               <strong>
                 {run.mode === "practice" ? run.rating : run.combo}
               </strong>
-              <span>{run.mode === "practice" ? "Reyting" : "Combo"}</span>
+              <span>{run.mode === "practice" ? "Reyting" : "Seriya"}</span>
             </div>
           </div>
           <div
@@ -423,7 +423,7 @@ export function TrainingSession({
                 disabled={busy || clockExpired}
                 onClick={() => action("next")}
               >
-                {continuing ? "Keyingisiga o‘tilmoqda…" : "Keyingi puzzle"}
+                {continuing ? "Keyingisiga o‘tilmoqda…" : "Keyingi masala"}
                 <Icon name="ArrowRight" size={17} />
               </Button>
             </div>

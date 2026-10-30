@@ -92,7 +92,7 @@ export default function AuthPage() {
               severity="success"
               icon={<Icon name="CheckCircle2" size={19} />}
             >
-              Mehmon profilingizdagi progress saqlanadi.
+              Mehmon sifatida bajargan dars va mashqlaringiz saqlanadi.
             </Alert>
           )}
           <form

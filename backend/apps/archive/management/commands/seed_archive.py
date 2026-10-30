@@ -57,7 +57,7 @@ PLAYERS = [
         "WGM",
         2009,
         "#e0b7c1",
-        "O‘zbekistonning yosh shaxmatchisi, ayollar grossmeysteri. Rasmiy reyting tarixi standard, rapid va blitz yo‘nalishlarida ko‘rsatiladi.",
+        "O‘zbekistonning yosh shaxmatchisi, ayollar grossmeysteri. Rasmiy reyting tarixi klassik, rapid va blits yo‘nalishlarida ko‘rsatiladi.",
     ),
     (
         "kasimdzhanov",

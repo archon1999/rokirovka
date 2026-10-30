@@ -156,7 +156,7 @@ export default function LessonPage() {
                 <Icon name="ExternalLink" size={14} />
               </a>
             ))}
-            <small>Original o‘zbekcha dars va o‘quv pozitsiyalari.</small>
+            <small>Rokirovka uchun tayyorlangan dars va mashqlar.</small>
           </div>
           <Link
             className="lesson-reading-link"

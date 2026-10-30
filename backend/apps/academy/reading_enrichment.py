@@ -36,7 +36,7 @@ GUIDE_CHECKS = {
         "Poydevor — qonuniy yurish, shoh xavfsizligi va sodda tahdid. Tezlik bilan debyut nomlari keyingi tushunishni almashtirmaydi.",
     ),
     "20-daqiqalik-mashgulot": question(
-        "Puzzle yechimini ochib ko‘rdingiz. Keyingi foydali qadam qaysi?",
+        "Masala yechimini ochib ko‘rdingiz. Keyingi foydali qadam qaysi?",
         [
             "G‘oyani aytib, boshqa kuni mustaqil qayta yechish",
             "Uni mustaqil topilgan yechim deb hisoblash",
@@ -66,14 +66,14 @@ GUIDE_CHECKS = {
         "Pozitsiya yangilandi. Birinchi vazifa — nima o‘zgarganini ko‘rish, so‘ng maqsadga mos qonuniy yurishni tanlash.",
     ),
     "xatodan-rejaga": question(
-        "Partiyadan keyin engine’ni qachon ishlatish ko‘proq o‘rgatadi?",
+        "Partiyadan keyin Stockfish’ni qachon ishlatish ko‘proq o‘rgatadi?",
         [
             "Avval o‘z taxminim va nomzodlarimni yozgach",
             "O‘zim o‘ylamasdan barcha yurishlarni ko‘chirayotganda",
             "Faqat reyting tushganda",
         ],
         0,
-        "Avval o‘z sababingizni qayd etsangiz, engine bilan aynan qaysi taxmin xato bo‘lganini solishtira olasiz.",
+        "Avval o‘z sababingizni qayd etsangiz, Stockfish bilan aynan qaysi taxmin xato bo‘lganini solishtira olasiz.",
     ),
     "endshpil-hisoblash": question(
         "Ko‘p dona almashdi. Keyingi bahoda nimani albatta qo‘shasiz?",
@@ -96,14 +96,14 @@ GUIDE_CHECKS = {
         "10 — boshlang‘ich daqiqalar, +5 — har yurish uchun soniyalarda qo‘shimcha. Asosiy va qo‘shimcha vaqtni birga rejalang.",
     ),
     "turnirga-tayyorgarlik": question(
-        "Ikki turnirda Buchholz ko‘rsatkichi bor. Hisoblash tartibi albatta bir xilmi?",
+        "Ikki turnirda Buxgolts ko‘rsatkichi bor. Hisoblash tartibi albatta bir xilmi?",
         [
             "Yo‘q, aniq variantni turnir nizomidan tekshiraman",
             "Ha, barcha turnirlar uchun bitta o‘zgarmas variant bor",
-            "Buchholz faqat donalar qiymatiga teng",
+            "Buxgolts faqat donalar qiymatiga teng",
         ],
         0,
-        "Buchholzning variantlari mavjud. Bu platforma oddiy yig‘indidan foydalanadi; boshqa musobaqaning o‘z saralash tartibini o‘qing.",
+        "Buxgoltsning variantlari mavjud. Bu platforma oddiy yig‘indidan foydalanadi; boshqa musobaqaning o‘z saralash tartibini o‘qing.",
     ),
 }
 
@@ -147,13 +147,13 @@ NEW_TERMS = [
         "Dona orqasidagi qimmatroq nishonni himoya qilib turadi. Shoh shaxda qolmasa uning yurishi qonuniy, lekin farzin yoki ruxni yo‘qotishi mumkin.",
     ),
     (
-        "Majburiy yurish",
+        "Majburlovchi yurish",
         "Forcing move",
         "Форсирующий ход",
         "Raqib javoblarini keskin cheklaydigan shax, olish yoki bevosita tahdid. Har shax yaxshi yurish bo‘lmaydi; raqibning eng kuchli javobini ham hisoblash kerak.",
     ),
     (
-        "Himoyachini yo‘qotish",
+        "Himoyachini bartaraf etish",
         "Removal of the defender",
         "Уничтожение защитника",
         "Muhim nishonni himoya qilayotgan donani olish yoki boshqa yo‘l bilan vazifasidan chiqarish. Keyingi olishdan oldin raqibning qarshi tahdidini tekshiring.",
@@ -201,13 +201,13 @@ NEW_TERMS = [
         "Yo‘li ochiq piyodaga raqib shohi yetishini baholash uchun geometrik qoida. Hisobda kim yurishi, boshlang‘ich ikki katak yurish va to‘siqlar borligini ham tekshirish kerak.",
     ),
     (
-        "Ruxning yettinchi qatori",
+        "Rux yettinchi qatorda",
         "Rook on the seventh",
         "Ладья на седьмой горизонтали",
         "Oq ruxning yettinchi, qora ruxning ikkinchi qatorda faollashishi. Piyodalarga yon tomondan bosim yoki shohni cheklash imkonini beradi; qatorga kirishning o‘zi avtomatik yutuq emas.",
     ),
     (
-        "Almashuv sifati",
+        "Sifat ustunligi",
         "The exchange",
         "Качество",
         "Rux bilan yengil dona — fil yoki ot — o‘rtasidagi material farqi. Ruxni yengil donaga berish sifat qurbonligi deyilishi mumkin; uning foydasi aniq pozitsiyada tekshiriladi.",
@@ -219,7 +219,7 @@ NEW_TERMS = [
         "Material kamligiga qaramay raqib kirish yo‘lini topa olmaydigan himoya tuzilmasi. Faqat shaklga o‘xshashlik yetmaydi: buzish yurishi, piyoda zarbasi yoki majburiy almashuv bor-yo‘qligini tekshiring.",
     ),
     (
-        "Soat qo‘shimchasi",
+        "Har yurishga qo‘shimcha vaqt",
         "Increment",
         "Добавление времени",
         "Har yurish uchun qo‘shiladigan soniyalar. 10 + 5 formatida har tomon 10 daqiqadan boshlaydi va har bajarilgan yurishga 5 soniya oladi.",
@@ -246,14 +246,15 @@ NEW_TERMS = [
         "Reyting",
         "Rating",
         "Рейтинг",
-        "Natijalarga asoslangan o‘yin kuchi bahosi. Turli platforma, vaqt nazorati va puzzle reytinglarini bevosita bir xil o‘lchov deb solishtirmang; ro‘yxat davri ham muhim.",
+        "Natijalarga asoslangan o‘yin kuchi bahosi. Turli platforma, vaqt nazorati va masala reytinglarini bevosita bir xil o‘lchov deb solishtirmang; ro‘yxat davri ham muhim.",
     ),
 ]
 
 TERM_GUIDES = {
     "Rokirovka": "maxsus-yurishlar",
     "Yo‘lakay olish": "maxsus-yurishlar",
-    "Aylanish": "maxsus-yurishlar",
+    "Piyodaning aylanishi": "maxsus-yurishlar",
+    "Qo‘sh shax": "taktik-naqshlar",
     "Shax": "mot-pat-durang",
     "Mot": "mot-pat-durang",
     "Pat": "mot-pat-durang",
@@ -263,9 +264,9 @@ TERM_GUIDES = {
     "Nisbiy bog‘lash": "taktik-naqshlar",
     "Bog‘lash": "taktik-naqshlar",
     "Sanchqi": "taktik-naqshlar",
-    "Shish hujum": "taktik-naqshlar",
-    "Majburiy yurish": "taktik-naqshlar",
-    "Himoyachini yo‘qotish": "taktik-naqshlar",
+    "Skewer": "taktik-naqshlar",
+    "Majburlovchi yurish": "taktik-naqshlar",
+    "Himoyachini bartaraf etish": "taktik-naqshlar",
     "Piyoda zarbasi": "piyoda-tuzilmalari",
     "Osilgan piyodalar": "piyoda-tuzilmalari",
     "Orqada qolgan piyoda": "piyoda-tuzilmalari",
@@ -277,11 +278,11 @@ TERM_GUIDES = {
     "Kvadrat qoidasi": "shoh-va-piyoda",
     "Oppozitsiya": "shoh-va-piyoda",
     "O‘tkinchi piyoda": "shoh-va-piyoda",
-    "Kamroq donaga aylanish": "shoh-va-piyoda",
-    "Ruxning yettinchi qatori": "ruxli-endshpil",
-    "Almashuv sifati": "ruxli-endshpil",
+    "Rux, fil yoki otga aylantirish": "shoh-va-piyoda",
+    "Rux yettinchi qatorda": "ruxli-endshpil",
+    "Sifat ustunligi": "ruxli-endshpil",
     "Mustahkam qal’a": "ruxli-endshpil",
-    "Soat qo‘shimchasi": "vaqtni-boshqarish",
+    "Har yurishga qo‘shimcha vaqt": "vaqtni-boshqarish",
     "PGN": "notatsiya-va-yozuv",
     "FEN": "notatsiya-va-yozuv",
     "Algebraik notatsiya": "notatsiya-va-yozuv",

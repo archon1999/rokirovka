@@ -42,7 +42,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             </li>
             <li>
               <Icon name="BarChart3" size={21} />
-              <span>Puzzle natijalari va partiyalar tarixi</span>
+              <span>Masala natijalari va partiyalar tarixi</span>
             </li>
           </ul>
         </section>

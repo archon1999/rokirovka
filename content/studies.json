@@ -63,7 +63,7 @@
     "slug": "master-gukesh-abdusattorov-2022-olympiad",
     "game_slug": "gukesh-abdusattorov-2022-olympiad",
     "title": "Abdusattorov: qarshi imkoniyat izlash",
-    "summary": "Vazirli endshpilda shoh berishlar va raqib donalarining joylashuvini hisoblang.",
+    "summary": "Farzinli endshpilda shax berishlar va raqib donalarining joylashuvini hisoblang.",
     "topics": [
       "endgame",
       "calculation"
@@ -74,7 +74,7 @@
         "ply": 117,
         "prompt": "Qora yuradi. Oq otning faol joylashuviga qanday javob berasiz?",
         "hint": "Markazdagi piyoda otga temp bilan hujum qila oladimi?",
-        "explanation": "f6 g5 dagi otga hujum qiladi. Vazirli endshpilda piyoda olishdan oldin raqib donasini noqulay katakka majburlash imkonini tekshiring.",
+        "explanation": "f6 g5 dagi otga hujum qiladi. Farzinli endshpilda piyoda olishdan oldin raqib donasini noqulay katakka majburlash imkonini tekshiring.",
         "fen": "6k1/5p2/6p1/5bN1/1pPK3p/1P2QP1P/6q1/8 b - - 1 59",
         "accepted": [
           "f7f6",
@@ -88,9 +88,9 @@
       },
       {
         "ply": 127,
-        "prompt": "Qora vazir uchun temp bilan faol katak toping.",
+        "prompt": "Qora farzin uchun temp bilan faol katak toping.",
         "hint": "Shah berib, oq shohning harakatini cheklashni hisoblang.",
-        "explanation": "Qe3+ bilan vazir faollashadi. Shahli davom raqibga o‘z rejasini erkin davom ettirish imkonini bermaydi; har bir javobdan keyin yangi shahlarni qayta hisoblang.",
+        "explanation": "Qe3+ bilan farzin faollashadi. Shahli davom raqibga o‘z rejasini erkin davom ettirish imkonini bermaydi; har bir javobdan keyin yangi shahlarni qayta hisoblang.",
         "fen": "8/5N2/5Qp1/2K2b1k/1pP4p/1P3q1P/8/8 b - - 0 64",
         "accepted": [
           "f3e3",
@@ -106,7 +106,7 @@
         "ply": 143,
         "prompt": "Oq shoh va otning joylashuvidan foydalaning.",
         "hint": "Raqib shohiga yon tomondan shah beruvchi katakni qidiring.",
-        "explanation": "Qb7+ oq shohga temp bilan hujum qiladi va qora vazirning faol joylashuvini saqlaydi. Uzoq endshpilda raqib shohini tekshirib turish passiv himoyadan ko‘ra ko‘proq imkoniyat yaratadi.",
+        "explanation": "Qb7+ oq shohga temp bilan hujum qiladi va qora farzinning faol joylashuvini saqlaydi. Uzoq endshpilda raqib shohini tekshirib turish passiv himoyadan ko‘ra ko‘proq imkoniyat yaratadi.",
         "fen": "3Q4/6q1/6p1/5b1k/1KP4p/1P3N2/8/8 b - - 13 72",
         "accepted": [
           "g7b7"
@@ -169,8 +169,8 @@
       {
         "ply": 113,
         "prompt": "Oq shoh ochiq qoldi. Qora qanday temp oladi?",
-        "hint": "Vazirni shah bilan faollashtiring.",
-        "explanation": "Qh4+ oq shohni himoyadan ajratadi. Faol rux va vazir birga ishlaganda, raqibning material olishi uning shohini xavfsiz qilmaydi.",
+        "hint": "Farzinni shah bilan faollashtiring.",
+        "explanation": "Qh4+ oq shohni himoyadan ajratadi. Faol rux va farzin birga ishlaganda, raqibning material olishi uning shohini xavfsiz qilmaydi.",
         "fen": "6k1/4q1p1/4p2p/4P2P/3R2P1/2pP2K1/2P1Q3/7r b - - 0 57",
         "accepted": [
           "e7h4"
@@ -216,7 +216,7 @@
         "ply": 76,
         "prompt": "Oq rux uchun shoh qanotida faol nishon toping.",
         "hint": "g chizig‘idagi piyoda va qora shohning xavfsizligini birga baholang.",
-        "explanation": "Rxg6 qora shoh qanotini ochadi. Rux endi faqat markazda ishlamaydi: vazirning shahli kirishlari bilan birga hujum yaratadi.",
+        "explanation": "Rxg6 qora shoh qanotini ochadi. Rux endi faqat markazda ishlamaydi: farzinning shahli kirishlari bilan birga hujum yaratadi.",
         "fen": "5k2/2r2p2/3R2p1/2nQp3/4P3/2N2P2/2K1B2q/8 w - - 7 39",
         "accepted": [
           "d6g6"
@@ -229,7 +229,7 @@
       },
       {
         "ply": 84,
-        "prompt": "Oqning shoh beruvchi majburiy davomini toping.",
+        "prompt": "Oqning shax beruvchi majburiy davomini toping.",
         "hint": "Rux qurbonligidan keyin qora shoh qaysi donani himoyasiz qoldiradi?",
         "explanation": "Rg8+ qora shohni g8 ga tortadi. Kxg8 dan keyin Qxe8+ keladi: shohni chalg‘itish qora ruxni olishga yo‘l ochadi.",
         "fen": "1Q2rk2/8/4np2/4p3/4P1R1/2N2P2/2K1B2q/8 w - - 2 43",
@@ -273,7 +273,7 @@
       {
         "ply": 129,
         "prompt": "Qora markazdagi piyodalarini qanday kuchaytiradi?",
-        "hint": "Oq vazirning joylashuvi e piyodasini oldinga surishga imkon beradimi?",
+        "hint": "Oq farzinning joylashuvi e piyodasini oldinga surishga imkon beradimi?",
         "explanation": "e4 oq donalariga temp bilan ta’sir qiladi va e piyodasini oldinga yuritish rejasini boshlaydi. Uzoq a piyodasiga javob izlayotganda markazdagi qarshi xavfni ham unutmaslik kerak.",
         "fen": "7k/4r1p1/2b2q1p/P1P1pr2/1B1p4/3Q2RP/6PK/4R3 b - - 0 65",
         "accepted": [
@@ -379,7 +379,7 @@
     "checkpoints": [
       {
         "ply": 82,
-        "prompt": "Oq vazir qanotidagi piyodalaridan qanday foydalanadi?",
+        "prompt": "Oq farzin qanotidagi piyodalaridan qanday foydalanadi?",
         "hint": "Almashishdan keyin qaysi piyoda o‘tuvchi bo‘lib qoladi?",
         "explanation": "b6 dan keyin axb6 va axb6 kelishi mumkin. Natijada oqning b piyodasi o‘tuvchi bo‘ladi va qora donalar uni to‘xtatish bilan band qoladi.",
         "fen": "2r5/p3r1kp/4b3/PPp1N1p1/3n1P2/2R3P1/5K2/1R3B2 w - - 0 42",
@@ -397,7 +397,7 @@
       {
         "ply": 100,
         "prompt": "Oq shohni endshpilda faolroq joylashtiring.",
-        "hint": "Vazirlar yo‘q: shoh piyodalarga yordam berishi mumkin.",
+        "hint": "Farzinlar yo‘q: shoh piyodalarga yordam berishi mumkin.",
         "explanation": "Ke4 shohni markazga olib kiradi. Endshpilda shohning faolligi uzoq piyodaga rux yordam berishi uchun qo‘shimcha tayanch yaratadi.",
         "fen": "8/1r3rkp/1P6/2R1P3/8/4K3/8/1R6 w - - 0 51",
         "accepted": [
@@ -477,7 +477,7 @@
       {
         "ply": 54,
         "prompt": "Oqning sokin, lekin majburiy xavf yaratadigan yurishini toping.",
-        "hint": "Har bir kuchli yurish shah bo‘lishi shart emas. Vazirni shoh atrofidagi kataklarga yaqinlashtiring.",
+        "hint": "Har bir kuchli yurish shah bo‘lishi shart emas. Farzinni shoh atrofidagi kataklarga yaqinlashtiring.",
         "explanation": "Qc3 qora shoh atrofida yangi xavflar yaratadi. Uzluksiz shahlar orasidagi sokin yurish ba’zan hujumning eng muhim bog‘ini bo‘ladi.",
         "fen": "b2r3r/4Rp1p/p2q1np1/1p1P4/kP1Q4/P4PPB/2P4P/1K6 w - - 1 28",
         "accepted": [
@@ -510,7 +510,7 @@
         ],
         "prompt": "Oq yuradi. Bir yurishda mot qo‘ying.",
         "hint": "Qora shohning g8, g7 va h7 kataklarini kim nazorat qilayotganini tekshiring.",
-        "explanation": "Qg7# da farzin oq shoh himoyasida turadi. Motda shoh berishning o‘zi yetmaydi: barcha qochish kataklari ham yopiq bo‘lishi kerak.",
+        "explanation": "Qg7# da farzin oq shoh himoyasida turadi. Motda shax berishning o‘zi yetmaydi: barcha qochish kataklari ham yopiq bo‘lishi kerak.",
         "verification": {
           "method": "legal checkmate validation"
         }

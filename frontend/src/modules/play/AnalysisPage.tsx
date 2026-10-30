@@ -315,7 +315,7 @@ export default function AnalysisPage() {
       setNotice("");
     } catch {
       setError(
-        "Engine variantini ochib bo‘lmadi. Vaziyatni qayta tahlil qiling.",
+        "Stockfish variantini ochib bo‘lmadi. Vaziyatni qayta tahlil qiling.",
       );
     }
   };

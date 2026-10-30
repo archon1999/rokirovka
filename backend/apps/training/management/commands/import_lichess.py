@@ -14,7 +14,7 @@ from apps.training.models import Puzzle
 
 
 class Command(BaseCommand):
-    help = "Stream a bounded selection from the official CC0 Lichess puzzle database; never download the entire archive."
+    help = "Stream a bounded selection from the official CC0 Lichess masala database; never download the entire archive."
 
     def add_arguments(self, parser):
         parser.add_argument("--limit", type=int, default=1500)
@@ -70,7 +70,7 @@ class Command(BaseCommand):
                         popularity=int(row["Popularity"]),
                         source="lichess-cc0",
                         source_url=row["GameUrl"],
-                        explanation="Majburiy yurishlar ketma-ketligini doskada qayta ko‘ring. Avval shoh berishlar, olishlar va raqibning eng kuchli javobini tekshiring.",
+                        explanation="Yechimdagi yurishlarni doskada qayta ko‘ring. Shax, dona olish va raqibning eng kuchli javobiga e’tibor bering.",
                     )
                 )
                 count += 1

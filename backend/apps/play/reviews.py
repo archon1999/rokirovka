@@ -100,7 +100,7 @@ def build_review(game, user):
                     "best_mate": best_score.mate(),
                     "played_mate": after_score.mate(),
                     "prompt": f"{board.fullmove_number}-yurish: kuchliroq davomni toping.",
-                    "hint": "Avval shoh berishlar, olishlar va himoyasiz donalarni tekshiring.",
+                    "hint": "Avval shax berishlar, olishlar va himoyasiz donalarni tekshiring.",
                     "explanation": explanation,
                     "line": continuation,
                 }

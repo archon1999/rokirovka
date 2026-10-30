@@ -47,7 +47,7 @@ OPENING_EXAMPLE = example(
     "Rivojlanishdan rokirovkagacha",
     chess.STARTING_FEN,
     "e4 e5 Nf3 Nc6 Bc4 Nf6 O-O",
-    "Bu o‘quv davomida oq markazga ta’sir qiladi, ikki yengil donani chiqaradi va rokirovka qiladi. Davom raqibning har qanday javobiga majburiy retsept emas.",
+    "Bu o‘quv davomida oq markazga ta’sir qiladi, ikki yengil donani chiqaradi va rokirovka qiladi. Raqib boshqacha o‘ynasa, yangi tahdidlarni tekshiring.",
 )
 MATE_EXAMPLE = example(
     "Shoh himoyasidagi farzin",
@@ -65,7 +65,7 @@ TEMPO_EXAMPLE = example(
     "Zaxira piyoda yurishi",
     "8/8/4k3/8/4K3/8/P7/8 w - - 0 1",
     "a3 Kd6 Kf5",
-    "a3 yurishidan keyin shohlar o‘rnida qoladi va navbat qoraga o‘tadi. Ko‘rsatilgan ...Kd6 javobi oq shohga f5 orqali oldinga chiqish imkonini beradi. Bu tayyor yutuq hukmi emas, navbatning ta’siri misoli.",
+    "a3 yurishidan keyin shohlar o‘rnida qoladi va navbat qoraga o‘tadi. Ko‘rsatilgan ...Kd6 javobi oq shohga f5 orqali oldinga chiqish imkonini beradi. Misol navbat qaysi tomonda ekanining ahamiyatini ko‘rsatadi.",
 )
 
 LESSON_NOTES = {
@@ -94,7 +94,7 @@ LESSON_NOTES = {
         "Har almashuvni oxirigacha tasavvur qiling: kim birinchi oladi, kim qaytarib oladi, yakunda qaysi donalar qoladi? So‘ng material bilan birga shohlarning xavfsizligini va faol donalarni solishtiring.",
     ),
     "shohdan-qutulish": (
-        "Shaxni oddiy tahdid bilan tenglashtirmang: navbatdagi qonuniy yurish shaxdan chiqarishi shart. Ot yoki yonma-yon shoh hujumini to‘sish mumkin emas.",
+        "Shaxni oddiy tahdid bilan tenglashtirmang: navbatdagi qonuniy yurish shaxdan chiqarishi shart. Otdan kelgan shaxni boshqa dona bilan to‘sib bo‘lmaydi.",
         "Berilgan vaziyatda shoh yurishi, hujumchini olish va chiziqni to‘sish yo‘llarini alohida ko‘rib chiqing. Har nomzoddan keyin shohingiz hali hujum ostida qolmayotganini tekshiring.",
     ),
     "himoyani-sanash": (
@@ -118,7 +118,7 @@ LESSON_NOTES = {
         "Bog‘lash chizig‘ida hujumchi, to‘sib turgan dona va orqadagi nishonni toping. So‘ng raqib shohini boshqa katakka qo‘yib ko‘ring: oldin mumkin bo‘lmagan yurish endi nega qonuniy bo‘lib qoldi?",
     ),
     "shish-hujum": (
-        "Shish hujumda oldindagi qimmatroq nishon chekinadi va orqadagi dona ochiladi. Bog‘lashda esa oldindagi donaning chekinishi cheklanadi.",
+        "Skewer usulida oldindagi qimmatroq nishon chekinadi va orqadagi dona ochiladi. Bog‘lashda esa oldindagi donaning chekinishi cheklanadi.",
         "Rux yoki filning bir chizig‘ida ikkita nishon toping. Oldindagi nishon shoh bo‘lsa, uning har bir qonuniy javobidan keyin orqadagi dona olinayotganini tekshiring. Shax hujumni hisoblashni qanday soddalashtirishini ayting.",
     ),
     "ochilgan-hujum": (
@@ -126,7 +126,7 @@ LESSON_NOTES = {
         "Orqadagi rux yoki filni topib, uning yo‘lini qaysi o‘z donangiz to‘sayotganini ayting. Oldingi donaga shax yoki boshqa kuchli tahdid beradigan manzil izlang, lekin o‘z shohingizni ochib qo‘ymang.",
     ),
     "ikki-shoh": (
-        "Ikki shaxda faqat bitta hujumchini olish yoki bitta chiziqni to‘sish ikkinchi hujumni saqlab qoladi. Qonuniy javob shohning yurishi bo‘lishi kerak.",
+        "Qo‘sh shaxda faqat bitta hujumchini olish yoki bitta chiziqni to‘sish ikkinchi hujumni saqlab qoladi. Qonuniy javob shohning yurishi bo‘lishi kerak.",
         "Avval ikki hujumchini alohida ko‘rsating. Raqib shohi uchun qo‘shni kataklarni tekshirib chiqing; ularni o‘z donalari band qilganmi yoki raqib nazoratidami? Shundan keyingina davomni tanlang.",
     ),
     "farzin-bilan-mot": (
@@ -186,8 +186,8 @@ LESSON_NOTES = {
         "10 + 5 partiyadan keyin uzoq o‘ylagan ikkita vaziyatni belgilang. Ular haqiqatan muhim qaror bo‘lganmi, tekshiring. Keyingi o‘yinda tanish xavfsiz yurishlarni tezroq, qaytmas piyoda qarorlarini esa diqqat bilan bajaring.",
     ),
     "partiyani-tahlil-qilish": (
-        "Engine bahosi xatoning insoniy sababini o‘zi aytib bermaydi. Faqat qizil raqamlarni ko‘rish o‘sha xatoni qaytarishga xalaqit bermaydi.",
-        "Engine’ni yoqmasdan bitta burilish nuqtasini tanlang va ikkita nomzod yozing. Tahlildan keyin xatoni «tahdidni ko‘rmadim», «variantni erta to‘xtatdim» yoki «soatni noto‘g‘ri sarfladim» kabi amaliy sabab bilan bog‘lang.",
+        "Dastur bahosi xatoning insoniy sababini o‘zi aytib bermaydi. Faqat qizil raqamlarni ko‘rish o‘sha xatoni qaytarishga xalaqit bermaydi.",
+        "Stockfish’ni yoqmasdan bitta burilish nuqtasini tanlang va ikkita nomzod yozing. Tahlildan keyin xatoni «tahdidni ko‘rmadim», «variantni erta to‘xtatdim» yoki «soatni noto‘g‘ri sarfladim» kabi amaliy sabab bilan bog‘lang.",
     ),
 }
 
@@ -208,7 +208,7 @@ STAGE_PLANS = {
         "routine": [
             "3 daqiqa: oxirgi xatoni qayta ko‘rish",
             "7 daqiqa: himoyasiz dona va olishlarni tekshirish",
-            "5 daqiqa: uchta vaqtsiz puzzle",
+            "5 daqiqa: uchta vaqtsiz masala",
         ],
         "checkpoint": "Yurishingizdan keyin shax, bepul olish va bir yurishlik mot tahdidini tekshirasiz.",
     },
@@ -216,8 +216,8 @@ STAGE_PLANS = {
         "guide": "taktik-naqshlar",
         "goal": "Naqshni tanish bilan birga raqibning javobini ham hisoblang.",
         "routine": [
-            "4 daqiqa: bitta taktik naqshni doskada ko‘rish",
-            "8 daqiqa: shu mavzudan uchta puzzle",
+            "4 daqiqa: bitta taktik usulni doskada ko‘rish",
+            "8 daqiqa: shu mavzudan uchta masala",
             "3 daqiqa: xato sababini bir jumlada aytish",
         ],
         "checkpoint": "Sanchqi, bog‘lash va ochilgan hujumni nomlay olasiz; yutuqni oxirgi olishgacha tekshirasiz.",
@@ -246,11 +246,11 @@ STAGE_PLANS = {
         "guide": "xatodan-rejaga",
         "goal": "Natijani keyingi mashg‘ulot uchun aniq topshiriqqa aylantiring.",
         "routine": [
-            "5 daqiqa: bitta burilish nuqtasini enginesiz ko‘rish",
+            "5 daqiqa: bitta burilish nuqtasini dastur yordamisiz ko‘rish",
             "7 daqiqa: ikki nomzod va kuchli javobni solishtirish",
             "3 daqiqa: keyingi mashq mavzusini yozish",
         ],
-        "checkpoint": "Bir partiyadan bitta takrorlanadigan xatoni topasiz va unga mos dars yoki puzzle tanlaysiz.",
+        "checkpoint": "Bir partiyadan bitta takrorlanadigan xatoni topasiz va unga mos dars yoki masala tanlaysiz.",
     },
 }
 
@@ -341,7 +341,7 @@ NEW_GUIDES = [
         "sections": [
             chapter(
                 "Katak nomi — yurishning manzili",
-                "Ustunlar oq tomondan a–h, gorizontallar 1–8 bilan belgilanadi. Doskani aylantirsangiz ham katak nomi o‘zgarmaydi. e4 har doim bir xil katak; u ekranda chapda yoki o‘ngda ko‘rinishi boshqa masala.\n\nYozuvni o‘qishdan oldin doskada e4, d5, f3 va c6 ni toping. Keyin qaysi donalar shu katakka qonuniy yetishi mumkinligini so‘rang. Katak nomini bilish yurishning qonuniyligini hali kafolatlamaydi.",
+                "Ustunlar oq tomondan a–h, qatorlar 1–8 bilan belgilanadi. Doskani aylantirsangiz ham katak nomi o‘zgarmaydi. e4 har doim bir xil katak; u ekranda chapda yoki o‘ngda ko‘rinishi boshqa masala.\n\nYozuvni o‘qishdan oldin doskada e4, d5, f3 va c6 ni toping. Keyin qaysi donalar shu katakka qonuniy yetishi mumkinligini so‘rang. Katak nomini bilish yurishning qonuniyligini hali kafolatlamaydi.",
             ),
             chapter(
                 "Harflar, olish va shax belgisi",
@@ -376,7 +376,7 @@ NEW_GUIDES = [
     {
         "slug": "taktik-naqshlar",
         "title": "Sanchqi, bog‘lash va ochilgan hujum",
-        "summary": "Taktik naqshni taning, javobni hisoblang va g‘oyani mavzuli puzzle’da mustahkamlang.",
+        "summary": "Taktik usulni taning, javobni hisoblang va g‘oyani mavzuli masala’da mustahkamlang.",
         "category": "Taktika",
         "icon": "Zap",
         "color": "#ead1a9",
@@ -384,21 +384,21 @@ NEW_GUIDES = [
         "sections": [
             chapter(
                 "Birinchi belgi: bir vaqtning o‘zida ikki nishon",
-                "Sanchqida bitta dona ikki yoki undan ortiq nishonga hujum qiladi. Bu faqat otga tegishli emas: piyoda, fil, rux va farzin ham ikki nishonni birlashtirishi mumkin. Shohga shax kelgan sanchqida raqib avval shohini qutqarishi kerak.\n\nHar ikki hujumni ko‘rsatgach hisobni to‘xtatmang. Hujumchi olinmayaptimi? Raqib shax bilan javob bera oladimi? Ikkinchi nishonni olgach qaytarib olinmaysizmi? Naqsh nomi taxmin beradi, aniq variant esa natijani tasdiqlaydi.",
+                "Sanchqida bitta dona ikki yoki undan ortiq nishonga hujum qiladi. Bu faqat otga tegishli emas: piyoda, fil, rux va farzin ham ikki nishonni birlashtirishi mumkin. Shohga shax kelgan sanchqida raqib avval shohini qutqarishi kerak.\n\nHar ikki hujumni ko‘rsatgach hisobni to‘xtatmang. Hujumchi olinmayaptimi? Raqib shax bilan javob bera oladimi? Ikkinchi nishonni olgach qaytarib olinmaysizmi? Usul nomi taxmin beradi, aniq variant esa natijani tasdiqlaydi.",
                 examples=[FORK_EXAMPLE],
             ),
             chapter(
                 "Bir chiziqdagi uch dona",
-                "Bog‘lashda fil, rux yoki farzinning chizig‘ida oldingi dona orqadagi nishonni to‘sib turadi. Orqada shoh bo‘lsa, yo‘lni ochadigan yurish noqonuniy. Orqada farzin yoki rux bo‘lsa, oldingi dona yurishi qonuniy bo‘lishi mumkin, lekin material yo‘qotadi.\n\nShish hujumda shu tartib o‘zgaradi: qimmat nishon oldinda turadi va chekinganda orqadagi dona ochiladi. Ikkalasida ham chiziqni boshidan oxirigacha kuzatish yordam beradi; faqat hujum ostidagi birinchi donaga qaramang.",
+                "Bog‘lashda fil, rux yoki farzinning chizig‘ida oldingi dona orqadagi nishonni to‘sib turadi. Orqada shoh bo‘lsa, yo‘lni ochadigan yurish noqonuniy. Orqada farzin yoki rux bo‘lsa, oldingi dona yurishi qonuniy bo‘lishi mumkin, lekin material yo‘qotadi.\n\nSkewer usulida shu tartib o‘zgaradi: qimmat nishon oldinda turadi va chekinganda orqadagi dona ochiladi. Ikkalasida ham chiziqni boshidan oxirigacha kuzatish yordam beradi; faqat hujum ostidagi birinchi donaga qaramang.",
                 examples=[PIN_EXAMPLE],
             ),
             chapter(
                 "Oldingi donaning yurishi orqadagini uyg‘otadi",
-                "Ochilgan hujumda o‘z donangiz fil yoki rux yo‘lidan chiqadi. Kuchli davomda yo‘l ochgan dona ham tahdid yaratadi. Shunda raqib ikki vazifani bir yurishda bajarishga majbur bo‘ladi.\n\nOchilgan shaxda aynan orqadagi dona shax beradi. Ikki shaxda esa oldingi va orqadagi dona ikkalasi shohga hujum qiladi. Bunday vaziyatda bitta chiziqni to‘sish yetmaydi: shoh xavfsiz katakka yurishi kerak. Avval har ikki hujum qayerdan kelayotganini ayting.",
+                "Ochilgan hujumda o‘z donangiz fil yoki rux yo‘lidan chiqadi. Kuchli davomda yo‘l ochgan dona ham tahdid yaratadi. Shunda raqib ikki vazifani bir yurishda bajarishga majbur bo‘ladi.\n\nOchilgan shaxda aynan orqadagi dona shax beradi. Qo‘sh shaxda esa oldingi va orqadagi dona ikkalasi shohga hujum qiladi. Bunday vaziyatda bitta chiziqni to‘sish yetmaydi: shoh xavfsiz katakka yurishi kerak. Avval har ikki hujum qayerdan kelayotganini ayting.",
             ),
             chapter(
                 "Naqshdan mustaqil hisobga",
-                "Bir mashg‘ulotda bitta mavzu bilan ishlang. Avval misolni doskada qayta ko‘ring, keyin yechimga qaramay raqibning boshqa javobini toping. Shundan so‘ng shu mavzudan uch-beshta puzzle tanlang.\n\nXato bo‘lsa, «sanchqini bilmas ekanman» deyish bilan cheklanmang. Otning yurishini ko‘rmadingizmi, raqibning shaxini o‘tkazdingizmi yoki oxirgi qaytarib olishni hisoblamadingizmi? Sabab aniq bo‘lsa, keyingi mashq ham aniq bo‘ladi.",
+                "Bir mashg‘ulotda bitta mavzu bilan ishlang. Avval misolni doskada qayta ko‘ring, keyin yechimga qaramay raqibning boshqa javobini toping. Shundan so‘ng shu mavzudan uch-beshta masala tanlang.\n\nXato bo‘lsa, «sanchqini bilmas ekanman» deyish bilan cheklanmang. Otning yurishini ko‘rmadingizmi, raqibning shaxini o‘tkazdingizmi yoki oxirgi qaytarib olishni hisoblamadingizmi? Sabab aniq bo‘lsa, keyingi mashq ham aniq bo‘ladi.",
                 check=question(
                     "Bog‘langan dona orqasida farzin turibdi. U albatta yura olmaydimi?",
                     [
@@ -414,7 +414,7 @@ NEW_GUIDES = [
         ],
         "takeaways": [
             "Naqshni ko‘rgach raqibning kuchli javobini hisoblang.",
-            "Bog‘lash va shish hujumda donalar tartibiga qarang.",
+            "Bog‘lash va skewer usulida donalar tartibiga qarang.",
             "Xato sababiga mos bitta mavzuni takrorlang.",
         ],
         "links": [
@@ -499,7 +499,7 @@ NEW_GUIDES = [
             ),
             chapter(
                 "Oppozitsiya va zaxira temp",
-                "Ikki shoh bir chiziqda orada bitta katak bilan turganda, yurish navbati kirish yo‘lini belgilaydi. Chekinishga majbur bo‘lgan tomon raqib shohiga yon tomondan o‘tish imkonini berishi mumkin. Buni o‘zingiz ikki rangda sinab ko‘ring.\n\nZaxira piyoda yurishi shohlarni ko‘chirmasdan navbatni almashtiradi. Biroq bu har vaziyatda yutuq bermaydi: piyodaning ustuni, shohlarning joyi va raqibning qarshi piyodasi ham muhim. Pozitsiya hukmini naqsh nomidan emas, aniq davomdan chiqaring.",
+                "Ikki shoh bir chiziqda orada bitta katak bilan turganda, yurish navbati kirish yo‘lini belgilaydi. Chekinishga majbur bo‘lgan tomon raqib shohiga yon tomondan o‘tish imkonini berishi mumkin. Buni o‘zingiz ikki rangda sinab ko‘ring.\n\nZaxira piyoda yurishi shohlarni ko‘chirmasdan navbatni almashtiradi. Biroq bu har vaziyatda yutuq bermaydi: piyodaning ustuni, shohlarning joyi va raqibning qarshi piyodasi ham muhim. Pozitsiya hukmini usul nomidan emas, aniq davomdan chiqaring.",
                 examples=[TEMPO_EXAMPLE],
             ),
             chapter(
@@ -541,7 +541,7 @@ NEW_GUIDES = [
             "Piyoda poygasini ikki tomon yurishi bilan tekshiring.",
         ],
         "links": [
-            {"title": "Endshpil puzzlelari", "to": "/puzzles?mode=practice&theme=endgame", "icon": "Target"},
+            {"title": "Endshpil masalalari", "to": "/puzzles?mode=practice&theme=endgame", "icon": "Target"},
             {"title": "Oppozitsiya darsi", "to": "/learn/oppozitsiya", "icon": "GraduationCap"},
         ],
     },
@@ -641,7 +641,7 @@ NEW_GUIDES = [
         ],
         "links": [
             {
-                "title": "Bir yurishdagi mot puzzlelari",
+                "title": "Bir yurishdagi mot masalalari",
                 "to": "/puzzles?mode=practice&theme=mateIn1",
                 "icon": "Target",
             },

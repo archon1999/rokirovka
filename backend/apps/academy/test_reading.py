@@ -74,7 +74,7 @@ class ReadingTests(TestCase):
             if topic["key"] != "all":
                 self.assertIn(topic["guide"], slugs)
                 self.assertTrue(topic["description"])
-        self.assertEqual(GlossaryTerm.objects.count(), 60)
+        self.assertEqual(GlossaryTerm.objects.count(), 72)
         for term in self.client.get("/api/glossary/").json():
             if term["guide"]:
                 self.assertIn(term["guide"], slugs)

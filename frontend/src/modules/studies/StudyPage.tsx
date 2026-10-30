@@ -134,7 +134,7 @@ export default function StudyPage() {
               beriladi.
             </p>
             <p className="muted">
-              {lesson.minutes} daqiqa · progress profilingizda saqlanadi
+              {lesson.minutes} daqiqa · natijangiz profilingizda saqlanadi
             </p>
             <Button variant="contained" onClick={start} disabled={busy}>
               {busy
@@ -263,7 +263,7 @@ export default function StudyPage() {
           <span className="overline">{session.index + 1}-VAZIYAT</span>
           <ProgressBar
             value={(session.resolved / session.total) * 100}
-            label="Dars progressi"
+            label="Bajarilgan vaziyatlar ulushi"
           />
           <h2>{point.prompt}</h2>
           {point.hint && !point.resolved && (

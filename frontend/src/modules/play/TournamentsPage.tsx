@@ -152,10 +152,10 @@ export default function TournamentsPage() {
       )}
       <PageIntro
         eyebrow="TURNIRLAR"
-        title={tournament?.title || "Do‘stona turnirlar."}
+        title={tournament?.title || "Do‘stona turnirlar"}
         description={
           tournament
-            ? `${tournament.rounds} tur · ${tournament.minutes} + ${tournament.increment} · Do‘stona turnir. Ochko, Buchholz va g‘alabalar bo‘yicha tartiblanadi.`
+            ? `${tournament.rounds} tur · ${tournament.minutes} + ${tournament.increment} · Do‘stona turnir. Ochko, Buxgolts va g‘alabalar bo‘yicha tartiblanadi.`
             : "Turnir yarating, do‘stlaringizni taklif qiling, natijalarni kuzating."
         }
         action={
@@ -284,9 +284,9 @@ export default function TournamentsPage() {
                   <TableCell className="standing-rank">O‘rin</TableCell>
                   <TableCell>Shaxmatchi</TableCell>
                   <TableCell>Ochko</TableCell>
-                  <TableCell>Buchholz</TableCell>
+                  <TableCell>Buxgolts</TableCell>
                   <TableCell>G‘alaba</TableCell>
-                  <TableCell>Bye</TableCell>
+                  <TableCell>Raqibsiz tur</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -301,8 +301,8 @@ export default function TournamentsPage() {
                       {p.name}
                       {p.user_id === user?.id ? " · siz" : ""}
                       <small className="standing-mobile-facts">
-                        Buchholz {p.buchholz} · G‘alaba {p.wins}
-                        {p.byes ? ` · Bye ${p.byes}` : ""}
+                        Buxgolts {p.buchholz} · G‘alaba {p.wins}
+                        {p.byes ? ` · Raqibsiz tur: ${p.byes}` : ""}
                       </small>
                     </TableCell>
                     <TableCell>
@@ -344,8 +344,9 @@ export default function TournamentsPage() {
           <div className="info-callout">
             <Icon name="CircleHelp" />
             <p>
-              G‘alaba — 1, durang — ½ ochko. Toq ishtirokchida bir kishiga bye
-              va 1 ochko beriladi. Juftlash imkon qadar avvalgi raqibni
+              G‘alaba — 1, durang — ½ ochko. Ishtirokchilar soni toq bo‘lsa,
+              bir kishi shu turda raqibsiz qoladi va bir ochko oladi.
+              Juftlash imkon qadar avvalgi raqibni
               takrorlamaydi. Keyingi turni tashkilotchi barcha partiyalar
               yakunlangach boshlaydi.
             </p>

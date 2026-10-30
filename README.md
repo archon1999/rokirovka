@@ -37,7 +37,7 @@ Stockfish o‘rnatish buyrug‘i rasmiy GitHub relizini yuklaydi va e’lon qili
 
 ## Imkoniyatlar
 
-- 6 bosqichli yo‘l xaritasi, dars va mavzu bo‘yicha qidiruv, amaliy mashg‘ulot rejalari; 30 o‘zbekcha dars, keng tarqalgan xatolar izohi va serverda tekshiriladigan doska mashqlari; rejalashtirilgan takrorlash va 60 ta atama.
+- 6 bosqichli yo‘l xaritasi, dars va mavzu bo‘yicha qidiruv, amaliy mashg‘ulot rejalari; 30 o‘zbekcha dars, keng tarqalgan xatolar izohi va serverda tekshiriladigan doska mashqlari; rejalashtirilgan takrorlash va 72 ta atama.
 - Saralangan Lichess CC0 puzzlelari; reytingli, mavzuli, kunlik, xatolarni takrorlash, Storm, Streak va 2–8 kishilik puzzle poygasi.
 - Storm va poygada avtomatik keyingi puzzle; oddiy mashqda avtomatik yoki qo‘lda davom etish, yechimni ko‘rishda to‘xtash. O‘yin paytida ixcham doska, taymer va zarur boshqaruvlar; bir bosishda qayta boshlash.
 - O‘yin va mashq boshlash uchun umumiy rejim tanlovi; olti tayyor vaqt nazorati, maxsus vaqt, kirishdan keyin tanlangan vaqtni saqlash va xatolar bo‘lmaganda oddiy mashqqa o‘tish.
@@ -73,6 +73,8 @@ cd backend
 Import va seed idempotent; foydalanuvchi urinishlari o‘chirilmaydi. Yangi checkout `content/puzzles.json` va `content/fide-ratings.json` orqali tayyor saralovni internet so‘rovisiz seed qiladi. Lichess importer butun arxivni yuklamaydi: zstd oqimidan cheklangan saralov olinadi. FIDE importer faqat rasmiy oylik qiymatlarni o‘qiydi. Yangilangandan keyin `export_content` faqat ommaviy kontentni snapshotga yozadi. [Manba va aniqlik izohlari](content/README.md), [uchinchi tomon komponentlari](docs/third-party.md), [profil, reyting va dizayn tekshiruvi](docs/archive-ratings-design-review.md).
 
 Admin: `/admin/`. Standart administrator yoki parol yuborilmaydi. Tahririyat foydalanuvchisini `createsuperuser` bilan yarating.
+
+Atamalar, FIDE unvonlari va interfeys tili: [terminologiya ko‘rigi](docs/terminology-review.md).
 
 ## Tekshiruvlar
 

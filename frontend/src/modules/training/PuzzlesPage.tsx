@@ -39,7 +39,7 @@ const modes = [
     title: "Puzzle Storm",
     subtitle: "Vaqt bilan bellashing",
     description:
-      "Vaqtga qarshi o‘ynang. To‘g‘ri yurishlar combo’ni to‘ldiradi; xato 10 soniya vaqt oladi.",
+      "Uch daqiqada ko‘proq masala yeching. Ketma-ket to‘g‘ri yurishlar qo‘shimcha vaqt beradi; har xato 10 soniyani olib tashlaydi.",
     icon: "Zap",
     color: "#f1dcb9",
     tag: "3 DAQIQA",
@@ -56,7 +56,7 @@ const modes = [
   },
   {
     key: "daily",
-    title: "Bugungi puzzle",
+    title: "Kunlik masala",
     subtitle: "Har kun yangi vaziyat",
     description:
       "Bugun hamma uchun bir xil vaziyat. Shoshilmay yeching va yechimni doskada qayta ko‘ring.",
@@ -202,7 +202,7 @@ export default function PuzzlesPage() {
             {loading ? (
               <SkText width={105} />
             ) : (
-              `${data?.total.toLocaleString("uz-UZ") || "—"} ta puzzle`
+              `${data?.total.toLocaleString("uz-UZ") || "—"} ta masala`
             )}
           </Pill>
         }
@@ -221,7 +221,7 @@ export default function PuzzlesPage() {
               })),
               {
                 value: "race",
-                title: "Puzzle poygasi",
+                title: "Masalalar poygasi",
                 description: "2–8 kishi, bir xil vaziyatlar",
                 icon: "Users",
                 to: "/puzzles/race",
@@ -385,7 +385,7 @@ export default function PuzzlesPage() {
                       : selected === "streak"
                         ? "Streak’ni boshlash"
                         : selected === "daily"
-                          ? "Bugungi puzzleni ochish"
+                          ? "Kunlik masalani ochish"
                           : "Mashqni boshlash"}
               <Icon name="ArrowRight" size={18} />
             </Button>
@@ -443,7 +443,7 @@ export default function PuzzlesPage() {
                         {topicDetails[item.key][1]}
                       </Typography>
                       <span className="setup-topic-count">
-                        {item.count.toLocaleString("uz-UZ")} ta puzzle
+                        {item.count.toLocaleString("uz-UZ")} ta masala
                       </span>
                     </div>
                     <Icon name="ArrowUpRight" size={16} />

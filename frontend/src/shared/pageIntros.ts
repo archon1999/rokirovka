@@ -3,41 +3,41 @@ export const pageIntros = {
   "/learn": {
     title: "O‘rganish yo‘l xaritasi",
     description:
-      "Olti bosqich: donalar, xavfsizlik, taktika, endshpil, debyut va partiya tahlili. Darsni o‘qing va doskada sinang.",
+      "Qoidalar, taktika, endshpil va debyut bo‘yicha olti bosqich. Darsdan keyin doskada mashq qiling.",
   },
   "/guides": {
     title: "Shaxmat qo‘llanmalari",
     description:
-      "Tushunchani o‘qing, yurishlarni doskada ko‘ring va qisqa savol bilan bilimingizni tekshiring.",
+      "Qoidalar va o‘yin usullarini misollar bilan o‘rganing. Yurishlarni doskada ko‘rib, savollarga javob bering.",
   },
   "/library": {
     title: "Shaxmat kutubxonasi",
     description:
-      "Mavzuni o‘zbekcha tushuning, keyin kitobdagi misol yoki interaktiv mashq bilan mustahkamlang.",
+      "Kitoblar, videodarslar va bepul mashqlar. Darajangiz va mavzuga qarab tanlang.",
   },
   "/glossary": {
     title: "Shaxmat atamalari",
-    description: "O‘zbekcha tushuncha, inglizcha va ruscha nomlar.",
+    description: "Shaxmat atamalari va FIDE unvonlari: o‘zbekcha izohlar, inglizcha va ruscha nomlar.",
   },
   "/master-games": {
     title: "Mashhur partiyalar",
     description:
-      "Tarixiy klassikalar, chempionlik finallari va mediada muhokama qilingan rapid hamda blits o‘yinlari. Partiyani ko‘ring, muhim vaziyatda o‘z davomingizni sinang.",
+      "Tarixiy va zamonaviy mashhur partiyalar: klassik, rapid va blits. Yurishlarni ko‘ring yoki muhim vaziyatdan mashq qiling.",
   },
   "/ratings": {
     title: "Jahon reytingi",
     description:
-      "Klassik, rapid va blits bo‘yicha FIDE Top 100. Oylik ro‘yxatni kutilayotgan reyting bilan solishtiring.",
+      "FIDE’ning klassik, rapid va blits bo‘yicha Top 100 ro‘yxatlari. Rasmiy oylik reytinglar va kutilayotgan o‘zgarishlar.",
   },
   "/uzbekistan": {
     title: "O‘zbekiston shaxmati",
     description:
-      "Grossmeysterlar, reytinglar va terma jamoa natijalari. Shaxmatchini yaqindan taning, partiyalarini doskada o‘rganing.",
+      "O‘zbekiston shaxmatchilari, FIDE reytinglari va musobaqa natijalari. Partiyalarni tahlil doskasida ko‘ring.",
   },
   "/studies": {
-    title: "Doska ustida darslar",
+    title: "Interaktiv darslar",
     description:
-      "Vaziyatni o‘ylang, yurishni doskada bajaring va izoh bilan solishtiring. Ishora kerak bo‘lsa, uni o‘zingiz ochasiz.",
+      "Partiyalardan olingan vaziyatlar va endshpil mashqlari. Yurishni toping va uning izohini o‘qing.",
   },
   "/play": {
     title: "Shaxmat o‘ynash",
@@ -46,6 +46,6 @@ export const pageIntros = {
   "/puzzles": {
     title: "Shaxmat mashqlari",
     description:
-      "Bir vaziyatni puxta hisoblang yoki tezkor rejimda o‘zingizni sinang.",
+      "Darajangizga mos masalalar, mavzuli mashqlar va vaqt bilan o‘ynaladigan rejimlar.",
   },
 } as const;

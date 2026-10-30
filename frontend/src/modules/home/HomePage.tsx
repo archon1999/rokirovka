@@ -42,7 +42,7 @@ const modes = [
   {
     key: "storm",
     title: "Puzzle Storm",
-    text: "Uch daqiqada ko‘proq puzzle yeching. Xato vaqtni kamaytiradi.",
+    text: "Uch daqiqada ko‘proq masala yeching. Xato vaqtni kamaytiradi.",
     icon: "Zap",
     tag: "3 DAQIQA",
   },
@@ -174,7 +174,7 @@ export default function HomePage() {
             </div>
             <Link className="hero-quiet-link" to="/puzzles?mode=daily">
               <Icon name="Sun" size={16} />
-              Bugungi puzzle
+              Kunlik masala
               <Icon name="ArrowUpRight" size={14} />
             </Link>
           </div>
@@ -233,7 +233,7 @@ export default function HomePage() {
             <div className="hero-art-footer">
               <span>O‘quv namunasi</span>
               <Link to="/puzzles">
-                Yana ko‘proq vaziyat
+                Yana masala yechish
                 <Icon name="ArrowUpRight" size={14} />
               </Link>
             </div>
@@ -255,7 +255,7 @@ export default function HomePage() {
               training?.total.toLocaleString() || "—"
             )}
           </strong>
-          <span>saralangan puzzle</span>
+          <span>saralangan masala</span>
         </Link>
         <Link to="/guides">
           <strong>
@@ -297,7 +297,7 @@ export default function HomePage() {
                 ) : (
                   nextLesson?.summary ||
                   (stages
-                    ? "O‘rganganlaringizni puzzle va partiyalarda sinab ko‘ring."
+                    ? "O‘rganganlaringizni masala va partiyalarda sinab ko‘ring."
                     : "Qoidalar, taktika va endshpil bo‘yicha amaliy darslar.")
                 )}
               </p>
@@ -329,7 +329,7 @@ export default function HomePage() {
                   ? completed
                     ? "Darsni davom ettirish"
                     : "Birinchi darsni ochish"
-                  : "Puzzlelarni ochish"}
+                  : "Masalalarni ochish"}
                 <Icon name="ArrowRight" size={16} />
               </Button>
               <Link className="text-link" to="/guides/birinchi-hafta">
@@ -377,7 +377,7 @@ export default function HomePage() {
       </section>
       <section className="home-section">
         <SectionTitle
-          eyebrow="PUZZLE"
+          eyebrow="MASALALAR"
           title="Mashq rejimlari"
           to="/puzzles"
           label="Barcha mashqlar"
@@ -411,7 +411,7 @@ export default function HomePage() {
             <Icon name="Users" size={22} />
           </span>
           <div>
-            <strong>Puzzle poygasi</strong>
+            <strong>Masalalar poygasi</strong>
             <span>2–8 kishi · bir xil vaziyatlar · 3 daqiqa</span>
           </div>
           <Icon name="ArrowUpRight" size={20} />

@@ -17,7 +17,7 @@ THEMES = {
     "mateIn2": "Ikki yurishda mot",
     "fork": "Qo‘sh hujum",
     "pin": "Bog‘lash",
-    "skewer": "Shish hujum",
+    "skewer": "Skewer",
     "endgame": "Endshpil",
     "discoveredAttack": "Ochilgan hujum",
     "hangingPiece": "Himoyasiz dona",

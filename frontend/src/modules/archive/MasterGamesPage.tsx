@@ -291,7 +291,7 @@ export default function MasterGamesPage() {
             <h2 id="master-feature-title">17 yurishlik Opera partiyasi</h2>
             <p>
               Donalarni tez rivojlantirishning foydasini bitta qisqa partiyada
-              ko‘ring. Morphy finalda vazirni beradi — lekin hujumni tugatish
+              ko‘ring. Morphy finalda farzinni beradi — lekin hujumni tugatish
               uchun unga ikkita faol dona yetadi.
             </p>
             <div>

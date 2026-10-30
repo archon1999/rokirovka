@@ -9,6 +9,7 @@ import { Link, useSearchParams } from "react-router";
 import { Button, MenuItem, TextField, Paper, ButtonBase } from "@mui/material";
 import { SearchField } from "../../shared/SearchField";
 import { searchText } from "../../shared/text";
+import { ChessTitle } from "../../shared/ChessTitle";
 import { useResource } from "../../shared/useResource";
 import {
   PageIntro,
@@ -58,7 +59,7 @@ export function PlayerCard({ player }: { player: Player }) {
       <PlayerPhoto name={player.name} photo={player.details?.photo} />
       <div className="player-entry-info">
         <span>
-          <b>{player.title}</b> · {player.born}
+          <ChessTitle code={player.title} /> · {player.born}
         </span>
         <h3>{player.name}</h3>
         <div className="player-card-ratings">

@@ -9,7 +9,7 @@ export const primaryNavigation = [
     to: "/puzzles",
     label: "Mashqlar",
     icon: "Target",
-    description: "Puzzle, Storm va poyga",
+    description: "Masala, Storm va poyga",
   },
   {
     to: "/play",

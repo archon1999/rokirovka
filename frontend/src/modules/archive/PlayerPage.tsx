@@ -16,6 +16,7 @@ import {
 } from "./ratings";
 import { PlayerPhoto } from "./PlayerPhoto";
 import { PlayerHistory } from "./PlayerHistory";
+import { ChessTitle } from "../../shared/ChessTitle";
 
 export default function PlayerPage() {
   const { slug } = useParams();
@@ -83,7 +84,7 @@ export default function PlayerPage() {
         </figure>
         <div className="player-biography">
           <span className="player-kicker">
-            <b>{player.title}</b> O‘zbekiston · UZB
+            <ChessTitle code={player.title} focusable /> O‘zbekiston · UZB
           </span>
           <h1>{player.name}</h1>
           <p>{details.intro || player.bio}</p>
@@ -102,7 +103,7 @@ export default function PlayerPage() {
               </dd>
             </div>
             <div>
-              <dt>Xalqaro ism</dt>
+              <dt>FIDE’dagi ism</dt>
               <dd>{details.official_name || player.name}</dd>
             </div>
           </dl>

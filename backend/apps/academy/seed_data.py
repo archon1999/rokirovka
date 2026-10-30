@@ -55,7 +55,7 @@ STAGES = [
         "Doska, donalar va qoidalarni haqiqiy vaziyatlarda o‘rganing. Har dars kichik amaliy mashq bilan tugaydi.",
         "Crown",
         "#b9de8c",
-        ["Donalarni to‘g‘ri yurgizish", "Shoh va motni ajratish", "Maxsus yurishlarni bajarish"],
+        ["Donalarni to‘g‘ri yurgizish", "Shax va motni farqlash", "Maxsus yurishlarni bajarish"],
     ),
     (
         "xavfsizlik",
@@ -68,12 +68,12 @@ STAGES = [
     ),
     (
         "taktika",
-        "Taktik naqshlar",
+        "Taktik usullar",
         "Ko‘rinmayotgan yurishni toping",
         "Qo‘sh hujum, bog‘lash va ochilgan hujumni pozitsiyada tanishni mashq qiling. Har yechimda raqib javobini ham tekshiring.",
         "Zap",
         "#edc58b",
-        ["Taktik naqshlarni tanish", "Majburiy javoblarni hisoblash", "Ikki tahdidni birlashtirish"],
+        ["Taktik usullarni tanish", "Majburiy javoblarni hisoblash", "Ikki tahdidni birlashtirish"],
     ),
     (
         "endshpil",
@@ -113,8 +113,8 @@ def build_lessons():
             "64 katak va birinchi yurish",
             "Doska koordinatalari va ruxning to‘g‘ri chiziqli harakati.",
             [
-                "Doska sakkiz ustun va sakkiz gorizontaldan iborat. Oq donalar tomondan qaraganda o‘ng pastki katak h1 bo‘lib, u och rangda turadi. Ustunlar a dan h gacha, qatorlar 1 dan 8 gacha belgilanadi. a1 va h8 bir xil rangdagi kataklardir.",
-                "Rux ustun yoki gorizontal bo‘ylab istalgan masofaga yuradi. U boshqa donaning ustidan sakray olmaydi. Yo‘lda raqib donasi tursa, shu katakka borib uni oladi va o‘sha yurish shu yerda tugaydi.",
+                "Doska sakkiz ustun va sakkiz qatordan iborat. Oq donalar tomondan qaraganda o‘ng pastki katak h1 bo‘lib, u och rangda turadi. Ustunlar a dan h gacha, qatorlar 1 dan 8 gacha belgilanadi. a1 va h8 bir xil rangdagi kataklardir.",
+                "Rux ustun yoki qator bo‘ylab istalgan masofaga yuradi. U boshqa donaning ustidan sakray olmaydi. Yo‘lda raqib donasi tursa, shu katakka borib uni oladi va o‘sha yurish shu yerda tugaydi.",
                 "Koordinatani topishda avval ustunni, keyin qatorni ayting. Ruxni yurgizishdan oldin butun yo‘l ochiqligini ko‘ring. Maqsadli katakni tanlang, keyin boshlang‘ich katak bilan bir chiziqda ekanini tekshiring.",
             ],
             [
@@ -155,7 +155,7 @@ def build_lessons():
             [
                 "Ot bir yo‘nalishda ikki, unga perpendikulyar yo‘nalishda bir katak siljiydi. Buni 2+1 shakli deb eslab qolish oson. Ot har yurishda katak rangini almashtiradi.",
                 "Ot boshqa donalar ustidan sakray oladi. Faqat boradigan katakda o‘z donangiz bo‘lmasin. Markazdagi ot odatda chetdagi otga qaraganda ko‘proq katakka hujum qiladi.",
-                "Farzin rux va filning imkoniyatlarini birlashtiradi: ustun, gorizontal yoki diagonal bo‘ylab yuradi, lekin dona ustidan sakramaydi. Shoh ham shu yo‘nalishlarda yuradi, ammo faqat bitta katakka va faqat xavfsiz joyga. Ikki shoh yonma-yon tura olmaydi: har biri qo‘shni kataklarga hujum qiladi. Mashqlarda ot, farzin va shohning yurishlarini alohida sinang.",
+                "Farzin rux va filning imkoniyatlarini birlashtiradi: ustun, qator yoki diagonal bo‘ylab yuradi, lekin dona ustidan sakramaydi. Shoh ham shu yo‘nalishlarda yuradi, ammo faqat bitta katakka va faqat xavfsiz joyga. Ikki shoh yonma-yon tura olmaydi: har biri qo‘shni kataklarga hujum qiladi. Mashqlarda ot, farzin va shohning yurishlarini alohida sinang.",
             ],
             [
                 exercise(
@@ -169,7 +169,7 @@ def build_lessons():
                     "7k/8/8/8/8/8/8/3QK3 w - - 0 1",
                     "Farzinni d1 dan d4 ga yurgizing.",
                     "Qd4+",
-                    "Farzin rux kabi bir ustun bo‘ylab yurdi va d4–h8 diagonali orqali shoh ham berdi.",
+                    "Farzin rux kabi bir ustun bo‘ylab yurdi va d4–h8 diagonali orqali shax ham berdi.",
                     "Farzin ham to‘g‘ri, ham diagonal yo‘nalishda yura oladi.",
                 ),
                 exercise(
@@ -194,7 +194,7 @@ def build_lessons():
             [
                 exercise(
                     START,
-                    "e piyodani ikki katak oldinga suring.",
+                    "e ustunidagi piyodani ikki katak oldinga suring.",
                     "e4",
                     "Piyoda e2 dagi boshlang‘ich joyidan e4 ga yurdi. e3 ham, e4 ham bo‘sh.",
                     "Oq shoh oldidagi piyodani tanlang.",
@@ -205,9 +205,9 @@ def build_lessons():
             "shoh-mot-va-maxsus-yurish",
             0,
             "Shoh xavfsizligi va rokirovka",
-            "Shoh, mot, pat va maxsus yurishlar.",
+            "Shax, mot, pat va maxsus yurishlar.",
             [
-                "Shoh hujum ostida bo‘lsa, bu shoh berilishi deyiladi. Javobda shohni qutqarish shart: uni xavfsiz katakka yurgizish, hujumchi donani olish yoki chiziqli hujum yo‘lini to‘sish mumkin. Shohni hujum ostida qoldiradigan yurish qonuniy emas.",
+                "Shoh raqib donasi hujumi ostida bo‘lsa, bu shax deyiladi. Javobda shohni xavfsiz katakka yurgizish, hujumchi donani olish yoki chiziqli hujum yo‘lini to‘sish kerak. Shohni hujum ostida qoldiradigan yurish qonuniy emas.",
                 "Motda shoh hujum ostida va undan qutuladigan yurish yo‘q. Patda esa yurish navbati kelgan tomonning qonuniy yurishi yo‘q, lekin shohi hujum ostida emas. Pat — durang. Raqibning oxirgi bo‘sh katagini yopishdan oldin shu farqni tekshiring.",
                 "Qisqa rokirovkada oq shoh e1 dan g1 ga, rux h1 dan f1 ga o‘tadi. Shoh va rux avval yurmagan, oraliq bo‘sh bo‘lishi kerak. Shoh hujum ostida turgan, hujum ostidagi katakdan o‘tadigan yoki hujum ostiga boradigan rokirovka mumkin emas.",
             ],
@@ -243,7 +243,7 @@ def build_lessons():
                     "7k/8/8/8/3p4/8/3R4/4K3 w - - 0 1",
                     "Himoyasiz qora piyodani oling.",
                     "Rxd4",
-                    "Rux d4 dagi piyodani oldi. Qora shoh uni qaytarib ololmaydi; oq moddiy yutuq oldi.",
+                    "Rux d4 dagi piyodani oldi. Qora shoh uni qaytarib ololmaydi; oq bir piyoda yutdi.",
                     "Rux bilan bir ustunda turgan raqib piyodasini toping.",
                 )
             ],
@@ -252,10 +252,10 @@ def build_lessons():
             "shohdan-qutulish",
             1,
             "Avval shohni qutqaring",
-            "Shoh ostidagi vaziyatda qonuniy javobni topish.",
+            "Shax ostidagi vaziyatda qonuniy javobni topish.",
             [
-                "Raqib shoh berganda avvalgi rejangiz vaqtincha to‘xtaydi. Endi faqat shohni bartaraf qiladigan yurishlar ko‘rib chiqiladi. Boshqa joydagi foydali yurish ham shoh xavfda qolsa qonuniy bo‘lmaydi.",
-                "Rux va fil kabi chiziqli hujumda to‘sish imkoniyati bo‘lishi mumkin. Otning hujumini to‘sib bo‘lmaydi. Ikki dona bir vaqtda shoh bersa, odatda shohni yurgizish kerak bo‘ladi.",
+                "Raqib shax berganda avvalgi rejangiz vaqtincha to‘xtaydi. Endi faqat shaxni bartaraf qiladigan yurishlar ko‘rib chiqiladi. Boshqa joydagi foydali yurish ham shoh xavfda qolsa qonuniy bo‘lmaydi.",
+                "Rux va fil kabi donalarning hujum yo‘lini boshqa dona bilan to‘sish mumkin. Otdan kelgan shaxni to‘sib bo‘lmaydi. Qo‘sh shaxda esa shohni yurgizish shart.",
                 "Xavfsiz katakni tanlashda hujumchi ruxning butun ustunini ko‘ring. e ustunidan chiqish yetarli bo‘lishi mumkin, ammo boradigan yangi katak boshqa dona hujumida emasligini tekshirish zarur.",
             ],
             [
@@ -295,13 +295,13 @@ def build_lessons():
             "Har javobdan oldin yangi tahdidni aniqlash.",
             [
                 "Raqib yurishidan keyin darhol o‘z rejangizni davom ettirish odati ko‘p xatoga olib keladi. Avval yangi hujum, ochilgan chiziq va himoyasiz qolgan donani ko‘ring. Ayniqsa shohga, farzinga va ruxlarga tahdidni tekshiring.",
-                "Savolni aniq qo‘ying: agar men hozir foydasiz kutish yurishi qilsam, raqib nima qiladi? Shu savol ko‘pincha yashirin tahdidni ochadi. Keyin tahdidga qarshi himoya, almashuv yoki kuchliroq majburiy yurishni solishtiring.",
+                "Savolni aniq qo‘ying: agar men hozir foydasiz kutish yurishi qilsam, raqib nima qiladi? Shu savol ko‘pincha yashirin tahdidni ochadi. Keyin tahdidga qarshi himoya, almashuv yoki kuchliroq majburlovchi yurishni solishtiring.",
                 "Shoh allaqachon hujum ostida bo‘lsa, tahdidni keyinga surishning iloji yo‘q. Mashqda ruxning e ustunini ko‘rib, shohingiz uchun xavfsiz qo‘shni katak toping.",
             ],
             [
                 exercise(
                     CHECK,
-                    "Rux shoh berdi. Xavfsiz javobni toping.",
+                    "Rux shax berdi. Xavfsiz javobni toping.",
                     "Kd1|Kf1|Kd2|Kf2",
                     "Shoh rux hujumidan chiqdi. Raqibning bevosita tahdidiga javob berildi.",
                     "Tahdid e ustuni bo‘ylab kelmoqda.",
@@ -315,7 +315,7 @@ def build_lessons():
             "Shoshilinch yurishlarni kamaytiradigan odat.",
             [
                 "Yurish qilishdan oldin uch narsani tekshiring: raqib qanday tahdid qilyapti, mening yurishimdan keyin qaysi dona himoyasiz qoladi, raqibning eng kuchli javobi nima? Boshida buni sekin bajaring; takrorlash bilan odatga aylanadi.",
-                "Faqat hujumni ko‘rib, shoh xavfsizligini unutish oson. Shu sabab shoh berish, olish va kuchli tahdidlar kabi majburiy yurishlardan boshlang. Keyin tinch rivojlantiruvchi yurishlarga o‘ting.",
+                "Faqat hujumni ko‘rib, shoh xavfsizligini unutish oson. Shu sabab shax berish, olish va kuchli tahdidlar kabi majburlovchi yurishlardan boshlang. Keyin tinch rivojlantiruvchi yurishlarga o‘ting.",
                 "Mashqda oqda darhol mot bor. Farzinni uzoqqa quvish o‘rniga, qora shohning uch qochish katagini va farzinni himoyalaydigan oq shohni tekshiring.",
             ],
             [
@@ -323,7 +323,7 @@ def build_lessons():
                     MATE,
                     "Xavfsiz va yakunlovchi yurishni toping: bir yurishda mot.",
                     "Qg7#",
-                    "Farzin g7 dan shoh berdi. Oq shoh farzinni himoya qiladi, qora shohning qochish katagi qolmadi.",
+                    "Farzin g7 dan shax berdi. Oq shoh farzinni himoya qiladi, qora shohning qochish katagi qolmadi.",
                     "Farzin qora shohga yaqinlashsin, lekin himoyasiz qolmasin.",
                     "mate",
                 )
@@ -333,10 +333,10 @@ def build_lessons():
             "qosh-hujum",
             2,
             "Bir yurish, ikki tahdid",
-            "Ot vilkasi orqali qo‘sh hujumni tanish.",
+            "Ot sanchqisi orqali qo‘sh hujumni tanish.",
             [
                 "Qo‘sh hujum bitta yurish bilan ikki muhim nishonga tahdid yaratadi. Raqib ko‘pincha ikkalasini bir vaqtda saqlay olmaydi. Shohga berilgan hujum ayniqsa kuchli, chunki unga darhol javob shart.",
-                "Ot vilka uchun qulay: uning hujum yo‘llarini chiziqli donalarnikidek to‘sib bo‘lmaydi. Biroq vilka katagi raqib donasi bilan olinmasligini tekshiring. Nishonlardan biri shoh, ikkinchisi qimmat dona bo‘lsa, yutuq ko‘pincha majburiy bo‘ladi.",
+                "Ot bilan sanchqi qilish qulay: uning hujum yo‘llarini chiziqli donalarnikidek to‘sib bo‘lmaydi. Biroq ot boradigan katak raqib donasi bilan olinmasligini tekshiring. Nishonlardan biri shoh, ikkinchisi qimmat dona bo‘lsa, yutuq ko‘pincha majburiy bo‘ladi.",
                 "Mashqda e4 dagi otga f6 katagi kerak. f6 dan u h7 dagi shohga ham, d7 dagi farzinga ham hujum qiladi. Raqib avval shohini qutqaradi.",
             ],
             [
@@ -344,7 +344,7 @@ def build_lessons():
                     FORK,
                     "Ot bilan shoh va farzinga qo‘sh hujum qiling.",
                     "Nf6+",
-                    "f6 dagi ot h7 shoh va d7 farzinga bir vaqtda hujum qildi. Shohga javobdan keyin farzinni olish mumkin.",
+                    "f6 dagi ot h7 shoh va d7 farzinga bir vaqtda hujum qildi. Shaxga javobdan keyin farzinni olish mumkin.",
                     "Otning f6 dan hujum qiladigan kataklarini sanang.",
                 )
             ],
@@ -375,8 +375,8 @@ def build_lessons():
             "Oldingi nishon chekinsa",
             "Shoh orqali orqadagi donaga hujum.",
             [
-                "Shish hujumda qimmat nishon oldinda, boshqa nishon esa uning ortida turadi. Oldingi nishon chekingach, orqadagisi olinadi. Bog‘lashda esa odatda kamroq qimmat dona oldinda turadi.",
-                "Shohga berilgan shish hujum kuchli majburiy vosita. Raqib shohini olib qochadi va chiziq ochiladi. Biroq orqadagi dona sizni olish, chiziqni to‘sish yoki qarshi shoh berish imkoniga egaligini hisoblang.",
+                "Skewer usulida qimmat nishon oldinda, boshqa nishon esa uning ortida turadi. Oldingi nishon chekingach, orqadagisi olinadi. Bog‘lashda esa odatda arzonroq dona oldinda turadi.",
+                "Shohga berilgan skewer kuchli majburiy vosita. Raqib shohini olib qochadi va chiziq ochiladi. Biroq orqadagi dona sizni olish, chiziqni to‘sish yoki qarshi shax berish imkoniga egaligini hisoblang.",
                 "Mashqda a7 shohning ortida a8 farzin turibdi. Ruxni a ustuniga olib kelish shohni chekinishga majbur qiladi va farzin bilan bir chiziqqa qo‘yadi.",
             ],
             [
@@ -384,7 +384,7 @@ def build_lessons():
                     SKEWER,
                     "Rux bilan shoh va farzinni bitta hujum chizig‘iga oling.",
                     "Ra1+",
-                    "Rux a1 dan a7 shohga shoh berdi; a8 farzin shoh ortida qolgan. Bu shish hujumning tuzilishi.",
+                    "Rux a1 dan a7 shohga shax berdi; a8 farzin shoh ortida qolgan. Bu skewer usulining tuzilishi.",
                     "a ustunidagi ikki qora nishonga qarang.",
                 )
             ],
@@ -396,13 +396,13 @@ def build_lessons():
             "Bitta dona yuradi, boshqasi hujum qiladi.",
             [
                 "Ochilgan hujumda bir dona chiziqdan chekinib, orqasidagi donaning hujum yo‘lini ochadi. Yurgan dona o‘zi ham tahdid yaratsa, raqibga ikki vazifani bir vaqtda bajarish qiyinlashadi.",
-                "Ochilgan shoh — shu g‘oyaning majburiy ko‘rinishi: yo‘l ochilishi shohga hujum beradi. Oldinda turgan dona qayerga yurishini erkinroq tanlay oladi, chunki raqib avval shohga javob beradi.",
-                "Mashqda e4 fil e1 ruxning yo‘lini to‘sib turibdi. Fil f5 ga chekingach e ustuni ochiladi. Shu yurishda shoh beruvchi dona fil emas, rux bo‘ladi.",
+                "Ochilgan shax — shu g‘oyaning majburiy ko‘rinishi: yo‘l ochilishi shohga hujum beradi. Oldinda turgan dona qayerga yurishini erkinroq tanlay oladi, chunki raqib avval shaxga javob beradi.",
+                "Mashqda e4 fil e1 ruxning yo‘lini to‘sib turibdi. Fil f5 ga chekingach e ustuni ochiladi. Shu yurishda shax beruvchi dona fil emas, rux bo‘ladi.",
             ],
             [
                 exercise(
                     DISCOVER,
-                    "Filni yurgizib, rux orqali ochilgan shoh bering.",
+                    "Filni yurgizib, rux orqali ochilgan shax bering.",
                     "Bf5+",
                     "Fil e ustunini bo‘shatdi; e1 rux endi e8 shohga hujum qilyapti.",
                     "Rux va qora shoh orasidagi filni chetga oling.",
@@ -412,17 +412,17 @@ def build_lessons():
         (
             "ikki-shoh",
             2,
-            "Ikki tomondan shoh",
+            "Qo‘sh shax",
             "Ikki hujum birlashganda javoblar torayadi.",
             [
-                "Ikki shohda ikki dona bir vaqtning o‘zida raqib shohiga hujum qiladi. Ko‘p hollarda bitta hujumchini olish yoki bitta chiziqni to‘sish ikkinchi hujumni qoldiradi. Shohning o‘zi xavfsiz katakka chiqishi kerak bo‘ladi.",
-                "Bunday vaziyatni topish uchun ochilgan hujum imkoniyatini qidiring. Oldingi dona chekinayotib o‘zi ham shoh bera oladimi? Raqib shohining qochish kataklarini hisoblamasdan kombinatsiyani yakunlangan deb bilmang.",
-                "Mashqda e2 fil b5 ga chiqadi. U b5–c6–d7–e8 diagonali bo‘ylab shoh beradi va e1 ruxning e8 ga yo‘lini ham ochadi. Ikki hujum bir paytda ishlaydi.",
+                "Qo‘sh shaxda ikki dona bir vaqtning o‘zida raqib shohiga hujum qiladi. Bitta hujumchini olish yoki bitta hujum yo‘lini to‘sish ikkinchi shaxdan qutqarmaydi. Shohning o‘zi xavfsiz katakka chiqishi kerak bo‘ladi.",
+                "Bunday vaziyatni topish uchun ochilgan hujum imkoniyatini qidiring. Oldingi dona chekinayotib o‘zi ham shax bera oladimi? Raqib shohining qochish kataklarini hisoblamasdan kombinatsiyani yakunlangan deb bilmang.",
+                "Mashqda e2 fil b5 ga chiqadi. U b5–c6–d7–e8 diagonali bo‘ylab shax beradi va e1 ruxning e8 ga yo‘lini ham ochadi. Ikki hujum bir paytda ishlaydi.",
             ],
             [
                 exercise(
                     DOUBLE,
-                    "Fil bilan ikki shoh hosil qiling.",
+                    "Fil bilan qo‘sh shax hosil qiling.",
                     "Bb5+",
                     "b5 fil ham, e1 rux ham e8 shohga hujum qilmoqda. Qora ikkala hujumdan birdan qutulishi kerak.",
                     "Filni b5 ga chiqarganda e ustunida nima o‘zgarishini ko‘ring.",
@@ -437,7 +437,7 @@ def build_lessons():
             [
                 "Farzin yolg‘iz ko‘p katakni nazorat qiladi, ammo shohni doska chetiga siqish va oxirgi mot uchun o‘z shohining yordami muhim. Farzinni raqib shohi olib qo‘ymaydigan masofada saqlang.",
                 "Avval raqib shohining maydonini kichraytiring, keyin o‘z shohingizni yaqinlashtiring. Har yurishda patni tekshiring: shoh hujum ostida bo‘lmasa va yurishi qolmasa, yutuqli ustunlik durangga aylanadi.",
-                "Berilgan vaziyatda oq shoh f6 da turib, g7 ni himoya qiladi. Farzin g7 ga qo‘yilsa, u shoh beradi va barcha qochish kataklarini yopadi.",
+                "Berilgan vaziyatda oq shoh f6 da turib, g7 ni himoya qiladi. Farzin g7 ga qo‘yilsa, u shax beradi va barcha qochish kataklarini yopadi.",
             ],
             [
                 exercise(
@@ -458,7 +458,7 @@ def build_lessons():
             [
                 "Rux bilan motda odatda raqib shohi doska chetiga siqiladi. Rux bir qator yoki ustunni kesadi, o‘z shohingiz esa qo‘shni kataklarga chiqishni cheklaydi. Ikkala dona bir-birini to‘ldiradi.",
                 "Ruxni raqib shohining yoniga himoyasiz qo‘ymang. Uni uzoqdan ishlatish va shoh bilan maydonni qisqartirish qulay. Kutish yurishi orqali raqib shohini noqulay joyga majburlash ham kerak bo‘lishi mumkin.",
-                "Mashqda oq shoh f7 dan g8 va g7 ni nazorat qiladi. Rux h ustunidan shoh bersa, qora shohning qolgan chiqish yo‘li ham yopiladi.",
+                "Mashqda oq shoh f7 dan g8 va g7 ni nazorat qiladi. Rux h ustunidan shax bersa, qora shohning qolgan chiqish yo‘li ham yopiladi.",
             ],
             [
                 exercise(
@@ -497,16 +497,16 @@ def build_lessons():
             "Piyoda oxirgi qatorga yetganda",
             "Aylanishni ongli tanlash.",
             [
-                "Piyoda oxirgi qatorga yetganda farzin, rux, fil yoki otga aylanadi. Uni yana shohga yoki piyodaga aylantirib bo‘lmaydi. Odatda farzin eng kuchli tanlov, lekin ayrim vaziyatlarda ot shoh berishi yoki kamroq kuchli dona patdan saqlashi mumkin.",
-                "Piyoda poygasida faqat masofani sanamang. Yurish navbati, shoh berib aylanish va yangi farzin bilan keladigan hujum ham natijani belgilaydi. Bitta temp butun bahoni o‘zgartiradi.",
-                "Mashqda a7 piyodani a8 ga yetkazing. Aylanish oynasida farzinni tanlang. Yangi farzin a8 dan h8 dagi qora shohga chiziqli shoh beradi.",
+                "Piyoda oxirgi qatorga yetganda farzin, rux, fil yoki otga aylanadi. Uni yana shohga yoki piyodaga aylantirib bo‘lmaydi. Odatda farzin eng kuchli tanlov, lekin ayrim vaziyatlarda ot shax berishi yoki kamroq kuchli dona patdan saqlashi mumkin.",
+                "Piyoda poygasida faqat masofani sanamang. Yurish navbati, piyodani shax berib yangi donaga aylantirish va yangi farzin bilan keladigan hujum ham natijani belgilaydi. Bitta temp butun bahoni o‘zgartiradi.",
+                "Mashqda a7 piyodani a8 ga yetkazing. Aylanish oynasida farzinni tanlang. Yangi farzin a8 dan h8 dagi qora shohga chiziqli shax beradi.",
             ],
             [
                 exercise(
                     PROMOTE,
-                    "a piyodani farzinga aylantiring.",
+                    "a ustunidagi piyodani farzinga aylantiring.",
                     "a8=Q+",
-                    "Piyoda a8 da farzinga aylandi va qora shohga shoh berdi.",
+                    "Piyoda a8 da farzinga aylandi va qora shohga shax berdi.",
                     "a7–a8 yuring va farzinni tanlang.",
                 )
             ],
@@ -515,18 +515,18 @@ def build_lessons():
             "patdan-saqlanish",
             3,
             "Yutuqni durangga aylantirmang",
-            "Shoh berilishi bilan yurish yo‘qligini ajratish.",
+            "Shax berilishi bilan yurish yo‘qligini ajratish.",
             [
                 "Yutuqli endshpilda raqibning yurishlari kamayib boradi. Shu payt har tinch yurishdan oldin uning shohi hujum ostida ekanini tekshiring. Hujum yo‘q va boshqa qonuniy yurish ham yo‘q bo‘lsa, pat yuz beradi.",
                 "Farzin bilan juda yaqin siqish patning keng tarqalgan sababidir. Yutuqli tomonga shohini yaqinlashtirish uchun raqibda biror qonuniy katak qoldirish kerak bo‘lishi mumkin.",
-                "Bu vaziyatda Qf7 qora shohning kataklarini yopadi, lekin shoh bermaydi va pat hosil qiladi. Qg7 esa shoh berib, oq shoh himoyasida mot qo‘yadi. Mashqda yutuqli yakunni tanlang.",
+                "Bu vaziyatda Qf7 qora shohning kataklarini yopadi, lekin shax bermaydi va pat hosil qiladi. Qg7 esa shax berib, oq shoh himoyasida mot qo‘yadi. Mashqda yutuqli yakunni tanlang.",
             ],
             [
                 exercise(
                     MATE,
                     "Pat qo‘ymang: mot bilan yakunlang.",
                     "Qg7#",
-                    "Farzin g7 dan shoh berdi. Patdan farqli ravishda qora shoh hujum ostida va undan qutulolmaydi.",
+                    "Farzin g7 dan shax berdi. Patdan farqli ravishda qora shoh hujum ostida va undan qutulolmaydi.",
                     "Faqat kataklarni yopish yetarli emas: qora shoh hujum ostida bo‘lsin.",
                     "mate",
                 )
@@ -545,7 +545,7 @@ def build_lessons():
             [
                 exercise(
                     START,
-                    "e piyoda bilan markazga chiqing.",
+                    "e ustunidagi piyoda bilan markazga chiqing.",
                     "e4",
                     "e4 markazni egalladi va f1 filning diagonalini ochdi.",
                     "e2 dan e4 ga yurish bir nechta rivojlanish vazifasini bajaradi.",
@@ -558,7 +558,7 @@ def build_lessons():
             "Donalaringiz o‘yinga kirsin",
             "Otni foydali katakka chiqarish.",
             [
-                "Rivojlanish — donalarni boshlang‘ich joyidan foydali vazifaga chiqarish. Faol dona markazga, hujumga yoki himoyaga ta’sir qiladi. Bir donani sababsiz qayta-qayta yurgizish boshqa donalarning o‘yinga kirishini kechiktiradi.",
+                "Rivojlanish — donalarni boshlang‘ich joyidan faol kataklarga chiqarish. Faol dona markazga, hujumga yoki himoyaga ta’sir qiladi. Bir donani sababsiz qayta-qayta yurgizish boshqa donalarning o‘yinga kirishini kechiktiradi.",
                 "Otlar markazga yaqin kataklarda ko‘proq yo‘lga ega. e4 e5 dan keyin Nf3 otni rivojlantiradi, e5 piyodasiga hujum qiladi va qisqa rokirovkaga tayyorlaydi.",
                 "Bu tavsiya har pozitsiyada bir xil majburiy retsept emas. Har safar raqibning tahdidini tekshiring. Mashqdagi ochiq, odatiy boshlanishda otni tabiiy faol katakka chiqaring.",
             ],
@@ -638,17 +638,17 @@ def build_lessons():
             "Birinchi fikr bilan cheklanmang",
             "Bir nechta yurishni tanlab, tartibli solishtirish.",
             [
-                "Nomzod yurish — hisoblashga arziydigan variant. Har pozitsiyada barcha yurishni bir xil chuqurlikda tekshirishga vaqt yetmaydi. Shoh berishlar, olishlar va bevosita tahdidlar odatda avval ko‘riladi.",
-                "Birinchi chiroyli g‘oyaga oshiqmang. Kamida bitta muqobilni topib, ikkalasiga ham raqibning kuchli javobini qo‘ying. Majburiy yurish borligi qolgan tekshiruvlarni bekor qilmaydi: donangiz olinishi yoki shohingiz ochilishini ham tekshiring.",
-                "Mashqda ot bilan oddiy yurishlar ko‘p. Ammo f6 dan keladigan shoh ikki muhim nishonni birlashtiradi. Bu yurish nega boshqa nomzodlardan kuchliroq ekanini so‘z bilan ayting.",
+                "Nomzod yurish — hisoblashga arziydigan variant. Har pozitsiyada barcha yurishni bir xil chuqurlikda tekshirishga vaqt yetmaydi. Avval shax beradigan, dona oladigan yoki bevosita tahdid yaratadigan yurishlarni tekshiring.",
+                "Birinchi topgan yurishingiz bilan cheklanmang. Kamida bitta muqobilni topib, ikkalasiga ham raqibning kuchli javobini qo‘ying. Majburlovchi yurish borligi qolgan tekshiruvlarni bekor qilmaydi: donangiz olinishi yoki shohingiz ochilishini ham tekshiring.",
+                "Mashqda ot bilan oddiy yurishlar ko‘p. Ammo f6 dagi ot bir vaqtning o‘zida shoh va farzinga hujum qiladi. Bu yurish nega boshqa nomzodlardan kuchliroq ekanini so‘z bilan ayting.",
             ],
             [
                 exercise(
                     FORK,
                     "Majburiy tahdid yaratadigan eng kuchli nomzodni tanlang.",
                     "Nf6+",
-                    "Shah sabab qora darhol javob berishi shart. d7 farzinga ikkinchi hujum oqning foydasini oshiradi.",
-                    "Shoh beradigan ot yurishini birinchi tekshiring.",
+                    "Shax sabab qora darhol javob berishi shart. d7 farzinga ikkinchi hujum oqning foydasini oshiradi.",
+                    "Shax beradigan ot yurishini birinchi tekshiring.",
                 )
             ],
         ),
@@ -658,16 +658,16 @@ def build_lessons():
             "Men yuraman, raqib javob beradi",
             "Hisobda ikki tomonning ham manfaatini ko‘rish.",
             [
-                "Variant hisoblashda faqat o‘zingiz xohlagan javobni tanlash eng keng tarqalgan xatolardan biridir. Raqib yutqazishni istamaydi. Uning shoh berish, olish yoki tahdidingizni yo‘qotish imkoniyatini izlang.",
+                "Variant hisoblashda faqat o‘zingiz xohlagan javobni tanlash eng keng tarqalgan xatolardan biridir. Raqib yutqazishni istamaydi. Uning shax berish, olish yoki tahdidingizni yo‘qotish imkoniyatini izlang.",
                 "Hisobni yurishma-yurish olib boring. Tasavvurdagi doskadan olingan donani olib tashlang, ochilgan chiziqni qayta baholang. Shoxlanish juda ko‘p bo‘lsa, avval majburiy davomlarni hisoblang.",
-                "Ikki shoh misolida javoblar soni keskin kamayadi. Fil b5 ga chiqishi bilan ruxning yo‘li ham ochiladi. Raqibning faqat bitta hujumchini olish taklifi nega yetarli emasligini tekshiring.",
+                "Qo‘sh shax misolida javoblar soni keskin kamayadi. Fil b5 ga chiqishi bilan ruxning yo‘li ham ochiladi. Raqibning faqat bitta hujumchini olish taklifi nega yetarli emasligini tekshiring.",
             ],
             [
                 exercise(
                     DOUBLE,
-                    "Hisobni ikki shoh bilan majburlashtiring.",
+                    "Qo‘sh shax beradigan yurishni toping.",
                     "Bb5+",
-                    "Fil va rux bir paytda shoh bermoqda. Raqib ikkala hujumdan chiqadigan shoh yurishini topishi kerak.",
+                    "Fil va rux bir paytda shax bermoqda. Raqib ikkala hujumdan chiqadigan shoh yurishini topishi kerak.",
                     "Oldingi donaning yurishi orqadagi ruxga yo‘l ochsin.",
                 )
             ],
@@ -700,7 +700,7 @@ def build_lessons():
             [
                 "Soat ham pozitsiyaning bir qismidir. Har yurishga bir xil vaqt sarflash noqulay: ba’zi javoblar majburiy, ayrim vaziyatlar esa chuqur tekshiruv talab qiladi. Shoh xavfsizligi, qurbonlik va keskin almashuv oldidan ko‘proq aniqlik kerak.",
                 "Mashg‘ulotda sekinroq nazorat tanlab, fikrlash tartibini shakllantiring. Yurish uchun qo‘shimcha soniyalar beriladigan nazorat oxirgi bosqichda yordam beradi. Vaqt kamligida ham raqibning bitta bevosita tahdidini tekshirish odatini saqlang.",
-                "Bu mashqda javobni tezroq topish uchun butun doskada tasodifiy yurish qidirmang. Avval shoh berilganini ko‘ring. Keyin hujum chizig‘idan chiqadigan qonuniy yurishlarni ajrating.",
+                "Bu mashqda javobni tezroq topish uchun butun doskada tasodifiy yurish qidirmang. Avval shax berilganini ko‘ring. Keyin hujum chizig‘idan chiqadigan qonuniy yurishlarni ajrating.",
             ],
             [
                 exercise(
@@ -708,7 +708,7 @@ def build_lessons():
                     "Avval majburiy muammoni hal qiling: shohni qutqaring.",
                     "Kd1|Kf1|Kd2|Kf2",
                     "Shoh xavfdan chiqdi. Tahdidni aniqlash keraksiz nomzodlarni hisoblashga ketadigan vaqtni tejadi.",
-                    "Shoh berilganida faqat undan qutqaradigan javoblar muhim.",
+                    "Shax berilganida faqat undan qutqaradigan javoblar muhim.",
                 )
             ],
         ),
@@ -718,8 +718,8 @@ def build_lessons():
             "Har partiyadan bitta saboq",
             "Tahlilni keyingi mashg‘ulotga aylantirish.",
             [
-                "Partiya tugagach avval o‘zingiz tahlil qiling. Qayerda ko‘p o‘yladingiz, qaysi tahdidni ko‘rmadingiz, qaysi variantni noto‘g‘ri hisoblandingiz? Natijadan tashqari qaror jarayonini ham yozing.",
-                "Keyin engine bilan muhim vaziyatlarni tekshiring. Baholash soni faqat belgi: asosiy savol qaysi yurish va qanday javob sabab baho o‘zgarganidir. Engine tavsiyasini o‘z so‘zingiz bilan tushuntira olmasangiz, o‘sha mavzuga qayting.",
+                "Partiya tugagach avval o‘zingiz tahlil qiling. Qayerda ko‘p o‘yladingiz, qaysi tahdidni ko‘rmadingiz, qaysi variantni noto‘g‘ri hisobladingiz? Natijadan tashqari qaror jarayonini ham yozing.",
+                "Keyin Stockfish bilan muhim vaziyatlarni tekshiring. Baholash soni faqat belgi: asosiy savol qaysi yurish va qanday javob sabab baho o‘zgarganidir. Dastur tavsiyasini o‘z so‘zingiz bilan tushuntira olmasangiz, o‘sha mavzuga qayting.",
                 "Bitta takrorlanadigan xatoni tanlang va undan mashq yarating. Masalan, patni unutgan bo‘lsangiz, farzin endshpilini qayta bajaring. Quyidagi pozitsiyada motni topib, nima uchun pat emasligini tushuntiring.",
             ],
             [
@@ -727,7 +727,7 @@ def build_lessons():
                     MATE,
                     "Tahlildagi xatoni tuzating: pat o‘rniga mot qo‘ying.",
                     "Qg7#",
-                    "Farzin g7 dan shoh beradi va oq shoh uni himoyalaydi. Shu sabab bu vaziyat pat emas, mot.",
+                    "Farzin g7 dan shax beradi va oq shoh uni himoyalaydi. Shu sabab bu vaziyat pat emas, mot.",
                     "Yakuniy yurishda raqib shohi hujum ostida bo‘lishini tekshiring.",
                     "mate",
                 )
@@ -769,7 +769,7 @@ RESOURCES = [
         "fischer-teaches",
         "Bobby Fischer Teaches Chess",
         "Bobby Fischer, Stuart Margulies, Don Mosenfelder",
-        "Savol-javob shaklidagi mashqlar orqali mot naqshlarini tanishga yordam beradi. Qoidalar darsidan so‘ng mustaqil mashq sifatida o‘qing.",
+        "Savol-javob shaklidagi mashqlar orqali mot usullarini tanishga yordam beradi. Qoidalar darsidan so‘ng mustaqil mashq sifatida o‘qing.",
         "Boshlang‘ich",
         ["Mot", "Taktika"],
         "EN",
@@ -853,7 +853,7 @@ TERMS = [
     ),
     (
         "Qo‘sh hujum",
-        "Fork / double attack",
+        "Double attack",
         "Двойной удар",
         "Bitta yurish bilan ikki nishonga tahdid yaratish.",
     ),
@@ -864,7 +864,7 @@ TERMS = [
         "Oldingi donaning yurishi ortidagi muhim nishonni ochib yuboradigan hujum.",
     ),
     (
-        "Shish hujum",
+        "Skewer",
         "Skewer",
         "Сквозной удар",
         "Oldingi qimmat nishon chekingach, orqadagi dona olinadigan chiziqli hujum.",
@@ -875,7 +875,12 @@ TERMS = [
         "Вскрытое нападение",
         "Bir dona chekinib, orqasidagi donaning hujum yo‘lini ochishi.",
     ),
-    ("Ikki shoh", "Double check", "Двойной шах", "Ikki dona bir yurishdan keyin bir vaqtda shoh berishi."),
+    (
+        "Qo‘sh shax",
+        "Double check",
+        "Двойной шах",
+        "Ikki donaning bir vaqtda raqib shohiga shax berishi. Javobda shohni xavfsiz katakka yurgizish shart.",
+    ),
     (
         "Oppozitsiya",
         "Opposition",
@@ -914,13 +919,18 @@ TERMS = [
         "Raqib piyodasi ikki katak surilgach, yonidagi piyoda uni bir katak yurgandek olishi. Faqat darhol javobda mumkin.",
     ),
     (
-        "Aylanish",
+        "Piyodaning aylanishi",
         "Promotion",
         "Превращение",
         "Oxirgi qatorga yetgan piyodaning farzin, rux, fil yoki otga aylanishi.",
     ),
-    ("Farzin", "Queen", "Ферзь", "Ustun, gorizontal va diagonal bo‘ylab yuradigan eng kuchli dona."),
-    ("Rux", "Rook", "Ладья", "Ustun va gorizontal bo‘ylab yuradigan dona."),
+    (
+        "Farzin",
+        "Queen",
+        "Ферзь",
+        "Vazir deb ham ataladi. Ustun, qator va diagonal bo‘ylab istalgan masofaga yuradigan eng kuchli dona. Boshqa donalar ustidan sakray olmaydi.",
+    ),
+    ("Rux", "Rook", "Ладья", "Ustun va qator bo‘ylab yuradigan dona."),
     (
         "Fil",
         "Bishop",

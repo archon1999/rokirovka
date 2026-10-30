@@ -5,7 +5,7 @@ from django.core.management import call_command
 from django.test import Client, TestCase
 from django.utils import timezone
 
-from apps.academy.models import Bookmark, Lesson, LessonProgress
+from apps.academy.models import Bookmark, GlossaryTerm, Lesson, LessonProgress
 from apps.accounts.models import Account
 from apps.training.models import TrainingRun
 
@@ -99,10 +99,18 @@ class AcademyTests(TestCase):
         progress = LessonProgress.objects.create(
             user=self.user, lesson=Lesson.objects.first(), solved=["example"]
         )
-        call_command("seed_academy", verbosity=0)
+        term = GlossaryTerm.objects.get(english="Double check")
+        term.term = "Ikki shoh"
+        term.save(update_fields=["term"])
+        for _ in range(2):
+            call_command("seed_academy", verbosity=0)
         progress.refresh_from_db()
         self.assertEqual(progress.solved, ["example"])
         self.assertEqual(Lesson.objects.count(), 30)
+        term.refresh_from_db()
+        self.assertEqual(term.term, "Qo‘sh shax")
+        self.assertEqual(GlossaryTerm.objects.filter(english="Double check").count(), 1)
+        self.assertFalse(GlossaryTerm.objects.filter(term="Ikki shoh").exists())
 
     def test_guest_upgrade_preserves_identity_and_progress(self):
         self.client.logout()

@@ -57,12 +57,12 @@ export default function DashboardPage() {
       <>
         <PageIntro
           eyebrow="PROFIL"
-          title="Mening mashg‘ulotim."
-          description="Darslar progressi, puzzle natijalari va takrorlashlar."
+          title="Mashg‘ulotlarim"
+          description="Bajarilgan darslar, yechilgan masalalar va takrorlashlar."
         />
         <Empty
           title="Natijalarni saqlash uchun profil oching"
-          text="Mehmon profilini oching va hoziroq o‘rganishni boshlang. Keyin akkaunt yaratib progressni saqlashingiz mumkin."
+          text="Mehmon profilini oching va hoziroq o‘rganishni boshlang. Natijalaringizni boshqa qurilmada ham ko‘rish uchun akkaunt yarating."
         />
         <div className="center-actions">
           <Button
@@ -90,7 +90,7 @@ export default function DashboardPage() {
     ],
     [
       "Target",
-      "Yechilgan puzzle",
+      "Yechilgan masala",
       data?.puzzles_solved || 0,
       "Har bir yechim — yangi tajriba",
     ],
@@ -116,12 +116,12 @@ export default function DashboardPage() {
       <PageIntro
         eyebrow="MENING MASHG‘ULOTIM"
         title="Mashg‘ulotlarim"
-        description="Darslar progressi, puzzle natijalari va takrorlashlar."
+        description="Bajarilgan darslar, yechilgan masalalar va takrorlashlar."
         action={
           <div className="profile-rating">
             <Icon name="Target" />
             <strong>{user.puzzle_rating}</strong>
-            <span>Puzzle reytingi</span>
+            <span>Masalalar reytingi</span>
           </div>
         }
       />
@@ -139,7 +139,7 @@ export default function DashboardPage() {
           }
           sx={{ mb: 3 }}
         >
-          Siz mehmon sifatida o‘rganyapsiz. Progressni boshqa qurilmalarda ham
+          Siz mehmon sifatida o‘rganyapsiz. Natijalaringizni boshqa qurilmalarda ham
           ochish uchun akkaunt yarating.
         </Alert>
       )}
@@ -250,7 +250,7 @@ export default function DashboardPage() {
               <p>
                 {(data?.today_solved || 0) >= user.daily_goal
                   ? "Bugungi maqsad bajarildi."
-                  : `${Math.max(0, user.daily_goal - (data?.today_solved || 0))} ta puzzle qoldi.`}
+                  : `${Math.max(0, user.daily_goal - (data?.today_solved || 0))} ta masala qoldi.`}
               </p>
               <Button component={Link} to="/puzzles">
                 Mashq qilish
@@ -267,7 +267,7 @@ export default function DashboardPage() {
               {data?.activity.map((d) => (
                 <div
                   key={d.date}
-                  title={`${d.date}: ${d.puzzles} puzzle`}
+                  title={`${d.date}: ${d.puzzles} masala`}
                   className={d.active ? "active" : ""}
                   style={
                     d.active
@@ -280,7 +280,7 @@ export default function DashboardPage() {
               ))}
             </div>
             <div className="activity-caption">
-              <span>Dars, puzzle va yakunlangan o‘yinlar</span>
+              <span>Dars, masala va yakunlangan o‘yinlar</span>
               <span>
                 Kamroq <i />
                 <i />
@@ -356,7 +356,7 @@ export default function DashboardPage() {
               >
                 <TextField
                   size="small"
-                  label="Ko‘rinadigan ism"
+                  label="Ismingiz"
                   placeholder={user.name}
                   value={displayName}
                   onChange={(event) => setDisplayName(event.target.value)}
@@ -370,7 +370,7 @@ export default function DashboardPage() {
               <TextField
                 select
                 id="daily-goal"
-                label="Kunlik puzzle maqsadi"
+                label="Kunlik masalalar soni"
                 size="small"
                 fullWidth
                 value={user.daily_goal}
@@ -390,7 +390,7 @@ export default function DashboardPage() {
               >
                 {[5, 10, 20, 30].map((n) => (
                   <MenuItem key={n} value={n}>
-                    {n} ta puzzle
+                    {n} ta masala
                   </MenuItem>
                 ))}
               </TextField>

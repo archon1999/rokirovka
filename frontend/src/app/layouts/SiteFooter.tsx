@@ -17,7 +17,7 @@ const groups = [
   {
     title: "Mashq va o‘yin",
     links: [
-      ["/puzzles", "Puzzle va Storm"],
+      ["/puzzles", "Masalalar va Storm"],
       ["/play", "Shaxmat o‘ynash"],
       ["/analysis", "Tahlil doskasi"],
       ["/games", "O‘quv o‘yinlari"],
@@ -96,7 +96,7 @@ export function SiteFooter() {
             underline="hover"
             color="inherit"
           >
-            Lichess puzzlelari <Icon name="ExternalLink" size={11} />
+            Lichess masalalari <Icon name="ExternalLink" size={11} />
           </Link>
         </Box>
         <Button

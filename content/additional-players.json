@@ -432,13 +432,13 @@
     "title": "IM",
     "born": 1999,
     "color": "#c8ccac",
-    "bio": "O‘zbekiston vakili, xalqaro usta (IM) va ayollar grossmeysteri (WGM). 2024-yilda IM unvonini olgan; 2025-yildan yana O‘zbekiston federatsiyasi nomidan qatnashmoqda.",
+    "bio": "O‘zbekiston vakili, xalqaro toifadagi sport ustasi (IM) va ayollar grossmeysteri (WGM). IM unvonini 2024-yilda olgan.",
     "order": 8,
     "is_listed": true,
     "details": {
       "official_name": "Tokhirjonova, Gulrukhbegim",
       "gender": "female",
-      "intro": "O‘zbekiston vakili, xalqaro usta (IM) va ayollar grossmeysteri (WGM). 2024-yilda IM unvonini olgan; 2025-yildan yana O‘zbekiston federatsiyasi nomidan qatnashmoqda.",
+      "intro": "O‘zbekiston vakili, xalqaro toifadagi sport ustasi (IM) va ayollar grossmeysteri (WGM). IM unvonini 2024-yilda olgan.",
       "photo": {
         "url": "/players/tokhirjonova-v1.jpg",
         "source_url": "https://commons.wikimedia.org/wiki/File:Gulrukhbegim_Tokhirjonova_(cropped).jpg",
@@ -459,7 +459,7 @@
         },
         {
           "year": 2024,
-          "title": "Xalqaro usta — IM",
+          "title": "IM unvoni tasdiqlangan",
           "text": "IM unvoni 2024-yilgi birinchi FIDE kengashida tasdiqlangan.",
           "source_url": "https://ratings.fide.com/profile/14203626"
         },
@@ -651,7 +651,7 @@
     "title": "WIM",
     "born": 1990,
     "color": "#c8ccac",
-    "bio": "O‘zbekiston ayollar terma jamoasi shaxmatchisi, ayollar xalqaro ustasi. Budapesht 2024 olimpiadasida zaxira doskasining kumush medalini olgan.",
+    "bio": "O‘zbekiston ayollar terma jamoasi a’zosi, ayollar o‘rtasida xalqaro toifadagi sport ustasi (WIM). Budapesht 2024 olimpiadasida zaxira doskasida kumush medal olgan.",
     "order": 9,
     "details": {
       "official_name": "Nadirjanova, Nodira",
@@ -664,7 +664,7 @@
         "changes": "Kadrga moslangan.",
         "checked_on": "2026-10-30"
       },
-      "intro": "O‘zbekiston ayollar terma jamoasi shaxmatchisi, ayollar xalqaro ustasi. Budapesht 2024 olimpiadasida zaxira doskasining kumush medalini olgan.",
+      "intro": "O‘zbekiston ayollar terma jamoasi a’zosi, ayollar o‘rtasida xalqaro toifadagi sport ustasi (WIM). Budapesht 2024 olimpiadasida zaxira doskasida kumush medal olgan.",
       "accounts": [],
       "lichess_fide_url": "https://lichess.org/fide/14201232",
       "highlights": [

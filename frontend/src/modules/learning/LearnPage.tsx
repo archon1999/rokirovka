@@ -92,7 +92,7 @@ export default function LearnPage() {
               </div>
               <ProgressBar
                 value={total ? (completed / total) * 100 : 0}
-                label="Yo‘l xaritasi progressi"
+                label="Bajarilgan darslar ulushi"
               />
             </Paper>
             <nav
@@ -198,7 +198,7 @@ export default function LearnPage() {
                         " daqiqa · " +
                         next.exercise_count +
                         " amaliy mashq"
-                      : "Puzzle, partiya yoki yangi qo‘llanma tanlang."}
+                      : "Masala, partiya yoki yangi qo‘llanma tanlang."}
                   </p>
                 </div>
                 <Button
@@ -210,7 +210,7 @@ export default function LearnPage() {
                     ? completed
                       ? "Davom etish"
                       : "Darsni ochish"
-                    : "Puzzlelarni ochish"}
+                    : "Masalalarni ochish"}
                   <Icon name="ArrowRight" size={16} />
                 </Button>
               </Paper>

@@ -8,6 +8,7 @@ from apps.academy.models import GlossaryTerm, Guide, Lesson, Resource, Stage
 from apps.academy.reading_data import EXTRA_RESOURCES, EXTRA_TERMS
 from apps.academy.reading_enrichment import NEW_TERMS, all_guides
 from apps.academy.seed_data import RESOURCES, STAGES, TERMS, build_lessons
+from apps.academy.terminology import TERM_RENAMES, TITLE_TERMS
 from apps.training.models import Puzzle
 
 
@@ -66,7 +67,9 @@ class Command(BaseCommand):
                     "order": i,
                 },
             )
-        for term, english, russian, description in [*TERMS, *EXTRA_TERMS, *NEW_TERMS]:
+        for previous, current in TERM_RENAMES.items():
+            GlossaryTerm.objects.filter(term=previous).update(term=current)
+        for term, english, russian, description in [*TERMS, *EXTRA_TERMS, *NEW_TERMS, *TITLE_TERMS]:
             GlossaryTerm.objects.update_or_create(
                 term=term, defaults={"english": english, "russian": russian, "description": description}
             )

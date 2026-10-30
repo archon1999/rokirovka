@@ -22,7 +22,7 @@ interface Room {
   players: { id: number; name: string; score: number; mistakes: number }[];
 }
 export default function RacePage() {
-  usePageTitle("Puzzle poygasi");
+  usePageTitle("Masalalar poygasi");
   const { id } = useParams();
   const navigate = useNavigate();
   const { user, ensureUser } = useSession();
@@ -77,7 +77,7 @@ export default function RacePage() {
     <>
       {id ? (
         <FocusHeader
-          title="Puzzle poygasi"
+          title="Masalalar poygasi"
           backTo="/puzzles/race"
           backLabel="Poyga sahifasi"
         >
@@ -86,7 +86,7 @@ export default function RacePage() {
       ) : (
         <PageIntro
           eyebrow="DO‘STLAR BILAN"
-          title="Puzzle poygasi."
+          title="Masalalar poygasi"
           description="2–8 kishi, bir xil vaziyatlar, uch daqiqa. Do‘stlaringiz bilan birga boshlang."
         />
       )}

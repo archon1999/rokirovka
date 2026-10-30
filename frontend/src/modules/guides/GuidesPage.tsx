@@ -122,7 +122,7 @@ function GuideCatalog() {
           <Icon name="Target" size={23} />
         </span>
         <div>
-          <h3>Mavzu bo‘yicha puzzle yeching</h3>
+          <h3>Mavzu bo‘yicha masala yeching</h3>
           <p>Sanchqi, bog‘lash yoki endshpil mavzusini tanlab mashq qiling.</p>
         </div>
         <Button component={Link} to="/puzzles" variant="outlined">
@@ -248,7 +248,7 @@ function GuideReader({ slug }: { slug: string }) {
             </span>
             <div>
               <strong>Rokirovka tahririyati</strong>
-              <span>Original o‘zbekcha qo‘llanma</span>
+              <span>O‘zbekcha qo‘llanma</span>
             </div>
             <div className="reader-actions">
               <Tooltip title={saved ? "Saqlanganlardan olish" : "Saqlash"}>
@@ -401,7 +401,7 @@ function GuideReader({ slug }: { slug: string }) {
             <h3>Mavzuni mashq qilish</h3>
             <p>Qo‘llanmadagi keyingi qadamni amalda bajaring.</p>
             <Link to={data.links[0]?.to || "/puzzles"}>
-              {data.links[0]?.title || "Puzzle ishlash"}
+              {data.links[0]?.title || "Masala yechish"}
               <Icon name="ArrowRight" size={15} />
             </Link>
           </div>

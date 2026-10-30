@@ -47,7 +47,7 @@ export function LearningPlanCard({ plan }: { plan?: LearningPlan }) {
                   {topic.solved} / {topic.attempts} to‘g‘ri · {topic.accuracy}%
                 </span>
                 {!topic.enough && (
-                  <small>Yana mashq qilib ko‘ring · namuna hali kichik</small>
+                  <small>Yana mashq qilib ko‘ring · xulosa qilish uchun urinishlar hali kam</small>
                 )}
               </Link>
             ))}
