@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Chessboard } from "react-chessboard";
 import { Chess, type Square } from "chess.js";
 import { Dialog, DialogContent, DialogTitle, Button } from "@mui/material";
-import { PIECE_MOVE_MS, optimisticFen } from "./board-motion";
+import { PIECE_MOVE_MS, optimisticFen, legalTargets } from "./board-motion";
 
 interface Props {
   fen: string;
@@ -15,6 +15,7 @@ interface Props {
   label?: string;
   lastMove?: string | null;
   bestMove?: string;
+  bestMoves?: string[];
 }
 export default function Board({
   fen,
@@ -27,6 +28,7 @@ export default function Board({
   label = "Shaxmat doskasi",
   lastMove,
   bestMove,
+  bestMoves,
 }: Props) {
   const id = useId();
   const container = useRef<HTMLDivElement>(null);
@@ -47,6 +49,7 @@ export default function Board({
       return new Chess();
     }
   }, [displayFen]);
+  const targets = useMemo(() => disabled || optimistic || onSquare || hidePieces ? {} : legalTargets(game, selected), [game, selected, disabled, optimistic, onSquare, hidePieces]);
   useEffect(() => () => { submission.current += 1; }, []);
   useEffect(() => {
     setSelected(null);
@@ -73,11 +76,6 @@ export default function Board({
     styles[s] = { backgroundColor: "rgba(237, 193, 93, .6)" };
   if (selected) {
     styles[selected] = { backgroundColor: "rgba(198, 216, 82, .65)" };
-    for (const m of game.moves({ square: selected as Square, verbose: true }))
-      styles[m.to] = {
-        backgroundImage:
-          "radial-gradient(circle, rgba(18,40,29,.24) 20%, transparent 24%)",
-      };
   }
   const checkedKing =
     !hidePieces && game.isCheck()
@@ -144,7 +142,7 @@ export default function Board({
       }
     }
     const piece = game.get(square as Square);
-    setSelected(piece?.color === game.turn() ? square : null);
+    setSelected(piece?.color === game.turn() && selected !== square ? square : null);
   };
   const keyboardSquare = (event: React.KeyboardEvent, square: string) => {
     if (event.key === "Enter" || event.key === " ") {
@@ -179,8 +177,11 @@ export default function Board({
           position: hidePieces ? "8/8/8/8/8/8/8/8" : displayFen,
           boardOrientation: orientation,
           allowDragging: !disabled && !optimistic && !!onMove,
+          dragActivationDistance: 6,
+          canDragPiece: ({ piece }) => piece.pieceType[0] === game.turn(),
+          onPieceDrag: ({ square }) => { if (square) setSelected(square); },
           allowDrawingArrows: true,
-          arrows: bestMove ? [{ startSquare: bestMove.slice(0, 2), endSquare: bestMove.slice(2, 4), color: "#3a8c78b3" }] : undefined,
+          arrows: [...new Set(bestMoves || (bestMove ? [bestMove] : []))].filter((move) => !!optimisticFen(displayFen, move)).map((move, rank) => ({ startSquare: move.slice(0, 2), endSquare: move.slice(2, 4), color: ["#3a8c78b8", "#597eada3", "#b58b4f9e", "#8b70a399", "#5d918b99"][rank % 5] })),
           animationDurationInMs:
             onSquare ||
             hidePieces ||
@@ -210,6 +211,7 @@ export default function Board({
               <div
                 className="board-cell"
                 data-board-cell={square}
+                data-legal-move={targets[square]}
                 role="button"
                 aria-label={`${square}: ${description}`}
                 aria-disabled={disabled || !!optimistic || (!onMove && !onSquare)}
@@ -225,6 +227,7 @@ export default function Board({
                 >
                   {hidePieces ? null : children}
                 </div>
+                {targets[square] && <span className={`board-legal-target is-${targets[square]}`} aria-hidden="true" />}
               </div>
             );
           },

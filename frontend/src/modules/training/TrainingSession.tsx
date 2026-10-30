@@ -12,6 +12,8 @@ import {
   ButtonBase,
   Collapse,
   Paper,
+  IconButton,
+  Tooltip,
 } from "@mui/material";
 import { Chess } from "chess.js";
 import { ErrorMessage } from "../../shared/ui";
@@ -281,7 +283,7 @@ export function TrainingSession({
                   run.puzzle?.color === "black" ? "black-dot" : "white-dot"
                 }
               />
-              {waiting ? "Startga tayyorlaning" : `${run.puzzle?.color === "black" ? "Qora" : "Oq"} yuradi`}
+              {waiting ? "Startga tayyorlaning" : run.puzzle_done ? run.correct === false ? "Yechimni ko‘ring" : "Masala yechildi" : `${run.puzzle?.color === "black" ? "Qora" : "Oq"} yuradi`}
             </span>
             <span className="puzzle-position">Vaziyat #{run.position}</span>
             {run.expires_at && !run.finished && !waiting && (
@@ -424,6 +426,7 @@ export function TrainingSession({
                 {continuing ? "Keyingisiga o‘tilmoqda…" : "Keyingi masala"}
                 <Icon name="ArrowRight" size={17} />
               </Button>
+              {run.solution && !timed && <Tooltip title={showSolution ? "Yechimni yopish" : "Yechimni ko‘rish"}><IconButton className="focus-solution-quick" aria-label={showSolution ? "Yechimni yopish" : "Yechimni ko‘rish"} aria-expanded={showSolution} aria-controls="puzzle-solution" onClick={() => { setShowSolution((value) => !value); setStep(null); }}><Icon name="BookOpen" size={20} /></IconButton></Tooltip>}
             </div>
           ) : !waiting ? (
             <Button

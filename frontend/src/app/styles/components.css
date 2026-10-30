@@ -378,6 +378,11 @@
 .board-cell-piece {
   position: relative;
 }
+.board-cell { position: relative; }
+.board-legal-target { position: absolute; z-index: 4; pointer-events: none; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; }
+.board-legal-target.is-move { width: 25%; aspect-ratio: 1; background: rgba(20, 48, 32, .36); box-shadow: 0 0 0 1px rgba(255, 255, 255, .1); }
+.board-legal-target.is-capture { width: 89%; height: 89%; box-shadow: inset 0 0 0 clamp(3px, .45vw, 6px) rgba(20, 48, 32, .5); }
+.chessboard { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 table {
   width: 100%;
   border-collapse: collapse;

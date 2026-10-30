@@ -1,0 +1,14 @@
+Stockfish 19 smallnet, @lichess-org/stockfish-web 0.5.0
+
+Engine: Stockfish sf_19 at edb0d9db, with the sf_19_smallnet patches
+from lichess-org/stockfish-web v0.5.0. NNUE: nn-61e7af4bb97d.nnue.
+
+Corresponding source archives, patches, build configuration and license
+are available next to this file. Extract stockfish-web-v0.5.0-source.tar.gz
+and follow its README.md and build.py instructions for sf_19_smallnet.
+The unmodified Stockfish base is stockfish-edb0d9db-source.tar.gz.
+
+https://github.com/lichess-org/stockfish-web/tree/v0.5.0
+https://github.com/official-stockfish/Stockfish/tree/edb0d9db
+
+Rokirovka does not modify the engine or its NNUE network.

@@ -1,0 +1,26 @@
+{
+  "package": "@lichess-org/stockfish-web",
+  "version": "0.5.0",
+  "target": "sf_19_smallnet",
+  "stockfishBase": "edb0d9db",
+  "files": [
+    {
+      "filename": "nn-61e7af4bb97d.nnue",
+      "source": "https://tests.stockfishchess.org/api/nn/nn-61e7af4bb97d.nnue",
+      "bytes": 1166381,
+      "sha256": "61e7af4bb97d51eeeb25d322916f86513b5cd3a827ce189c98c6e31946f99e5b"
+    },
+    {
+      "filename": "stockfish-web-v0.5.0-source.tar.gz",
+      "source": "https://codeload.github.com/lichess-org/stockfish-web/tar.gz/refs/tags/v0.5.0",
+      "bytes": 65177,
+      "sha256": "3a5e2bad8deea02800dfbc2f06e18dfb726f81e843c51b5be6bdd643518bc132"
+    },
+    {
+      "filename": "stockfish-edb0d9db-source.tar.gz",
+      "source": "https://codeload.github.com/official-stockfish/Stockfish/tar.gz/edb0d9db",
+      "bytes": 291202,
+      "sha256": "2755bb313256c317dd0612087b2c676380a17a10ebf191beffd151b1374439cf"
+    }
+  ]
+}

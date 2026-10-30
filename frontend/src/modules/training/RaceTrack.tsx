@@ -1,4 +1,6 @@
 import { Icon } from "../../shared/Icon";
+import { useState } from "react";
+import { IconButton, Tooltip } from "@mui/material";
 import type { Run } from "../../shared/types";
 import { rankRacers, type Racer } from "./race-model";
 
@@ -9,17 +11,18 @@ export function RaceKnight() {
 export function RaceTrack({ players, ownId, run, finished = false }: {
   players: Racer[]; ownId?: number; run?: Run; finished?: boolean;
 }) {
+  const [expanded, setExpanded] = useState(false);
   const ranked = rankRacers(players, ownId, run);
   const leader = ranked[0];
   const own = ranked.find((player) => player.id === ownId);
   const place = ranked.findIndex((player) => player.id === ownId) + 1;
   const domain = Math.max(10, Math.ceil((leader?.score || 0) / 10) * 10);
-  return <section className={"race-track" + (finished ? " is-finished" : "")} aria-label="Poyga yo‘laklari">
-    <div className="race-track-heading"><span><Icon name={finished ? "Trophy" : "Flag"} size={17} /><strong>{finished ? "Yakuniy natijalar" : "Poyga yo‘laklari"}</strong></span><small>{ranked.length} ishtirokchi</small></div>
+  return <section className={"race-track" + (finished ? " is-finished" : "")} data-expanded={expanded} aria-label="Poyga yo‘laklari">
+    <div className="race-track-heading"><span><Icon name={finished ? "Trophy" : "Flag"} size={17} /><strong>{finished ? "Yakuniy natijalar" : "Poyga yo‘laklari"}</strong></span><small>{ranked.length} ishtirokchi</small><Tooltip title={expanded ? "Jadvalni yig‘ish" : "Barcha ishtirokchilar"}><IconButton size="small" className="race-expand" aria-label="Poyga jadvalini ochish" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}><Icon name={expanded ? "ChevronUp" : "ChevronDown"} size={16} /></IconButton></Tooltip></div>
     {own && <div className="race-position" role="status"><strong>{place}<small> / {ranked.length}</small></strong><span>{finished ? "Sizning o‘rningiz" : "Sizning o‘rningiz hozir"}<b>{finished && place === 1 ? "G‘alaba!" : own.score === leader?.score ? "Yetakchi bilan teng hisob" : `${finished ? "G‘olibdan" : "Yetakchigacha"} ${leader.score - own.score} masala${finished ? " farq" : ""}`}</b></span><Icon name={place === 1 && finished ? "Trophy" : "TrendingUp"} size={22} /></div>}
     <div className="race-lanes">
-      {ranked.map((player, i) => <div className={"race-lane" + (player.id === ownId ? " is-own" : "")} key={player.id} style={{ "--racer-color": `var(--racer-${player.id % 4})` } as React.CSSProperties}>
-        <div className="race-lane-label"><span className="race-place">{i + 1}</span><strong title={player.name}>{player.name}{player.id === ownId && <small>siz</small>}</strong><b key={player.score} className="race-score">{player.score}<small>yechildi</small></b></div>
+      {ranked.map((player, i) => <div className={"race-lane" + (player.id === ownId ? " is-own" : "") + (player.id === ownId || i === 0 || (leader?.id === ownId && i === 1) ? " is-preview" : "")} key={player.id} style={{ "--racer-color": `var(--racer-${player.id % 4})` } as React.CSSProperties}>
+        <div className="race-lane-label"><span className="race-place">{i + 1}</span><strong title={player.name}>{player.name}{player.id === ownId && <small>siz</small>}</strong>{player.mistakes > 0 && <small className="race-lane-mistakes">{player.mistakes} xato</small>}<b key={player.score} className="race-score">{player.score}<small>yechildi</small></b></div>
         <div className="race-lane-road" role="meter" aria-label={`${player.name}: yechilgan masalalar`} aria-valuemin={0} aria-valuemax={domain} aria-valuenow={player.score}>
           <span className="race-lane-distance" style={{ width: `${player.score / domain * 100}%` }} />
           <span className="race-lane-marker" style={{ left: `calc(14px + (100% - 28px) * ${player.score / domain})` }}><RaceKnight /></span>

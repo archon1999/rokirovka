@@ -23,6 +23,7 @@ import type { Game } from "./types";
 import { usePageTitle } from "../../shared/usePageTitle";
 import { FocusHeader } from "../../shared/FocusHeader";
 import { useToast } from "../../app/providers/Toast";
+import { analysisMoveRows } from "./analysis-model";
 
 export default function GamePage() {
   const { id } = useParams();
@@ -40,6 +41,11 @@ export default function GamePage() {
   const moving = useRef(false);
   const terminal = useRef(false);
   const latest = useRef({ id: "", revision: -1 });
+  const moveList = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = moveList.current;
+    if (element && index === null) element.scrollTop = element.scrollHeight;
+  }, [game?.moves.length, index]);
   const receive = useCallback((incoming: Game) => {
     setError("");
     if (
@@ -185,6 +191,7 @@ export default function GamePage() {
         </small>
       </div>
       <span
+        aria-label={`${color === "white" ? "Oq" : "Qora"} vaqti: ${clock(color)}`}
         className={`game-clock ${active && game.turn === color ? "running" : ""}`}
       >
         {clock(color)}
@@ -240,22 +247,26 @@ export default function GamePage() {
           </div>
         </div>
         <Paper component="aside" className="focus-panel game-sidebar">
-          <div className="game-status">
-            <span className="overline">
+          <div className={"game-status" + (active && myTurn && !busy ? " is-my-turn" : "")} role="status">
+            <span className="game-status-mark"><Icon name={game.status === "finished" ? "Flag" : busy ? "Cpu" : "Swords"} size={18} /></span>
+            <span className="game-status-copy">
               {game.status === "waiting"
-                ? "RAQIB KUTILMOQDA"
+                ? "Raqib kutilmoqda"
                 : game.status === "finished"
-                  ? "PARTIYA YAKUNLANDI"
+                  ? "Partiya yakunlandi"
                   : busy
                     ? game.mode === "computer"
-                      ? "KOMPYUTER O‘YLAYAPTI…"
-                      : "YURISH SAQLANMOQDA…"
-                    : myTurn
-                      ? "SIZNING YURISHINGIZ"
-                      : "RAQIBNING YURISHI"}
+                      ? "Stockfish o‘ylayapti…"
+                      : "Yurish saqlanmoqda…"
+                    : game.mode === "local" ? `${game.turn === "white" ? "Oq" : "Qora"} yuradi` : myTurn
+                      ? "Sizning yurishingiz"
+                      : "Raqibning yurishi"}
+              <small>{game.mode === "computer" ? "Kompyuter bilan mashq" : game.rated ? "Reytingli partiya" : "Erkin partiya"}</small>
             </span>
-            {game.check && active && <Pill>Shoh!</Pill>}
+            {game.check && active && <Pill>Shax</Pill>}
+            {active && game.viewer_color && <Tooltip title="Taslim bo‘lish"><IconButton className="game-resign-quick" aria-label="Taslim bo‘lish" disabled={busy} onClick={() => setConfirm(true)}><Icon name="Flag" size={18} /></IconButton></Tooltip>}
           </div>
+          <div className="game-compact-players">{playerCard("black")}{playerCard("white")}</div>
           {game.status === "waiting" && (
             <div className="invite-card">
               <Icon name="Users" size={32} />
@@ -351,30 +362,25 @@ export default function GamePage() {
           )}
           <div
             className="move-list focus-move-list"
+            ref={moveList}
             role="region"
             aria-label="Partiya yurishlari"
             tabIndex={0}
           >
             <div className="move-list-heading">
-              <span>YURISHLAR</span>
-              <span>{game.san.length} yarim yurish</span>
+              <span><Icon name="Layers" size={14} />Yurishlar</span>
+              <Tooltip title="Partiyani PGN sifatida yuklab olish"><IconButton component="a" href={`/api/games/${id}/pgn/`} download size="small" aria-label="PGN yuklab olish"><Icon name="Download" size={15} /></IconButton></Tooltip>
             </div>
             {game.san.length === 0 ? (
-              <p className="muted">Birinchi yurish bilan partiya boshlanadi.</p>
+              <div className="game-empty-notation"><Icon name="Grid2X2" size={28} /><strong>Doska sizniki</strong><p>Donani suring yoki dona va katakni bosing.</p></div>
             ) : (
-              Array.from({ length: Math.ceil(game.san.length / 2) }, (_, i) => (
-                <div className="move-pair" key={i}>
-                  <span>{i + 1}.</span>
-                  {game.san.slice(i * 2, i * 2 + 2).map((san, j) => (
-                    <ButtonBase
-                      key={j}
-                      className={count === i * 2 + j + 1 ? "active" : ""}
-                      disabled={active}
-                      onClick={() => setIndex(i * 2 + j + 1)}
-                    >
-                      {san}
-                    </ButtonBase>
-                  ))}
+              analysisMoveRows(game.start_fen, game.san).map((row) => (
+                <div className="move-pair" key={row.number}>
+                  <span>{row.number}.</span>
+                  {(["white", "black"] as const).map((side) => {
+                    const cell = row[side];
+                    return cell ? <ButtonBase key={side} className={count === cell.index ? "active" : ""} disabled={active} aria-current={count === cell.index ? "step" : undefined} onClick={() => setIndex(cell.index)}>{cell.san}</ButtonBase> : <span key={side} />;
+                  })}
                 </div>
               ))
             )}
@@ -428,6 +434,7 @@ export default function GamePage() {
                 </Button>
               )}
               <Button
+                className="game-resign"
                 color="inherit"
                 onClick={() => setConfirm(true)}
                 disabled={busy}

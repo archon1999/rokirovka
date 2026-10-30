@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Chess } from "chess.js";
-import { optimisticFen } from "./board-motion";
+import { optimisticFen, legalTargets } from "./board-motion";
 
 describe("legal board previews", () => {
   it("shows the player's move before a server reply", () => {
@@ -22,5 +22,27 @@ describe("legal board previews", () => {
     expect(new Chess(optimisticFen("7k/P7/8/8/8/8/8/K7 w - - 0 1", "a7a8n")!).get("a8")?.type).toBe("n");
     expect(optimisticFen(new Chess().fen(), "e2e5")).toBeNull();
     expect(optimisticFen("invalid", "a1a2")).toBeNull();
+  });
+});
+
+describe("legal destination markers", () => {
+  it("marks only empty knight destinations and ignores the wrong side", () => {
+    expect(legalTargets(new Chess(), "g1")).toEqual({ f3: "move", h3: "move" });
+    expect(legalTargets(new Chess(), "g8")).toEqual({});
+    expect(legalTargets(new Chess(), null)).toEqual({});
+  });
+  it("excludes pinned moves and marks a legal capture", () => {
+    const targets = legalTargets(new Chess("4r2k/8/8/8/8/8/4R3/4K3 w - - 0 1"), "e2");
+    expect(targets.e8).toBe("capture");
+    expect(targets.d2).toBeUndefined();
+    expect(targets.e3).toBe("move");
+  });
+  it("distinguishes an en passant capture and excludes one exposing the king", () => {
+    expect(legalTargets(new Chess("7k/8/8/3pP3/8/8/8/K7 w - d6 0 10"), "e5").d6).toBe("capture");
+    expect(legalTargets(new Chess("4r2k/8/8/3pP3/8/8/8/4K3 w - d6 0 10"), "e5").d6).toBeUndefined();
+  });
+  it("includes castling and one promotion destination for all piece choices", () => {
+    expect(legalTargets(new Chess("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"), "e1")).toMatchObject({ g1: "move", c1: "move" });
+    expect(legalTargets(new Chess("7k/P7/8/8/8/8/8/K7 w - - 0 1"), "a7")).toEqual({ a8: "move" });
   });
 });

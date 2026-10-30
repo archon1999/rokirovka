@@ -15,7 +15,6 @@ import { ErrorMessage } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import Board from "../../shared/Board";
 import { api } from "../../shared/api";
-import { useSession } from "../../app/Session";
 import {
   movePrefix,
   normalizeFen,
@@ -31,6 +30,9 @@ import { AnalysisImportDialog } from "./AnalysisImportDialog";
 import { AnalysisSourceNote } from "./AnalysisSourceNote";
 import { evaluationHeight } from "./analysis-model";
 import { useAnalysisSize } from "./useAnalysisSize";
+import { BrowserStockfish } from "./engine/client";
+import { EngineSettingsPopover } from "./engine/EngineSettingsPopover";
+import { engineCacheKey, normalizeEngineSettings, readEngineSettings, type EngineSettings } from "./engine/settings";
 import { addContinuation, branchCount, createTree, mainPath, selectedPath, selectNode, treeFromMoves, treeFromPgn, treePgn } from "./variation-tree";
 
 export interface AnalysisSource {
@@ -65,7 +67,10 @@ export default function AnalysisPage() {
   const analysisRequest = useRef<AbortController | null>(null);
   const importRequest = useRef<AbortController | null>(null);
   const importVersion = useRef(0);
-  const { ensureUser } = useSession();
+  const maxThreads = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 2) - 1));
+  const [engineSettings, setEngineSettings] = useState(() => readEngineSettings(maxThreads));
+  const [settingsAnchor, setSettingsAnchor] = useState<HTMLElement | null>(null);
+  const localEngine = useRef<BrowserStockfish | null>(null);
   const [tree, setTree] = useState(createTree);
   const path = useMemo(() => selectedPath(tree), [tree]);
   const main = useMemo(() => mainPath(tree), [tree]);
@@ -82,6 +87,7 @@ export default function AnalysisPage() {
   const [fenInput, setFenInput] = useState("");
   const [engineResult, setEngineResult] = useState<{
     fen: string;
+    key: string;
     lines: AnalysisLine[];
   } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -93,14 +99,14 @@ export default function AnalysisPage() {
   const [engineEnabled, setEngineEnabled] = useState(false);
   const [engineExpanded, setEngineExpanded] = useState(false);
   const [engineRevision, setEngineRevision] = useState(0);
-  const [showArrow, setShowArrow] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [panelTab, setPanelTab] = useState("moves");
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const engineCache = useRef(new Map<string, AnalysisLine[]>());
   const [source, setSource] = useState<AnalysisSource | null>(null);
   const fen = tree.nodes[tree.cursor].fen;
-  const lines = engineEnabled && engineResult?.fen === fen ? engineResult.lines : [];
+  const analysisKey = engineCacheKey(fen, engineSettings);
+  const lines = engineEnabled && engineResult?.fen === fen && engineResult.key === analysisKey ? engineResult.lines : [];
   const position = new Chess(fen);
   usePageTitle(
     source ? `${source.white} — ${source.black}: tahlil` : "Tahlil doskasi",
@@ -196,22 +202,21 @@ export default function AnalysisPage() {
     analysisRequest.current = null;
     setBusy(false);
     if (!engineEnabled || loadingSource || importing || sourceError || new Chess(fen).isGameOver()) return;
-    const cached = engineCache.current.get(fen);
-    if (cached) { setEngineResult({ fen, lines: cached }); return; }
+    const cached = engineCache.current.get(analysisKey);
+    if (cached) { setEngineResult({ fen, key: analysisKey, lines: cached }); return; }
     const controller = new AbortController();
     analysisRequest.current = controller;
     const timer = window.setTimeout(async () => {
       setBusy(true);
       try {
-        await ensureUser();
-        if (controller.signal.aborted) return;
-        const data = await api<{ lines: AnalysisLine[] }>("/analysis/", {
-          method: "POST", body: JSON.stringify({ fen }), signal: controller.signal,
+        localEngine.current ||= new BrowserStockfish();
+        const result = await localEngine.current.search(fen, engineSettings, controller.signal, (progress) => {
+          if (!controller.signal.aborted) setEngineResult({ fen, key: analysisKey, lines: progress });
         });
         if (controller.signal.aborted) return;
-        engineCache.current.set(fen, data.lines);
+        engineCache.current.set(analysisKey, result);
         if (engineCache.current.size > 48) engineCache.current.delete(engineCache.current.keys().next().value!);
-        setEngineResult({ fen, lines: data.lines });
+        setEngineResult({ fen, key: analysisKey, lines: result });
       } catch (e) {
         if (!controller.signal.aborted) {
           setError((e as Error).message);
@@ -225,7 +230,7 @@ export default function AnalysisPage() {
       }
     }, 300);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [fen, engineEnabled, loadingSource, importing, sourceError, engineRevision, ensureUser]);
+  }, [fen, analysisKey, engineEnabled, loadingSource, importing, sourceError, engineRevision]);
   useEffect(() => {
     if (!playing || importing || loadingSource) return;
     if (index >= moves.length) { setPlaying(false); return; }
@@ -235,6 +240,7 @@ export default function AnalysisPage() {
   useEffect(
     () => () => {
       analysisRequest.current?.abort();
+      localEngine.current?.dispose();
       importRequest.current?.abort();
       importVersion.current += 1;
     },
@@ -294,7 +300,7 @@ export default function AnalysisPage() {
   const previewLine = (line: AnalysisLine) => {
     setPlaying(false);
     setPanelTab("moves");
-    if (engineResult?.fen !== fen || busy || importing || loadingSource) return;
+    if (engineResult?.fen !== fen || engineResult.key !== analysisKey || importing || loadingSource) return;
     try {
       const next = addContinuation(tree, line.moves, true);
       setTree(next);
@@ -308,7 +314,7 @@ export default function AnalysisPage() {
     }
   };
   const analyze = () => {
-    engineCache.current.delete(fen);
+    engineCache.current.delete(analysisKey);
     setEngineEnabled(true);
     setEngineRevision((value) => value + 1);
   };
@@ -439,6 +445,11 @@ export default function AnalysisPage() {
   const whiteHeight = ended ? position.isCheckmate() ? position.turn() === "b" ? 100 : 0 : 50 : evaluationHeight(lines[0]);
   const evaluation = ended ? position.isCheckmate() ? position.turn() === "b" ? "1–0" : "0–1" : "0.00" : lines[0] ? scoreText(lines[0].cp, lines[0].mate) : "—";
   const disabled = importing || loadingSource;
+  const updateEngineSettings = (value: EngineSettings) => {
+    const next = normalizeEngineSettings(value, maxThreads);
+    setEngineSettings(next);
+    try { localStorage.setItem("rokirovka.engine-settings", JSON.stringify(next)); } catch { /* Keep current settings when storage is unavailable. */ }
+  };
   const player = (color: "white" | "black") => <div className="analysis-player-row">
     <span className={"analysis-player-piece " + color}><Icon name="Crown" size={17} /></span>
     <strong>{source?.[color] || (color === "white" ? "Oq" : "Qora")}</strong>
@@ -451,7 +462,7 @@ export default function AnalysisPage() {
       <header className="analysis-workbench-heading">
         <div className="analysis-heading-copy">
           {masterId && <Tooltip title="Mashhur partiyalarga qaytish"><IconButton component={Link} to="/master-games" aria-label="Mashhur partiyalarga qaytish"><Icon name="ArrowLeft" size={19} /></IconButton></Tooltip>}
-          <div><h1>{source?.master?.details.title || "Tahlil doskasi"}</h1><p>{source?.master?.event_title || "Yurishlarni sinang, variantlarni solishtiring"}</p></div>
+          <div><h1>{source?.master?.details.title || "Tahlil doskasi"}</h1>{source?.master?.event_title && <p>{source.master.event_title}</p>}</div>
         </div>
         <div className="analysis-heading-actions">
           <Button variant="outlined" onClick={openImport} disabled={disabled} aria-label="PGN yoki FEN ochish"><Icon name="Upload" size={16} /><span>PGN / FEN</span></Button>
@@ -475,7 +486,7 @@ export default function AnalysisPage() {
               </div>
             </Tooltip>
             <Board fen={fen} lastMove={moves[index - 1]} disabled={importing} onMove={move} orientation={flipped ? "black" : "white"}
-              bestMove={showArrow && engineEnabled && !busy ? lines[0]?.moves[0] : undefined} />
+              bestMoves={lines.slice(0, engineSettings.arrows).map((line) => line.moves[0]).filter(Boolean)} />
           </div>
 
         </section>
@@ -489,18 +500,19 @@ export default function AnalysisPage() {
           <section className={"analysis-engine" + (!engineEnabled ? " is-off" : "")} data-expanded={engineExpanded} aria-label="Stockfish tahlili">
             <div className="analysis-engine-heading">
               <span className={"analysis-engine-icon" + (engineEnabled ? " is-on" : "")}><Icon name="Cpu" size={21} /></span>
-              <div><strong>Stockfish</strong><span aria-live="polite">{busy ? "Hisoblanmoqda…" : engineEnabled ? lines.length ? `Chuqurlik ${lines[0].depth}` : ended ? terminal : "Tahlil tayyorlanmoqda" : "Avtomatik tahlil"}</span></div>
-              {engineEnabled && lines.length > 1 && <Tooltip title={engineExpanded ? "Eng kuchli davomni qoldirish" : "Barcha uchta davomni ko‘rsatish"}><IconButton className="analysis-engine-expand" size="small" aria-label="Barcha Stockfish variantlarini ko‘rsatish" aria-expanded={engineExpanded} onClick={() => setEngineExpanded((value) => !value)}><Icon name={engineExpanded ? "ChevronUp" : "ChevronDown"} size={16} /></IconButton></Tooltip>}
+              <div><strong>Stockfish 19 <small>1MB NNUE</small></strong><span aria-live="polite">{lines.length ? `Chuqurlik ${lines[0].depth}${busy ? " · hisoblanmoqda" : ""}` : busy ? "Engine yuklanmoqda…" : engineEnabled ? ended ? terminal : "Tahlil tayyorlanmoqda" : "Lokal tahlil"}</span></div>
+              <Tooltip title="Tahlil sozlamalari"><IconButton size="small" aria-label="Tahlil sozlamalari" onClick={(event) => setSettingsAnchor(event.currentTarget)}><Icon name="Settings2" size={18} /></IconButton></Tooltip>
+              {engineEnabled && lines.length > 1 && <Tooltip title={engineExpanded ? "Eng kuchli davomni qoldirish" : "Barcha davomlarni ko‘rsatish"}><IconButton className="analysis-engine-expand" size="small" aria-label="Barcha Stockfish variantlarini ko‘rsatish" aria-expanded={engineExpanded} onClick={() => setEngineExpanded((value) => !value)}><Icon name={engineExpanded ? "ChevronUp" : "ChevronDown"} size={16} /></IconButton></Tooltip>}
               <Switch size="small" checked={engineEnabled} disabled={disabled || sourceError} onChange={(_, value) => { setError(""); setEngineEnabled(value); }} slotProps={{ input: { "aria-label": "Stockfish tahlilini yoqish" } }} />
             </div>
             <div className="analysis-engine-loading">{busy && <LinearProgress aria-label="Stockfish hisoblamoqda" />}</div>
             <div className="analysis-principal-lines">
               {ended ? <div className="analysis-engine-empty"><Icon name={position.isCheckmate() ? "Flag" : "Swords"} size={23} /><strong>{terminal}</strong><p>Bu pozitsiyada davom yo‘q. Boshqa yurishga qayting.</p></div>
                 : lines.length ? lines.map((line, i) => <Tooltip key={i} title={line.san.join(" ")} placement="left">
-                  <ButtonBase className="analysis-principal-line" onClick={() => previewLine(line)} disabled={busy || disabled || !line.moves.length} aria-label={`Stockfish ${i + 1}-variantini doskada ko‘rish`}>
+                  <ButtonBase className="analysis-principal-line" onClick={() => previewLine(line)} disabled={disabled || !line.moves.length} aria-label={`Stockfish ${i + 1}-variantini doskada ko‘rish`}>
                     <strong>{scoreText(line.cp, line.mate)}</strong><span>{movePrefix(fen, 0)}{line.san.join(" ")}</span><Icon name="ChevronRight" size={14} />
                   </ButtonBase>
-                </Tooltip>) : <div className="analysis-engine-empty"><Icon name={engineEnabled ? "Activity" : "Focus"} size={23} /><strong>{engineEnabled ? "Kuchli davomlar qidirilmoqda" : "Pozitsiyani Stockfish bilan tekshiring"}</strong><p>{engineEnabled ? "Har yurishdan keyin tahlil yangilanadi." : "Tugmani yoqing — baho va uchta davom ko‘rinadi."}</p></div>}
+                </Tooltip>) : <div className="analysis-engine-empty"><Icon name={engineEnabled ? "Activity" : "Focus"} size={23} /><strong>{engineEnabled ? "Kuchli davomlar qidirilmoqda" : "Pozitsiyani Stockfish bilan tekshiring"}</strong><p>{engineEnabled ? "Har yurishdan keyin tahlil yangilanadi." : "Tugmani yoqing — baho va kuchli davomlar ko‘rinadi."}</p></div>}
             </div>
             <div className="analysis-engine-caption"><span>Baho oq nuqtai nazaridan</span><Tooltip title="Qayta hisoblash"><span><IconButton size="small" aria-label="Qayta hisoblash" disabled={!engineEnabled || busy || ended || disabled} onClick={analyze}><Icon name="RotateCcw" size={14} /></IconButton></span></Tooltip></div>
           </section>
@@ -540,11 +552,11 @@ export default function AnalysisPage() {
         <MenuItem disabled={disabled} onClick={() => { setMenuAnchor(null); void copyFen(); }}><Icon name="Copy" size={17} /> FEN’ni nusxalash</MenuItem>
         <MenuItem disabled={disabled} onClick={() => { setMenuAnchor(null); void share(); }}><Icon name="ExternalLink" size={17} /> Pozitsiya havolasi</MenuItem>
         <Divider />
-        <MenuItem onClick={() => setShowArrow((value) => !value)}><Icon name={showArrow ? "Check" : "EyeOff"} size={17} /> Eng kuchli yurish strelkasi</MenuItem>
         <MenuItem disabled={disabled} onClick={resetBoard}><Icon name="RotateCcw" size={17} /> Yangi doska</MenuItem>
       </Menu>
       <AnalysisImportDialog open={toolsOpen} close={() => { setToolsOpen(false); setError(""); }} pgn={input} setPgn={setInput} fen={fenInput} setFen={setFenInput} busy={importing} error={error}
         onFile={(file) => { void openFile(file); }} onPgn={() => { importVersion.current += 1; void importPgn(input); }} onFen={loadFen} />
+      <EngineSettingsPopover anchor={settingsAnchor} close={() => setSettingsAnchor(null)} settings={engineSettings} onChange={updateEngineSettings} maxThreads={maxThreads} />
     </div>
   );
 }

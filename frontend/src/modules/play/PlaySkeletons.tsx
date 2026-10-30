@@ -87,21 +87,19 @@ export function WorkspaceSkeleton({
           {game ? (
             <>
               <div className="game-status">
-                <SkText width="65%" />
+                <span className="game-status-mark"><SkBlock width={22} height={22} /></span><span className="game-status-copy"><SkText width={150} /><small><SkText width={110} /></small></span>
               </div>
-              <div className="sk-move-list">
-                {Array.from({ length: 8 }, (_, i) => (
-                  <div key={i}>
+              <div className="move-list focus-move-list">
+                <div className="move-list-heading"><SkText width={90} /><SkBlock width={28} height={28} /></div>
+                {Array.from({ length: 5 }, (_, i) => (
+                  <div className="move-pair" key={i}>
                     <SkText width={20} />
                     <SkText width={65} />
                     <SkText width={65} />
                   </div>
                 ))}
               </div>
-              <div className="replay-controls">
-                <SkBlock width={150} height={36} />
-              </div>
-              <SkButton width="100%" />
+              <div className="game-actions"><SkButton width={140} /></div>
             </>
           ) : kind === "study" ? (
             <>
@@ -160,7 +158,7 @@ export function AnalysisSkeleton({ source = true, engine = false }: { intro?: bo
     <SkeletonLayout>
       <div className="analysis-workbench">
         <header className="analysis-workbench-heading">
-          <div className="analysis-heading-copy"><div><h1><SkText width={210} /></h1><p><SkText width={240} /></p></div></div>
+          <div className="analysis-heading-copy"><div><h1><SkText width={210} /></h1>{source && <p><SkText width={240} /></p>}</div></div>
           <div className="analysis-heading-actions"><SkButton width={100} /><SkBlock width={36} height={36} /></div>
         </header>
         <div className="analysis-workspace" ref={workspace}>
@@ -305,7 +303,7 @@ export function RaceWorkspaceSkeleton() {
   return <SkeletonLayout><div className="focus-layout puzzle-focus-layout race-focus-layout">
     <div className="training-board-wrap"><div className="board-players focus-board-meta"><SkText width={110} /><SkText width={70} /></div><SkBoard /><div className="focus-board-hint"><SkText width={230} /></div></div>
     <Paper component="aside" className="focus-panel puzzle-controls race-controls"><div className="race-clock"><div className="race-clock-label"><SkText width={140} /><SkText width={55} /></div><strong><SkText width={110} /></strong><div className="race-time-track"><SkBlock height={4} width="100%" /></div></div>
-      <div className="race-track"><div className="race-track-heading"><SkText width={130} /><SkText width={65} /></div><div className="race-position"><SkText width={45} /><SkText width={150} /></div><div className="race-lanes">{[0, 1].map((i) => <div className="race-lane" key={i}><div className="race-lane-label"><SkText width={14} /><SkText width={130} /><SkText width={30} /></div><div className="race-lane-road"><SkBlock width={26} height={24} /></div></div>)}</div><div className="race-track-scale"><SkText width={15} /><SkText width={110} /><SkText width={15} /></div></div>
+      <div className="race-track"><div className="race-track-heading"><SkText width={130} /><SkText width={65} /></div><div className="race-position"><SkText width={45} /><SkText width={150} /></div><div className="race-lanes">{[0, 1].map((i) => <div className="race-lane is-preview" key={i}><div className="race-lane-label"><SkText width={14} /><SkText width={130} /><SkText width={30} /></div><div className="race-lane-road"><SkBlock width={26} height={24} /></div></div>)}</div><div className="race-track-scale"><SkText width={15} /><SkText width={110} /><SkText width={15} /></div></div>
       <div className="focus-stats">{[0, 1].map((i) => <div key={i}><strong><SkText width={24} /></strong><span><SkText width={40} /></span></div>)}</div><div className="focus-feedback"><SkText width="80%" /></div><SkButton width="100%" />
     </Paper>
   </div></SkeletonLayout>;
