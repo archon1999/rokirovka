@@ -1,0 +1,37 @@
+import { useLayoutEffect, useRef } from "react";
+
+/** Fit the board to the real space below the site header, including font changes. */
+export function useAnalysisSize(active = true) {
+  const workspace = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const element = workspace.current;
+    if (!active || !element) return;
+    let disposed = false;
+    let frame = 0;
+    const measure = () => {
+      if (disposed) return;
+      const bounds = element.getBoundingClientRect();
+      const available = Math.floor(Math.max(200, window.innerHeight - bounds.top - window.scrollY - 22));
+      const mobile = window.matchMedia("(max-width: 800px)").matches;
+      const narrow = window.matchMedia("(max-width: 480px)").matches;
+      const gutter = narrow ? 25 : 34;
+      const panel = window.innerWidth <= 1100 ? 330 : 370;
+      const square = Math.floor(mobile
+        ? Math.min(bounds.width - gutter, Math.max(150, available - 240))
+        : Math.min(760, available, Math.max(180, bounds.width - panel - 20 - gutter)));
+      element.style.setProperty("--analysis-square", `${square}px`);
+      element.style.setProperty("--analysis-available-height", `${available}px`);
+    };
+    const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(measure); };
+    measure();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(element);
+    if (element.parentElement?.parentElement) observer.observe(element.parentElement.parentElement);
+    const heading = element.parentElement?.querySelector(".analysis-workbench-heading");
+    if (heading) observer.observe(heading);
+    window.addEventListener("resize", schedule);
+    void document.fonts.ready.then(schedule);
+    return () => { disposed = true; cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("resize", schedule); };
+  }, [active]);
+  return workspace;
+}

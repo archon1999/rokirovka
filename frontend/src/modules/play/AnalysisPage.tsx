@@ -4,15 +4,14 @@ import { Link, useSearchParams } from "react-router";
 import {
   Alert,
   Button,
-  TextField,
   IconButton,
-  InputAdornment,
   Snackbar,
   Paper,
   ButtonBase,
+  Switch, Tooltip, Menu, MenuItem, Divider, Tabs, Tab, LinearProgress,
 } from "@mui/material";
 import { Chess } from "chess.js";
-import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
+import { ErrorMessage } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import Board from "../../shared/Board";
 import { api } from "../../shared/api";
@@ -30,9 +29,13 @@ import type { AnalysisLine, Game } from "./types";
 import { usePageTitle } from "../../shared/usePageTitle";
 import { analysisLink } from "../../shared/training";
 import type { MasterGame } from "../archive/types";
-import { dateLabel } from "../archive/UzbekistanPage";
+import { AnalysisMoveList } from "./AnalysisMoveList";
+import { AnalysisImportDialog } from "./AnalysisImportDialog";
+import { AnalysisSourceNote } from "./AnalysisSourceNote";
+import { evaluationHeight } from "./analysis-model";
+import { useAnalysisSize } from "./useAnalysisSize";
 
-interface AnalysisSource {
+export interface AnalysisSource {
   white: string;
   black: string;
   source_url?: string;
@@ -66,11 +69,11 @@ export default function AnalysisPage() {
     linkedFen = params.get("fen"),
     linkedPly = params.get("ply");
   const [loadingSource, setLoadingSource] = useState(!!(gameId || masterId));
+  const workspace = useAnalysisSize(!loadingSource);
   const [sourceError, setSourceError] = useState(false);
   const [sourceRevision, setSourceRevision] = useState(0);
   const analysisRequest = useRef<AbortController | null>(null);
   const importRequest = useRef<AbortController | null>(null);
-  const fileInput = useRef<HTMLInputElement>(null);
   const importVersion = useRef(0);
   const { ensureUser } = useSession();
   const [start, setStart] = useState(new Chess().fen());
@@ -88,13 +91,19 @@ export default function AnalysisPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [flipped, setFlipped] = useState(false);
-  const [toolsOpen, setToolsOpen] = useState(!masterId);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const [engineEnabled, setEngineEnabled] = useState(false);
+  const [engineRevision, setEngineRevision] = useState(0);
+  const [showArrow, setShowArrow] = useState(true);
+  const [playing, setPlaying] = useState(false);
+  const [panelTab, setPanelTab] = useState("moves");
+  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
+  const [alternateLine, setAlternateLine] = useState<AnalysisSnapshot | null>(null);
+  const engineCache = useRef(new Map<string, AnalysisLine[]>());
   const [source, setSource] = useState<AnalysisSource | null>(null);
   const [savedLine, setSavedLine] = useState<AnalysisSnapshot | null>(null);
-  const moveList = useRef<HTMLDivElement>(null);
-  const activeMove = useRef<HTMLButtonElement>(null);
   const fen = replayFen(start, moves, index);
-  const lines = engineResult?.fen === fen ? engineResult.lines : [];
+  const lines = engineEnabled && engineResult?.fen === fen ? engineResult.lines : [];
   const position = new Chess(fen);
   usePageTitle(
     source ? `${source.white} — ${source.black}: tahlil` : "Tahlil doskasi",
@@ -105,7 +114,10 @@ export default function AnalysisPage() {
     setSan([]);
     setIndex(0);
     setSource(null);
-    setToolsOpen(!masterId);
+    setToolsOpen(false);
+    setPlaying(false);
+    setPanelTab("moves");
+    setAlternateLine(null);
     setSavedLine(null);
     setError("");
     setNotice("");
@@ -194,34 +206,43 @@ export default function AnalysisPage() {
     analysisRequest.current?.abort();
     analysisRequest.current = null;
     setBusy(false);
-  }, [fen]);
+    if (!engineEnabled || loadingSource || importing || sourceError || new Chess(fen).isGameOver()) return;
+    const cached = engineCache.current.get(fen);
+    if (cached) { setEngineResult({ fen, lines: cached }); return; }
+    const controller = new AbortController();
+    analysisRequest.current = controller;
+    const timer = window.setTimeout(async () => {
+      setBusy(true);
+      try {
+        await ensureUser();
+        if (controller.signal.aborted) return;
+        const data = await api<{ lines: AnalysisLine[] }>("/analysis/", {
+          method: "POST", body: JSON.stringify({ fen }), signal: controller.signal,
+        });
+        if (controller.signal.aborted) return;
+        engineCache.current.set(fen, data.lines);
+        if (engineCache.current.size > 48) engineCache.current.delete(engineCache.current.keys().next().value!);
+        setEngineResult({ fen, lines: data.lines });
+      } catch (e) {
+        if (!controller.signal.aborted) {
+          setError((e as Error).message);
+          setEngineEnabled(false);
+        }
+      } finally {
+        if (analysisRequest.current === controller) {
+          analysisRequest.current = null;
+          setBusy(false);
+        }
+      }
+    }, 300);
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, [fen, engineEnabled, loadingSource, importing, sourceError, engineRevision, ensureUser]);
   useEffect(() => {
-    const list = moveList.current,
-      active = activeMove.current;
-    if (!list) return;
-    if (!active) {
-      if (index === 0) list.scrollTop = 0;
-      return;
-    }
-    let disposed = false;
-    const reveal = () => {
-      if (disposed) return;
-      const listRect = list.getBoundingClientRect(),
-        activeRect = active.getBoundingClientRect();
-      if (activeRect.top < listRect.top)
-        list.scrollTop -= listRect.top - activeRect.top + 5;
-      else if (activeRect.bottom > listRect.bottom)
-        list.scrollTop += activeRect.bottom - listRect.bottom + 5;
-    };
-    reveal();
-    const observer = new ResizeObserver(reveal);
-    observer.observe(list);
-    void document.fonts.ready.then(reveal);
-    return () => {
-      disposed = true;
-      observer.disconnect();
-    };
-  }, [index, moves]);
+    if (!playing || importing || loadingSource) return;
+    if (index >= moves.length) { setPlaying(false); return; }
+    const timer = window.setTimeout(() => setIndex((value) => value + 1), 1100);
+    return () => window.clearTimeout(timer);
+  }, [playing, index, moves.length, importing, loadingSource]);
   useEffect(
     () => () => {
       analysisRequest.current?.abort();
@@ -242,11 +263,14 @@ export default function AnalysisPage() {
         event.metaKey ||
         event.shiftKey ||
         target?.closest(
-          "input, textarea, select, button, a, [contenteditable=true], [role=button], [role=dialog], [role=menu]",
+          "input, textarea, select, .chessboard, [contenteditable=true], [role=dialog], [role=menu]",
         )
       )
         return;
-      if (event.key === "ArrowLeft") {
+      if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) setPlaying(false);
+      if (event.key.toLowerCase() === "f") { event.preventDefault(); setFlipped((value) => !value); }
+      else if (event.key.toLowerCase() === "l") { event.preventDefault(); setEngineEnabled((value) => !value); }
+      else if (event.key === "ArrowLeft") {
         event.preventDefault();
         setIndex((value) => Math.max(0, value - 1));
       } else if (event.key === "ArrowRight") {
@@ -264,10 +288,12 @@ export default function AnalysisPage() {
     return () => window.removeEventListener("keydown", replayKey);
   }, [moves.length, loadingSource, importing]);
   const rememberLine = () => {
-    if (!savedLine) setSavedLine({ start, moves, san, index, source });
+    if (!savedLine) { setSavedLine({ start, moves, san, index, source }); setAlternateLine(null); }
   };
   const restoreLine = () => {
     if (!savedLine) return;
+    setPlaying(false);
+    setAlternateLine({ start, moves, san, index, source });
     setStart(savedLine.start);
     setMoves(savedLine.moves);
     setSan(savedLine.san);
@@ -277,7 +303,15 @@ export default function AnalysisPage() {
     setError("");
     setNotice("");
   };
+  const resumeLine = () => {
+    if (!alternateLine) return;
+    setPlaying(false);
+    setSavedLine({ start, moves, san, index, source });
+    setStart(alternateLine.start); setMoves(alternateLine.moves); setSan(alternateLine.san);
+    setIndex(alternateLine.index); setSource(alternateLine.source); setAlternateLine(null);
+  };
   const move = (uci: string) => {
+    setPlaying(false);
     if (moves[index] === uci) {
       setIndex(index + 1);
       setNotice("");
@@ -301,6 +335,8 @@ export default function AnalysisPage() {
     }
   };
   const previewLine = (line: AnalysisLine) => {
+    setPlaying(false);
+    setPanelTab("moves");
     if (engineResult?.fen !== fen || busy || importing || loadingSource) return;
     try {
       const next = analysisVariation(start, moves, index, line.moves);
@@ -319,30 +355,10 @@ export default function AnalysisPage() {
       );
     }
   };
-  const analyze = async () => {
-    const controller = new AbortController();
-    analysisRequest.current?.abort();
-    analysisRequest.current = controller;
-    setBusy(true);
-    setError("");
-    try {
-      await ensureUser();
-      if (controller.signal.aborted) return;
-      const data = await api<{ lines: AnalysisLine[] }>("/analysis/", {
-        method: "POST",
-        body: JSON.stringify({ fen }),
-        signal: controller.signal,
-      });
-      if (!controller.signal.aborted)
-        setEngineResult({ fen, lines: data.lines });
-    } catch (e) {
-      if (!controller.signal.aborted) setError((e as Error).message);
-    } finally {
-      if (analysisRequest.current === controller) {
-        analysisRequest.current = null;
-        setBusy(false);
-      }
-    }
+  const analyze = () => {
+    engineCache.current.delete(fen);
+    setEngineEnabled(true);
+    setEngineRevision((value) => value + 1);
   };
   const importPgn = async (text: string) => {
     const controller = new AbortController();
@@ -376,6 +392,7 @@ export default function AnalysisPage() {
       setFenInput(data.start_fen);
       setSourceError(false);
       setError("");
+      setAlternateLine(null); setPlaying(false); setPanelTab("moves"); setToolsOpen(false);
       setNotice(`PGN ochildi · ${data.moves.length} yarim yurish.`);
     } catch (e) {
       if (!controller.signal.aborted) setError((e as Error).message);
@@ -417,6 +434,7 @@ export default function AnalysisPage() {
       setSavedLine(null);
       setSourceError(false);
       setError("");
+      setAlternateLine(null); setPlaying(false); setPanelTab("moves"); setToolsOpen(false);
       setNotice("Pozitsiya ochildi.");
     } catch {
       setError("FEN yozuvi noto‘g‘ri. Shohlar va yurish navbatini tekshiring.");
@@ -438,7 +456,7 @@ export default function AnalysisPage() {
       setNotice("FEN nusxalandi.");
     } catch {
       setError(
-        "FEN’ni nusxalab bo‘lmadi. Maydondagi matnni belgilab nusxalang.",
+        "FEN’ni nusxalab bo‘lmadi. Brauzer ruxsatini tekshiring.",
       );
     }
   };
@@ -464,431 +482,129 @@ export default function AnalysisPage() {
       setError("PGN faylini tayyorlab bo‘lmadi. Pozitsiyani qayta oching.");
     }
   };
-  if (loadingSource) return <AnalysisSkeleton master={!!masterId} />;
+  const navigate = (value: number) => { setPlaying(false); setIndex(Math.max(0, Math.min(moves.length, value))); };
+  const openImport = () => { setPlaying(false); setError(""); setNotice(""); setToolsOpen(true); setMenuAnchor(null); };
+  const resetBoard = () => {
+    setPlaying(false); setStart(new Chess().fen()); setMoves([]); setSan([]); setIndex(0);
+    setSource(null); setSavedLine(null); setAlternateLine(null); setSourceError(false);
+    setError(""); setNotice(""); setFenInput(""); setPanelTab("moves"); setMenuAnchor(null);
+  };
+  const ended = position.isGameOver();
+  const terminal = ended ? position.isCheckmate() ? "Mot" : position.isStalemate() ? "Pat · durang" : "Durang" : "";
+  const whiteHeight = ended ? position.isCheckmate() ? position.turn() === "b" ? 100 : 0 : 50 : evaluationHeight(lines[0]);
+  const evaluation = ended ? position.isCheckmate() ? position.turn() === "b" ? "1–0" : "0–1" : "0.00" : lines[0] ? scoreText(lines[0].cp, lines[0].mate) : "—";
+  const disabled = importing || loadingSource;
+  const player = (color: "white" | "black") => <div className="analysis-player-row">
+    <span className={"analysis-player-piece " + color}><Icon name="Crown" size={17} /></span>
+    <strong>{source?.[color] || (color === "white" ? "Oq" : "Qora")}</strong>
+    {source?.headers?.[color === "white" ? "WhiteElo" : "BlackElo"] && <small>{source.headers[color === "white" ? "WhiteElo" : "BlackElo"]}</small>}
+    {(position.turn() === "w") === (color === "white") && <span className="analysis-turn-indicator">{terminal || (position.isCheck() ? "Shax" : "Yuradi")}</span>}
+  </div>;
+  if (loadingSource) return <AnalysisSkeleton master={!!masterId} engine={engineEnabled} />;
   return (
-    <>
-      <PageIntro
-        eyebrow="TAHLIL"
-        title={source?.master?.details.title || "Tahlil doskasi"}
-        description={
-          source?.master
-            ? `${source.master.event_title} · ${source.master.date ? dateLabel(source.master.date) : source.master.year}`
-            : "Partiyangizni oching, variantlar sinang va Stockfish bilan tekshiring."
-        }
-        action={
-          masterId && (
-            <Button component={Link} to="/master-games" color="inherit">
-              <Icon name="ArrowLeft" size={16} /> Mashhur partiyalar
-            </Button>
-          )
-        }
-      />
-      <ErrorMessage
-        message={error}
-        onRetry={
-          sourceError
-            ? () => setSourceRevision((value) => value + 1)
-            : undefined
-        }
-      />
-      <Snackbar
-        open={!!notice}
-        autoHideDuration={4500}
-        onClose={(_, reason) => {
-          if (reason !== "clickaway") setNotice("");
-        }}
-        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-      >
-        <Alert severity="success" onClose={() => setNotice("")}>
-          {notice}
-        </Alert>
-      </Snackbar>
-      <div className="training-layout">
-        <div className="analysis-board">
-          {source && (
-            <div className="analysis-players">
-              <strong>
-                {source.white} — {source.black}
-              </strong>
-              {source.source_url && (
-                <a href={source.source_url} target="_blank" rel="noreferrer">
-                  Manba
-                  <Icon name="ExternalLink" size={13} />
-                </a>
-              )}
-            </div>
-          )}
-          <div className="analysis-position-bar">
-            <span>
-              <span
-                className={position.turn() === "w" ? "white-dot" : "black-dot"}
-              />
-              {position.turn() === "w" ? "Oq" : "Qora"} yuradi
-              {savedLine && <strong>Variant</strong>}
-            </span>
-            {savedLine && (
-              <Button
-                size="small"
-                onClick={restoreLine}
-                disabled={loadingSource || importing}
-              >
-                <Icon name="RotateCcw" size={15} />
-                Asosiy davomga qaytish
-              </Button>
-            )}
-          </div>
-          {
-            <Board
-              fen={fen}
-              lastMove={moves[index - 1]}
-              disabled={importing}
-              onMove={move}
-              orientation={flipped ? "black" : "white"}
-            />
-          }
-          <div className="replay-controls analysis-replay-controls">
-            <IconButton
-              aria-label="Boshiga"
-              disabled={index === 0 || loadingSource || importing}
-              onClick={() => setIndex(0)}
-            >
-              <Icon name="ChevronsLeft" size={18} />
-            </IconButton>
-            <IconButton
-              aria-label="Oldingi yurish"
-              disabled={index === 0 || loadingSource || importing}
-              onClick={() => setIndex(Math.max(0, index - 1))}
-            >
-              <Icon name="ChevronLeft" />
-            </IconButton>
-            <span aria-live="polite" aria-label="Yurish raqami">
-              {index} / {moves.length}
-            </span>
-            <IconButton
-              aria-label="Keyingi yurish"
-              disabled={index === moves.length || loadingSource || importing}
-              onClick={() => setIndex(Math.min(moves.length, index + 1))}
-            >
-              <Icon name="ChevronRight" />
-            </IconButton>
-            <IconButton
-              aria-label="Oxiriga"
-              disabled={index === moves.length || loadingSource || importing}
-              onClick={() => setIndex(moves.length)}
-            >
-              <Icon name="ChevronsRight" size={18} />
-            </IconButton>
-            <IconButton
-              aria-label="Doskani aylantirish"
-              onClick={() => setFlipped((x) => !x)}
-            >
-              <Icon name="Shuffle" size={18} />
-            </IconButton>
-          </div>
-          <TextField
-            className="analysis-current-fen"
-            label="Joriy FEN"
-            value={loadingSource ? "" : fen}
-            fullWidth
-            size="small"
-            disabled={loadingSource || importing}
-            slotProps={{
-              input: {
-                readOnly: true,
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton
-                      aria-label="FEN’ni nusxalash"
-                      edge="end"
-                      onClick={copyFen}
-                      disabled={loadingSource || importing}
-                    >
-                      <Icon name="Copy" size={16} />
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              },
-            }}
-            onFocus={(event) => event.target.select()}
-          />
-          <div className="analysis-tools">
-            <Button
-              variant="outlined"
-              onClick={share}
-              disabled={loadingSource || importing}
-            >
-              <Icon name="Copy" size={16} />
-              Pozitsiya havolasi
-            </Button>
-            <Button
-              variant="outlined"
-              onClick={download}
-              disabled={loadingSource || importing}
-            >
-              <Icon name="Download" size={16} />
-              PGN yuklab olish
-            </Button>
-          </div>
-          <p className="analysis-keyboard muted">
-            ← →: yurishlar · Home / End: boshi va oxiri
-          </p>
+    <div className="analysis-workbench">
+      <header className="analysis-workbench-heading">
+        <div className="analysis-heading-copy">
+          {masterId && <Tooltip title="Mashhur partiyalarga qaytish"><IconButton component={Link} to="/master-games" aria-label="Mashhur partiyalarga qaytish"><Icon name="ArrowLeft" size={19} /></IconButton></Tooltip>}
+          <div><h1>{source?.master?.details.title || "Tahlil doskasi"}</h1><p>{source?.master?.event_title || "Yurishlarni sinang, variantlarni solishtiring"}</p></div>
         </div>
-        <aside className="analysis-sidebar">
-          {source?.master && (
-            <Paper component="section" className="panel master-study-note">
-              <h2>Partiya haqida</h2>
-              {source.master.study_slug && (
-                <Button
-                  component={Link}
-                  to={`/studies/${source.master.study_slug}`}
-                  variant="contained"
-                >
-                  <Icon name="Target" size={16} /> Ustaning yurishini toping
-                </Button>
-              )}
-              <p>{source.master.summary}</p>
-              {source.master.details.media_note && (
-                <p className="master-card-media">
-                  {source.master.details.media_note}
-                </p>
-              )}
-              {source.master.details.question && (
-                <div className="master-study-question">
-                  <strong>DOSKADA O‘YLAB KO‘RING</strong>
-                  <p>{source.master.details.question}</p>
+        <div className="analysis-heading-actions">
+          <Button variant="outlined" onClick={openImport} disabled={disabled} aria-label="PGN yoki FEN ochish"><Icon name="Upload" size={16} /><span>PGN / FEN</span></Button>
+          <Tooltip title="Doska amallari"><IconButton aria-label="Doska amallari" onClick={(event) => setMenuAnchor(event.currentTarget)}><Icon name="MoreHorizontal" /></IconButton></Tooltip>
+        </div>
+      </header>
+      {sourceError && <ErrorMessage message={error} onRetry={() => setSourceRevision((value) => value + 1)} />}
+      <Snackbar open={!!notice || (!!error && !sourceError && !toolsOpen)} autoHideDuration={4500} anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        onClose={(_, reason) => { if (reason !== "clickaway") { setNotice(""); if (!sourceError) setError(""); } }}>
+        <Alert severity={error ? "error" : "success"} onClose={() => { setNotice(""); if (!sourceError) setError(""); }}>{error || notice}</Alert>
+      </Snackbar>
+      <div className="analysis-workspace" ref={workspace}>
+        <section className="analysis-board-pane" aria-label="Tahlil doskasi">
+          <div className="analysis-board-grid">
+            <Tooltip title={whiteHeight === null ? "Stockfish yoqilganda baho ko‘rinadi" : "Baho oq nuqtai nazaridan"} placement="left">
+              <div className={"analysis-eval-bar" + (whiteHeight === null ? " is-unrated" : "")} role="img" aria-label={whiteHeight === null ? "Pozitsiya hali baholanmagan" : `Oq nuqtai nazaridan baho: ${evaluation}`}>
+                <div className="analysis-eval-track" style={{ transform: flipped ? "rotate(180deg)" : undefined }}>
+                  {whiteHeight !== null && <span className="analysis-eval-white" style={{ height: `${whiteHeight}%` }} />}
                 </div>
-              )}
-              {source.master.details.focus_ply !== undefined && (
-                <Button
-                  variant="outlined"
-                  size="small"
-                  disabled={loadingSource || importing}
-                  onClick={() => {
-                    if (savedLine) restoreLine();
-                    setIndex(source.master!.details.focus_ply!);
-                  }}
-                >
-                  <Icon name="Focus" size={16} />{" "}
-                  {Math.floor(source.master.details.focus_ply / 2) + 1}-yurish
-                  oldiga o‘tish
-                </Button>
-              )}
-              <div className="master-study-links">
-                {source.master.players.map((p) => (
-                  <Link key={p.slug} to={`/uzbekistan/players/${p.slug}`}>
-                    {p.name} <Icon name="ArrowUpRight" size={12} />
-                  </Link>
-                ))}
-                {source.master.event_slug && (
-                  <Link to={`/uzbekistan/events/${source.master.event_slug}`}>
-                    Musobaqa natijalari <Icon name="ArrowRight" size={12} />
-                  </Link>
-                )}
+                <strong>{evaluation}</strong>
               </div>
-              <details>
-                <summary>Manbalar va partiya yozuvi</summary>
-                <a href={source.source_url} target="_blank" rel="noreferrer">
-                  {source.master.details.source_label || "Partiya manbasi"}
-                  <Icon name="ExternalLink" size={13} />
-                </a>
-                {source.master.details.context_sources?.map((item) => (
-                  <a
-                    key={item.url}
-                    href={item.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {item.title}
-                    <Icon name="ExternalLink" size={13} />
-                  </a>
-                ))}
-                {source.master.details.source_note && (
-                  <p>{source.master.details.source_note}</p>
-                )}
-                <p className="master-study-source-meta">
-                  Yurishlar — havoladagi partiya yozuvidan. O‘quv savoli va
-                  qisqa izoh — Rokirovka.
-                </p>
-              </details>
-            </Paper>
-          )}
-          <Paper component="section" className="panel">
-            <div className="engine-heading">
-              <Icon name="Focus" />
-              <strong>Stockfish</strong>
-              <Pill>Pozitsiya tahlili</Pill>
+            </Tooltip>
+            <Board fen={fen} lastMove={moves[index - 1]} disabled={importing} onMove={move} orientation={flipped ? "black" : "white"}
+              bestMove={showArrow && engineEnabled && !busy ? lines[0]?.moves[0] : undefined} />
+          </div>
+
+        </section>
+        <Paper component="aside" className="analysis-console" aria-label="Tahlil va yurishlar">
+          <div className="analysis-console-position">
+            {source ? <div className="analysis-matchup">{player("white")}{player("black")}</div> : <div className="analysis-position-label">
+              <span className={position.turn() === "w" ? "white-dot" : "black-dot"} />{position.turn() === "w" ? "Oq" : "Qora"} yuradi
+              {savedLine && <strong>Sinov varianti</strong>}
+            </div>}
+          </div>
+          <section className={"analysis-engine" + (!engineEnabled ? " is-off" : "")} aria-label="Stockfish tahlili">
+            <div className="analysis-engine-heading">
+              <span className={"analysis-engine-icon" + (engineEnabled ? " is-on" : "")}><Icon name="Cpu" size={21} /></span>
+              <div><strong>Stockfish</strong><span aria-live="polite">{busy ? "Hisoblanmoqda…" : engineEnabled ? lines.length ? `Chuqurlik ${lines[0].depth}` : ended ? terminal : "Tahlil tayyorlanmoqda" : "Avtomatik tahlil"}</span></div>
+              <Switch size="small" checked={engineEnabled} disabled={disabled || sourceError} onChange={(_, value) => { setError(""); setEngineEnabled(value); }} slotProps={{ input: { "aria-label": "Stockfish tahlilini yoqish" } }} />
             </div>
-            <Button
-              variant="contained"
-              fullWidth
-              onClick={analyze}
-              disabled={
-                busy || importing || loadingSource || position.isGameOver()
-              }
-            >
-              {busy ? "Hisoblanmoqda…" : "Vaziyatni tahlil qilish"}
-              <Icon name="Focus" size={17} />
-            </Button>
-            {position.isGameOver() && (
-              <Alert severity="info" sx={{ mt: 2 }}>
-                Vaziyat yakunlangan:{" "}
-                {position.isCheckmate()
-                  ? "mot"
-                  : position.isStalemate()
-                    ? "pat, durang"
-                    : "durang"}
-                .
-              </Alert>
-            )}
-            {lines.length > 0 && (
-              <div className="engine-lines">
-                {lines.map((line, i) => (
-                  <ButtonBase
-                    type="button"
-                    key={i}
-                    onClick={() => previewLine(line)}
-                    disabled={
-                      busy || importing || loadingSource || !line.moves.length
-                    }
-                    aria-label={`Stockfish ${i + 1}-variantini doskada ko‘rish`}
-                  >
-                    <strong>{scoreText(line.cp, line.mate)}</strong>
-                    <span>
-                      {line.san.join(" ")}
-                      <small>Chuqurlik: {line.depth} · Doskada ko‘rish</small>
-                    </span>
-                    <Icon name="ChevronRight" size={15} />
+            <div className="analysis-engine-loading">{busy && <LinearProgress aria-label="Stockfish hisoblamoqda" />}</div>
+            <div className="analysis-principal-lines">
+              {ended ? <div className="analysis-engine-empty"><Icon name={position.isCheckmate() ? "Flag" : "Swords"} size={23} /><strong>{terminal}</strong><p>Bu pozitsiyada davom yo‘q. Boshqa yurishga qayting.</p></div>
+                : lines.length ? lines.map((line, i) => <Tooltip key={i} title={line.san.join(" ")} placement="left">
+                  <ButtonBase className="analysis-principal-line" onClick={() => previewLine(line)} disabled={busy || disabled || !line.moves.length} aria-label={`Stockfish ${i + 1}-variantini doskada ko‘rish`}>
+                    <strong>{scoreText(line.cp, line.mate)}</strong><span>{movePrefix(fen, 0)}{line.san.join(" ")}</span><Icon name="ChevronRight" size={14} />
                   </ButtonBase>
-                ))}
-              </div>
-            )}
-            <small className="muted">
-              Baho oq nuqtai nazaridan. Avval o‘zingiz variant tanlab, keyin
-              tahlil bilan solishtiring.
-            </small>
-          </Paper>
-          <Paper component="section" className="panel">
-            <span className="overline">
-              {savedLine ? "VARIANT YURISHLARI" : "PARTIYA YURISHLARI"}
-            </span>
-            <div
-              className="analysis-moves"
-              ref={moveList}
-              role="region"
-              aria-label="Partiya yurishlari"
-              tabIndex={0}
-            >
-              {san.length ? (
-                san.map((m, i) => (
-                  <ButtonBase
-                    key={i}
-                    ref={index === i + 1 ? activeMove : undefined}
-                    onClick={() => setIndex(i + 1)}
-                    className={index === i + 1 ? "active" : ""}
-                    aria-current={index === i + 1 ? "step" : undefined}
-                    disabled={loadingSource || importing}
-                  >
-                    {movePrefix(start, i)}
-                    {m}
-                  </ButtonBase>
-                ))
-              ) : (
-                <p className="muted">Doskada yuring yoki PGN yuklang.</p>
-              )}
+                </Tooltip>) : <div className="analysis-engine-empty"><Icon name={engineEnabled ? "Activity" : "Focus"} size={23} /><strong>{engineEnabled ? "Kuchli davomlar qidirilmoqda" : "Pozitsiyani Stockfish bilan tekshiring"}</strong><p>{engineEnabled ? "Har yurishdan keyin tahlil yangilanadi." : "Tugmani yoqing — baho va uchta davom ko‘rinadi."}</p></div>}
             </div>
-          </Paper>
-          <Paper
-            component="details"
-            className="panel analysis-import-panel"
-            open={toolsOpen}
-            onToggle={(event) => setToolsOpen(event.currentTarget.open)}
-          >
-            <summary>
-              <span>
-                <Icon name="Upload" size={16} /> PGN yoki FEN ochish
-              </span>
-              <Icon name="ChevronDown" size={16} />
-            </summary>
-            <div className="import-panel">
-              <input
-                ref={fileInput}
-                type="file"
-                accept=".pgn,application/x-chess-pgn,text/plain"
-                hidden
-                aria-label="PGN fayli"
-                onChange={(event) => {
-                  void openFile(event.target.files?.[0]);
-                  event.target.value = "";
-                }}
-              />
-              <Button
-                fullWidth
-                variant="outlined"
-                disabled={importing || loadingSource}
-                onClick={() => fileInput.current?.click()}
-              >
-                <Icon name="Upload" size={16} />
-                {importing ? "Ochilmoqda…" : "PGN faylini tanlash"}
-              </Button>
-              <TextField
-                label="PGN matni"
-                multiline
-                minRows={3}
-                maxRows={8}
-                fullWidth
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder={'[White "Oq"]\n[Black "Qora"]\n\n1. e4 e5 2. Nf3'}
-              />
-              <Button
-                fullWidth
-                variant="outlined"
-                onClick={() => {
-                  importVersion.current += 1;
-                  void importPgn(input);
-                }}
-                disabled={!input.trim() || importing || loadingSource}
-              >
-                PGN ochish
-                <Icon name="Upload" size={16} />
-              </Button>
-              <TextField
-                label="FEN pozitsiyasi"
-                fullWidth
-                size="small"
-                value={fenInput}
-                onChange={(e) => setFenInput(e.target.value)}
-              />
-              <Button
-                fullWidth
-                onClick={loadFen}
-                disabled={!fenInput.trim() || importing || loadingSource}
-              >
-                Pozitsiyani ochish
-              </Button>
-              <Button
-                fullWidth
-                color="inherit"
-                disabled={importing || loadingSource}
-                onClick={() => {
-                  setStart(new Chess().fen());
-                  setMoves([]);
-                  setSan([]);
-                  setIndex(0);
-                  setSource(null);
-                  setSavedLine(null);
-                  setSourceError(false);
-                  setError("");
-                  setFenInput("");
-                  setNotice("");
-                }}
-              >
-                Yangi doska
-              </Button>
-            </div>
-          </Paper>
-        </aside>
+            <div className="analysis-engine-caption"><span>Baho oq nuqtai nazaridan</span><Tooltip title="Qayta hisoblash"><span><IconButton size="small" aria-label="Qayta hisoblash" disabled={!engineEnabled || busy || ended || disabled} onClick={analyze}><Icon name="RotateCcw" size={14} /></IconButton></span></Tooltip></div>
+          </section>
+          <div className="analysis-board-navigation" role="group" aria-label="Yurishlarni ko‘rish">
+            <AnalysisAction label="Boshiga · Home" ariaLabel="Boshiga" icon="ChevronsLeft" disabled={!index || disabled} onClick={() => navigate(0)} />
+            <AnalysisAction label="Oldingi yurish · ←" ariaLabel="Oldingi yurish" icon="ChevronLeft" disabled={!index || disabled} onClick={() => navigate(index - 1)} />
+            <AnalysisAction label={playing ? "Ko‘rishni to‘xtatish" : "Avtomatik ko‘rish"} icon={playing ? "Pause" : "Play"} active={playing} disabled={!moves.length || disabled} onClick={() => { if (!playing && index === moves.length) setIndex(0); setPlaying((value) => !value); }} />
+            <AnalysisAction label="Keyingi yurish · →" ariaLabel="Keyingi yurish" icon="ChevronRight" disabled={index === moves.length || disabled} onClick={() => navigate(index + 1)} />
+            <AnalysisAction label="Oxiriga · End" ariaLabel="Oxiriga" icon="ChevronsRight" disabled={index === moves.length || disabled} onClick={() => navigate(moves.length)} />
+            <span className="analysis-ply-count" aria-label="Yurish raqami" aria-live="polite">{index} / {moves.length}</span>
+            <AnalysisAction label="Doskani aylantirish · F" ariaLabel="Doskani aylantirish" icon="Shuffle" onClick={() => setFlipped((value) => !value)} />
+          </div>
+          <Tabs className="analysis-console-tabs" value={panelTab} onChange={(_, value) => setPanelTab(value)} aria-label="Tahlil bo‘limlari">
+            <Tab value="moves" label="Yurishlar" id="analysis-moves-tab" aria-controls="analysis-moves-panel" />
+            {source?.master && <Tab value="about" label="Partiya haqida" id="analysis-about-tab" aria-controls="analysis-about-panel" />}
+          </Tabs>
+          <div className="analysis-console-content" role="tabpanel" hidden={panelTab !== "moves"} id="analysis-moves-panel" aria-labelledby="analysis-moves-tab">
+            {(savedLine || alternateLine) && <div className="analysis-branch-tabs" role="group" aria-label="Tahlil davomi">
+              <ButtonBase aria-pressed={!savedLine} onClick={savedLine ? restoreLine : undefined} disabled={disabled}><Icon name="Layers" size={14} /> Asosiy davom</ButtonBase>
+              <ButtonBase aria-pressed={!!savedLine} onClick={alternateLine ? resumeLine : undefined} disabled={disabled}>Sinov varianti</ButtonBase>
+            </div>}
+            <AnalysisMoveList start={start} san={san} index={index} disabled={disabled} onSelect={navigate} onImport={openImport} />
+          </div>
+          {source?.master && <div className="analysis-console-content analysis-about-panel" role="tabpanel" hidden={panelTab !== "about"} id="analysis-about-panel" aria-labelledby="analysis-about-tab">
+            <AnalysisSourceNote source={source} disabled={disabled} onSeek={(ply) => {
+              if (savedLine) { const total = savedLine.moves.length; restoreLine(); setIndex(Math.max(0, Math.min(total, ply))); }
+              else navigate(ply);
+              setPanelTab("moves");
+            }} />
+          </div>}
+          <footer className="analysis-console-footer"><span>← → yurishlar</span><span><kbd>F</kbd> aylantirish · <kbd>L</kbd> Stockfish</span></footer>
+        </Paper>
       </div>
-    </>
+      <Menu anchorEl={menuAnchor} open={!!menuAnchor} onClose={() => setMenuAnchor(null)}>
+        <MenuItem onClick={openImport}><Icon name="Upload" size={17} /> PGN yoki FEN ochish</MenuItem>
+        <MenuItem disabled={disabled} onClick={() => { setMenuAnchor(null); void download(); }}><Icon name="Download" size={17} /> PGN yuklab olish</MenuItem>
+        <MenuItem disabled={disabled} onClick={() => { setMenuAnchor(null); void copyFen(); }}><Icon name="Copy" size={17} /> FEN’ni nusxalash</MenuItem>
+        <MenuItem disabled={disabled} onClick={() => { setMenuAnchor(null); void share(); }}><Icon name="ExternalLink" size={17} /> Pozitsiya havolasi</MenuItem>
+        <Divider />
+        <MenuItem onClick={() => setShowArrow((value) => !value)}><Icon name={showArrow ? "Check" : "EyeOff"} size={17} /> Eng kuchli yurish strelkasi</MenuItem>
+        <MenuItem disabled={disabled} onClick={resetBoard}><Icon name="RotateCcw" size={17} /> Yangi doska</MenuItem>
+      </Menu>
+      <AnalysisImportDialog open={toolsOpen} close={() => { setToolsOpen(false); setError(""); }} pgn={input} setPgn={setInput} fen={fenInput} setFen={setFenInput} busy={importing} error={error}
+        onFile={(file) => { void openFile(file); }} onPgn={() => { importVersion.current += 1; void importPgn(input); }} onFen={loadFen} />
+    </div>
   );
+}
+
+function AnalysisAction({ label, ariaLabel, icon, disabled, active, onClick }: {
+  label: string; ariaLabel?: string; icon: string; disabled?: boolean; active?: boolean; onClick: () => void;
+}) {
+  return <Tooltip title={label}><span><IconButton aria-label={ariaLabel || label} disabled={disabled} color={active ? "primary" : "default"} onClick={onClick}><Icon name={icon} size={20} /></IconButton></span></Tooltip>;
 }

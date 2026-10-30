@@ -1,4 +1,4 @@
-#root { position: relative; isolation: isolate; min-height: 100dvh; }
+#root { display: flow-root; position: relative; isolation: isolate; min-height: 100dvh; }
 .chess-backdrop { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .chess-backdrop-grid {
   position: absolute;

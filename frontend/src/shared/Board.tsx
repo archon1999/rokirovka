@@ -14,6 +14,7 @@ interface Props {
   hidePieces?: boolean;
   label?: string;
   lastMove?: string | null;
+  bestMove?: string;
 }
 export default function Board({
   fen,
@@ -25,6 +26,7 @@ export default function Board({
   hidePieces = false,
   label = "Shaxmat doskasi",
   lastMove,
+  bestMove,
 }: Props) {
   const id = useId();
   const container = useRef<HTMLDivElement>(null);
@@ -154,6 +156,7 @@ export default function Board({
           boardOrientation: orientation,
           allowDragging: !disabled && !!onMove,
           allowDrawingArrows: true,
+          arrows: bestMove ? [{ startSquare: bestMove.slice(0, 2), endSquare: bestMove.slice(2, 4), color: "#3a8c78b3" }] : undefined,
           animationDurationInMs:
             onSquare ||
             hidePieces ||

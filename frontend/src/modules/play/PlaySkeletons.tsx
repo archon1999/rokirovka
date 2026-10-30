@@ -1,3 +1,4 @@
+import { useAnalysisSize } from "./useAnalysisSize";
 import {
   Paper,
   Table,
@@ -153,93 +154,40 @@ export function WorkspaceSkeleton({
   );
 }
 
-export function AnalysisSkeleton({
-  intro = true,
-  source = true,
-  master = false,
-}: {
-  intro?: boolean;
-  source?: boolean;
-  master?: boolean;
-}) {
+export function AnalysisSkeleton({ source = true, engine = false }: { intro?: boolean; source?: boolean; master?: boolean; engine?: boolean } = {}) {
+  const workspace = useAnalysisSize();
   return (
     <SkeletonLayout>
-      {intro && <SkIntro action={source} />}
-      <div className="training-layout">
-        <div className="analysis-board">
-          {source && (
-            <div className="analysis-players">
-              <strong>
-                <SkText width={260} />
-              </strong>
-              <SkText width={65} />
+      <div className="analysis-workbench">
+        <header className="analysis-workbench-heading">
+          <div className="analysis-heading-copy"><div><h1><SkText width={210} /></h1><p><SkText width={240} /></p></div></div>
+          <div className="analysis-heading-actions"><SkButton width={100} /><SkBlock width={36} height={36} /></div>
+        </header>
+        <div className="analysis-workspace" ref={workspace}>
+          <section className="analysis-board-pane">
+            <div className="analysis-board-grid"><SkBlock height="100%" /><SkBoard /></div>
+
+          </section>
+          <Paper className="analysis-console">
+            <div className="analysis-console-position"><SkText width="65%" /></div>
+            <section className={"analysis-engine" + (!engine ? " is-off" : "")}>
+              <div className="analysis-engine-heading"><SkBlock width={30} height={30} /><div><SkText width={90} /><SkText width={110} /></div><SkBlock width={36} height={20} /></div>
+              <div className="analysis-engine-loading" />
+              <div className="analysis-principal-lines">{engine ? [0, 1, 2].map((i) => <div className="analysis-principal-line MuiButtonBase-root" key={i}><SkText width={40} /><SkText width="85%" /></div>) : <div className="analysis-engine-empty"><SkText width="70%" /></div>}</div>
+              <div className="analysis-engine-caption"><SkText width={155} /></div>
+            </section>
+            <div className="analysis-board-navigation">
+              {[0, 1, 2, 3, 4].map((i) => <SkBlock width={36} height={36} key={i} />)}
+              <span className="analysis-ply-count"><SkText width={40} /></span><SkBlock width={36} height={36} />
             </div>
-          )}
-          <div className="analysis-position-bar">
-            <SkText width={100} />
-          </div>
-          <SkBoard />
-          <div className="replay-controls analysis-replay-controls">
-            <SkBlock width={220} height={36} />
-          </div>
-          <div className="sk-analysis-field">
-            <SkBlock height={46} />
-          </div>
+            <div className="analysis-console-tabs MuiTabs-root"><SkText width={130} /></div>
+            <div className="analysis-console-content"><div className="analysis-notation">
+              {source ? <><div className="analysis-notation-columns"><span><SkText width={12} /></span><span><SkText width={30} /></span><span><SkText width={30} /></span></div>
+              {Array.from({ length: 8 }, (_, i) => <div className="analysis-move-row" key={i}><span className="analysis-move-number"><SkText width={16} /></span><SkText width="60%" /><SkText width="60%" /></div>)}</> : <div className="analysis-empty-moves"><SkBlock width={28} height={28} /><SkText width="65%" /><SkText width="70%" /><SkButton width={180} /></div>}
+            </div></div>
+            <footer className="analysis-console-footer"><SkText width="85%" /></footer>
+          </Paper>
         </div>
-        <aside className="analysis-sidebar">
-          {master && (
-            <Paper className="panel master-study-note">
-              <h2>
-                <SkText width="55%" />
-              </h2>
-              <SkButton width={230} />
-              <p>
-                <SkText lines={3} mobileLines={4} width="85%" />
-              </p>
-              <div className="master-study-question">
-                <strong>
-                  <SkText width="70%" />
-                </strong>
-                <p>
-                  <SkText lines={2} width="80%" />
-                </p>
-              </div>
-              <SkButton width={190} />
-            </Paper>
-          )}
-          <Paper className="panel">
-            <div className="engine-heading">
-              <SkBlock width={22} height={22} />
-              <strong>
-                <SkText width={90} />
-              </strong>
-              <SkBlock width={110} height={26} />
-            </div>
-            <SkButton width="100%" />
-            <small className="muted">
-              <SkText lines={2} width="85%" />
-            </small>
-          </Paper>
-          <Paper className="panel">
-            <span className="overline">
-              <SkText width={170} />
-            </span>
-            <div className="analysis-moves sk-analysis-moves">
-              {Array.from({ length: source ? 18 : 1 }, (_, i) => (
-                <SkBlock
-                  width={source ? 65 : "85%"}
-                  height={source ? 32 : 24}
-                  key={i}
-                />
-              ))}
-            </div>
-          </Paper>
-          <Paper className="panel analysis-import-panel">
-            <div className="sk-import-summary">
-              <SkText width={180} />
-            </div>
-          </Paper>
-        </aside>
       </div>
     </SkeletonLayout>
   );

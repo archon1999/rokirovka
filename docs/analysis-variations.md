@@ -2,6 +2,16 @@
 
 Local improvement pass on 2026-10-29, following the [content review](content-review.md).
 
+## Workspace update · 2026-10-31
+
+The analysis workspace now shares the site header's content width. Only the board and evaluation bar occupy the left side. Player names, Stockfish, replay controls, move navigation, board flip and the move list occupy one panel on the right. Import lives in a PGN/FEN dialog; source notes live in the About tab. Move numbers and white/black columns remain correct for a FEN starting with Black on a later full move.
+
+Board dimensions come from the actual space below the heading, measured again on resize and font load. The desktop page does not scroll; the notation and source notes scroll within the console. On phones, the board and compact console stack within the same viewport. The header's collapsed top margin previously added 12 px to the document; the root now establishes a formatting context to keep that margin inside the page.
+
+Stockfish is opt-in and refreshes automatically after a position changes. Requests are debounced and aborted on navigation; up to 48 exact FEN results are cached. Evaluation and best-move arrows only use results for the displayed position. Unknown scores are visually distinct from equality. The evaluation bar is a display scale, not a probability of winning. Replay supports play/pause, arrows and Home/End; F flips the board and L switches the engine. A tested variation can be resumed after returning to the main line. Drafts still live only in page memory, and exported PGN contains the current line.
+
+Verification for this update: 72 frontend tests passed with one worker (the initial parallel run timed out in an unchanged, CPU-heavy PGN fixture test). Browser checks covered automatic engine analysis, variation/main-line return, keyboard replay after selecting a move, play/pause, PGN import, invalid FEN feedback and a Black-to-move FEN at move 17. Desktop document and viewport heights both measured 709 px, with content and header starting at x=100; a 390×844 phone viewport had equal page/viewport dimensions in both axes. The following sections describe the earlier implementation and checks.
+
 ## Learner-facing changes
 
 - Playing the next recorded move advances the replay cursor without deleting the rest of the game or changing its result. Playing an alternative creates a local continuation. **Asosiy davomga qaytish** restores the original moves, source headers, result and cursor. Further exploration keeps that first snapshot intact.

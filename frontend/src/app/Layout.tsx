@@ -69,6 +69,7 @@ export function Layout() {
           "main-container" +
           (location.pathname === "/" ? " home-main" : "") +
           (focused ? " workspace-main" : "") +
+          (location.pathname === "/analysis" ? " analysis-main" : "") +
           (playing ? " play-main" : "")
         }
       >
