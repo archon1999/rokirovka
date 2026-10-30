@@ -13,8 +13,11 @@ def seed_additional_profiles(path):
         player, _ = Player.objects.update_or_create(
             slug=record["slug"],
             defaults={
-                key: record[key]
-                for key in ("fide_id", "name", "title", "born", "bio", "color", "order", "details")
+                **{
+                    key: record[key]
+                    for key in ("fide_id", "name", "title", "born", "bio", "color", "order", "details")
+                },
+                "is_listed": record.get("is_listed", True),
             },
         )
         players[player.slug] = player

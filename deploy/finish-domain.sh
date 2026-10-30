@@ -28,7 +28,15 @@ if (( $(date +%s) > deadline )); then
     exit 1
 fi
 if bash "$base/shared/enable-domain.sh" --check; then
-    if ! bash "$base/shared/enable-domain.sh"; then
+    if bash "$base/shared/enable-domain.sh"; then
+        :
+    else
+        result=$?
+        if [[ "$result" == 2 ]]; then
+            record_status waiting_for_dns
+            echo "DNS changed during verification; waiting before requesting a certificate."
+            exit 0
+        fi
         record_status certificate_or_nginx_failed
         stop_checks
         echo "HTTPS activation failed; automatic certificate attempts stopped. Inspect this service log." >&2

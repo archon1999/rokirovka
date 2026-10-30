@@ -1,7 +1,7 @@
 import { PlayerSkeleton } from "./ArchiveSkeletons";
 import { useState } from "react";
 import { useParams, Link } from "react-router";
-import { Button, ButtonBase, Paper } from "@mui/material";
+import { Button, ButtonBase, IconButton, Paper, Tooltip } from "@mui/material";
 import { useResource } from "../../shared/useResource";
 import { ErrorMessage, SectionTitle } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
@@ -48,27 +48,35 @@ export default function PlayerPage() {
         <figure className="player-portrait">
           <PlayerPhoto name={player.name} photo={details.photo} priority />
           {details.photo && (
-            <figcaption>
-              <a
-                href={details.photo.source_url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Foto: {details.photo.credit}{" "}
-                <Icon name="ExternalLink" size={11} />
-              </a>
+            <figcaption className="player-photo-credits">
+              <Tooltip title={`Foto: ${details.photo.credit}. Asl suratni ochish.`} arrow>
+                <IconButton
+                  component="a"
+                  href={details.photo.source_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Foto: ${details.photo.credit}. Asl suratni ochish.`}
+                  size="small"
+                >
+                  <Icon name="Camera" size={16} />
+                </IconButton>
+              </Tooltip>
               {details.photo.license_url && (
-                <>
-                  {" · "}
-                  <a
+                <Tooltip
+                  title={`${details.photo.license}. ${details.photo.changes || ""} Litsenziyani ochish.`}
+                  arrow
+                >
+                  <IconButton
+                    component="a"
                     href={details.photo.license_url}
                     target="_blank"
                     rel="noreferrer"
+                    aria-label={`${details.photo.license}. ${details.photo.changes || ""} Litsenziyani ochish.`}
+                    size="small"
                   >
-                    {details.photo.license}
-                  </a>
-                  {details.photo.changes && <> · {details.photo.changes}</>}
-                </>
+                    <Icon name="ShieldCheck" size={16} />
+                  </IconButton>
+                </Tooltip>
               )}
             </figcaption>
           )}
@@ -110,7 +118,7 @@ export default function PlayerPage() {
             </Button>
             <Button
               component={Link}
-              to={`/ratings?federation=UZB&q=${player.fide_id}${player.title.startsWith("W") ? "&category=women" : ""}`}
+              to={`/ratings?federation=UZB&q=${player.fide_id}${details.gender === "female" || player.title.startsWith("W") ? "&category=women" : ""}`}
             >
               Jahon reytingida ko‘rish <Icon name="ArrowRight" size={15} />
             </Button>
@@ -120,8 +128,11 @@ export default function PlayerPage() {
       <div className="player-detail-layout">
         <div className="player-detail-main">
           <div className="profile-ratings-label">
-            <h2>FIDE reytinglari</h2>
+            <h2 className="rating-heading">
+              <Icon name="BarChart3" size={20} /> FIDE reytinglari
+            </h2>
             <span>
+              <Icon name="CalendarDays" size={14} />
               {player.rating
                 ? ratingPeriod(player.rating.period)
                 : "Oylik ro‘yxat"}
@@ -137,7 +148,9 @@ export default function PlayerPage() {
                 onClick={() => setDiscipline(d.key)}
                 disabled={!player.history.some((row) => row[d.key] !== null)}
               >
-                <span>{d.title}</span>
+                <span className="rating-discipline-label">
+                  <Icon name={d.icon} size={17} /> {d.title}
+                </span>
                 <strong>{ratingNumber(player.rating?.[d.key])}</strong>
                 <small>Rasmiy oylik</small>
               </ButtonBase>

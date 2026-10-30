@@ -101,6 +101,10 @@ export function PlayerSkeleton() {
       <section className="player-profile">
         <figure className="player-portrait">
           <SkBlock className="player-photo" sizeFromClass />
+          <figcaption className="player-photo-credits">
+            <SkBlock width={32} height={32} />
+            <SkBlock width={32} height={32} />
+          </figcaption>
         </figure>
         <div className="player-biography">
           <span className="player-kicker">
@@ -141,7 +145,8 @@ export function PlayerSkeleton() {
           <div className="profile-rating-tabs">
             {[0, 1, 2].map((i) => (
               <button type="button" disabled className="sk-rating-tab" key={i}>
-                <span>
+                <span className="rating-discipline-label">
+                  <SkBlock width={17} height={17} />
                   <SkText width={55} />
                 </span>
                 <strong>

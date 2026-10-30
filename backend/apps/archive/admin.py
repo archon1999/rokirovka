@@ -5,7 +5,8 @@ from .models import Event, MasterGame, Player, RatingSnapshot, Result, Season
 
 @admin.register(Player)
 class PlayerAdmin(admin.ModelAdmin):
-    list_display = ["name", "title", "fide_id"]
+    list_display = ["name", "title", "fide_id", "is_listed"]
+    list_filter = ["is_listed"]
     search_fields = ["name", "fide_id"]
 
 

@@ -95,7 +95,9 @@ def game_data(game, include_moves=False):
 def overview(request):
     return Response(
         {
-            "players": [player_data(p) for p in Player.objects.prefetch_related("ratings")],
+            "players": [
+                player_data(p) for p in Player.objects.filter(is_listed=True).prefetch_related("ratings")
+            ],
             "seasons": [
                 {
                     "slug": s.slug,

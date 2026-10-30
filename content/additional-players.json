@@ -426,6 +426,225 @@
     ]
   },
   {
+    "slug": "tokhirjonova",
+    "fide_id": "14203626",
+    "name": "Gulrukhbegim Toxirjonova",
+    "title": "IM",
+    "born": 1999,
+    "color": "#c8ccac",
+    "bio": "O‘zbekiston vakili, xalqaro usta (IM) va ayollar grossmeysteri (WGM). 2024-yilda IM unvonini olgan; 2025-yildan yana O‘zbekiston federatsiyasi nomidan qatnashmoqda.",
+    "order": 8,
+    "is_listed": true,
+    "details": {
+      "official_name": "Tokhirjonova, Gulrukhbegim",
+      "gender": "female",
+      "intro": "O‘zbekiston vakili, xalqaro usta (IM) va ayollar grossmeysteri (WGM). 2024-yilda IM unvonini olgan; 2025-yildan yana O‘zbekiston federatsiyasi nomidan qatnashmoqda.",
+      "photo": {
+        "url": "/players/tokhirjonova-v1.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Gulrukhbegim_Tokhirjonova_(cropped).jpg",
+        "credit": "TheBoburshokh · Wikimedia Commons",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Kadrga moslangan.",
+        "checked_on": "2026-10-30"
+      },
+      "accounts": [],
+      "lichess_fide_url": "https://lichess.org/fide/14203626",
+      "highlights": [
+        {
+          "year": 2025,
+          "title": "O‘zbekiston federatsiyasiga qaytish",
+          "text": "FIDE transfer yozuviga ko‘ra, 26-fevraldan O‘zbekiston federatsiyasi vakili. Avval 2020–2025-yillarda AQSh nomidan qatnashgan.",
+          "source_url": "https://ratings.fide.com/profile/14203626"
+        },
+        {
+          "year": 2024,
+          "title": "Xalqaro usta — IM",
+          "text": "IM unvoni 2024-yilgi birinchi FIDE kengashida tasdiqlangan.",
+          "source_url": "https://ratings.fide.com/profile/14203626"
+        },
+        {
+          "year": 2016,
+          "title": "Ayollar grossmeysteri — WGM",
+          "text": "Bokudagi 87-FIDE kongressida WGM unvoni tasdiqlangan.",
+          "source_url": "https://ratings.fide.com/profile/14203626"
+        }
+      ],
+      "source_url": "https://ratings.fide.com/profile/14203626",
+      "checked_on": "2026-10-30"
+    },
+    "ratings": [
+      {
+        "period": "2026-10-01",
+        "standard": 2349,
+        "rapid": 2275,
+        "blitz": 2207,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2026-09-01",
+        "standard": 2357,
+        "rapid": 2275,
+        "blitz": 2207,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2026-08-01",
+        "standard": 2355,
+        "rapid": 2275,
+        "blitz": 2206,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2026-07-01",
+        "standard": 2348,
+        "rapid": 2275,
+        "blitz": 2206,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2026-06-01",
+        "standard": 2344,
+        "rapid": 2314,
+        "blitz": 2216,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2026-05-01",
+        "standard": 2335,
+        "rapid": 2314,
+        "blitz": 2216,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2026-04-01",
+        "standard": 2338,
+        "rapid": 2314,
+        "blitz": 2216,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2026-03-01",
+        "standard": 2347,
+        "rapid": 2314,
+        "blitz": 2216,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2026-02-01",
+        "standard": 2363,
+        "rapid": 2314,
+        "blitz": 2216,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2026-01-01",
+        "standard": 2363,
+        "rapid": 2314,
+        "blitz": 2216,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2025-12-01",
+        "standard": 2372,
+        "rapid": 2286,
+        "blitz": 2133,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2025-11-01",
+        "standard": 2370,
+        "rapid": 2270,
+        "blitz": 2133,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2025-10-01",
+        "standard": 2370,
+        "rapid": 2270,
+        "blitz": 2133,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2025-09-01",
+        "standard": 2372,
+        "rapid": 2270,
+        "blitz": 2133,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2025-08-01",
+        "standard": 2386,
+        "rapid": 2270,
+        "blitz": 2109,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2025-07-01",
+        "standard": 2378,
+        "rapid": 2280,
+        "blitz": 2109,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2025-06-01",
+        "standard": 2370,
+        "rapid": 2282,
+        "blitz": 2110,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2025-05-01",
+        "standard": 2369,
+        "rapid": 2282,
+        "blitz": 2131,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2025-04-01",
+        "standard": 2369,
+        "rapid": 2282,
+        "blitz": 2131,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2025-03-01",
+        "standard": 2369,
+        "rapid": 2282,
+        "blitz": 2131,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2025-02-01",
+        "standard": 2369,
+        "rapid": 2282,
+        "blitz": 2131,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2025-01-01",
+        "standard": 2369,
+        "rapid": 2282,
+        "blitz": 2131,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2024-12-01",
+        "standard": 2385,
+        "rapid": 2307,
+        "blitz": 2197,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      },
+      {
+        "period": "2024-11-01",
+        "standard": 2385,
+        "rapid": 2307,
+        "blitz": 2197,
+        "source_url": "https://ratings.fide.com/profile/14203626"
+      }
+    ]
+  },
+  {
     "slug": "nadirjanova",
     "fide_id": "14201232",
     "name": "Nodira Nodirjonova",
@@ -433,7 +652,7 @@
     "born": 1990,
     "color": "#c8ccac",
     "bio": "O‘zbekiston ayollar terma jamoasi shaxmatchisi, ayollar xalqaro ustasi. Budapesht 2024 olimpiadasida zaxira doskasining kumush medalini olgan.",
-    "order": 8,
+    "order": 9,
     "details": {
       "official_name": "Nadirjanova, Nodira",
       "photo": {
@@ -636,6 +855,7 @@
         "blitz": 2013,
         "source_url": "https://ratings.fide.com/profile/14201232"
       }
-    ]
+    ],
+    "is_listed": false
   }
 ]

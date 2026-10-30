@@ -154,6 +154,7 @@
 }
 .home-training-card {
   background: var(--surface);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 17px;
   padding: 23px;
@@ -215,27 +216,6 @@
   font-weight: 600;
   color: var(--green);
   margin-top: 26px;
-}
-.home-training-card.storm {
-  background: #294b36;
-  border-color: #294b36;
-  color: #eef3e5;
-}
-.home-training-card.storm .home-training-icon {
-  background: #c6dfa420;
-  color: #d4e8b0;
-}
-.home-training-card.storm h3,
-.home-training-card.storm .training-card-link {
-  color: #eaf2dd;
-}
-.home-training-card.storm p,
-.home-training-card.storm .home-training-top > span:nth-child(2),
-.home-training-card.storm .home-training-top > svg {
-  color: #bdceba;
-}
-.home-training-card.streak {
-  background: var(--subtle);
 }
 .home-race-strip {
   display: flex;

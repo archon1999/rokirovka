@@ -100,10 +100,6 @@ html[data-theme="dark"] .site-header {
 .home-players-source {
   padding-top: 8px;
 }
-.home-training-card.storm {
-  border: 0;
-  box-shadow: var(--shadow-panel);
-}
 
 .course-stage-nav > button,
 .course-stage-nav > button.active {

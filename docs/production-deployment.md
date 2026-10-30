@@ -1,15 +1,14 @@
 # Rokirovka serveri
 
-2026-10-30 holati: ilova serverda ishlayapti, domenning DNS delegatsiyasi kutilmoqda. Ommaviy HTTPS hali yoqilmagan. `rokirovka.uz` Host bilan HTTP so‘rovi hozir tayyorlanish xabarini va 503 javobini oladi; ACME tekshiruv yo‘li ochiq.
+Ilova serverda alohida Compose loyihasida ishlaydi. Domen Ahost’dan Cloudflare’ga ulangan. Joriy release `/opt/rokirovka/current/release.json`, tekshiruv natijalari `/opt/rokirovka/shared/deployment-status.json`, domen faollashtirish holati `/opt/rokirovka/shared/domain-activation.json` ichida saqlanadi.
 
 ## Ishlayotgan nusxa
 
 | Qism | Qiymat |
 | --- | --- |
 | Server | `root@193.164.17.34`, Ubuntu 24.04 |
-| Manzil | `https://rokirovka.uz` — DNS va sertifikat kutilmoqda |
-| Joriy release | `/opt/rokirovka/releases/20261030T010048Z-46a92b5a` |
-| Ilova Git revision | `46a92b5a11822c2241cec4419f694ba4f8280294` |
+| Manzil | `https://rokirovka.uz` |
+| Release va revision | `/opt/rokirovka/current/release.json` |
 | Faol symlink | `/opt/rokirovka/current` |
 | Compose project | `rokirovka` |
 | API | `127.0.0.1:18326`, tashqi interfeysga ochilmagan |
@@ -23,14 +22,14 @@ Runtime env faqat serverda yaratilgan. Uni Git’ga qo‘shmang va `docker compo
 
 ## Domenni ulash
 
-`ns.uz`, Cloudflare va Google resolverlarida domen NXDOMAIN qaytardi. Avval registrator panelida domenning nameserver delegatsiyasini faollashtirish kerak. Registratorning DNS xizmatidan foydalanilsa, o‘sha xizmat bergan nameserverlarni tanlang.
+2026-10-30 Ahost panelida `alina.ns.cloudflare.com` va `boyd.ns.cloudflare.com` nameserverlari saqlandi. Cloudflare Free zonasida quyidagi yozuvlar proxied holatda, TLS rejimi Full (Strict). DNSSEC uchun DS yozuvi topilmadi. Eski Ahost nameserverlari olib tashlandi.
 
 | Yozuv | Turi | Qiymat |
 | --- | --- | --- |
 | `@` | A | `193.164.17.34` |
 | `www` | CNAME | `rokirovka.uz` |
 
-Server uchun mos IPv6 tasdiqlanmaguncha AAAA yozuvi qo‘shilmadi. DNS ommaga tarqalgandan keyin serverda:
+Serverning o‘z IPv6 manzili qo‘shilmadi; proxied yozuv uchun Cloudflare qaytaradigan IPv6 edge manzilidir. DNS ommaga tarqalgandan keyin qo‘lda faollashtirish:
 
 ```bash
 bash /opt/rokirovka/shared/enable-domain.sh
@@ -38,7 +37,9 @@ bash /opt/rokirovka/shared/enable-domain.sh
 
 Skriptning manbasi `deploy/enable-domain.sh`. U ikkita public resolverda asosiy domen va www’ni tekshiradi; DNS tayyor bo‘lmaganda sertifikat so‘ramaydi. So‘ng webroot orqali Let's Encrypt sertifikatini oladi, joriy HTTP konfiguratsiyasini root’ning shared papkasiga saqlaydi va `deploy/nginx.production.conf` ni o‘rnatadi. Nginx tekshiruvi xato bersa avvalgi konfiguratsiyani tiklaydi. Certbot timer va faqat shu sertifikat yangilanganda Nginx’ni qayta yuklaydigan hook qo‘shiladi.
 
-DNS tayyor bo‘lgandan keyin bajarilishi kerak bo‘lgan yakuniy tekshiruvlar: tashqi HTTPS, HTTP va www’dan asosiy domenga yo‘naltirish, brauzerda mehmon/mashq/o‘yin oqimi va sertifikat yangilanishining dry run’i. Ushbu tekshiruvlar hali bajarilmadi. HTTPS konfiguratsiyasi vaqtinchalik, faqat syntax tekshiruvida ishlatilgan sertifikat bilan tekshirildi; u faol serverga o‘rnatilmadi.
+`rokirovka-domain-activation.timer` har besh daqiqada shu preflight’ni bajaradi. DNS hali tayyor bo‘lmasa sertifikat so‘ralmaydi. Domen HTTPS orqali sog‘lom javob berganda timer o‘zini o‘chiradi; 48 soatdan keyin yoki sertifikat/Nginx xatosida ham to‘xtaydi. `journalctl -u rokirovka-domain-activation.service -n 40` bilan sababini ko‘ring. Xato tuzatilgach `systemctl enable --now rokirovka-domain-activation.timer` va `systemctl start rokirovka-domain-activation.service` bilan davom ettirish mumkin.
+
+Faollashgandan keyin tashqi HTTPS, HTTP va www redirectlari, brauzerda mehmon/mashq/o‘yin oqimi hamda `certbot renew --cert-name rokirovka.uz --dry-run` tekshiriladi. Nginx haqiqiy mijoz IP’sini faqat Cloudflare’ning rasmiy tarmoqlaridan kelgan `CF-Connecting-IP` orqali qabul qiladi.
 
 ## Boshqarish
 
@@ -70,16 +71,28 @@ Birinchi nusxa alohida `rokirovka_backup_check` bazasiga to‘liq tiklandi: 30 d
 
 Tiklashda avval yangi, alohida baza yarating va `pg_restore --exit-on-error` bilan tekshiring. Jonli bazaga yozishdan oldin yangi backup oling va xizmatni yozishlardan to‘xtating. Oddiy release almashtirish bazani orqaga qaytarmaydi.
 
+## Haftalik FIDE yangilanishi
+
+`rokirovka-fide-sync.timer` dushanba 05:00 Asia/Tashkent, o‘n daqiqagacha tasodifiy kechikish bilan ishlaydi. `Persistent=true` o‘tkazib yuborilgan ishga tushishni tiklaydi. Service uch martagacha 15 daqiqalik tanaffus bilan qayta urinadi. FIDE sahifasi olinmasa yoki parser formatni tanimasa avvalgi yaxshi reytinglar saqlanadi.
+
+`deploy/sync-fide.sh` joriy release’dagi `sync_fide` va `sync_world_ratings` buyruqlarini DB’ga yozadi; read-only image ichidagi kontent fayllarini o‘zgartirmaydi. Birinchi qo‘lda tekshiruv 2026-10-30 bajarilgan. Oxirgi muvaffaqiyat `/opt/rokirovka/shared/fide-last-success.json` ichida.
+
+```bash
+systemctl start rokirovka-fide-sync.service
+systemctl list-timers rokirovka-fide-sync.timer
+journalctl -u rokirovka-fide-sync.service -n 30 --no-pager
+```
+
 ## Keyingi release
 
 Manba faqat Git archive’dan, frontend esa production build’dan yangi `releases/` papkasiga yuklanadi. SQLite, lokal akkauntlar, `.env`, engine binary, `node_modules` va QA fayllari ko‘chirilmaydi. Har bir release uchun alohida image tag va `deploy.env` saqlanadi.
 
-Yangilashdan oldin backup oling; PostgreSQL testlari, migratsiyalar, kontent importi, production checks va container health’ni tekshiring. Frontend va backend bir xil release bo‘lishi uchun `/opt/rokirovka/current` ni atomik almashtiring. Qaytishda faqat oldin ishlagan, baza sxemasiga mos release’ni tanlang. Hozirgi nusxa birinchi ishga tushirilgan production release; undan oldingi sinov candidate’ida PostgreSQL xatosi bor va u rollback uchun tavsiya qilinmaydi.
+Yangilashdan oldin backup oling; PostgreSQL testlari, migratsiyalar, kontent importi, production checks va container health’ni tekshiring. Frontend va backend bir xil release bo‘lishi uchun `/opt/rokirovka/current` ni atomik almashtiring. Qaytishda faqat oldin ishlagan, baza sxemasiga mos release’ni tanlang. Har release’dagi `previous-release.txt` avvalgi ishlagan nusxani ko‘rsatadi. `is_listed` ustuni katalog tanlovini o‘zgartiradi; eski shaxmatchining natijalari boshqa ismga ko‘chirilmaydi.
 
 ## Bajarilgan tekshiruvlar
 
 - Mahalliy frontend: 66 test, production build va npm audit o‘tdi.
-- Server: 119 backend testi PostgreSQL 17, Linux va production image ichida o‘tdi.
+- Backend regressiyalari PostgreSQL 17, Linux va production image ichida tekshiriladi. Joriy test soni va natijasi `/opt/rokirovka/shared/postgres-test-result.json` ichida release revision bilan saqlanadi.
 - Nullable JOIN qatnashgan o‘yin va o‘quv sessiyasi lock’lari PostgreSQL uchun tuzatildi; yangi regressiya tekshiruvi qo‘shildi.
 - `check --deploy --fail-level WARNING` va migratsiya drift tekshiruvi o‘tdi.
 - Gunicorn orqali 29 API tekshiruvi: ochiq kontent, CSRF rad etilishi, Secure/HttpOnly cookie, mehmon, puzzle davom ettirish, interaktiv dars, haqiqiy engine javobi, PGN, tahlil, akkauntga aylantirish, dashboard va logout.

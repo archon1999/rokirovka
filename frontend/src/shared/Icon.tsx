@@ -65,6 +65,9 @@ import {
   Map,
   Activity,
   MoveHorizontal,
+  TrendingUp,
+  TrendingDown,
+  Camera,
 } from "lucide-react";
 const icons = {
   ArrowLeft,
@@ -132,6 +135,9 @@ const icons = {
   Map,
   Activity,
   MoveHorizontal,
+  TrendingUp,
+  TrendingDown,
+  Camera,
 };
 export function Icon({
   name,

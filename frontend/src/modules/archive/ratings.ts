@@ -2,10 +2,10 @@ import { searchText } from "../../shared/text";
 import type { Player, WorldRating, PlayerDetail } from "./types";
 
 export type Discipline = "standard" | "rapid" | "blitz";
-export const disciplines: { key: Discipline; title: string }[] = [
-  { key: "standard", title: "Klassik" },
-  { key: "rapid", title: "Rapid" },
-  { key: "blitz", title: "Blits" },
+export const disciplines: { key: Discipline; title: string; icon: string }[] = [
+  { key: "standard", title: "Klassik", icon: "Castle" },
+  { key: "rapid", title: "Rapid", icon: "Clock3" },
+  { key: "blitz", title: "Blits", icon: "Zap" },
 ];
 export const validDiscipline = (value: string | null): Discipline =>
   disciplines.some((item) => item.key === value)

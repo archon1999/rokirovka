@@ -17,7 +17,8 @@ class ArchiveTests(TestCase):
         call_command("seed_archive", verbosity=0)
 
     def test_every_curated_result_links_to_primary_source(self):
-        self.assertEqual(Player.objects.count(), 9)
+        self.assertEqual(Player.objects.count(), 10)
+        self.assertEqual(Player.objects.filter(is_listed=True).count(), 9)
         self.assertEqual(Event.objects.count(), 24)
         for event in Event.objects.prefetch_related("results"):
             self.assertLessEqual(event.start_date, event.end_date)
@@ -60,6 +61,33 @@ class ArchiveTests(TestCase):
         response = self.client.get(f"/api/uzbekistan/games/{game.slug}/")
         self.assertEqual(response.status_code, 200)
         self.assertGreater(len(response.json()["moves"]), 20)
+
+    def test_directory_replacement_preserves_the_original_result_identity(self):
+        players = self.client.get("/api/uzbekistan/").json()["players"]
+        self.assertIn("tokhirjonova", {player["slug"] for player in players})
+        self.assertNotIn("nadirjanova", {player["slug"] for player in players})
+        replacement = self.client.get("/api/uzbekistan/players/tokhirjonova/").json()
+        self.assertEqual(replacement["fide_id"], "14203626")
+        self.assertEqual(replacement["details"]["official_name"], "Tokhirjonova, Gulrukhbegim")
+        self.assertEqual(replacement["details"]["gender"], "female")
+        self.assertEqual(len(replacement["history"]), 24)
+        self.assertEqual(replacement["rating"]["standard"], 2349)
+        self.assertEqual(replacement["results"], [])
+        original = self.client.get("/api/uzbekistan/players/nadirjanova/").json()
+        self.assertEqual(original["fide_id"], "14201232")
+        self.assertTrue(original["results"])
+        event = self.client.get("/api/uzbekistan/events/uzbekistan-championship-2025/").json()
+        self.assertTrue(any(result["player_slug"] == "nadirjanova" for result in event["results"]))
+        self.assertFalse(any(result["player_slug"] == "tokhirjonova" for result in event["results"]))
+
+    def test_reimport_keeps_legacy_result_links_and_directory_selection(self):
+        original = Player.objects.get(slug="nadirjanova")
+        result_ids = list(original.results.order_by("pk").values_list("pk", flat=True))
+        call_command("seed_archive", verbosity=0)
+        original.refresh_from_db()
+        self.assertFalse(original.is_listed)
+        self.assertEqual(result_ids, list(original.results.order_by("pk").values_list("pk", flat=True)))
+        self.assertEqual(Player.objects.filter(fide_id="14203626", is_listed=True).count(), 1)
 
     def test_fide_parser_reads_monthly_columns_and_ignores_estimated_values(self):
         html = "<tr><td>2026-Oct</td><td>2780</td><td>10</td><td>2704</td><td>0</td><td>2819</td><td>15</td></tr><tr><td>Expected</td><td>2799</td></tr>"

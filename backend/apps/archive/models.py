@@ -12,6 +12,7 @@ class Player(models.Model):
     details = models.JSONField(default=dict, blank=True)
     color = models.CharField(max_length=20, default="#b6d699")
     order = models.PositiveSmallIntegerField(default=0)
+    is_listed = models.BooleanField(default=True)
 
     class Meta:
         ordering = ["order"]

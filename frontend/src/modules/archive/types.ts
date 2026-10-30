@@ -27,6 +27,7 @@ export interface PlayerPhotoData {
 }
 export interface PlayerDetails {
   official_name?: string;
+  gender?: "female" | "male";
   intro?: string;
   photo?: PlayerPhotoData;
   accounts?: {
