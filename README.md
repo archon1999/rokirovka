@@ -2,6 +2,8 @@
 
 O‘zbekcha shaxmat ta’limi, mashqlar, o‘yinlar va O‘zbekiston shaxmati arxivi. Django REST API, React/TypeScript, MUI va Stockfish.
 
+Loyiha logosi, SVG/PNG variantlari va qo‘llash izohlari: [Rokirovka brendi](design/brand/README.md).
+
 ## Mahalliy ishga tushirish
 
 Python 3.12+, Node.js 22 LTS (22.12+) yoki 24 LTS va npm kerak. Windows PowerShell:
