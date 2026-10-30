@@ -24,6 +24,8 @@ Runtime env faqat serverda yaratilgan. Uni Git’ga qo‘shmang va `docker compo
 
 2026-10-30 Ahost panelida `alina.ns.cloudflare.com` va `boyd.ns.cloudflare.com` nameserverlari saqlandi. Cloudflare Free zonasida quyidagi yozuvlar proxied holatda, TLS rejimi Full (Strict). DNSSEC uchun DS yozuvi topilmadi. Eski Ahost nameserverlari olib tashlandi.
 
+2026-10-30 16:57 Toshkent vaqtidagi tekshiruv: Cloudflare domenni faol deb ko‘rsatmoqda, biroq public resolver javoblari hali barqaror emas. Universal sertifikat `Pending Validation (Error)` holatida: CA `_acme-challenge.rokirovka.uz` TXT so‘rovida `SERVFAIL` olmoqda. Brauzerda ommaviy HTTPS ochilmadi. Origin sertifikati hali olinmagan; vaqtinchalik timer DNS tayyor bo‘lishini tekshiradi. Xavfsizlik ogohlantirishlari chetlab o‘tilmadi.
+
 | Yozuv | Turi | Qiymat |
 | --- | --- | --- |
 | `@` | A | `193.164.17.34` |
@@ -93,6 +95,8 @@ Yangilashdan oldin backup oling; PostgreSQL testlari, migratsiyalar, kontent imp
 
 - Mahalliy frontend: 66 test, production build va npm audit o‘tdi.
 - Backend regressiyalari PostgreSQL 17, Linux va production image ichida tekshiriladi. Joriy test soni va natijasi `/opt/rokirovka/shared/postgres-test-result.json` ichida release revision bilan saqlanadi.
+- `20261030T114529Z-f69d7474` release’da 124 ta backend testi, 66 ta frontend testi, production build va 29 ta haqiqiy API tekshiruvi o‘tdi. Yangi backup alohida bazaga tiklandi: 10 ta arxiv profili (9 tasi katalogda), 49 natija, 30 dars, 1805 puzzle, 35 partiya va 0 foydalanuvchi jonli bazaga mos keldi.
+- Shu release uchun haftalik FIDE service’i 2026-10-30 16:55 Toshkent vaqtida muvaffaqiyatli bajarildi: Gulrukhbegim bilan barcha 10 profilning 24 oylik tarixi va oltita Top 100 ro‘yxati yangilandi.
 - Nullable JOIN qatnashgan o‘yin va o‘quv sessiyasi lock’lari PostgreSQL uchun tuzatildi; yangi regressiya tekshiruvi qo‘shildi.
 - `check --deploy --fail-level WARNING` va migratsiya drift tekshiruvi o‘tdi.
 - Gunicorn orqali 29 API tekshiruvi: ochiq kontent, CSRF rad etilishi, Secure/HttpOnly cookie, mehmon, puzzle davom ettirish, interaktiv dars, haqiqiy engine javobi, PGN, tahlil, akkauntga aylantirish, dashboard va logout.
