@@ -36,8 +36,11 @@ def engine_path():
         path = binaries[0]
     if not path.is_file():
         raise EngineUnavailable("Stockfish manzili topilmadi.")
-    if os.name != "nt":
-        path.chmod(path.stat().st_mode | 0o111)
+    if os.name != "nt" and not os.access(path, os.X_OK):
+        try:
+            path.chmod(path.stat().st_mode | 0o111)
+        except OSError as exc:
+            raise EngineUnavailable("Stockfish faylini ishga tushirishga ruxsat yo‘q.") from exc
     return str(path)
 
 

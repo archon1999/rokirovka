@@ -1,0 +1,9 @@
+[Unit]
+Description=Rokirovka PostgreSQL backup
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/rokirovka/current/deploy/backup.sh
+UMask=0077
