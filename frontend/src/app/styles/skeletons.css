@@ -1,0 +1,239 @@
+.skeleton-layout,
+.skeleton-content,
+.skeleton-route,
+.sk-repeat {
+  display: contents;
+}
+.skeleton-content {
+  pointer-events: none;
+  user-select: none;
+}
+.sk-text.MuiSkeleton-root {
+  font: inherit;
+  letter-spacing: inherit;
+  height: 1lh;
+  min-height: 1em;
+  max-width: 100%;
+  transform: scaleY(0.58);
+  transform-origin: center;
+  border-radius: 4px;
+  flex-shrink: 1;
+}
+.sk-copy.MuiSkeleton-root {
+  display: block;
+  font: inherit;
+  letter-spacing: inherit;
+  height: auto;
+  transform: none;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 0.25lh,
+    rgba(128, 138, 145, 0.16) 0.25lh 0.78lh,
+    transparent 0.78lh 1lh
+  );
+}
+.sk-copy > span {
+  visibility: hidden;
+}
+.sk-block.MuiSkeleton-root {
+  max-width: 100%;
+  flex-shrink: 0;
+}
+.sk-board.MuiSkeleton-root {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 7px;
+}
+.sk-fill {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+.sk-button {
+  border-radius: 10px;
+}
+.sk-field {
+  position: relative;
+  width: 100%;
+  font-size: 12px;
+}
+.sk-field > .sk-text {
+  position: absolute;
+  top: -9px;
+  left: 14px;
+  z-index: 1;
+}
+.skeleton-content .page-intro > div:first-child {
+  width: 100%;
+  max-width: 700px;
+}
+.sk-text.sk-only-mobile.MuiSkeleton-root {
+  display: none;
+}
+.sk-stage-nav > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 15px;
+  font-size: 12px;
+}
+.sk-toc-link {
+  padding: 10px 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.sk-toc-summary {
+  padding: 16px;
+  font-size: 13px;
+}
+.sk-mobile-lesson-jump {
+  display: none;
+}
+.sk-toolbar,
+.sk-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.sk-event-mobile {
+  display: none;
+}
+.sk-history {
+  padding: 24px;
+}
+.sk-history > .sk-text {
+  margin-bottom: 20px;
+}
+.sk-profile-highlight {
+  display: flex;
+  gap: 24px;
+  padding: 20px 0;
+}
+.sk-profile-highlight h3 {
+  margin-bottom: 8px;
+}
+.sk-move-list {
+  padding: 14px 0;
+}
+.sk-move-list > div {
+  display: grid;
+  grid-template-columns: 28px 1fr 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 14px;
+}
+.sk-workspace-note {
+  margin-top: 18px;
+  font-size: 12px;
+}
+.sk-analysis-field {
+  margin-top: 16px;
+}
+.sk-auth-helper {
+  display: block;
+  font-size: 12px;
+  margin: 4px 14px 0;
+}
+.skeleton-content .profile-rating-tabs > button {
+  opacity: 1;
+}
+.skeleton-content .focus-primary-stat .sk-text,
+.skeleton-content .focus-stats .sk-text {
+  margin-inline: auto;
+}
+.skeleton-content .focus-primary-stat > strong {
+  margin-top: 12px;
+}
+.skeleton-content .race-lobby > .sk-block,
+.skeleton-content .race-lobby .sk-text,
+.skeleton-content .review-start > .sk-block,
+.skeleton-content .review-start .sk-text {
+  margin-inline: auto;
+}
+.skeleton-content .race-scoreboard .sk-text {
+  margin-inline: 0;
+}
+.skeleton-content .race-lobby .sk-inline-actions {
+  justify-content: center;
+  margin: 20px 0 0;
+}
+.skeleton-content .educational-art > .sk-block:last-child {
+  margin-left: auto;
+}
+.skeleton-content .guide-card-footer > .sk-block {
+  flex-shrink: 0;
+}
+.skeleton-content .home-stage-number .sk-text {
+  height: 1.5em;
+}
+.skeleton-content .rating-value .sk-text {
+  margin-left: auto;
+}
+.skeleton-content .world-ratings-table tbody tr {
+  height: 76px;
+}
+.skeleton-content .header-profile-skeleton {
+  border-radius: 9px;
+}
+.sk-import-summary {
+  font-size: 14px;
+}
+.sk-analysis-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sk-history-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+}
+.sk-history-row + .sk-history-row {
+  border-top: 1px solid var(--line);
+}
+.filter-count {
+  min-width: 18px;
+  display: inline-flex;
+  justify-content: center;
+}
+@media (max-width: 700px) {
+  .header-profile-skeleton.MuiSkeleton-root {
+    width: 40px;
+  }
+}
+@media (max-width: 600px) {
+  .skeleton-content .world-ratings-table tbody tr {
+    height: 78px;
+  }
+  .sk-text.sk-only-mobile.MuiSkeleton-root {
+    display: block;
+  }
+  .sk-text.sk-only-desktop.MuiSkeleton-root {
+    display: none;
+  }
+  .sk-event-desktop {
+    display: none;
+  }
+  .sk-event-mobile {
+    display: block;
+  }
+  .sk-toolbar {
+    gap: 8px;
+  }
+}
+@media (max-width: 900px) {
+  .sk-mobile-lesson-jump {
+    display: block;
+    margin-bottom: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .MuiSkeleton-root::after {
+    animation: none;
+  }
+}

@@ -1,3 +1,12 @@
+import { SkText } from "../../shared/LoadingSkeleton";
+import {
+  HomeSkeleton,
+  HomeStagesSkeleton,
+  HomePlayersSkeleton,
+} from "./HomeSkeleton";
+import { PlanSkeleton } from "../dashboard/DashboardSkeleton";
+import { GuideCardsSkeleton } from "../guides/GuideSkeletons";
+import { MasterRowsSkeleton } from "../archive/ArchiveSkeletons";
 import { useState } from "react";
 import { Link } from "react-router";
 import { Button, IconButton, Tooltip, Paper } from "@mui/material";
@@ -46,24 +55,28 @@ const modes = [
   },
 ];
 export default function HomePage() {
-  const { user } = useSession();
+  const { user, loading: sessionLoading } = useSession();
   const {
     data: dashboard,
+    loading: planLoading,
     error: planError,
     reload: reloadPlan,
   } = useResource<Dashboard>(user ? "/dashboard/" : null, user?.id || 0);
   const {
     data: stages,
+    loading: stagesLoading,
     error: lessonError,
     reload: reloadLessons,
   } = useResource<Stage[]>("/curriculum/", user?.id || 0);
-  const { data: training } = useResource<TrainingCatalog>("/training/");
-  const { data: guides } = useResource<GuideSummary[]>(
+  const { data: training, loading: trainingLoading } =
+    useResource<TrainingCatalog>("/training/");
+  const { data: guides, loading: guidesLoading } = useResource<GuideSummary[]>(
     "/guides/",
     user?.id || 0,
   );
-  const { data: archive } = useResource<Archive>("/uzbekistan/");
-  const { data: masterGames } =
+  const { data: archive, loading: archiveLoading } =
+    useResource<Archive>("/uzbekistan/");
+  const { data: masterGames, loading: masterGamesLoading } =
     useResource<MasterGameCatalog>("/master-games/");
   const [sample, setSample] = useState(SAMPLE);
   const [solved, setSolved] = useState(false);
@@ -104,6 +117,7 @@ export default function HomePage() {
         "Bu yurish mot emas. Qora shohning qochish kataklarini tekshiring.",
       );
   };
+  if (sessionLoading) return <HomeSkeleton />;
   return (
     <>
       {user && (
@@ -120,7 +134,11 @@ export default function HomePage() {
             }
           />
           <ErrorMessage message={planError} onRetry={reloadPlan} />
-          <LearningPlanCard plan={dashboard?.learning_plan} />
+          {planLoading ? (
+            <PlanSkeleton />
+          ) : (
+            <LearningPlanCard plan={dashboard?.learning_plan} />
+          )}
         </>
       )}
       {!user && (
@@ -224,15 +242,25 @@ export default function HomePage() {
       )}
       <nav className="home-catalog-line" aria-label="O‘quv materiallari">
         <Link to="/learn">
-          <strong>{total ?? "…"}</strong>
+          <strong>
+            {stagesLoading ? <SkText width={45} /> : (total ?? "—")}
+          </strong>
           <span>amaliy dars</span>
         </Link>
         <Link to="/puzzles">
-          <strong>{training?.total.toLocaleString() || "…"}</strong>
+          <strong>
+            {trainingLoading ? (
+              <SkText width={75} />
+            ) : (
+              training?.total.toLocaleString() || "—"
+            )}
+          </strong>
           <span>saralangan puzzle</span>
         </Link>
         <Link to="/guides">
-          <strong>{guides?.length ?? "…"}</strong>
+          <strong>
+            {guidesLoading ? <SkText width={45} /> : (guides?.length ?? "—")}
+          </strong>
           <span>o‘zbekcha qo‘llanma</span>
         </Link>
         <Link to="/games">
@@ -256,14 +284,22 @@ export default function HomePage() {
                 {user ? "Navbatdagi dars" : "Shu darsdan boshlang"}
               </span>
               <h3>
-                {nextLesson?.title ||
-                  (stages ? "Darslar bajarildi" : "Darslar yuklanmoqda")}
+                {stagesLoading ? (
+                  <SkText width="80%" />
+                ) : (
+                  nextLesson?.title ||
+                  (stages ? "Darslar bajarildi" : "Darslar yuklanmoqda")
+                )}
               </h3>
               <p>
-                {nextLesson?.summary ||
+                {stagesLoading ? (
+                  <SkText lines={3} width="85%" />
+                ) : (
+                  nextLesson?.summary ||
                   (stages
                     ? "O‘rganganlaringizni puzzle va partiyalarda sinab ko‘ring."
-                    : "Qoidalar, taktika va endshpil bo‘yicha amaliy darslar.")}
+                    : "Qoidalar, taktika va endshpil bo‘yicha amaliy darslar.")
+                )}
               </p>
               {nextLesson && (
                 <span className="home-lesson-meta">
@@ -302,6 +338,7 @@ export default function HomePage() {
               </Link>
             </Paper>
             <div className="home-stage-list">
+              {stagesLoading && <HomeStagesSkeleton />}
               {stages?.map((stage) => (
                 <Link
                   key={stage.slug}
@@ -387,11 +424,15 @@ export default function HomePage() {
           to="/guides"
           label="Barcha qo‘llanmalar"
         />
-        <div className="home-guide-grid">
-          {featuredGuides.map((guide) => (
-            <GuideCard guide={guide} key={guide.slug} />
-          ))}
-        </div>
+        {guidesLoading ? (
+          <GuideCardsSkeleton className="home-guide-grid" count={3} />
+        ) : (
+          <div className="home-guide-grid">
+            {featuredGuides.map((guide) => (
+              <GuideCard guide={guide} key={guide.slug} />
+            ))}
+          </div>
+        )}
       </section>
       <section className="home-uzbek-section">
         <div className="home-uzbek-copy">
@@ -414,6 +455,7 @@ export default function HomePage() {
             <span>O‘zbekiston vakillari</span>
             <span>FIDE · klassik</span>
           </div>
+          {archiveLoading && <HomePlayersSkeleton />}
           {players.map((player) => (
             <Link to={"/uzbekistan/players/" + player.slug} key={player.slug}>
               <PlayerPhoto name={player.name} photo={player.details.photo} />
@@ -436,23 +478,28 @@ export default function HomePage() {
           </span>
         </Paper>
       </section>
-      {(masterGames?.games.length || 0) > 0 && (
+      {(masterGamesLoading || (masterGames?.games.length || 0) > 0) && (
         <section className="home-section">
           <SectionTitle
             title="Mashhur partiyalar"
             to="/master-games"
             label="To‘plamni ochish"
           />
-          <Paper component="div" className="panel">
-            {["morphy-opera-1858", "wei-yi-sindarov-2025-world-cup-final"].map(
-              (slug) => {
+          {masterGamesLoading ? (
+            <MasterRowsSkeleton />
+          ) : (
+            <Paper component="div" className="panel">
+              {[
+                "morphy-opera-1858",
+                "wei-yi-sindarov-2025-world-cup-final",
+              ].map((slug) => {
                 const game = masterGames?.games.find((g) => g.slug === slug);
                 return game ? (
                   <MasterGameRow game={game} key={game.slug} />
                 ) : null;
-              },
-            )}
-          </Paper>
+              })}
+            </Paper>
+          )}
         </section>
       )}
     </>

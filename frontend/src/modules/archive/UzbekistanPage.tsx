@@ -1,3 +1,10 @@
+import { pageIntros } from "../../shared/pageIntros";
+import { SkText } from "../../shared/LoadingSkeleton";
+import {
+  PlayerCardsSkeleton,
+  SeasonsSkeleton,
+  MasterRowsSkeleton,
+} from "./ArchiveSkeletons";
 import { Link, useSearchParams } from "react-router";
 import { Button, MenuItem, TextField, Paper, ButtonBase } from "@mui/material";
 import { SearchField } from "../../shared/SearchField";
@@ -5,7 +12,6 @@ import { searchText } from "../../shared/text";
 import { useResource } from "../../shared/useResource";
 import {
   PageIntro,
-  Loading,
   ErrorMessage,
   SectionTitle,
   Pill,
@@ -155,8 +161,7 @@ export default function UzbekistanPage() {
     <>
       <PageIntro
         eyebrow="O‘ZBEKISTON"
-        title="O‘zbekiston shaxmati"
-        description="Grossmeysterlar, reytinglar va terma jamoa natijalari. Shaxmatchini yaqindan taning, partiyalarini doskada o‘rganing."
+        {...pageIntros["/uzbekistan"]}
         action={
           <Button
             component={Link}
@@ -175,10 +180,16 @@ export default function UzbekistanPage() {
           Mavsumlar <span>{data?.seasons.length || "—"}</span>
         </a>
         <a href="#master-games">Partiyalar</a>
-        {period && <small>FIDE · {ratingPeriod(period)}</small>}
+        {loading ? (
+          <small>
+            <SkText width={160} />
+          </small>
+        ) : (
+          period && <small>FIDE · {ratingPeriod(period)}</small>
+        )}
       </nav>
       <ErrorMessage message={error} onRetry={reload} />
-      {loading && <Loading />}
+
       <div className="archive-players-heading" id="players">
         <SectionTitle title="Shaxmatchilar" />
         <SearchField
@@ -222,11 +233,15 @@ export default function UzbekistanPage() {
           {players?.length ?? 0} profil · tanlangan ro‘yxat
         </span>
       </div>
-      <div className="players-grid">
-        {players?.map((player) => (
-          <PlayerCard key={player.slug} player={player} />
-        ))}
-      </div>
+      {loading ? (
+        <PlayerCardsSkeleton />
+      ) : (
+        <div className="players-grid">
+          {players?.map((player) => (
+            <PlayerCard key={player.slug} player={player} />
+          ))}
+        </div>
+      )}
       {players?.length === 0 && (
         <Empty
           title="Shaxmatchi topilmadi"
@@ -293,6 +308,7 @@ export default function UzbekistanPage() {
             </Button>
           ))}
         </div>
+        {loading && <SeasonsSkeleton />}
         {seasons.map((season) => (
           <div className="archive-season" key={season.slug}>
             <div className="season-year">
@@ -363,18 +379,22 @@ export default function UzbekistanPage() {
           />
         )}
       </section>
-      {(data?.games.length || 0) > 0 && (
+      {(loading || (data?.games.length || 0) > 0) && (
         <section className="home-section" id="master-games">
           <SectionTitle
             title="Partiyalarni qayta ko‘ring"
             to="/master-games?collection=uzbek"
             label={`Barcha ${data?.game_count || ""} partiya`}
           />
-          <Paper component="div" className="panel">
-            {data?.games.map((game) => (
-              <MasterGameRow key={game.slug} game={game} />
-            ))}
-          </Paper>
+          {loading ? (
+            <MasterRowsSkeleton />
+          ) : (
+            <Paper component="div" className="panel">
+              {data?.games.map((game) => (
+                <MasterGameRow key={game.slug} game={game} />
+              ))}
+            </Paper>
+          )}
         </section>
       )}
       <div className="info-callout">

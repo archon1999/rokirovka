@@ -187,7 +187,7 @@ img {
   margin-bottom: 12px;
   text-transform: uppercase;
 }
-.eyebrow > span:empty,
+.eyebrow > span:empty:not(.MuiSkeleton-root),
 .live-dot {
   display: inline-block;
   width: 5px;

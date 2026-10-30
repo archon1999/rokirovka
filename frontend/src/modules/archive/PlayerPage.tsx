@@ -1,8 +1,9 @@
+import { PlayerSkeleton } from "./ArchiveSkeletons";
 import { useState } from "react";
 import { useParams, Link } from "react-router";
 import { Button, ButtonBase, Paper } from "@mui/material";
 import { useResource } from "../../shared/useResource";
-import { Loading, ErrorMessage, SectionTitle } from "../../shared/ui";
+import { ErrorMessage, SectionTitle } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { MasterGameRow, dateLabel } from "./UzbekistanPage";
 import type { PlayerDetail } from "./types";
@@ -26,7 +27,7 @@ export default function PlayerPage() {
     reload,
   } = useResource<PlayerDetail>(`/uzbekistan/players/${slug}/`);
   usePageTitle(player?.name);
-  if (loading) return <Loading />;
+  if (loading) return <PlayerSkeleton />;
   if (error || !player)
     return (
       <ErrorMessage

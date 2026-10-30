@@ -1,10 +1,11 @@
+import { LessonSkeleton } from "./LearningSkeletons";
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { Button, Paper } from "@mui/material";
 import { useToast } from "../../app/providers/Toast";
 import { Chess } from "chess.js";
 import { useResource } from "../../shared/useResource";
-import { ErrorMessage, Loading, Pill, ProgressBar } from "../../shared/ui";
+import { ErrorMessage, Pill, ProgressBar } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import Board from "../../shared/Board";
 import { post } from "../../shared/api";
@@ -88,7 +89,7 @@ export default function LessonPage() {
       setBusy(false);
     }
   };
-  if (loading) return <Loading count={2} />;
+  if (loading) return <LessonSkeleton />;
   if (error || !lesson)
     return (
       <ErrorMessage message={error || "Dars topilmadi."} onRetry={reload} />

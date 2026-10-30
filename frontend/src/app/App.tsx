@@ -5,7 +5,8 @@ import { SessionProvider } from "./Session";
 import { AppearanceProvider } from "./providers/Appearance";
 import { ToastProvider } from "./providers/Toast";
 import { Layout } from "./Layout";
-import { Loading } from "../shared/ui";
+import { AuthLayout } from "../modules/auth/AuthLayout";
+import { AuthFormSkeleton } from "../modules/auth/AuthSkeleton";
 import { Icon } from "../shared/Icon";
 import { RouteErrorBoundary } from "./RouteErrorBoundary";
 
@@ -53,49 +54,64 @@ export default function App() {
         <SessionProvider>
           <BrowserRouter>
             <RouteErrorBoundary>
-              <Suspense
-                fallback={
-                  <div className="route-loading">
-                    <Loading />
-                  </div>
-                }
-              >
-                <Routes>
-                  <Route path="login" element={<Auth />} />
-                  <Route path="register" element={<Auth />} />
-                  <Route element={<Layout />}>
-                    <Route index element={<Home />} />
-                    <Route path="learn" element={<Learn />} />
-                    <Route path="learn/:slug" element={<Lesson />} />
-                    <Route path="puzzles" element={<Puzzles />} />
-                    <Route path="puzzles/race" element={<Race />} />
-                    <Route path="puzzles/race/:id" element={<Race />} />
-                    <Route path="library" element={<Library />} />
-                    <Route path="dashboard" element={<Dashboard />} />
-                    <Route path="glossary" element={<Glossary />} />
-                    <Route path="guides" element={<Guides />} />
-                    <Route path="guides/:slug" element={<Guides />} />
-                    <Route path="games" element={<Games />} />
-                    <Route path="play" element={<Play />} />
-                    <Route path="tournaments" element={<Tournaments />} />
-                    <Route path="tournaments/:id" element={<Tournaments />} />
-                    <Route path="play/:id" element={<Game />} />
-                    <Route path="analysis" element={<Analysis />} />
-                    <Route path="studies" element={<Studies />} />
-                    <Route path="studies/:slug" element={<Study />} />
-                    <Route path="review/:id" element={<Review />} />
-                    <Route path="uzbekistan" element={<Uzbekistan />} />
-                    <Route path="ratings" element={<Ratings />} />
-                    <Route path="master-games" element={<MasterGames />} />
-                    <Route
-                      path="uzbekistan/players/:slug"
-                      element={<Player />}
-                    />
-                    <Route path="uzbekistan/events/:slug" element={<Event />} />
-                    <Route path="*" element={<MissingPage />} />
-                  </Route>
-                </Routes>
-              </Suspense>
+              <Routes>
+                <Route
+                  path="login"
+                  element={
+                    <Suspense
+                      fallback={
+                        <AuthLayout>
+                          <AuthFormSkeleton />
+                        </AuthLayout>
+                      }
+                    >
+                      <Auth />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="register"
+                  element={
+                    <Suspense
+                      fallback={
+                        <AuthLayout>
+                          <AuthFormSkeleton register />
+                        </AuthLayout>
+                      }
+                    >
+                      <Auth />
+                    </Suspense>
+                  }
+                />
+                <Route element={<Layout />}>
+                  <Route index element={<Home />} />
+                  <Route path="learn" element={<Learn />} />
+                  <Route path="learn/:slug" element={<Lesson />} />
+                  <Route path="puzzles" element={<Puzzles />} />
+                  <Route path="puzzles/race" element={<Race />} />
+                  <Route path="puzzles/race/:id" element={<Race />} />
+                  <Route path="library" element={<Library />} />
+                  <Route path="dashboard" element={<Dashboard />} />
+                  <Route path="glossary" element={<Glossary />} />
+                  <Route path="guides" element={<Guides />} />
+                  <Route path="guides/:slug" element={<Guides />} />
+                  <Route path="games" element={<Games />} />
+                  <Route path="play" element={<Play />} />
+                  <Route path="tournaments" element={<Tournaments />} />
+                  <Route path="tournaments/:id" element={<Tournaments />} />
+                  <Route path="play/:id" element={<Game />} />
+                  <Route path="analysis" element={<Analysis />} />
+                  <Route path="studies" element={<Studies />} />
+                  <Route path="studies/:slug" element={<Study />} />
+                  <Route path="review/:id" element={<Review />} />
+                  <Route path="uzbekistan" element={<Uzbekistan />} />
+                  <Route path="ratings" element={<Ratings />} />
+                  <Route path="master-games" element={<MasterGames />} />
+                  <Route path="uzbekistan/players/:slug" element={<Player />} />
+                  <Route path="uzbekistan/events/:slug" element={<Event />} />
+                  <Route path="*" element={<MissingPage />} />
+                </Route>
+              </Routes>
             </RouteErrorBoundary>
           </BrowserRouter>
         </SessionProvider>

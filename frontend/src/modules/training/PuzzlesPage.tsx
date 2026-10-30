@@ -1,3 +1,4 @@
+import { pageIntros } from "../../shared/pageIntros";
 import { useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import {
@@ -16,6 +17,8 @@ import { useSession } from "../../app/Session";
 import { useToast } from "../../app/providers/Toast";
 import { post } from "../../shared/api";
 import type { Dashboard, Run, TrainingCatalog } from "../../shared/types";
+import { SkeletonLayout, SkText, SkField } from "../../shared/LoadingSkeleton";
+import { TopicsSkeleton } from "./SetupSkeleton";
 import { trainingName as modeName } from "../../shared/training";
 import { TrainingSession } from "./TrainingSession";
 import { SetupModePicker } from "../../shared/SetupModePicker";
@@ -193,10 +196,15 @@ export default function PuzzlesPage() {
     <>
       <PageIntro
         eyebrow="KUNDALIK MASHG‘ULOT"
-        title="Shaxmat mashqlari."
-        description="Bir vaziyatni puxta hisoblang yoki tezkor rejimda o‘zingizni sinang."
+        {...pageIntros["/puzzles"]}
         action={
-          <Pill>{data?.total.toLocaleString("uz-UZ") || "…"} ta puzzle</Pill>
+          <Pill>
+            {loading ? (
+              <SkText width={105} />
+            ) : (
+              `${data?.total.toLocaleString("uz-UZ") || "—"} ta puzzle`
+            )}
+          </Pill>
         }
       />
       <ErrorMessage message={error} onRetry={error ? reload : undefined} />
@@ -270,34 +278,43 @@ export default function PuzzlesPage() {
               </div>
             )}
             {reviewLoading && (
-              <Typography component="p" className="setup-loading-note">
-                Xatolaringiz tekshirilmoqda…
+              <Typography component="div" className="setup-loading-note">
+                <SkeletonLayout>
+                  <SkField />
+                </SkeletonLayout>
               </Typography>
             )}
             {selected === "review" && (
               <ErrorMessage message={review.error} onRetry={review.reload} />
             )}
-            {selected !== "daily" && !reviewEmpty && !reviewLoading && (
-              <TextField
-                select
-                className="setup-field"
-                id="puzzle-theme"
-                label="Mavzu"
-                value={activeTheme}
-                onChange={(event) => {
-                  setTheme(event.target.value);
-                }}
-                size="small"
-                fullWidth
-                disabled={busy}
-              >
-                {availableThemes.map((item) => (
-                  <MenuItem value={item.key} key={item.key}>
-                    {item.title} · {item.count.toLocaleString("uz-UZ")}
-                  </MenuItem>
-                ))}
-              </TextField>
-            )}
+            {selected !== "daily" &&
+              !reviewEmpty &&
+              !reviewLoading &&
+              (loading ? (
+                <SkeletonLayout>
+                  <SkField />
+                </SkeletonLayout>
+              ) : (
+                <TextField
+                  select
+                  className="setup-field"
+                  id="puzzle-theme"
+                  label="Mavzu"
+                  value={activeTheme}
+                  onChange={(event) => {
+                    setTheme(event.target.value);
+                  }}
+                  size="small"
+                  fullWidth
+                  disabled={busy}
+                >
+                  {availableThemes.map((item) => (
+                    <MenuItem value={item.key} key={item.key}>
+                      {item.title} · {item.count.toLocaleString("uz-UZ")}
+                    </MenuItem>
+                  ))}
+                </TextField>
+              ))}
             {selected !== "daily" &&
               !reviewEmpty &&
               !reviewLoading &&
@@ -330,15 +347,19 @@ export default function PuzzlesPage() {
                       : topic?.title || "Aralash"}
                 </strong>
                 <span>
-                  {reviewEmpty
-                    ? "Oddiy mashqda boshlang"
-                    : selected === "review"
-                      ? "Oldingi xatolaringizdan"
-                      : selected === "daily"
-                        ? "Barcha uchun bir xil"
-                        : selected === "practice" && params.get("count")
-                          ? `${params.get("count")} ta vaziyat · qisqa mashq`
-                          : `${(topic?.count || data?.total || 0).toLocaleString("uz-UZ")} ta vaziyat`}
+                  {loading ? (
+                    <SkText width={130} />
+                  ) : reviewEmpty ? (
+                    "Oddiy mashqda boshlang"
+                  ) : selected === "review" ? (
+                    "Oldingi xatolaringizdan"
+                  ) : selected === "daily" ? (
+                    "Barcha uchun bir xil"
+                  ) : selected === "practice" && params.get("count") ? (
+                    `${params.get("count")} ta vaziyat · qisqa mashq`
+                  ) : (
+                    `${(topic?.count || data?.total || 0).toLocaleString("uz-UZ")} ta vaziyat`
+                  )}
                 </span>
               </div>
             </div>
@@ -374,7 +395,7 @@ export default function PuzzlesPage() {
           </Typography>
         </Paper>
       </div>
-      {data && (
+      {(loading || data) && (
         <section
           className="setup-topics"
           aria-labelledby="topic-explorer-title"
@@ -387,43 +408,49 @@ export default function PuzzlesPage() {
               Bir mavzuni tanlab, shu turdagi vaziyatlarni yeching.
             </Typography>
           </div>
-          <div className="setup-topic-grid">
-            {data.themes
-              .filter((item) => item.key in topicDetails && item.count > 0)
-              .map((item) => (
-                <Paper
-                  component={Link}
-                  key={item.key}
-                  to={"/puzzles?mode=practice&theme=" + item.key}
-                  className={
-                    "setup-topic-card" +
-                    (activeTheme === item.key ? " is-selected" : "")
-                  }
-                  onClick={() =>
-                    requestAnimationFrame(() =>
-                      document.getElementById("puzzle-setup")?.scrollIntoView({
-                        block: "start",
-                        behavior: "smooth",
-                      }),
-                    )
-                  }
-                >
-                  <span className="setup-topic-icon">
-                    <Icon name={topicDetails[item.key][0]} size={21} />
-                  </span>
-                  <div>
-                    <Typography component="h3">{item.title}</Typography>
-                    <Typography component="p">
-                      {topicDetails[item.key][1]}
-                    </Typography>
-                    <span className="setup-topic-count">
-                      {item.count.toLocaleString("uz-UZ")} ta puzzle
+          {loading ? (
+            <TopicsSkeleton />
+          ) : (
+            <div className="setup-topic-grid">
+              {data?.themes
+                .filter((item) => item.key in topicDetails && item.count > 0)
+                .map((item) => (
+                  <Paper
+                    component={Link}
+                    key={item.key}
+                    to={"/puzzles?mode=practice&theme=" + item.key}
+                    className={
+                      "setup-topic-card" +
+                      (activeTheme === item.key ? " is-selected" : "")
+                    }
+                    onClick={() =>
+                      requestAnimationFrame(() =>
+                        document
+                          .getElementById("puzzle-setup")
+                          ?.scrollIntoView({
+                            block: "start",
+                            behavior: "smooth",
+                          }),
+                      )
+                    }
+                  >
+                    <span className="setup-topic-icon">
+                      <Icon name={topicDetails[item.key][0]} size={21} />
                     </span>
-                  </div>
-                  <Icon name="ArrowUpRight" size={16} />
-                </Paper>
-              ))}
-          </div>
+                    <div>
+                      <Typography component="h3">{item.title}</Typography>
+                      <Typography component="p">
+                        {topicDetails[item.key][1]}
+                      </Typography>
+                      <span className="setup-topic-count">
+                        {item.count.toLocaleString("uz-UZ")} ta puzzle
+                      </span>
+                    </div>
+                    <Icon name="ArrowUpRight" size={16} />
+                  </Paper>
+                ))}
+            </div>
+          )}
           <Button
             component={Link}
             to="/guides/20-daqiqalik-mashgulot"

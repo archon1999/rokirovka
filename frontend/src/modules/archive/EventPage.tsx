@@ -1,3 +1,4 @@
+import { EventSkeleton } from "./ArchiveSkeletons";
 import { useParams, Link } from "react-router";
 import {
   Button,
@@ -10,13 +11,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { useResource } from "../../shared/useResource";
-import {
-  PageIntro,
-  Loading,
-  ErrorMessage,
-  Pill,
-  SectionTitle,
-} from "../../shared/ui";
+import { PageIntro, ErrorMessage, Pill, SectionTitle } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { dateLabel, MasterGameRow } from "./UzbekistanPage";
 import type { Event } from "./types";
@@ -33,7 +28,7 @@ export default function EventPage() {
     reload,
   } = useResource<Event>(`/uzbekistan/events/${slug}/`);
   usePageTitle(event?.title);
-  if (loading) return <Loading />;
+  if (loading) return <EventSkeleton />;
   if (error || !event)
     return (
       <ErrorMessage message={error || "Turnir topilmadi."} onRetry={reload} />

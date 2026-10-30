@@ -1,14 +1,11 @@
+import { pageIntros } from "../../shared/pageIntros";
+import { GuideCardsSkeleton, GuideReaderSkeleton } from "./GuideSkeletons";
+import { LetterSkeleton } from "../learning/LearningSkeletons";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { Button, IconButton, Tooltip } from "@mui/material";
 import { useResource } from "../../shared/useResource";
-import {
-  Empty,
-  ErrorMessage,
-  Loading,
-  PageIntro,
-  SectionTitle,
-} from "../../shared/ui";
+import { Empty, ErrorMessage, PageIntro, SectionTitle } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { useSession } from "../../app/Session";
 import { GuideCard } from "./GuideCard";
@@ -49,8 +46,7 @@ function GuideCatalog() {
     <>
       <PageIntro
         eyebrow="QO‘LLANMALAR"
-        title="Shaxmat qo‘llanmalari"
-        description="Tushunchani o‘qing, yurishlarni doskada ko‘ring va qisqa savol bilan bilimingizni tekshiring."
+        {...pageIntros["/guides"]}
         action={
           <Button component={Link} to="/learn" variant="outlined">
             <Icon name="GraduationCap" size={18} />
@@ -86,6 +82,7 @@ function GuideCatalog() {
           <Icon name="Grid2X2" size={15} />
           Barchasi
         </Button>
+        {loading && <LetterSkeleton count={9} width={80} />}
         {categories.map((item) => (
           <Button
             key={item}
@@ -99,7 +96,7 @@ function GuideCatalog() {
       </div>
       <ErrorMessage message={error} onRetry={reload} />
       {loading ? (
-        <Loading />
+        <GuideCardsSkeleton />
       ) : (
         <div className="guides-grid">
           {guides?.map((guide) => (
@@ -207,7 +204,7 @@ function GuideReader({ slug }: { slug: string }) {
       setBusy(false);
     }
   };
-  if (loading) return <Loading count={2} />;
+  if (loading) return <GuideReaderSkeleton />;
   if (error || !data)
     return (
       <>

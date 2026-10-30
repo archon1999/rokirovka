@@ -1,3 +1,4 @@
+import { pageIntros } from "../../shared/pageIntros";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import {
@@ -147,8 +148,7 @@ export default function PlayPage() {
     <>
       <PageIntro
         eyebrow="O‘YIN"
-        title="Shaxmat o‘ynash."
-        description="Raqib, rang va vaqtni tanlab partiyani boshlang."
+        {...pageIntros["/play"]}
         action={
           <Button component={Link} to="/analysis" variant="outlined">
             <Icon name="Focus" size={18} />

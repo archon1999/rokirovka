@@ -1,16 +1,13 @@
+import { pageIntros } from "../../shared/pageIntros";
+import { SkText } from "../../shared/LoadingSkeleton";
+import { LibrarySkeleton } from "./LibrarySkeleton";
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { Button } from "@mui/material";
 import { useResource } from "../../shared/useResource";
 import { useSession } from "../../app/Session";
 import { useToast } from "../../app/providers/Toast";
-import {
-  PageIntro,
-  ErrorMessage,
-  Loading,
-  Empty,
-  SectionTitle,
-} from "../../shared/ui";
+import { PageIntro, ErrorMessage, Empty, SectionTitle } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { post } from "../../shared/api";
 import type { Resource } from "../../shared/types";
@@ -126,8 +123,7 @@ export default function LibraryPage() {
     <>
       <PageIntro
         eyebrow="KUTUBXONA"
-        title="Shaxmat kutubxonasi"
-        description="Mavzuni o‘zbekcha tushuning, keyin kitobdagi misol yoki interaktiv mashq bilan mustahkamlang."
+        {...pageIntros["/library"]}
         action={
           <span className="library-total">
             <Icon name="Layers" size={18} />
@@ -149,7 +145,11 @@ export default function LibraryPage() {
             >
               <Icon name={tab.icon} size={15} />
               {tab.title}
-              {!loading && !guides.loading && (
+              {loading || guides.loading ? (
+                <span className="filter-count">
+                  <SkText width={18} />
+                </span>
+              ) : (
                 <span className="filter-count">
                   {(allResources?.filter(
                     (item) =>
@@ -198,7 +198,7 @@ export default function LibraryPage() {
         }
       />
       {loading || guides.loading ? (
-        <Loading />
+        <LibrarySkeleton tab={filter} />
       ) : (
         <>
           {!!readings?.length && (

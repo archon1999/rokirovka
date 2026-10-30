@@ -1,3 +1,4 @@
+import { WorkspaceSkeleton } from "../play/PlaySkeletons";
 import {
   useCallback,
   useEffect,
@@ -15,7 +16,7 @@ import {
   Switch,
 } from "@mui/material";
 import { Chess } from "chess.js";
-import { ErrorMessage, Loading } from "../../shared/ui";
+import { ErrorMessage } from "../../shared/ui";
 import { useToast } from "../../app/providers/Toast";
 import { Icon } from "../../shared/Icon";
 import { FocusHeader } from "../../shared/FocusHeader";
@@ -208,7 +209,7 @@ export function TrainingSession({
     return (
       <>
         {fallbackHeader}
-        <Loading count={2} />
+        <WorkspaceSkeleton header={false} />
       </>
     );
   if (error || !run)

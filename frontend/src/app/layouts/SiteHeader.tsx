@@ -9,6 +9,7 @@ import {
   Tooltip,
   ButtonBase,
 } from "@mui/material";
+import { SkeletonLayout, SkBlock } from "../../shared/LoadingSkeleton";
 import { Brand } from "../../shared/Brand";
 import { ThemeButton } from "../../shared/ThemeButton";
 import { Icon } from "../../shared/Icon";
@@ -19,7 +20,7 @@ import { exploreNavigation, primaryNavigation } from "../navigation";
 import { useToast } from "../providers/Toast";
 
 export function SiteHeader({ onSearch }: { onSearch: () => void }) {
-  const { user, setUser } = useSession();
+  const { user, setUser, loading } = useSession();
   const location = useLocation();
   const navigate = useNavigate();
   const [drawer, setDrawer] = useState(false);
@@ -89,7 +90,15 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
             </Tooltip>
             <ThemeButton className="header-theme-toggle" />
             <span className="header-action-separator" />
-            {user ? (
+            {loading ? (
+              <SkeletonLayout>
+                <SkBlock
+                  className="header-profile-skeleton"
+                  width={88}
+                  height={36}
+                />
+              </SkeletonLayout>
+            ) : user ? (
               <Tooltip title="Profil">
                 <Button
                   className="header-profile"

@@ -1,3 +1,5 @@
+import { StudyIntroSkeleton } from "./StudySkeletons";
+import { WorkspaceSkeleton } from "../play/PlaySkeletons";
 import { useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { Button, IconButton, Paper } from "@mui/material";
@@ -7,7 +9,7 @@ import { post } from "../../shared/api";
 import Board from "../../shared/Board";
 import { FocusHeader } from "../../shared/FocusHeader";
 import { Icon } from "../../shared/Icon";
-import { ErrorMessage, Loading, PageIntro, ProgressBar } from "../../shared/ui";
+import { ErrorMessage, PageIntro, ProgressBar } from "../../shared/ui";
 import { useResource } from "../../shared/useResource";
 import { usePageTitle } from "../../shared/usePageTitle";
 import type { StudyLesson, StudySession } from "./types";
@@ -92,7 +94,9 @@ export default function StudyPage() {
     }
   };
   if ((run && sessionLoading && !session) || (!run && lessonLoading))
-    return <Loading />;
+    return (
+      <>{run ? <WorkspaceSkeleton kind="study" /> : <StudyIntroSkeleton />}</>
+    );
   if (sessionError || lessonError)
     return (
       <ErrorMessage
@@ -152,7 +156,10 @@ export default function StudyPage() {
         </div>
       </>
     );
-  if (!session) return <Loading />;
+  if (!session)
+    return (
+      <>{run ? <WorkspaceSkeleton kind="study" /> : <StudyIntroSkeleton />}</>
+    );
   const backTo = session.source_game
     ? `/review/${session.source_game}`
     : "/studies";

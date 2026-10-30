@@ -1,3 +1,4 @@
+import { WorkspaceSkeleton } from "./PlaySkeletons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import {
@@ -14,7 +15,7 @@ import {
 } from "@mui/material";
 import { useSession } from "../../app/Session";
 import { api, post } from "../../shared/api";
-import { ErrorMessage, Loading, Pill } from "../../shared/ui";
+import { ErrorMessage, Pill } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import Board from "../../shared/Board";
 import { clockText, replayFen } from "./chess-utils";
@@ -133,7 +134,11 @@ export default function GamePage() {
           backTo="/play"
           backLabel="Barcha o‘yinlar"
         />
-        {error ? <ErrorMessage message={error} /> : <Loading count={2} />}
+        {error ? (
+          <ErrorMessage message={error} />
+        ) : (
+          <WorkspaceSkeleton kind="game" header={false} />
+        )}
       </>
     );
   const myTurn =

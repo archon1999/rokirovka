@@ -1,3 +1,5 @@
+import { pageIntros } from "../../shared/pageIntros";
+import { MasterGamesSkeleton } from "./ArchiveSkeletons";
 import { useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router";
 import {
@@ -11,7 +13,7 @@ import {
 import { Chessboard } from "react-chessboard";
 import { Icon } from "../../shared/Icon";
 import { SearchField } from "../../shared/SearchField";
-import { Empty, ErrorMessage, Loading, PageIntro, Pill } from "../../shared/ui";
+import { Empty, ErrorMessage, PageIntro, Pill } from "../../shared/ui";
 import { useResource } from "../../shared/useResource";
 import {
   eras,
@@ -200,8 +202,7 @@ export default function MasterGamesPage() {
     <>
       <PageIntro
         eyebrow="PARTIYALAR ARXIVI"
-        title="Mashhur partiyalar"
-        description="Tarixiy klassikalar, chempionlik finallari va mediada muhokama qilingan rapid hamda blits o‘yinlari. Partiyani ko‘ring, muhim vaziyatda o‘z davomingizni sinang."
+        {...pageIntros["/master-games"]}
         action={
           <Button component={Link} to="/master-games?era=21" variant="outlined">
             Zamonaviy partiyalar <Icon name="ArrowRight" size={16} />
@@ -254,7 +255,7 @@ export default function MasterGamesPage() {
           )}
         </section>
       )}
-      {loading && <Loading count={2} />}
+      {loading && <MasterGamesSkeleton series={!!params.get("series")} />}
       {showFeature && (
         <Paper
           component="section"

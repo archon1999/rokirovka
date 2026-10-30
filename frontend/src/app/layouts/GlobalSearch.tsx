@@ -7,6 +7,7 @@ import {
   InputAdornment,
   TextField,
 } from "@mui/material";
+import { SkeletonLayout, SkBlock, SkText } from "../../shared/LoadingSkeleton";
 import { Icon } from "../../shared/Icon";
 import { ErrorMessage } from "../../shared/ui";
 import { useResource } from "../../shared/useResource";
@@ -77,7 +78,7 @@ export function GlobalSearch({
           if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
           const links = [
             ...(content.current?.querySelectorAll<HTMLAnchorElement>(
-              ".search-results a",
+              ".search-results a[href]",
             ) || []),
           ];
           if (!links.length) return;
@@ -151,9 +152,22 @@ export function GlobalSearch({
               ))}
             </>
           ) : pending || (results.loading && !pageMatches.length) ? (
-            <p className="search-status" role="status">
-              Qidirilmoqda…
-            </p>
+            <SkeletonLayout>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <a tabIndex={-1} key={i}>
+                  <span className="search-result-icon">
+                    <SkBlock width={19} height={19} />
+                  </span>
+                  <span className="sk-fill">
+                    <small>
+                      <SkText width="25%" />
+                    </small>
+                    <SkText width="75%" />
+                  </span>
+                  <SkBlock width={16} height={16} />
+                </a>
+              ))}
+            </SkeletonLayout>
           ) : matches.length ? (
             matches.map((r) => (
               <Link key={r.url + r.title} to={r.url} onClick={close}>

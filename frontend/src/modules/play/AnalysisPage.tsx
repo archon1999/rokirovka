@@ -1,3 +1,4 @@
+import { AnalysisSkeleton } from "./PlaySkeletons";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import {
@@ -11,7 +12,7 @@ import {
   ButtonBase,
 } from "@mui/material";
 import { Chess } from "chess.js";
-import { PageIntro, ErrorMessage, Pill, Loading } from "../../shared/ui";
+import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import Board from "../../shared/Board";
 import { api } from "../../shared/api";
@@ -463,6 +464,7 @@ export default function AnalysisPage() {
       setError("PGN faylini tayyorlab bo‘lmadi. Pozitsiyani qayta oching.");
     }
   };
+  if (loadingSource) return <AnalysisSkeleton master={!!masterId} />;
   return (
     <>
       <PageIntro
@@ -535,9 +537,7 @@ export default function AnalysisPage() {
               </Button>
             )}
           </div>
-          {loadingSource ? (
-            <Loading count={1} />
-          ) : (
+          {
             <Board
               fen={fen}
               lastMove={moves[index - 1]}
@@ -545,7 +545,7 @@ export default function AnalysisPage() {
               onMove={move}
               orientation={flipped ? "black" : "white"}
             />
-          )}
+          }
           <div className="replay-controls analysis-replay-controls">
             <IconButton
               aria-label="Boshiga"

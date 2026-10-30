@@ -1,3 +1,5 @@
+import { WorkspaceSkeleton } from "../play/PlaySkeletons";
+import { SkeletonLayout, SkText } from "../../shared/LoadingSkeleton";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import {
@@ -10,7 +12,7 @@ import {
 import { useSession } from "../../app/Session";
 import { useToast } from "../../app/providers/Toast";
 import { useResource } from "../../shared/useResource";
-import { PageIntro, ErrorMessage, Loading } from "../../shared/ui";
+import { PageIntro, ErrorMessage } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import Board from "../../shared/Board";
 import { MiniBoard } from "../../shared/MiniBoard";
@@ -251,7 +253,7 @@ export default function GamesPage() {
         onRetry={statsError ? reloadStats : undefined}
       />
       {id && loadingAttempt && challenge?.id !== id ? (
-        <Loading count={2} />
+        <WorkspaceSkeleton kind="drill" header={false} />
       ) : !challenge ? (
         <div className="educational-games">
           {games.map((game) => (
@@ -275,11 +277,15 @@ export default function GamesPage() {
                 <p>{game.description}</p>
                 <div className="drill-stats">
                   <span>
-                    {statsLoading
-                      ? "Natijalar yuklanmoqda…"
-                      : statsError
-                        ? "Natijalar yuklanmadi"
-                        : `${stats?.find((s) => s.kind === game.key)?.played || 0} ta yakunlangan mashq`}
+                    {statsLoading ? (
+                      <SkeletonLayout>
+                        <SkText width={170} />
+                      </SkeletonLayout>
+                    ) : statsError ? (
+                      "Natijalar yuklanmadi"
+                    ) : (
+                      `${stats?.find((s) => s.kind === game.key)?.played || 0} ta yakunlangan mashq`
+                    )}
                   </span>
                   {typeof stats?.find((s) => s.kind === game.key)?.best ===
                     "number" && (

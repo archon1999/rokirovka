@@ -1,9 +1,11 @@
+import { pageIntros } from "../../shared/pageIntros";
+import { TermsSkeleton, LetterSkeleton } from "./LearningSkeletons";
 import { Link, useSearchParams } from "react-router";
 import { Button, Paper } from "@mui/material";
 import { SearchField } from "../../shared/SearchField";
 import { searchText } from "../../shared/text";
 import { useResource } from "../../shared/useResource";
-import { PageIntro, Loading, ErrorMessage, Empty } from "../../shared/ui";
+import { PageIntro, ErrorMessage, Empty } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 
 interface Term {
@@ -38,11 +40,7 @@ export default function GlossaryPage() {
   );
   return (
     <>
-      <PageIntro
-        eyebrow="SHAXMAT TILI"
-        title="Shaxmat atamalari."
-        description="O‘zbekcha tushuncha, inglizcha va ruscha nomlar."
-      />
+      <PageIntro eyebrow="SHAXMAT TILI" {...pageIntros["/glossary"]} />
       <div className="glossary-toolbar">
         <SearchField
           fullWidth
@@ -69,6 +67,7 @@ export default function GlossaryPage() {
         >
           Barchasi
         </Button>
+        {loading && <LetterSkeleton />}
         {letters.map((value) => (
           <Button
             key={value}
@@ -81,7 +80,7 @@ export default function GlossaryPage() {
         ))}
       </div>
       <ErrorMessage message={error} onRetry={reload} />
-      {loading && <Loading />}
+      {loading && <TermsSkeleton />}
       <div className="terms-grid">
         {terms?.map((t) => (
           <Paper component="article" className="term-card" key={t.term}>

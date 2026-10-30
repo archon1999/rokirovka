@@ -13,14 +13,13 @@ import {
   InputAdornment,
   TextField,
 } from "@mui/material";
-import { Brand } from "../../shared/Brand";
-import { ThemeButton } from "../../shared/ThemeButton";
 import { Icon } from "../../shared/Icon";
 import { post } from "../../shared/api";
 import { authLink, safeReturnPath } from "../../shared/navigation";
 import { useSession } from "../../app/Session";
 import type { User } from "../../shared/types";
-import { Loading } from "../../shared/ui";
+import { AuthLayout } from "./AuthLayout";
+import { AuthFormSkeleton } from "./AuthSkeleton";
 
 export default function AuthPage() {
   const { pathname } = useLocation();
@@ -74,202 +73,142 @@ export default function AuthPage() {
     }
   };
   return (
-    <div className="auth-page">
-      <header className="auth-header">
-        <Brand />
-        <div>
-          <Link className="auth-home-link" to="/">
-            <Icon name="ArrowLeft" size={16} />
-            Bosh sahifa
-          </Link>
-          <ThemeButton />
-        </div>
-      </header>
-      <main className="auth-main" id="main">
-        <section className="auth-story" aria-label="Rokirovka bilan o‘rganish">
-          <div className="auth-story-top">
-            <span className="auth-edition">Rokirovka profili</span>
-          </div>
-          <h2>
-            Darslar va natijalar
-            <br />
-            <span>profilingizda.</span>
-          </h2>
+    <AuthLayout>
+      {loading ? (
+        <AuthFormSkeleton register={register} />
+      ) : (
+        <div className="auth-form-card">
+          <span className="auth-form-icon">
+            <Icon name={register ? "UserPlus" : "LogIn"} size={24} />
+          </span>
+          <h1>{register ? "Akkaunt yaratish" : "Akkauntga kirish"}</h1>
           <p>
-            Mehmon natijalari akkaunt yaratganda saqlanadi. Email orqali boshqa
-            qurilmadan ham kirishingiz mumkin.
+            {register
+              ? "Darslar va mashq natijalarini saqlang."
+              : "Email va parolingizni kiriting."}
           </p>
-          <ul className="auth-benefits">
-            <li>
-              <Icon name="GraduationCap" size={21} />
-              <span>Tugallangan darslar va takrorlashlar</span>
-            </li>
-            <li>
-              <Icon name="Bookmark" size={21} />
-              <span>Saqlangan kitob va qo‘llanmalar</span>
-            </li>
-            <li>
-              <Icon name="BarChart3" size={21} />
-              <span>Puzzle natijalari va partiyalar tarixi</span>
-            </li>
-          </ul>
-        </section>
-        <section className="auth-form-section">
-          {loading ? (
-            <Loading count={1} />
-          ) : (
-            <div className="auth-form-card">
-              <span className="auth-form-icon">
-                <Icon name={register ? "UserPlus" : "LogIn"} size={24} />
-              </span>
-              <h1>{register ? "Akkaunt yaratish" : "Akkauntga kirish"}</h1>
-              <p>
-                {register
-                  ? "Darslar va mashq natijalarini saqlang."
-                  : "Email va parolingizni kiriting."}
-              </p>
-              {user?.is_guest && register && (
-                <Alert
-                  severity="success"
-                  icon={<Icon name="CheckCircle2" size={19} />}
-                >
-                  Mehmon profilingizdagi progress saqlanadi.
-                </Alert>
-              )}
-              <form
-                onSubmit={submit}
-                className="auth-form"
-                aria-label={register ? "Ro‘yxatdan o‘tish" : "Akkauntga kirish"}
-              >
-                {register && (
-                  <TextField
-                    label="Ismingiz"
-                    autoComplete="name"
-                    autoFocus
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    inputProps={{ minLength: 2, maxLength: 80 }}
-                    slotProps={{
-                      input: {
-                        startAdornment: (
-                          <InputAdornment position="start">
-                            <Icon name="UserRound" size={18} />
-                          </InputAdornment>
-                        ),
-                      },
-                    }}
-                  />
-                )}
-                <TextField
-                  label="Email"
-                  type="email"
-                  autoComplete="email"
-                  inputProps={{ autoCapitalize: "none", spellCheck: false }}
-                  autoFocus={!register}
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  slotProps={{
-                    input: {
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <Icon name="Mail" size={18} />
-                        </InputAdornment>
-                      ),
-                    },
-                  }}
-                />
-                <TextField
-                  label="Parol"
-                  type={visible ? "text" : "password"}
-                  autoComplete={register ? "new-password" : "current-password"}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  inputProps={{ minLength: register ? 8 : 1 }}
-                  helperText={
-                    register
-                      ? "Kamida 8 belgi. Harf va raqamlarni birlashtiring."
-                      : undefined
-                  }
-                  slotProps={{
-                    input: {
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <Icon name="LockKeyhole" size={18} />
-                        </InputAdornment>
-                      ),
-                      endAdornment: (
-                        <InputAdornment position="end">
-                          <IconButton
-                            type="button"
-                            aria-label={
-                              visible
-                                ? "Parolni yashirish"
-                                : "Parolni ko‘rsatish"
-                            }
-                            onClick={() => setVisible((v) => !v)}
-                            aria-pressed={visible}
-                            edge="end"
-                          >
-                            <Icon name={visible ? "EyeOff" : "Eye"} size={18} />
-                          </IconButton>
-                        </InputAdornment>
-                      ),
-                    },
-                  }}
-                />
-                {error && (
-                  <Alert severity="error" role="alert">
-                    {error}
-                  </Alert>
-                )}
-                <Button
-                  variant="contained"
-                  size="large"
-                  type="submit"
-                  disabled={busy}
-                  fullWidth
-                >
-                  {busy
-                    ? "Kutilmoqda…"
-                    : register
-                      ? "Akkaunt yaratish"
-                      : "Kirish"}
-                  <Icon name="ArrowRight" size={18} />
-                </Button>
-              </form>
-              <p className="auth-switch">
-                {register ? "Akkauntingiz bormi?" : "Akkauntingiz yo‘qmi?"}{" "}
-                <Link to={authLink(register ? "login" : "register", next)}>
-                  {register ? "Kirish" : "Ro‘yxatdan o‘tish"}
-                  <Icon name="ArrowUpRight" size={14} />
-                </Link>
-              </p>
-              <div className="auth-divider">
-                <span>yoki</span>
-              </div>
-              <Button
-                fullWidth
-                variant="outlined"
-                onClick={guest}
-                disabled={busy}
-              >
-                <Icon name="Compass" size={18} />
-                Mehmon sifatida davom etish
-              </Button>
-            </div>
+          {user?.is_guest && register && (
+            <Alert
+              severity="success"
+              icon={<Icon name="CheckCircle2" size={19} />}
+            >
+              Mehmon profilingizdagi progress saqlanadi.
+            </Alert>
           )}
-        </section>
-      </main>
-      <footer className="auth-footer">
-        <span>© {new Date().getFullYear()} Rokirovka</span>
-        <Link to="/learn">
-          Avval darslarni ko‘rish
-          <Icon name="ArrowUpRight" size={14} />
-        </Link>
-      </footer>
-    </div>
+          <form
+            onSubmit={submit}
+            className="auth-form"
+            aria-label={register ? "Ro‘yxatdan o‘tish" : "Akkauntga kirish"}
+          >
+            {register && (
+              <TextField
+                label="Ismingiz"
+                autoComplete="name"
+                autoFocus
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                inputProps={{ minLength: 2, maxLength: 80 }}
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <Icon name="UserRound" size={18} />
+                      </InputAdornment>
+                    ),
+                  },
+                }}
+              />
+            )}
+            <TextField
+              label="Email"
+              type="email"
+              autoComplete="email"
+              inputProps={{ autoCapitalize: "none", spellCheck: false }}
+              autoFocus={!register}
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Icon name="Mail" size={18} />
+                    </InputAdornment>
+                  ),
+                },
+              }}
+            />
+            <TextField
+              label="Parol"
+              type={visible ? "text" : "password"}
+              autoComplete={register ? "new-password" : "current-password"}
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              inputProps={{ minLength: register ? 8 : 1 }}
+              helperText={
+                register
+                  ? "Kamida 8 belgi. Harf va raqamlarni birlashtiring."
+                  : undefined
+              }
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Icon name="LockKeyhole" size={18} />
+                    </InputAdornment>
+                  ),
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        type="button"
+                        aria-label={
+                          visible ? "Parolni yashirish" : "Parolni ko‘rsatish"
+                        }
+                        onClick={() => setVisible((v) => !v)}
+                        aria-pressed={visible}
+                        edge="end"
+                      >
+                        <Icon name={visible ? "EyeOff" : "Eye"} size={18} />
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                },
+              }}
+            />
+            {error && (
+              <Alert severity="error" role="alert">
+                {error}
+              </Alert>
+            )}
+            <Button
+              variant="contained"
+              size="large"
+              type="submit"
+              disabled={busy}
+              fullWidth
+            >
+              {busy ? "Kutilmoqda…" : register ? "Akkaunt yaratish" : "Kirish"}
+              <Icon name="ArrowRight" size={18} />
+            </Button>
+          </form>
+          <p className="auth-switch">
+            {register ? "Akkauntingiz bormi?" : "Akkauntingiz yo‘qmi?"}{" "}
+            <Link to={authLink(register ? "login" : "register", next)}>
+              {register ? "Kirish" : "Ro‘yxatdan o‘tish"}
+              <Icon name="ArrowUpRight" size={14} />
+            </Link>
+          </p>
+          <div className="auth-divider">
+            <span>yoki</span>
+          </div>
+          <Button fullWidth variant="outlined" onClick={guest} disabled={busy}>
+            <Icon name="Compass" size={18} />
+            Mehmon sifatida davom etish
+          </Button>
+        </div>
+      )}
+    </AuthLayout>
   );
 }

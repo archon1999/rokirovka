@@ -1,14 +1,10 @@
+import { pageIntros } from "../../shared/pageIntros";
+import { CurriculumSkeleton } from "./LearningSkeletons";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Button, MenuItem, Select, Paper, ButtonBase } from "@mui/material";
 import { useResource } from "../../shared/useResource";
-import {
-  Empty,
-  ErrorMessage,
-  Loading,
-  PageIntro,
-  ProgressBar,
-} from "../../shared/ui";
+import { Empty, ErrorMessage, PageIntro, ProgressBar } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { SearchField } from "../../shared/SearchField";
 import { searchText } from "../../shared/text";
@@ -64,8 +60,7 @@ export default function LearnPage() {
     <>
       <PageIntro
         eyebrow="TA’LIM"
-        title="O‘rganish yo‘l xaritasi"
-        description="Olti bosqich: donalar, xavfsizlik, taktika, endshpil, debyut va partiya tahlili. Darsni o‘qing va doskada sinang."
+        {...pageIntros["/learn"]}
         action={
           <Button
             component={Link}
@@ -79,7 +74,7 @@ export default function LearnPage() {
       />
       <ErrorMessage message={error} onRetry={reload} />
       {loading ? (
-        <Loading />
+        <CurriculumSkeleton />
       ) : error ? null : (
         <div className="curriculum-layout">
           <aside className="curriculum-sidebar">

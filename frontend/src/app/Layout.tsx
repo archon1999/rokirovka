@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router";
 import { Alert } from "@mui/material";
 import { useSession } from "./Session";
@@ -8,6 +8,7 @@ import { RouteErrorBoundary } from "./RouteErrorBoundary";
 import { pageTitles } from "./navigation";
 import { SiteFooter } from "./layouts/SiteFooter";
 import { usePageNavigation } from "./usePageNavigation";
+import { RouteSkeleton } from "./RouteSkeleton";
 
 export function Layout() {
   const { error } = useSession();
@@ -69,7 +70,15 @@ export function Layout() {
       >
         {error && <Alert severity="error">Ulanishni tekshiring. {error}</Alert>}
         <RouteErrorBoundary key={location.pathname}>
-          <Outlet />
+          <Suspense
+            fallback={
+              <div className="skeleton-route" data-route-skeleton>
+                <RouteSkeleton />
+              </div>
+            }
+          >
+            <Outlet />
+          </Suspense>
         </RouteErrorBoundary>
       </main>
       {!focused && <SiteFooter />}

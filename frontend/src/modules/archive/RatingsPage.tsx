@@ -1,3 +1,5 @@
+import { pageIntros } from "../../shared/pageIntros";
+import { RatingsTableSkeleton } from "./ArchiveSkeletons";
 import { useEffect } from "react";
 import { Link, useSearchParams } from "react-router";
 import {
@@ -14,7 +16,7 @@ import {
   TableCell,
   TableBody,
 } from "@mui/material";
-import { PageIntro, ErrorMessage, Loading, Empty } from "../../shared/ui";
+import { PageIntro, ErrorMessage, Empty } from "../../shared/ui";
 import { SearchField } from "../../shared/SearchField";
 import { DataTable } from "../../shared/DataTable";
 import { Icon } from "../../shared/Icon";
@@ -74,8 +76,7 @@ export default function RatingsPage() {
     <>
       <PageIntro
         eyebrow="REYTINGLAR"
-        title="Jahon reytingi"
-        description="Klassik, rapid va blits bo‘yicha FIDE Top 100. Oylik ro‘yxatni kutilayotgan reyting bilan solishtiring."
+        {...pageIntros["/ratings"]}
         action={
           <Button
             component="a"
@@ -192,7 +193,7 @@ export default function RatingsPage() {
           </Alert>
         )}
         {loading ? (
-          <Loading count={1} />
+          <RatingsTableSkeleton expected={expected} />
         ) : (
           data && (
             <>

@@ -1,3 +1,5 @@
+import { DashboardSkeleton } from "./DashboardSkeleton";
+import { SkeletonLayout, SkIntro } from "../../shared/LoadingSkeleton";
 import { useState } from "react";
 import { useToast } from "../../app/providers/Toast";
 import { uzbekDate } from "../../shared/date";
@@ -8,7 +10,6 @@ import { useResource } from "../../shared/useResource";
 import {
   PageIntro,
   Empty,
-  Loading,
   ErrorMessage,
   ProgressBar,
   SectionTitle,
@@ -44,7 +45,13 @@ export default function DashboardPage() {
       setBusy(false);
     }
   };
-  if (sessionLoading) return <Loading />;
+  if (sessionLoading)
+    return (
+      <SkeletonLayout>
+        <SkIntro action />
+        <DashboardSkeleton />
+      </SkeletonLayout>
+    );
   if (!user)
     return (
       <>
@@ -138,7 +145,7 @@ export default function DashboardPage() {
       )}
       <ErrorMessage message={error} onRetry={error ? reload : undefined} />
       {loading ? (
-        <Loading count={4} />
+        <DashboardSkeleton />
       ) : error ? null : (
         <>
           <LearningPlanCard plan={data?.learning_plan} />

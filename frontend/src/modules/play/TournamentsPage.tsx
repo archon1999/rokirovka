@@ -1,3 +1,7 @@
+import {
+  TournamentListSkeleton,
+  TournamentDetailSkeleton,
+} from "./PlaySkeletons";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import {
@@ -18,7 +22,6 @@ import {
 import {
   PageIntro,
   ErrorMessage,
-  Loading,
   Empty,
   Pill,
   SectionTitle,
@@ -185,7 +188,7 @@ export default function TournamentsPage() {
       />
       {!id ? (
         <>
-          {list.loading && <Loading />}
+          {list.loading && <TournamentListSkeleton />}
           {list.data?.length === 0 && (
             <Empty
               title="Hozircha turnir yo‘q"
@@ -218,7 +221,7 @@ export default function TournamentsPage() {
         </>
       ) : !tournament ? (
         error ? null : (
-          <Loading />
+          <TournamentDetailSkeleton />
         )
       ) : (
         <>

@@ -1,8 +1,9 @@
+import { RaceLobbySkeleton } from "../play/PlaySkeletons";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { Button, Paper } from "@mui/material";
 import { useSession } from "../../app/Session";
-import { PageIntro, ErrorMessage, Loading, Pill } from "../../shared/ui";
+import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
 import { useToast } from "../../app/providers/Toast";
 import { Icon } from "../../shared/Icon";
 import { FocusHeader } from "../../shared/FocusHeader";
@@ -113,7 +114,7 @@ export default function RacePage() {
           </Button>
         </Paper>
       ) : !room ? (
-        !error && <Loading count={2} />
+        !error && <RaceLobbySkeleton />
       ) : (
         <>
           {!room.starts_at ? (

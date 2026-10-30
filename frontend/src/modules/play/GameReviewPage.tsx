@@ -1,3 +1,4 @@
+import { ReviewSkeleton } from "./PlaySkeletons";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { Button, ButtonBase, Paper } from "@mui/material";
@@ -5,7 +6,7 @@ import { useSession } from "../../app/Session";
 import { useToast } from "../../app/providers/Toast";
 import { api, post } from "../../shared/api";
 import Board from "../../shared/Board";
-import { PageIntro, ErrorMessage, Loading } from "../../shared/ui";
+import { PageIntro, ErrorMessage } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { useResource } from "../../shared/useResource";
 import { usePageTitle } from "../../shared/usePageTitle";
@@ -77,7 +78,7 @@ export default function GameReviewPage() {
     }
   };
   if (sessionLoading || (user && (initial.loading || source.loading)))
-    return <Loading />;
+    return <ReviewSkeleton />;
   if (!user)
     return (
       <>

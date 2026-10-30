@@ -99,6 +99,8 @@ Interaktiv darslar, shaxsiy partiya mashqlari, kunlik reja, bir xil kontent keng
 
 Sahifalarni interaktiv kezish, Back/Forward, saqlash, mobil menyu va jadvallar, poyga/turnir hamda akkaunt oqimi: [navigation and responsive review](docs/navigation-design-review.md).
 
+Sahifa tuzilishiga mos skeletonlar, lazy loading va desktop/mobil o‘lchovlar: [skeleton layout review](docs/skeleton-layout-review.md).
+
 ## Docker va server
 
 `.env.example` dan `.env` yarating va yangi maxfiy qiymatlarni tanlang:

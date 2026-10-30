@@ -1,11 +1,4 @@
-import {
-  Alert,
-  Skeleton,
-  Button,
-  Chip,
-  LinearProgress,
-  Typography,
-} from "@mui/material";
+import { Alert, Button, Chip, LinearProgress, Typography } from "@mui/material";
 import { Link } from "react-router";
 import type { ReactNode } from "react";
 import { Icon } from "./Icon";
@@ -60,20 +53,6 @@ export function SectionTitle({
           <Icon name="ArrowUpRight" size={17} />
         </Link>
       )}
-    </div>
-  );
-}
-export function Loading({ count = 3 }: { count?: number }) {
-  return (
-    <div className="card-grid" aria-label="Yuklanmoqda" aria-busy="true">
-      {Array.from({ length: count }, (_, i) => (
-        <Skeleton
-          key={i}
-          variant="rounded"
-          height={210}
-          sx={{ borderRadius: "18px" }}
-        />
-      ))}
     </div>
   );
 }
