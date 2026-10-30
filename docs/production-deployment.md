@@ -87,6 +87,8 @@ journalctl -u rokirovka-fide-sync.service -n 30 --no-pager
 
 ## Keyingi release
 
+`20261030T135058Z-f95294ca` — faqat frontend yangilanishi: umumiy 300 ms transitionlar, mavzu almashish effekti, shaxmat fonlari va SVG illustratsiyalar. `backend/`, `content/` va `deploy/` fayllari oldingi release bilan SHA-256 orqali solishtirildi va bir xil chiqdi. Shu sababli ishlayotgan `20261030T131258Z-d3d2b1d1` backend image’i saqlandi; migratsiya va kontent importi bajarilmadi. `release.json` ichidagi `backend` maydoni shu manbani ko‘rsatadi. PostgreSQL test dalili backend revision’iga tegishli, frontend esa 66 test va yangi production build bilan tekshirildi. Barcha 67 konteynerning ID’si saqlandi; yangi index va assetlar public HTTPS orqali tekshirildi. Eski ochiq tablar uchun avvalgi hashli assetlar ham yangi release’da bor.
+
 Manba faqat Git archive’dan, frontend esa production build’dan yangi `releases/` papkasiga yuklanadi. SQLite, lokal akkauntlar, `.env`, engine binary, `node_modules` va QA fayllari ko‘chirilmaydi. Har bir release uchun alohida image tag va `deploy.env` saqlanadi.
 
 Yangilashdan oldin backup oling; PostgreSQL testlari, migratsiyalar, kontent importi, production checks va container health’ni tekshiring. Frontend va backend bir xil release bo‘lishi uchun `/opt/rokirovka/current` ni atomik almashtiring. Qaytishda faqat oldin ishlagan, baza sxemasiga mos release’ni tanlang. Har release’dagi `previous-release.txt` avvalgi ishlagan nusxani ko‘rsatadi. `is_listed` ustuni katalog tanlovini o‘zgartiradi; eski shaxmatchining natijalari boshqa ismga ko‘chirilmaydi.
