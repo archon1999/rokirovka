@@ -77,6 +77,13 @@
     "highlights": [
       {
         "year": 2026,
+        "title": "Samarqand Olimpiadasida jamoaviy oltin",
+        "text": "Samarqandda g‘olib chiqqan O‘zbekiston terma jamoasi tarkibida o‘ynadi.",
+        "source_url": "https://gov.uz/en/cirns/news/view/225418",
+        "event_slug": "olympiad-2026"
+      },
+      {
+        "year": 2026,
         "title": "Nomzodlar turniri g‘olibi",
         "text": "Bir tur oldin g‘oliblikni ta’minladi va jahon chempioniga qarshi matchda o‘ynash huquqini oldi.",
         "source_url": "https://www.fide.com/sindarov-storms-to-candidates-victory-womens-title-hangs-in-the-balance/",
@@ -126,6 +133,13 @@
     "lichess_fide_url": "https://lichess.org/fide/14203987",
     "highlights": [
       {
+        "year": 2026,
+        "title": "Samarqand Olimpiadasida jamoaviy oltin",
+        "text": "Samarqandda g‘olib chiqqan O‘zbekiston terma jamoasi tarkibida o‘ynadi.",
+        "source_url": "https://gov.uz/en/cirns/news/view/225418",
+        "event_slug": "olympiad-2026"
+      },
+      {
         "year": 2025,
         "title": "Jahon kubogida kuchli to‘rtlik",
         "text": "Goada nokaut bosqichlaridan o‘tib, turnirni to‘rtinchi o‘rinda yakunladi.",
@@ -168,6 +182,13 @@
     ],
     "lichess_fide_url": "https://lichess.org/fide/14204223",
     "highlights": [
+      {
+        "year": 2026,
+        "title": "Samarqand Olimpiadasida jamoaviy oltin",
+        "text": "Samarqandda g‘olib chiqqan O‘zbekiston terma jamoasi tarkibida o‘ynadi.",
+        "source_url": "https://gov.uz/en/cirns/news/view/225418",
+        "event_slug": "olympiad-2026"
+      },
       {
         "year": 2022,
         "title": "Olimpiadada jamoaviy oltin",
@@ -251,6 +272,13 @@
     ],
     "lichess_fide_url": "https://lichess.org/fide/14200244",
     "highlights": [
+      {
+        "year": 2026,
+        "title": "Olimpiada chempionlarining sardori",
+        "text": "Samarqandda oltin medal olgan O‘zbekiston terma jamoasiga sardorlik qildi.",
+        "source_url": "https://gov.uz/en/cirns/news/view/225418",
+        "event_slug": "olympiad-2026"
+      },
       {
         "year": 2004,
         "title": "FIDE jahon chempioni",

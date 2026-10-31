@@ -8,7 +8,7 @@
     "end_date": "2026-09-27",
     "summary": "O‘zbekiston ochiq yo‘nalishda ikkinchi olimpiada oltinini o‘z maydonida qo‘lga kiritdi. So‘nggi turda Ukraina 2½–1½ hisobida yengildi; Nodirbek Abdusattorov birinchi doskada ham oltin medal oldi.",
     "source_url": "https://www.fide.com/uzbekistans-dream-finish-olympiad-gold-in-samarkand/",
-    "checked_on": "2026-10-30",
+    "checked_on": "2026-10-31",
     "results": [
       {
         "name": "O‘zbekiston terma jamoasi",
@@ -23,6 +23,46 @@
         "score": "",
         "award": "Oltin medal",
         "category": "Ochiq yo‘nalish · 1-doska"
+      },
+      {
+        "player_slug": "abdusattorov",
+        "rank": 1,
+        "score": "",
+        "award": "Jamoaviy oltin medal",
+        "category": "Ochiq yo‘nalish · jamoaviy",
+        "source_url": "https://gov.uz/en/cirns/news/view/225418"
+      },
+      {
+        "player_slug": "sindarov",
+        "rank": 1,
+        "score": "",
+        "award": "Jamoaviy oltin medal",
+        "category": "Ochiq yo‘nalish · jamoaviy",
+        "source_url": "https://gov.uz/en/cirns/news/view/225418"
+      },
+      {
+        "player_slug": "yakubboev",
+        "rank": 1,
+        "score": "",
+        "award": "Jamoaviy oltin medal",
+        "category": "Ochiq yo‘nalish · jamoaviy",
+        "source_url": "https://gov.uz/en/cirns/news/view/225418"
+      },
+      {
+        "player_slug": "vokhidov",
+        "rank": 1,
+        "score": "",
+        "award": "Jamoaviy oltin medal",
+        "category": "Ochiq yo‘nalish · jamoaviy",
+        "source_url": "https://gov.uz/en/cirns/news/view/225418"
+      },
+      {
+        "player_slug": "madaminov",
+        "rank": 1,
+        "score": "",
+        "award": "Jamoaviy oltin medal",
+        "category": "Ochiq yo‘nalish · jamoaviy",
+        "source_url": "https://gov.uz/en/cirns/news/view/225418"
       }
     ]
   },

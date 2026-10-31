@@ -26,7 +26,7 @@ class CompetitionCollectionTests(TestCase):
 
     def test_collection_covers_missing_years_and_all_six_profile_histories(self):
         self.assertEqual(Event.objects.count(), 24)
-        self.assertEqual(Result.objects.count(), 49)
+        self.assertEqual(Result.objects.count(), 54)
         self.assertEqual(
             set(Season.objects.values_list("year", flat=True)),
             {
@@ -74,6 +74,24 @@ class CompetitionCollectionTests(TestCase):
         self.assertEqual(olympiad.results.get(player__slug="vokhidov").category, "Ochiq yo‘nalish · 4-doska")
         self.assertEqual(olympiad.results.get(player__slug="vokhidov").rank, 1)
         self.assertEqual(olympiad.results.get(player=None, category="Ochiq yo‘nalish").rank, 3)
+
+    def test_samarkand_team_gold_reaches_all_five_profiles_without_inventing_board_medals(self):
+        event = Event.objects.get(slug="olympiad-2026")
+        roster = {"abdusattorov", "sindarov", "yakubboev", "vokhidov", "madaminov"}
+        team_gold = event.results.filter(category="Ochiq yo‘nalish · jamoaviy")
+        self.assertEqual(set(team_gold.values_list("player__slug", flat=True)), roster)
+        self.assertTrue(all(r.rank == 1 and r.award == "Jamoaviy oltin medal" for r in team_gold))
+        self.assertEqual(event.results.filter(category__contains="doska").count(), 1)
+        self.assertEqual(event.results.get(category__contains="doska").player.slug, "abdusattorov")
+        self.assertFalse(event.results.filter(player__slug="kasimdzhanov").exists())
+        for slug in roster:
+            profile = self.client.get(f"/api/uzbekistan/players/{slug}/").json()
+            gold = [
+                r
+                for r in profile["results"]
+                if r["event_slug"] == event.slug and r["category"] == "Ochiq yo‘nalish · jamoaviy"
+            ]
+            self.assertEqual(len(gold), 1)
 
     def test_existing_scores_are_linked_to_their_competition_and_still_replay(self):
         expected = {

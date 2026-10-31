@@ -82,13 +82,13 @@ class MasterCollectionTests(TestCase):
                 self.assertEqual(game["collection"], "uzbek")
                 self.assertIn(player.slug, [p["slug"] for p in game["players"]])
         overview = self.client.get("/api/uzbekistan/").json()
-        self.assertEqual(overview["game_count"], 13)
+        self.assertEqual(overview["game_count"], 14)
         self.assertEqual(len(overview["games"]), 6)
         self.assertTrue(all(g["players"] for g in overview["games"]))
 
     def test_catalog_has_modern_rapid_and_blitz_but_defers_full_scores_to_detail(self):
         data = self.client.get("/api/master-games/").json()
-        self.assertEqual(len(data["games"]), 35)
+        self.assertEqual(len(data["games"]), 36)
         self.assertEqual(len(data["players"]), 6)
         for game in data["games"]:
             self.assertNotIn("pgn", game)
@@ -101,6 +101,22 @@ class MasterCollectionTests(TestCase):
         self.assertEqual(self.client.get("/api/master-games/missing/").status_code, 404)
         results = self.client.get("/api/search/?q=Fischer").json()
         self.assertTrue(any(r["kind"] == "Partiya" and "master=" in r["url"] for r in results))
+
+    def test_sindarov_clutch_game_has_verified_date_format_and_player_link(self):
+        slug = "nakamura-sindarov-2026-clutch-chess"
+        data = self.client.get(f"/api/master-games/{slug}/").json()
+        self.assertEqual(data["date"], "2026-10-29")
+        self.assertEqual(data["headers"]["Date"], "2026.10.29")
+        self.assertEqual(data["headers"]["TimeControl"], "600+5")
+        self.assertEqual(data["details"]["original_date"], "2026.10.27")
+        self.assertEqual(data["details"]["speed"], "rapid")
+        self.assertEqual(data["result"], "0-1")
+        self.assertEqual(len(data["moves"]), 76)
+        self.assertEqual(data["san"][45], "Bxg4")
+        self.assertEqual(data["san"][-1], "Bc1")
+        self.assertEqual([p["slug"] for p in data["players"]], ["sindarov"])
+        profile = self.client.get("/api/uzbekistan/players/sindarov/").json()
+        self.assertIn(slug, [g["slug"] for g in profile["games"]])
 
     def test_seed_is_idempotent_and_rejects_an_invalid_batch_without_partial_writes(self):
         count = MasterGame.objects.count()

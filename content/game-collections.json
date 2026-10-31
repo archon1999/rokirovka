@@ -5,6 +5,7 @@
     "description": "Olti shaxmatchining turli uslublarini solishtiring: hujum, qarshi o‘yin va endshpil.",
     "goal": "Har partiyadan oldin muhim vaziyatni mustaqil yechib ko‘ring.",
     "games": [
+      "nakamura-sindarov-2026-clutch-chess",
       "abdusattorov-carlsen-2021-rapid",
       "gukesh-abdusattorov-2022-olympiad",
       "wei-yi-sindarov-2025-world-cup-final",
@@ -49,6 +50,7 @@
     "description": "Tezkor partiyalarda ham chuqur hisob, himoya va endshpil texnikasi qanday ishlashini kuzating.",
     "goal": "Vaqt kamligida avval tekshirilishi kerak bo‘lgan nomzod yurishlarni ajrating.",
     "games": [
+      "nakamura-sindarov-2026-clutch-chess",
       "abdusattorov-carlsen-2021-rapid",
       "carlsen-vokhidov-2018-rapid",
       "wei-yi-sindarov-2025-world-cup-final",

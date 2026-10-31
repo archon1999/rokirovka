@@ -1,5 +1,51 @@
 [
   {
+    "slug": "nakamura-sindarov-2026-clutch-chess",
+    "white": "Hikaru Nakamura",
+    "black": "Javohir Sindarov",
+    "date": "2026-10-29",
+    "year": 2026,
+    "result": "0-1",
+    "event_slug": null,
+    "pgn": "[Event \"2026 Clutch Chess: Champions Showdown\"]\n[Site \"Saint Louis, United States\"]\n[Date \"2026.10.29\"]\n[Round \"17.2\"]\n[White \"Hikaru Nakamura\"]\n[Black \"Javohir Sindarov\"]\n[Result \"0-1\"]\n[WhiteElo \"2738\"]\n[WhiteFideId \"2016192\"]\n[BlackElo \"2747\"]\n[BlackFideId \"14205483\"]\n[TimeControl \"600+5\"]\n[ECO \"A65\"]\n[Opening \"Benoni Defense: King's Pawn Line, with Bg5\"]\n\n1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f3 O-O 6. Bg5 c5 7. d5 a6 8. a4 e6 9.\nQd2 exd5 10. cxd5 Re8 11. Nge2 Nbd7 12. Ng3 Qc7 13. Be2 c4 14. O-O Rb8 15. Be3\nh5 16. Rfc1 h4 17. Nh1 h3 18. g4 b5 19. axb5 axb5 20. b4 cxb3 21. Nxb5 Qd8 22.\nRab1 Ne5 23. Nd4 Bxg4 24. fxg4 Nxe4 25. Qd1 b2 26. Rc2 Qh4 27. Bf2 Nxf2 28.\nNxf2 Rb4 29. Nf3 Rxg4+ 30. Kf1 Nxf3 31. Nxg4 Rxe2 32. Rxe2 Qxg4 33. Rf2 Qg1+\n34. Ke2 Nd4+ 35. Ke3 Bh6+ 36. Kxd4 Qxf2+ 37. Kc4 Qxh2 38. Kb5 Bc1 0-1",
+    "summary": "Sindarov qora donalarda fil va rux qurbonliklari bilan Nakamuraning shohini markazga chiqaradi. O‘tkinchi b-piyoda ham tahdidlarni kuchaytiradi; partiya 38...Bc1 bilan tugaydi.",
+    "source_url": "https://lichess.org/broadcast/2026-clutch-chess-champions-showdown/round-9/GhpkcmaD/uWajdLOz",
+    "player_fide_ids": [
+      "14205483"
+    ],
+    "details": {
+      "title": "Shohni markazga olib chiqqan hujum",
+      "event_name": "Clutch Chess: Champions Showdown 2026",
+      "site": "Sent-Luis, AQSh",
+      "round": "9-tur · 1-partiya (17-partiya)",
+      "topics": [
+        "attack",
+        "sacrifice",
+        "calculation"
+      ],
+      "question": "23...Bxg4 oldidan to‘xtang. Qora fil olinganidan so‘ng e4 va g4 kataklariga qanday kirib boradi? b-piyodaning tahdidi bilan shohga hujumni birga hisoblang.",
+      "focus_ply": 45,
+      "source_label": "Lichess · turnir translyatsiyasi",
+      "source_note": "Translyatsiyadagi Date 2026.10.27 va TimeControl 10+5 yozuvlari tashkilotchining jadvali bilan tekshirildi: o‘yin 29-oktabrda, 10 daqiqa + 5 soniyada o‘ynalgan. PGN uchun vaqt 600+5 sifatida yozildi. Asl Round 17.2 — 17-partiyaning ikkinchi doskasi; rasmiy jadvalda bu 9-turdagi birinchi partiya.",
+      "original_date": "2026.10.27",
+      "original_time_control": "10+5",
+      "checked_on": "2026-10-31",
+      "speed": "rapid",
+      "media_note": "29-oktabrdagi ushbu g‘alaba zamonaviy rapid hujum namunasi sifatida tanlandi. Shohning d4 gacha chiqishi va ketma-ket qurbonliklar partiyaning esda qoladigan nuqtalaridir.",
+      "context_sources": [
+        {
+          "title": "Saint Louis Chess Club · jadval va vaqt nazorati",
+          "url": "https://saintlouischessclub.org/event/2026-clutch-chess-champions-showdown/"
+        },
+        {
+          "title": "Chess.com · turnir reportaji va kun partiyasi",
+          "url": "https://www.chess.com/news/view/sindarov-wins-2026-clutch-chess-champions-showdown"
+        }
+      ],
+      "order": 0
+    }
+  },
+  {
     "slug": "gukesh-carlsen-2025-norway",
     "white": "Gukesh D",
     "black": "Magnus Carlsen",
