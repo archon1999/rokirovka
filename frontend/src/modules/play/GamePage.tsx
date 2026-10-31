@@ -42,6 +42,29 @@ export default function GamePage() {
   const terminal = useRef(false);
   const latest = useRef({ id: "", revision: -1 });
   const moveList = useRef<HTMLDivElement>(null);
+  const count = index ?? game?.moves.length ?? 0;
+  const selectPosition = useCallback((position: number | null) => {
+    const total = game?.moves.length ?? 0;
+    setIndex(position === null || position >= total ? null : Math.max(0, position));
+  }, [game?.moves.length]);
+  useEffect(() => {
+    if (!game) return;
+    const navigate = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (event.altKey || event.ctrlKey || event.metaKey ||
+        target?.closest('input, textarea, select, [contenteditable="true"], .chessboard, [role="grid"], [role="slider"]') ||
+        document.querySelector('[role="dialog"]')) return;
+      if (event.key === "ArrowLeft") selectPosition(count - 1);
+      else if (event.key === "ArrowRight") selectPosition(count + 1);
+      else if (event.key === "Home") selectPosition(0);
+      else if (event.key === "End") selectPosition(null);
+      else if (event.key.toLowerCase() === "f" && !event.repeat) setFlipped((value) => !value);
+      else return;
+      event.preventDefault();
+    };
+    window.addEventListener("keydown", navigate);
+    return () => window.removeEventListener("keydown", navigate);
+  }, [game?.id, count, selectPosition]);
   useEffect(() => {
     const element = moveList.current;
     if (element && index === null) element.scrollTop = element.scrollHeight;
@@ -152,7 +175,6 @@ export default function GamePage() {
       ? !!game.viewer_color
       : game.viewer_color === game.turn;
   const active = game.status === "active";
-  const count = index ?? game.moves.length;
   const fen =
     index === null ? game.fen : replayFen(game.start_fen, game.moves, count);
   const orientation = flipped
@@ -217,40 +239,16 @@ export default function GamePage() {
                   ? "Turnir partiyasi"
                   : "Do‘st bilan"
         }
-      >
-        <Tooltip title="Doskani aylantirish">
-          <IconButton
-            aria-label="Doskani aylantirish"
-            onClick={() => setFlipped((x) => !x)}
-          >
-            <Icon name="RotateCcw" size={17} />
-          </IconButton>
-        </Tooltip>
-      </FocusHeader>
+      />
       <ErrorMessage message={error} />
       <div className="focus-layout game-focus-layout">
-        <div className="game-board-column">
-          {playerCard(orientation === "white" ? "black" : "white")}
-          <Board
-            fen={fen}
-            lastMove={game.moves[count - 1]}
-            orientation={orientation}
-            onMove={move}
-            disabled={!active || !myTurn || busy || index !== null}
-          />
-          {playerCard(orientation === "white" ? "white" : "black")}
-          <div className="focus-board-hint">
-            <a href={`/api/games/${id}/pgn/`} download>
-              <Icon name="Download" size={13} />
-              PGN
-            </a>
-          </div>
-        </div>
-        <Paper component="aside" className="focus-panel game-sidebar">
-          <div className={"game-status" + (active && myTurn && !busy ? " is-my-turn" : "")} role="status">
-            <span className="game-status-mark"><Icon name={game.status === "finished" ? "Flag" : busy ? "Cpu" : "Swords"} size={18} /></span>
+        <Paper component="aside" className="focus-panel game-tools" aria-label="Partiya boshqaruvlari">
+          <div className={"game-status" + (active && myTurn && !busy && index === null ? " is-my-turn" : "")} role="status">
+            <span className="game-status-mark"><Icon name={index !== null ? "Layers" : game.status === "finished" ? "Flag" : busy ? "Cpu" : "Swords"} size={18} /></span>
             <span className="game-status-copy">
-              {game.status === "waiting"
+              {index !== null
+                ? "Tarix ko‘rinishi"
+                : game.status === "waiting"
                 ? "Raqib kutilmoqda"
                 : game.status === "finished"
                   ? "Partiya yakunlandi"
@@ -261,12 +259,16 @@ export default function GamePage() {
                     : game.mode === "local" ? `${game.turn === "white" ? "Oq" : "Qora"} yuradi` : myTurn
                       ? "Sizning yurishingiz"
                       : "Raqibning yurishi"}
-              <small>{game.mode === "computer" ? "Kompyuter bilan mashq" : game.rated ? "Reytingli partiya" : "Erkin partiya"}</small>
+              <small>{index !== null && active ? "Partiya davom etmoqda" : game.mode === "computer" ? "Kompyuter bilan mashq" : game.rated ? "Reytingli partiya" : "Erkin partiya"}</small>
             </span>
-            {game.check && active && <Pill>Shax</Pill>}
+            {game.check && active && index === null && <Pill>Shax</Pill>}
             {active && game.viewer_color && <Tooltip title="Taslim bo‘lish"><IconButton className="game-resign-quick" aria-label="Taslim bo‘lish" disabled={busy} onClick={() => setConfirm(true)}><Icon name="Flag" size={18} /></IconButton></Tooltip>}
           </div>
-          <div className="game-compact-players">{playerCard("black")}{playerCard("white")}</div>
+          <div className="game-compact-players">{playerCard(orientation === "white" ? "black" : "white")}{playerCard(orientation === "white" ? "white" : "black")}</div>
+          {active && <div className="game-facts">
+            <span><Icon name="UserRound" size={15} />{game.mode === "local" ? "Ikki kishi, bir doska" : game.viewer_color ? `Siz: ${game.viewer_color === "white" ? "oq" : "qora"}` : "Kuzatuvchi"}</span>
+            <span><Icon name="Clock3" size={15} />{game.mode === "local" ? "Vaqtsiz o‘yin" : game.increment_ms ? `Har yurishga +${game.increment_ms / 1000} soniya` : "Qo‘shimcha vaqtsiz"}</span>
+          </div>}
           {game.status === "waiting" && (
             <div className="invite-card">
               <Icon name="Users" size={32} />
@@ -360,55 +362,21 @@ export default function GamePage() {
               </Button>
             </div>
           )}
-          <div
-            className="move-list focus-move-list"
-            ref={moveList}
-            role="region"
-            aria-label="Partiya yurishlari"
-            tabIndex={0}
-          >
-            <div className="move-list-heading">
-              <span><Icon name="Layers" size={14} />Yurishlar</span>
-              <Tooltip title="Partiyani PGN sifatida yuklab olish"><IconButton component="a" href={`/api/games/${id}/pgn/`} download size="small" aria-label="PGN yuklab olish"><Icon name="Download" size={15} /></IconButton></Tooltip>
-            </div>
-            {game.san.length === 0 ? (
-              <div className="game-empty-notation"><Icon name="Grid2X2" size={28} /><strong>Doska sizniki</strong><p>Donani suring yoki dona va katakni bosing.</p></div>
-            ) : (
-              analysisMoveRows(game.start_fen, game.san).map((row) => (
-                <div className="move-pair" key={row.number}>
-                  <span>{row.number}.</span>
-                  {(["white", "black"] as const).map((side) => {
-                    const cell = row[side];
-                    return cell ? <ButtonBase key={side} className={count === cell.index ? "active" : ""} disabled={active} aria-current={count === cell.index ? "step" : undefined} onClick={() => setIndex(cell.index)}>{cell.san}</ButtonBase> : <span key={side} />;
-                  })}
-                </div>
-              ))
-            )}
-          </div>
-          {!active && (
-            <div className="replay-controls">
-              <IconButton aria-label="Boshiga" onClick={() => setIndex(0)}>
-                <Icon name="RotateCcw" size={17} />
-              </IconButton>
-              <IconButton
-                aria-label="Oldingi yurish"
-                onClick={() => setIndex(Math.max(0, count - 1))}
-              >
-                <Icon name="ChevronLeft" size={18} />
-              </IconButton>
-              <IconButton
-                aria-label="Keyingi yurish"
-                onClick={() =>
-                  setIndex(count + 1 >= game.moves.length ? null : count + 1)
-                }
-              >
-                <Icon name="ChevronRight" size={18} />
-              </IconButton>
-              <Button size="small" onClick={() => setIndex(null)}>
-                Hozirgi vaziyat
+          <nav className="game-tool-list" aria-label="Doska asboblari">
+            <Tooltip title="Doskani aylantirish · F">
+              <Button aria-label="Doskani aylantirish" onClick={() => setFlipped((value) => !value)}>
+                <Icon name="RotateCcw" size={17} /><span className="game-tool-text">Doskani aylantirish</span><kbd>F</kbd>
               </Button>
-            </div>
-          )}
+            </Tooltip>
+            <Tooltip title="Partiyani PGN sifatida yuklab olish">
+              <Button component="a" href={`/api/games/${id}/pgn/`} download aria-label="PGN yuklab olish">
+                <Icon name="Download" size={17} /><span className="game-tool-text">PGN yuklab olish</span>
+              </Button>
+            </Tooltip>
+            <Button component={Link} to={game.tournament ? `/tournaments/${game.tournament}` : "/play"} className="game-tool-back">
+              <Icon name={game.tournament ? "Trophy" : "Swords"} size={17} /><span>{game.tournament ? "Turnir jadvali" : "O‘yin tanlash"}</span>
+            </Button>
+          </nav>
           {active && game.viewer_color && (
             <div className="game-actions">
               {game.draw_offer_by && game.draw_offer_by !== user?.id && (
@@ -444,6 +412,46 @@ export default function GamePage() {
               </Button>
             </div>
           )}
+        </Paper>
+        <div className="game-board-column">
+          {playerCard(orientation === "white" ? "black" : "white")}
+          <Board
+            fen={fen}
+            lastMove={game.moves[count - 1]}
+            orientation={orientation}
+            onMove={move}
+            disabled={!active || !myTurn || busy || index !== null}
+          />
+          {playerCard(orientation === "white" ? "white" : "black")}
+        </div>
+        <Paper component="aside" className="focus-panel game-sidebar" aria-label="Partiya yurishlari va navigatsiya">
+          <div className="move-list-heading">
+            <span><Icon name="Layers" size={16} />Yurishlar</span>
+            <small>{Math.ceil(game.san.length / 2)} yurish</small>
+          </div>
+          <div className="move-list focus-move-list" ref={moveList} role="region" aria-label="Partiya yurishlari" tabIndex={0}>
+            {game.san.length === 0 ? (
+              <div className="game-empty-notation">Hali yurish yo‘q.</div>
+            ) : (
+              analysisMoveRows(game.start_fen, game.san).map((row) => (
+                <div className="move-pair" key={row.number}>
+                  <span>{row.number}.</span>
+                  {(["white", "black"] as const).map((side) => {
+                    const cell = row[side];
+                    return cell ? <ButtonBase key={side} className={count === cell.index ? "active" : ""} aria-current={count === cell.index ? "step" : undefined} onClick={() => selectPosition(cell.index)}>{cell.san}</ButtonBase> : <span key={side} />;
+                  })}
+                </div>
+              ))
+            )}
+          </div>
+          <nav className="game-replay-controls" aria-label="Yurishlar navigatsiyasi">
+            <Tooltip title="Boshlang‘ich vaziyat · Home"><span><IconButton aria-label="Boshiga" disabled={count === 0} onClick={() => selectPosition(0)}><Icon name="ChevronsLeft" size={19} /></IconButton></span></Tooltip>
+            <Tooltip title="Oldingi yurish · ←"><span><IconButton aria-label="Oldingi yurish" disabled={count === 0} onClick={() => selectPosition(count - 1)}><Icon name="ChevronLeft" size={20} /></IconButton></span></Tooltip>
+            <span className="game-ply-count" aria-label={`${count} / ${game.moves.length}`}>{count}<span> / {game.moves.length}</span></span>
+            <Tooltip title="Keyingi yurish · →"><span><IconButton aria-label="Keyingi yurish" disabled={count >= game.moves.length} onClick={() => selectPosition(count + 1)}><Icon name="ChevronRight" size={20} /></IconButton></span></Tooltip>
+            <Tooltip title={active ? "Jonli vaziyatga qaytish · End" : "Oxirgi vaziyat · End"}><span><IconButton aria-label={active ? "Jonli vaziyatga qaytish" : "Oxirgi vaziyat"} className={index !== null ? "game-return-live" : undefined} disabled={index === null} onClick={() => selectPosition(null)}><Icon name={active ? "Activity" : "ChevronsRight"} size={19} /></IconButton></span></Tooltip>
+          </nav>
+          <span className="game-navigation-hint"><span>← → yurishlar</span><span>End · oxiriga</span></span>
         </Paper>
       </div>
       <Dialog open={confirm} onClose={() => setConfirm(false)}>

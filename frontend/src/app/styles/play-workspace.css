@@ -1,59 +1,11 @@
 .race-expand.MuiIconButton-root { display: none; }
 .race-lane-mistakes { font-size: 9px; color: var(--muted); margin-left: auto; white-space: nowrap; }
 .race-lane-mistakes + .race-score { margin-left: 8px; }
-.game-compact-players { display: none; }
 .focus-solution-quick.MuiIconButton-root { display: none; }
-.game-resign-quick.MuiIconButton-root { display: none; }
-.focus-layout.game-focus-layout { grid-template-columns: minmax(0, var(--board-size)) minmax(300px, 1fr); gap: 24px; justify-content: stretch; }
-.game-board-column > .focus-board-hint { display: none; }
-.game-focus-layout .player-bar { min-height: 56px; gap: 10px; padding-block: 8px; }
-.game-focus-layout .player-avatar { width: 34px; height: 34px; border: 0; border-radius: 9px; }
-.game-focus-layout .player-bar strong { font-size: 13px; }
-.game-focus-layout .player-bar small { font-size: 10px; margin-top: 2px; }
-.game-focus-layout .game-clock { min-width: 102px; padding: 8px 14px; font-size: 30px; font-weight: 550; letter-spacing: -.04em; background: var(--subtle); color: var(--muted); }
-.game-focus-layout .game-clock.running { background: color-mix(in srgb, var(--green) 12%, var(--surface)); color: var(--green); box-shadow: inset 3px 0 var(--green); }
-.MuiPaper-root.game-sidebar.focus-panel { padding: 0; margin-top: 8px; overflow: hidden; display: flex; flex-direction: column; max-height: calc(100dvh - 110px); }
-.game-sidebar .game-status { padding: 16px 18px; min-height: 72px; gap: 12px; background: var(--subtle); flex-shrink: 0; }
-.game-status-mark { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: var(--muted); background: var(--surface); flex-shrink: 0; }
-.game-status-copy { margin-right: auto; font-size: 14px; font-weight: 600; line-height: 1.5; }
-.game-status-copy small { display: block; color: var(--muted); font-size: 10px; font-weight: 400; margin-top: 2px; }
-.game-status.is-my-turn { background: color-mix(in srgb, var(--green) 7%, var(--surface)); }
-.game-status.is-my-turn .game-status-mark { color: var(--green); }
-.game-sidebar .focus-move-list { margin: 0; padding: 8px 14px 12px; min-height: 170px; max-height: min(42dvh, 390px); }
-.game-sidebar .move-list-heading { position: sticky; top: -8px; background: var(--surface); z-index: 1; align-items: center; margin: 0 0 5px; padding: 6px 0; font-size: 11px; letter-spacing: 0; font-weight: 500; }
 .move-list-heading > span { display: inline-flex; align-items: center; gap: 7px; }
-.game-sidebar .move-pair { min-height: 34px; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr); gap: 0; border-radius: 6px; }
-.game-sidebar .move-pair > span { text-align: center; font-size: 11px; }
-.game-sidebar .move-pair > .MuiButtonBase-root { min-height: 34px; font-size: 14px; font-weight: 500; padding: 5px 12px; justify-content: flex-start; }
-.game-sidebar .move-pair > .MuiButtonBase-root.active { background: color-mix(in srgb, var(--green) 12%, var(--surface)); color: var(--green); font-weight: 650; }
-.game-empty-notation { text-align: center; color: var(--muted); padding: 25px 16px; }
-.game-empty-notation > svg { color: var(--green); opacity: .6; margin-bottom: 10px; }
-.game-empty-notation strong { display: block; color: var(--ink); font-size: 13px; font-weight: 500; }
-.game-empty-notation p { font-size: 11px; margin-top: 5px; }
-.game-sidebar .game-actions { padding: 10px 14px; margin: 0; background: var(--subtle); flex-shrink: 0; }
-.game-sidebar .game-actions .MuiButton-root { min-height: 40px; font-size: 12px; }
-.game-sidebar .game-result { padding: 22px 18px 12px; }
-.game-sidebar .replay-controls { padding: 8px 14px; background: var(--subtle); }
 @media (max-width: 900px) {
   .focus-mobile-clock { line-height: 1; font-size: 22px; }
   .main-container.play-main:has(.puzzle-focus-layout), .main-container.play-main:has(.game-focus-layout) { padding-bottom: 8px; }
-  .focus-layout.game-focus-layout { grid-template-columns: minmax(0, 560px); gap: 12px; justify-content: center; }
-  .game-focus-layout .player-bar { min-height: 48px; padding-block: 6px; }
-  .game-focus-layout .game-clock { font-size: 26px; min-width: 90px; padding: 6px 12px; }
-  .MuiPaper-root.game-sidebar.focus-panel { max-height: none; margin-top: 0; }
-  .game-sidebar .game-status { min-height: 50px; padding: 10px 14px; }
-  .game-status-copy { font-size: 12px; }
-  .game-status-copy small { display: none; }
-  .game-status-mark { width: 28px; height: 28px; }
-  .game-sidebar .focus-move-list { min-height: 0; max-height: clamp(68px, calc(100dvh - 100vw - 214px), 180px); padding: 4px 12px 8px; }
-  .game-resign-quick.MuiIconButton-root { display: inline-flex; width: 44px; height: 44px; margin: -7px -8px -7px 0; }
-  .game-sidebar .game-actions > .game-resign { display: none; }
-  .game-sidebar .game-actions:not(:has(> :not(.game-resign))) { display: none; }
-  .game-sidebar .move-list-heading { padding: 3px 0; }
-  .game-empty-notation { padding: 10px; }
-  .game-empty-notation > svg, .game-empty-notation p { display: none; }
-  .game-sidebar .game-actions { padding: 5px 12px; }
-  .game-sidebar .game-actions .MuiButton-root { min-height: 44px; }
   .MuiPaper-root.puzzle-controls { padding: 14px; }
   .puzzle-controls .focus-stats { padding-block: 8px; }
   .puzzle-controls .focus-stats strong { font-size: 19px; }
@@ -88,7 +40,6 @@
   .race-controls > .MuiButton-root:last-child { min-height: 36px; color: var(--muted); }
 }
 @media (max-height: 740px) and (max-width: 600px) {
-  .game-empty-notation { display: none; }
   .race-controls .race-track { position: relative; }
   .race-controls .race-track-heading { position: absolute; top: 0; right: 0; padding: 0; z-index: 1; }
   .race-controls .race-track-heading > span, .race-controls .race-track-heading > small { display: none; }
@@ -102,13 +53,5 @@
 }
 @media (orientation: landscape) and (max-height: 600px) and (min-width: 600px) {
   .focus-layout.puzzle-focus-layout { --board-size: min(calc(100vw - 350px), calc(100dvh - 132px)); grid-template-columns: minmax(0, var(--board-size)) minmax(260px, 1fr); gap: 18px; }
-  .focus-layout.game-focus-layout { --board-size: min(calc(100vw - 350px), calc(100dvh - 106px)); grid-template-columns: minmax(0, var(--board-size)) minmax(260px, 1fr); gap: 18px; }
-  .game-board-column > .player-bar { display: none; }
-  .game-compact-players { display: block; padding-inline: 12px; }
-  .game-compact-players .player-bar { min-height: 36px; padding-block: 3px; }
-  .game-compact-players .player-avatar, .game-compact-players .player-bar small { display: none; }
-  .game-compact-players .game-clock { font-size: 19px; min-width: 72px; padding: 4px 8px; }
-  .game-sidebar .focus-move-list { max-height: 80px; }
-  .MuiPaper-root.game-sidebar.focus-panel, .MuiPaper-root.race-controls.focus-panel { max-height: calc(100dvh - 90px); overflow-y: auto; }
-  .game-sidebar .game-status { min-height: 40px; padding-block: 6px; }
+  .MuiPaper-root.race-controls.focus-panel { max-height: calc(100dvh - 90px); overflow-y: auto; }
 }

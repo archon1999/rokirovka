@@ -29,7 +29,7 @@ export function WorkspaceSkeleton({
   const game = kind === "game";
   const player = () => (
     <div className="player-bar">
-      <SkBlock width={40} height={40} />
+      <span className="player-avatar"><SkBlock width={28} height={28} /></span>
       <div>
         <strong>
           <SkText width={160} />
@@ -43,26 +43,45 @@ export function WorkspaceSkeleton({
       </span>
     </div>
   );
+  if (game) return (
+    <SkeletonLayout>
+      {header && <SkFocusHeader />}
+      <div className="focus-layout game-focus-layout">
+        <Paper component="aside" className="focus-panel game-tools">
+          <div className="game-status">
+            <span className="game-status-mark"><SkBlock width={22} height={22} /></span>
+            <span className="game-status-copy"><SkText width="85%" /><small><SkText width="75%" /></small></span>
+          </div>
+          <div className="game-compact-players">{player()}{player()}</div>
+          <div className="game-facts"><SkText width="70%" /><SkText width="85%" /></div>
+          <div className="game-tool-list"><SkButton width="100%" /><SkButton width="100%" /><span className="game-tool-back"><SkButton width="100%" /></span></div>
+          <div className="game-actions"><span className="game-resign"><SkButton width="100%" /></span></div>
+        </Paper>
+        <div className="game-board-column">{player()}<SkBoard />{player()}</div>
+        <Paper component="aside" className="focus-panel game-sidebar">
+          <div className="move-list-heading"><SkText width={90} /><SkText width={40} /></div>
+          <div className="move-list focus-move-list" />
+          <div className="game-replay-controls">{[0, 1, 2, 3, 4].map((key) => <SkBlock key={key} width={28} height={38} />)}</div>
+          <span className="game-navigation-hint"><SkText width={75} /><SkText width={65} /></span>
+        </Paper>
+      </div>
+    </SkeletonLayout>
+  );
   return (
     <SkeletonLayout>
       {header && <SkFocusHeader />}
       <div
-        className={`focus-layout ${game ? "game-focus-layout" : kind === "study" ? "study-workspace" : kind === "drill" ? "drill-focus-layout" : "puzzle-focus-layout"}`}
+        className={`focus-layout ${kind === "study" ? "study-workspace" : kind === "drill" ? "drill-focus-layout" : "puzzle-focus-layout"}`}
       >
         <div
           className={
-            game
-              ? "game-board-column"
-              : kind === "study"
+            kind === "study"
                 ? "study-board-column"
                 : kind === "drill"
                   ? "drill-board"
                   : "training-board-wrap"
           }
         >
-          {game ? (
-            player()
-          ) : (
             <div
               className={
                 kind === "study"
@@ -73,35 +92,16 @@ export function WorkspaceSkeleton({
               <SkText width={110} />
               <SkText width={70} />
             </div>
-          )}
           <SkBoard />
-          {game && player()}
           <div className="focus-board-hint">
             <SkText width={230} />
           </div>
         </div>
         <Paper
           component="aside"
-          className={`focus-panel ${game ? "game-sidebar" : kind === "study" ? "study-question" : kind === "drill" ? "drill-controls" : "puzzle-controls"}`}
+          className={`focus-panel ${kind === "study" ? "study-question" : kind === "drill" ? "drill-controls" : "puzzle-controls"}`}
         >
-          {game ? (
-            <>
-              <div className="game-status">
-                <span className="game-status-mark"><SkBlock width={22} height={22} /></span><span className="game-status-copy"><SkText width={150} /><small><SkText width={110} /></small></span>
-              </div>
-              <div className="move-list focus-move-list">
-                <div className="move-list-heading"><SkText width={90} /><SkBlock width={28} height={28} /></div>
-                {Array.from({ length: 5 }, (_, i) => (
-                  <div className="move-pair" key={i}>
-                    <SkText width={20} />
-                    <SkText width={65} />
-                    <SkText width={65} />
-                  </div>
-                ))}
-              </div>
-              <div className="game-actions"><SkButton width={140} /></div>
-            </>
-          ) : kind === "study" ? (
+          {kind === "study" ? (
             <>
               <span className="overline">
                 <SkText width={90} />
