@@ -2,6 +2,9 @@
 **/.venv
 **/node_modules
 **/dist
+!frontend/dist
+frontend/dist/*
+!frontend/dist/index.html
 **/__pycache__
 **/*.sqlite3
 backend/engines

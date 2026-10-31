@@ -6,6 +6,8 @@ COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ /app/
 COPY content/ /content/
+COPY frontend/dist/index.html /frontend/index.html
+ENV FRONTEND_INDEX_PATH=/frontend/index.html
 RUN python manage.py collectstatic --noinput && useradd --create-home --uid 10001 chess && chown -R chess:chess /app
 USER chess
 EXPOSE 8000

@@ -102,4 +102,7 @@ REST_FRAMEWORK = {
     },
 }
 ENGINE_PATH = os.getenv("STOCKFISH_PATH", "")
+FRONTEND_INDEX_PATH = os.getenv(
+    "FRONTEND_INDEX_PATH", str(BASE_DIR.parent / "frontend" / "dist" / "index.html")
+)
 DATA_UPLOAD_MAX_MEMORY_SIZE = 1024 * 512

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, re_path
 
 from apps.academy import views as academy
 from apps.accounts import views as accounts
@@ -8,9 +8,13 @@ from apps.play import reviews, tournaments
 from apps.play import views as play
 from apps.training import drills, races, studies
 from apps.training import views as training
+from common import seo
 from common.health import health
 
 urlpatterns = [
+    path("robots.txt", seo.robots),
+    path("sitemap.xml", seo.sitemap),
+    path("api/seo/", seo.descriptor),
     path("admin/", admin.site.urls),
     path("api/health/", health),
     path("api/session/", accounts.session_view),
@@ -67,4 +71,5 @@ urlpatterns = [
     path("api/tournaments/", tournaments.collection),
     path("api/tournaments/<uuid:pk>/", tournaments.detail),
     path("api/tournaments/<uuid:pk>/advance/", tournaments.advance),
+    re_path(r"^(?P<path>.*)$", seo.document),
 ]

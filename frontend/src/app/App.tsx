@@ -9,6 +9,7 @@ import { AuthLayout } from "../modules/auth/AuthLayout";
 import { AuthFormSkeleton } from "../modules/auth/AuthSkeleton";
 import { Icon } from "../shared/Icon";
 import { RouteErrorBoundary } from "./RouteErrorBoundary";
+import { SeoManager } from "../shared/SeoManager";
 
 const Home = lazy(() => import("../modules/home/HomePage"));
 const Learn = lazy(() => import("../modules/learning/LearnPage"));
@@ -53,6 +54,7 @@ export default function App() {
       <ToastProvider>
         <SessionProvider>
           <BrowserRouter>
+            <SeoManager />
             <RouteErrorBoundary>
               <Routes>
                 <Route
