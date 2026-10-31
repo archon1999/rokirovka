@@ -32,6 +32,12 @@ Chrome’da haqiqiy Stockfish, 1–5 davom/strelka sozlamalari, PV o‘rtasiga o
 
 375×667 mobil va 1440×709 desktop ko‘rinishlari interaktiv tekshirildi. Mobil notation uchun kamida 84 px ajratiladi; engine variantlarini kengaytirish sahifani tabiiy uzaytirishi mumkin. Desktopda sahifa balandligi viewport’ga teng, konsolda xato yo‘q.
 
-## Foydalanilgan mahsulot namunalari
+## Production tekshiruvi
+
+Release `20261031T214413Z-30d40ac9`, revision `30d40ac93b16e140a1691104855355e907ccacb7`, 2026-11-01 02:46 Toshkent. Yangi backend image’da 132 PostgreSQL testi va `check --deploy` o‘tdi. Ommaviy GET/HEAD javoblarida aynan bitta COOP va COEP, robots/sitemap, 143 URL, metadata, 404/noindex, engine/CSS/JS assetlar va API health tekshirildi. Faqat backend konteyneri yangilandi; qolgan 67 ishlayotgan konteyner ID’si saqlandi. Kontent importi va migratsiya bajarilmadi. Backup `/opt/rokirovka/backups/daily-20261031T214532Z.dump`.
+
+Jonli Chrome’da Opera partiyasining 13...Rxd7 pozitsiyasida Stockfish chuqurlik 19’da uchta alohida davom berdi: Rd1 (+7.76), Bxf6 (+2.32), Qc4 (+2.10). Brauzer konsolida xato yo‘q. Header va kontent x=100, kenglik 1240 px; sahifa 1440×765 viewportga teng. Yorug‘ va qorong‘i ko‘rinish tekshirildi.
+
+## Mahsulot namunalari
 
 [Chess.com game analysis](https://support.chess.com/en/articles/8583757-how-do-i-use-game-analysis) va [comments and variations](https://support.chess.com/en/articles/8648793-how-can-i-add-comments-and-variations-to-games) dagi izoh, variant va asosiy davom boshqaruvlari hamda [Lichess analysis](https://lichess.org/analysis) oynasining doska/engine/notation tuzilishi ko‘rib chiqildi. Hisoblash mavjud lokal Stockfish 19 1MB NNUE’da qoladi.
