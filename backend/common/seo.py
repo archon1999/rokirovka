@@ -133,7 +133,7 @@ def metadata(target):
             obj = objects.filter(slug=path[len(prefix) :]).first()
             if obj:
                 status, indexable, parent = 200, True, parent_path
-                title = getattr(obj, "title", None) or obj.name
+                title = obj.name if isinstance(obj, Player) else obj.title
                 description = (
                     getattr(obj, "summary", None)
                     or getattr(obj, "intro", None)

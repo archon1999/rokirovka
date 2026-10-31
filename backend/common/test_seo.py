@@ -72,6 +72,7 @@ class SeoTests(TestCase):
             with override_settings(FRONTEND_INDEX_PATH=str(template)):
                 response = self.client.get("/uzbekistan/players/sindarov")
                 self.assertEqual(response.status_code, 200)
+                self.assertContains(response, "Javohir Sindarov")
                 text = response.content.decode()
                 self.assertEqual(text.count('name="description"'), 1)
                 self.assertContains(
