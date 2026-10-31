@@ -114,6 +114,10 @@ Sahifa tuzilishiga mos skeletonlar, lazy loading va desktop/mobil o‘lchovlar: 
 `.env.example` dan `.env` yarating va yangi maxfiy qiymatlarni tanlang:
 
 ```powershell
+Push-Location frontend
+npm ci
+npm run build
+Pop-Location
 docker compose build
 docker compose run --rm backend python manage.py migrate
 docker compose run --rm backend python manage.py seed_academy
@@ -125,6 +129,8 @@ docker compose up -d
 Mahalliy Docker manzili: http://localhost:8086. PostgreSQL doimiy volume’da saqlanadi. Haqiqiy domen uchun tashqi HTTPS reverse proxy, to‘g‘ri `DJANGO_ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DJANGO_COOKIE_SECURE=1` va `DJANGO_SECURE_SSL_REDIRECT=1` ni sozlang. Tashqi proxy `X-Forwarded-Proto` ni ishonchli belgilashi, backend esa to‘g‘ridan-to‘g‘ri internetga ochilmasligi kerak.
 
 Production nusxasi `193.164.17.34` serverida `/opt/rokirovka` ichida ishga tushirildi. Alohida `deploy/compose.production.yaml` PostgreSQL va Gunicorn’ni, host Nginx esa frontend va HTTPS’ni boshqaradi. Stockfish 17 distributiv paketi oddiy foydalanuvchi ostida ishlaydi. Kundalik backup va alohida bazaga tiklash tekshirildi. Mahalliy foydalanuvchi bazasi serverga ko‘chirilmadi. FIDE profil tarixi va jahon ro‘yxatlari har dushanba Toshkent vaqti bilan 05:00 dan keyingi o‘n daqiqada server timeri orqali yangilanadi.
+
+Backend image server SEO metama’lumotlari uchun tayyor `frontend/dist/index.html` ni oladi. Frontend entry hash’lari o‘zgarganda backend image’ni ham shu build bilan yangilang. Google Search Console, sitemap va PageSpeed natijalari [SEO review](docs/seo-review.md) ichida.
 
 Ahost’da Cloudflare nameserverlari saqlandi; Cloudflare’da apex A va www CNAME proxied, TLS rejimi Full (Strict). HTTPS faol; HTTP/www yo‘naltirishlari va sertifikatni avtomatik yangilash sinovi o‘tdi. Domen faollashishini kutgan vaqtinchalik timer o‘chirilgan. Joriy holat, DNS sozlamalari va server boshqaruvi: [production runbook](docs/production-deployment.md). GitHub Actions’dagi masofaviy CI bu deploy davomida bajarilmadi.
 

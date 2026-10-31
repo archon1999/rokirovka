@@ -15,3 +15,29 @@ Credited source portraits remain unchanged. Responsive WebP derivatives at 64/16
 Operational change: the backend image now includes the built `frontend/dist/index.html`. Build the frontend before the backend image and refresh both whenever entry hashes change; the old frontend-only symlink helpers are no longer sufficient. Keep the previous hashed assets for tabs opened before the release. Nginx sends document requests to Django while serving static assets directly. No content import or database migration is required for this pass.
 
 References: [Google JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [Google sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [web.dev LCP resource discovery](https://web.dev/articles/optimize-lcp). Validation covers canonical discovery, XML validity, publication visibility, private/unknown URLs, escaping and client navigation; subsequent production measurements belong below.
+
+## Production verification
+
+Release `20261031T120346Z-7862799f` is live, with revision `7862799f1f293ed4ee8847748ab0740303b62e12`. The backend passed 131 tests on PostgreSQL and Django production checks; the frontend passed 101 tests and its production build. Root metadata, profile names, game canonicals, real 404 responses, private noindex, robots, XML and API health passed the deploy checks. All 66 unrelated container IDs were preserved. Content was byte-identical to the previous release; no imports or migrations ran. Database backup: `/opt/rokirovka/backups/daily-20261031T120517Z.dump`.
+
+PageSpeed lab results for the public homepage:
+
+| Measurement | Before, 16:41 | After, 17:09 |
+| --- | --- | --- |
+| Mobile performance | 94 | 94 |
+| Desktop performance | 94 | 95 |
+| SEO, both devices | 92 | 100 |
+| Accessibility / best practices, both devices | 100 / 100 | 100 / 100 |
+| Mobile FCP / LCP | 1.1 / 1.1 s | 1.1 / 1.1 s |
+| Mobile TBT | 210 ms | 70 ms |
+| Mobile Speed Index | 4.7 s | 6.2 s |
+| Desktop FCP / LCP | 0.3 / 0.6 s | 0.3 / 0.7 s |
+| Desktop TBT | 40 ms | 50 ms |
+| Desktop Speed Index | 2.4 s | 2.3 s |
+| CLS, both devices | 0 | 0 |
+
+The first post-deploy desktop run at 17:06 scored 84 with best practices 96: Google timed out fetching the Board chunk, the HomePage dynamic import failed, and the error fallback moved the footer (CLS 0.173). That report is retained in `output/seo-pagespeed-desktop-initial-error.txt`. The reported asset returned HTTP 200 when checked directly; real Chrome navigation had no console errors. One repeat was made because of that explicit failure, with no intervening code change. Both valid mobile runs scored 94. Scores are variable lab results, not proof that every performance metric improved: mobile Speed Index increased, and unused CSS/JS remains. Final [PageSpeed report](https://pagespeed.web.dev/analysis/https-rokirovka-uz/3twyhawy8r?form_factor=desktop), local screenshots and DOM reports are saved under ignored `output/seo-*`.
+
+Search Console's sitemap detail shows **successfully processed**, last processed 31 October 2026, and **143 discovered pages**. The overview table initially retained an older “Couldn't fetch / 0” row while the detail had the successful result; no duplicate sitemap was submitted. URL Inspection separately confirms that `https://rokirovka.uz/` **is already in Google's index** and uses HTTPS. Discovered URLs are not the same as indexed URLs. A manual recrawl request was attempted once but Google reported that its reCAPTCHA service was unreachable; the request was not confirmed and is not recorded as successful. The sitemap itself was accepted independently. Fresh property reports and real-user Core Web Vitals data remain pending.
+
+Production Chrome checks covered homepage → Uzbekistan → Sindarov profile → library and a direct Opera-game analysis document. Canonicals, descriptions and JSON-LD changed with navigation; profile titles contain the player name. Visible catalog portraits used responsive 320 px WebP sources and the priority profile portrait loaded its appropriate candidate. All 10 original portraits remain byte-identical; all 40 derivatives decode and retain aspect ratio. The 320 px set totals 148,854 bytes versus 2,456,164 bytes for the originals, a reduction of about 94% for that set, not for the entire website. The existing browser session and user data were left intact.
