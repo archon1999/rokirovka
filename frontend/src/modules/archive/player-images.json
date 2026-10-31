@@ -1,0 +1,262 @@
+{
+  "/players/14200244.jpg": {
+    "width": 480,
+    "height": 600,
+    "variants": [
+      {
+        "url": "/players/responsive/14200244-a3269a0683-64.webp",
+        "width": 64,
+        "bytes": 1874
+      },
+      {
+        "url": "/players/responsive/14200244-a3269a0683-160.webp",
+        "width": 160,
+        "bytes": 6824
+      },
+      {
+        "url": "/players/responsive/14200244-a3269a0683-320.webp",
+        "width": 320,
+        "bytes": 17486
+      },
+      {
+        "url": "/players/responsive/14200244-a3269a0683-480.webp",
+        "width": 480,
+        "bytes": 34426
+      }
+    ]
+  },
+  "/players/14203987.png": {
+    "width": 480,
+    "height": 600,
+    "variants": [
+      {
+        "url": "/players/responsive/14203987-5612f0ea40-64.webp",
+        "width": 64,
+        "bytes": 1968
+      },
+      {
+        "url": "/players/responsive/14203987-5612f0ea40-160.webp",
+        "width": 160,
+        "bytes": 6746
+      },
+      {
+        "url": "/players/responsive/14203987-5612f0ea40-320.webp",
+        "width": 320,
+        "bytes": 17676
+      },
+      {
+        "url": "/players/responsive/14203987-5612f0ea40-480.webp",
+        "width": 480,
+        "bytes": 35062
+      }
+    ]
+  },
+  "/players/14204118.jpg": {
+    "width": 480,
+    "height": 600,
+    "variants": [
+      {
+        "url": "/players/responsive/14204118-4183410db7-64.webp",
+        "width": 64,
+        "bytes": 1084
+      },
+      {
+        "url": "/players/responsive/14204118-4183410db7-160.webp",
+        "width": 160,
+        "bytes": 3832
+      },
+      {
+        "url": "/players/responsive/14204118-4183410db7-320.webp",
+        "width": 320,
+        "bytes": 10322
+      },
+      {
+        "url": "/players/responsive/14204118-4183410db7-480.webp",
+        "width": 480,
+        "bytes": 19990
+      }
+    ]
+  },
+  "/players/14204223.png": {
+    "width": 480,
+    "height": 600,
+    "variants": [
+      {
+        "url": "/players/responsive/14204223-6bcb00cf16-64.webp",
+        "width": 64,
+        "bytes": 2188
+      },
+      {
+        "url": "/players/responsive/14204223-6bcb00cf16-160.webp",
+        "width": 160,
+        "bytes": 6954
+      },
+      {
+        "url": "/players/responsive/14204223-6bcb00cf16-320.webp",
+        "width": 320,
+        "bytes": 15510
+      },
+      {
+        "url": "/players/responsive/14204223-6bcb00cf16-480.webp",
+        "width": 480,
+        "bytes": 25506
+      }
+    ]
+  },
+  "/players/14205483.png": {
+    "width": 480,
+    "height": 600,
+    "variants": [
+      {
+        "url": "/players/responsive/14205483-c99edf3c3a-64.webp",
+        "width": 64,
+        "bytes": 1750
+      },
+      {
+        "url": "/players/responsive/14205483-c99edf3c3a-160.webp",
+        "width": 160,
+        "bytes": 6514
+      },
+      {
+        "url": "/players/responsive/14205483-c99edf3c3a-320.webp",
+        "width": 320,
+        "bytes": 16366
+      },
+      {
+        "url": "/players/responsive/14205483-c99edf3c3a-480.webp",
+        "width": 480,
+        "bytes": 29184
+      }
+    ]
+  },
+  "/players/14210444.jpg": {
+    "width": 480,
+    "height": 600,
+    "variants": [
+      {
+        "url": "/players/responsive/14210444-7d996ac93b-64.webp",
+        "width": 64,
+        "bytes": 1776
+      },
+      {
+        "url": "/players/responsive/14210444-7d996ac93b-160.webp",
+        "width": 160,
+        "bytes": 6224
+      },
+      {
+        "url": "/players/responsive/14210444-7d996ac93b-320.webp",
+        "width": 320,
+        "bytes": 15322
+      },
+      {
+        "url": "/players/responsive/14210444-7d996ac93b-480.webp",
+        "width": 480,
+        "bytes": 28576
+      }
+    ]
+  },
+  "/players/madaminov-v1.jpg": {
+    "width": 615,
+    "height": 818,
+    "variants": [
+      {
+        "url": "/players/responsive/madaminov-v1-c51fa9543c-64.webp",
+        "width": 64,
+        "bytes": 1460
+      },
+      {
+        "url": "/players/responsive/madaminov-v1-c51fa9543c-160.webp",
+        "width": 160,
+        "bytes": 4480
+      },
+      {
+        "url": "/players/responsive/madaminov-v1-c51fa9543c-320.webp",
+        "width": 320,
+        "bytes": 10496
+      },
+      {
+        "url": "/players/responsive/madaminov-v1-c51fa9543c-615.webp",
+        "width": 615,
+        "bytes": 23624
+      }
+    ]
+  },
+  "/players/nadirjanova-v1.jpg": {
+    "width": 960,
+    "height": 905,
+    "variants": [
+      {
+        "url": "/players/responsive/nadirjanova-v1-ce421ec01f-64.webp",
+        "width": 64,
+        "bytes": 1650
+      },
+      {
+        "url": "/players/responsive/nadirjanova-v1-ce421ec01f-160.webp",
+        "width": 160,
+        "bytes": 5076
+      },
+      {
+        "url": "/players/responsive/nadirjanova-v1-ce421ec01f-320.webp",
+        "width": 320,
+        "bytes": 11870
+      },
+      {
+        "url": "/players/responsive/nadirjanova-v1-ce421ec01f-640.webp",
+        "width": 640,
+        "bytes": 31658
+      }
+    ]
+  },
+  "/players/omonova-v1.jpg": {
+    "width": 960,
+    "height": 856,
+    "variants": [
+      {
+        "url": "/players/responsive/omonova-v1-98897e8430-64.webp",
+        "width": 64,
+        "bytes": 1560
+      },
+      {
+        "url": "/players/responsive/omonova-v1-98897e8430-160.webp",
+        "width": 160,
+        "bytes": 4804
+      },
+      {
+        "url": "/players/responsive/omonova-v1-98897e8430-320.webp",
+        "width": 320,
+        "bytes": 11956
+      },
+      {
+        "url": "/players/responsive/omonova-v1-98897e8430-640.webp",
+        "width": 640,
+        "bytes": 36154
+      }
+    ]
+  },
+  "/players/tokhirjonova-v1.jpg": {
+    "width": 960,
+    "height": 1180,
+    "variants": [
+      {
+        "url": "/players/responsive/tokhirjonova-v1-c80a0dcb53-64.webp",
+        "width": 64,
+        "bytes": 2030
+      },
+      {
+        "url": "/players/responsive/tokhirjonova-v1-c80a0dcb53-160.webp",
+        "width": 160,
+        "bytes": 7530
+      },
+      {
+        "url": "/players/responsive/tokhirjonova-v1-c80a0dcb53-320.webp",
+        "width": 320,
+        "bytes": 21850
+      },
+      {
+        "url": "/players/responsive/tokhirjonova-v1-c80a0dcb53-640.webp",
+        "width": 640,
+        "bytes": 72902
+      }
+    ]
+  }
+}
