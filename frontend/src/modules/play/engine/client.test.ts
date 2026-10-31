@@ -52,7 +52,13 @@ describe("browser engine request lifecycle", () => {
   it("reports unsupported isolation without pretending a different engine is running", async () => {
     vi.stubGlobal("crossOriginIsolated", false);
     const client = new BrowserStockfish();
-    await expect(client.search("position", defaultEngineSettings, new AbortController().signal, vi.fn())).rejects.toThrow("sahifani yangilang");
+    await expect(client.search("position", defaultEngineSettings, new AbortController().signal, vi.fn())).rejects.toMatchObject({ name: "EngineSupportError", code: "ISOLATION" });
+    expect(FakeWorker.instances).toHaveLength(0);
+  });
+  it("distinguishes a disabled WebAssembly runtime from document isolation", async () => {
+    vi.stubGlobal("WebAssembly", undefined);
+    const client = new BrowserStockfish();
+    await expect(client.search("position", defaultEngineSettings, new AbortController().signal, vi.fn())).rejects.toMatchObject({ code: "WASM" });
     expect(FakeWorker.instances).toHaveLength(0);
   });
 });

@@ -152,14 +152,14 @@ export function WorkspaceSkeleton({
   );
 }
 
-export function AnalysisSkeleton({ source = true, engine = false }: { intro?: boolean; source?: boolean; master?: boolean; engine?: boolean } = {}) {
+export function AnalysisSkeleton({ source = true, engine = false, master = false }: { intro?: boolean; source?: boolean; master?: boolean; engine?: boolean } = {}) {
   const workspace = useAnalysisSize();
   return (
     <SkeletonLayout>
       <div className="analysis-workbench">
         <header className="analysis-workbench-heading">
-          <div className="analysis-heading-copy"><div><h1><SkText width={210} /></h1>{source && <p><SkText width={240} /></p>}</div></div>
-          <div className="analysis-heading-actions"><SkButton width={100} /><SkBlock width={36} height={36} /></div>
+          <div className="analysis-heading-copy">{master && <SkBlock width={34} height={34} />}<div><h1><SkText width={210} /></h1>{master && <p><SkText width={240} /></p>}</div></div>
+          <div className="analysis-heading-actions"><span className="analysis-draft-status"><SkText width={80} /></span><SkButton width={100} /><SkBlock width={36} height={36} /><SkBlock width={36} height={36} /></div>
         </header>
         <div className="analysis-workspace" ref={workspace}>
           <section className="analysis-board-pane">
@@ -171,7 +171,7 @@ export function AnalysisSkeleton({ source = true, engine = false }: { intro?: bo
             <section className={"analysis-engine" + (!engine ? " is-off" : "")}>
               <div className="analysis-engine-heading"><SkBlock width={30} height={30} /><div><SkText width={90} /><SkText width={110} /></div><SkBlock width={36} height={20} /></div>
               <div className="analysis-engine-loading" />
-              <div className="analysis-principal-lines">{engine ? [0, 1, 2].map((i) => <div className="analysis-principal-line MuiButtonBase-root" key={i}><SkText width={40} /><SkText width="85%" /></div>) : <div className="analysis-engine-empty"><SkText width="70%" /></div>}</div>
+              <div className="analysis-principal-lines">{engine ? [0, 1, 2].map((i) => <div className="analysis-pv-line" key={i}><SkText width={40} /><SkText width="85%" /></div>) : <div className="analysis-engine-empty"><SkText width="70%" /></div>}</div>
               <div className="analysis-engine-caption"><SkText width={155} /></div>
             </section>
             <div className="analysis-board-navigation">
@@ -179,8 +179,8 @@ export function AnalysisSkeleton({ source = true, engine = false }: { intro?: bo
               <span className="analysis-ply-count"><SkText width={40} /></span><SkBlock width={36} height={36} />
             </div>
             <div className="analysis-console-tabs MuiTabs-root"><SkText width={130} /></div>
-            <div className="analysis-console-content"><div className="analysis-notation analysis-tree">
-              {source ? <div className="analysis-tree-line is-mainline">{Array.from({ length: 20 }, (_, i) => <span className="analysis-tree-token" key={i}><span className="analysis-tree-number"><SkText width={12} /></span><span className="analysis-tree-move MuiButtonBase-root"><SkText width={i % 3 === 0 ? 40 : 28} /></span></span>)}</div> : <div className="analysis-empty-moves"><SkBlock width={28} height={28} /><SkText width="65%" /><SkText width="70%" /><SkButton width={180} /></div>}
+            <div className="analysis-console-content"><div className="analysis-tree-toolbar"><SkText width={80} /><SkBlock width={94} height={30} /></div><div className="analysis-notation analysis-tree">
+              {source ? <div className="analysis-main-turns">{Array.from({ length: 10 }, (_, i) => <div className="analysis-turn" key={i}><div className="analysis-turn-cells"><span className="analysis-turn-number"><SkText width={12} /></span>{[0,1].map((side) => <div className="analysis-turn-cell" key={side}><span className="analysis-tree-token"><span className="analysis-tree-move MuiButtonBase-root"><SkText width={40} /></span></span></div>)}</div></div>)}</div> : <div className="analysis-empty-moves"><SkBlock width={28} height={28} /><SkText width="65%" /><SkText width="70%" /><SkButton width={180} /></div>}
             </div></div>
             <footer className="analysis-console-footer"><SkText width="85%" /></footer>
           </Paper>

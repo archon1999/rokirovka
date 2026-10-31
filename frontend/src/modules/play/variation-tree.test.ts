@@ -1,8 +1,36 @@
 import { Chess } from "chess.js";
 import { describe, expect, it } from "vitest";
-import { addContinuation, branchCount, createTree, mainPath, nodePath, selectedPath, selectNode, treeFromMoves, treeFromPgn, treePgn } from "./variation-tree";
+import { addContinuation, annotateNode, branchCount, createTree, mainPath, nodePath, promoteVariation, removeContinuation, selectedPath, selectNode, treeFromMoves, treeFromPgn, treePgn } from "./variation-tree";
 
 describe("analysis variation tree", () => {
+  it("promotes a nested path and keeps the previous main line in the PGN", () => {
+    const initial = treeFromMoves(new Chess().fen(), ["e2e4", "e7e5", "g1f3"], 1);
+    const tree = addContinuation(initial, ["c7c5", "g1f3"]);
+    const before = treePgn(tree), promoted = promoteVariation(tree, tree.cursor);
+    expect(mainPath(promoted).slice(1).map((id) => promoted.nodes[id].move)).toEqual(["e2e4", "c7c5", "g1f3"]);
+    expect(branchCount(promoted)).toBe(1);
+    expect(treePgn(promoted)).toContain("(1... e5 2. Nf3)");
+    expect(treePgn(tree)).toBe(before);
+    expect(() => new Chess().loadPgn(treePgn(promoted))).not.toThrow();
+  });
+  it("removes only the selected subtree and safely returns its cursor to the parent", () => {
+    const base = treeFromMoves(new Chess().fen(), ["e2e4", "e7e5"], 1);
+    const tree = addContinuation(base, ["c7c5", "g1f3", "d7d6"]);
+    const removed = removeContinuation(tree, nodePath(tree)[2]);
+    expect(mainPath(removed)).toEqual(mainPath(base));
+    expect(removed.cursor).toBe(mainPath(base)[1]);
+    expect(Object.values(removed.choices).every((id) => !!removed.nodes[id])).toBe(true);
+    expect(Object.keys(tree.nodes)).toHaveLength(6);
+    expect(removeContinuation(tree, "root")).toBe(tree);
+  });
+  it("edits notes without stripping imported positional NAGs or mutating history", () => {
+    const tree = treeFromPgn("1.e4 $14 *", new Chess().fen(), ["e2e4"]);
+    const id = mainPath(tree)[1];
+    const annotated = annotateNode(tree, id, " {Markaz uchun} ", "$1");
+    expect(annotated.nodes[id].nags).toEqual(["$14", "$1"]);
+    expect(treePgn(annotated)).toContain("$14 $1 {Markaz uchun}");
+    expect(tree.nodes[id].comments).toEqual([]);
+  });
   it("retains siblings and nested branches while switching between them", () => {
     let tree = treeFromMoves(new Chess().fen(), ["e2e4", "e7e5", "g1f3", "b8c6"], 1);
     const original = mainPath(tree);

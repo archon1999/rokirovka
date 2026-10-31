@@ -27,6 +27,7 @@
 @import "./chess-art.css";
 @import "./motion.css";
 @import "./analysis.css";
+@import "./analysis-tools.css";
 @import "./race.css";
 @import "./play-workspace.css";
 @import "./game-workspace.css";

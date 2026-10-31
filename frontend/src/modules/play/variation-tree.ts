@@ -94,6 +94,40 @@ export function branchCount(tree: VariationTree) {
   return Object.values(tree.nodes).reduce((count, node) => count + Math.max(0, node.children.length - 1), 0);
 }
 
+/** Promote the chosen path without dropping the previous main line or its notes. */
+export function promoteVariation(tree: VariationTree, id: string): VariationTree {
+  if (!tree.nodes[id]) return tree;
+  const nodes = { ...tree.nodes };
+  const path = nodePath(tree, id);
+  for (let i = 1; i < path.length; i++) {
+    const parent = nodes[path[i - 1]], child = path[i];
+    if (parent.children[0] !== child) nodes[parent.id] = { ...parent, children: [child, ...parent.children.filter((item) => item !== child)] };
+  }
+  return { ...tree, nodes };
+}
+
+export function removeContinuation(tree: VariationTree, id: string): VariationTree {
+  const node = tree.nodes[id];
+  if (!node?.parent) return tree;
+  const removed = new Set<string>();
+  const visit = (key: string) => { removed.add(key); tree.nodes[key].children.forEach(visit); };
+  visit(id);
+  const nodes = { ...tree.nodes }, choices = { ...tree.choices };
+  removed.forEach((key) => delete nodes[key]);
+  const parent = nodes[node.parent];
+  nodes[parent.id] = { ...parent, children: parent.children.filter((key) => key !== id) };
+  for (const [from, to] of Object.entries(choices)) if (removed.has(from) || removed.has(to)) delete choices[from];
+  return selectNode({ ...tree, nodes, choices }, removed.has(tree.cursor) ? parent.id : tree.cursor);
+}
+
+export function annotateNode(tree: VariationTree, id: string, comment: string, nag: string): VariationTree {
+  const node = tree.nodes[id];
+  if (!node) return tree;
+  const note = comment.replace(/[{}]/g, "").trim().slice(0, 1000);
+  const nags = [...node.nags.filter((item) => !/^\$[1-6]$/.test(item)), ...(/^\$[1-6]$/.test(nag) && id !== "root" ? [nag] : [])];
+  return { ...tree, nodes: { ...tree.nodes, [id]: { ...node, comments: note ? [note] : [], nags } } };
+}
+
 export function moveLabel(tree: VariationTree, id: string, forceNumber = false) {
   const node = tree.nodes[id];
   const fields = tree.nodes[node.parent!].fen.split(" ");

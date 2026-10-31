@@ -8,6 +8,14 @@ interface Pending {
   reject: (error: Error) => void;
   cleanup: () => void;
 }
+export class EngineSupportError extends Error {
+  constructor(public code: "ISOLATION" | "WASM" | "WORKER") {
+    super(code === "ISOLATION" ? "Lokal tahlil uchun sahifani qayta ochish kerak. Quyidagi tugma avval tahlilingizni saqlaydi."
+      : code === "WASM" ? "Brauzeringizda WebAssembly ishlamayapti. Brauzerni yangilab yoki boshqa brauzerda ochib ko‘ring."
+      : "Brauzeringiz fon hisoblashni bloklagan. Brauzer sozlamalarini tekshiring.");
+    this.name = "EngineSupportError";
+  }
+}
 export class BrowserStockfish {
   private worker: Worker | null = null;
   private sequence = 0;
@@ -15,7 +23,9 @@ export class BrowserStockfish {
   private send(message: EngineCommand) { this.worker?.postMessage(message); }
   private startWorker() {
     if (this.worker) return;
-    if (!globalThis.crossOriginIsolated || typeof SharedArrayBuffer === "undefined") throw new Error("Lokal tahlilni yoqish uchun sahifani yangilang. Brauzeringiz WebAssembly va xavfsiz lokal hisoblashni qo‘llashi kerak.");
+    if (typeof WebAssembly === "undefined") throw new EngineSupportError("WASM");
+    if (!globalThis.crossOriginIsolated || typeof SharedArrayBuffer === "undefined") throw new EngineSupportError("ISOLATION");
+    if (typeof Worker === "undefined") throw new EngineSupportError("WORKER");
     this.worker = new Worker(new URL("./stockfish.worker.ts", import.meta.url), { type: "module", name: "rokirovka-stockfish19" });
     this.worker.onmessage = (event: MessageEvent<EngineMessage>) => {
       const message = event.data, request = this.pending.get(message.id);

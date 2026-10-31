@@ -10,7 +10,7 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 
 from django.conf import settings
 from django.http import HttpResponse, JsonResponse
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET, require_safe
 
 from apps.academy.models import Guide, Lesson
 from apps.archive.models import Event, MasterGame, Player
@@ -241,7 +241,7 @@ def head_tags(meta):
     return "\n".join(tags)
 
 
-@require_GET
+@require_safe
 def document(request, path=""):
     template = Path(settings.FRONTEND_INDEX_PATH)
     if not template.is_file():
@@ -268,7 +268,7 @@ def descriptor(request):
     return response
 
 
-@require_GET
+@require_safe
 def robots(request):
     return HttpResponse(
         "User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: " + ORIGIN + "/sitemap.xml\n",
@@ -276,7 +276,7 @@ def robots(request):
     )
 
 
-@require_GET
+@require_safe
 def sitemap(request):
     paths = list(PAGES)
     for prefix, rows in [

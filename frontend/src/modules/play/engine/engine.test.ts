@@ -1,9 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { Chess } from "chess.js";
 import { engineCacheKey, normalizeEngineSettings } from "./settings";
-import { parseEngineLine } from "./uci";
+import { MultiPvBuffer, parseEngineLine } from "./uci";
 
 describe("Stockfish settings and UCI results", () => {
+  it("keeps the last complete MultiPV depth when ranks change during an unfinished iteration", () => {
+    const buffer = new MultiPvBuffer(3, 20);
+    const feed = (depth: number, rank: number, move: string) => buffer.accept(rank, parseEngineLine(`info depth ${depth} multipv ${rank} score cp 20 pv ${move}`, new Chess().fen())!.line);
+    feed(10, 1, "e2e4"); feed(10, 2, "d2d4"); feed(10, 3, "g1f3");
+    feed(11, 1, "d2d4");
+    expect(buffer.lines().map((line) => line.moves[0])).toEqual(["e2e4", "d2d4", "g1f3"]);
+    feed(11, 2, "e2e4"); feed(11, 3, "c2c4"); feed(10, 2, "g1f3");
+    expect(buffer.lines().map((line) => line.moves[0])).toEqual(["d2d4", "e2e4", "c2c4"]);
+    expect(buffer.lines().every((line) => line.depth === 11)).toBe(true);
+  });
+  it("finishes a position with fewer legal moves than requested continuations", () => {
+    const buffer = new MultiPvBuffer(5, 1);
+    buffer.accept(1, parseEngineLine("info depth 12 score cp 20 pv e2e4", new Chess().fen())!.line);
+    expect(buffer.lines()).toHaveLength(1);
+    expect(buffer.lines()[0].depth).toBe(12);
+  });
   it("limits CPU, memory, time, continuation and arrow settings together", () => {
     expect(normalizeEngineSettings({ timeMs: 90000, threads: 90, hashMb: 9999, multipv: 2, arrows: 8 }, 4)).toEqual({ timeMs: 8000, threads: 4, hashMb: 128, multipv: 2, arrows: 2 });
     expect(normalizeEngineSettings({ multipv: 1, timeMs: NaN, hashMb: 20 }, 1)).toMatchObject({ multipv: 1, arrows: 1, timeMs: 2000, threads: 1, hashMb: 16 });

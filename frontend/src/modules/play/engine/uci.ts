@@ -1,6 +1,30 @@
 import { Chess } from "chess.js";
 import type { AnalysisLine } from "../types";
 
+/** Keep MultiPV ranks from one completed depth together, including at bestmove. */
+export class MultiPvBuffer {
+  private depth = -1;
+  private pending = new Map<number, AnalysisLine>();
+  private complete: AnalysisLine[] = [];
+  private count: number;
+  constructor(requested: number, legalMoves: number) { this.count = Math.max(1, Math.min(requested, legalMoves)); }
+  accept(rank: number, line: AnalysisLine) {
+    if (rank < 1 || rank > this.count || line.depth < this.depth) return;
+    if (line.depth > this.depth) { this.depth = line.depth; this.pending.clear(); }
+    this.pending.set(rank, line);
+    const ordered = [...this.pending.entries()].sort((a, b) => a[0] - b[0]).map(([, item]) => item);
+    if (ordered.length === this.count && new Set(ordered.map((item) => item.moves[0])).size === this.count) this.complete = ordered;
+  }
+  lines(): AnalysisLine[] {
+    if (this.complete.length) return this.complete;
+    const seen = new Set<string>();
+    return [...this.pending.entries()].sort((a, b) => a[0] - b[0]).map(([, item]) => item).filter((item) => {
+      if (seen.has(item.moves[0])) return false;
+      seen.add(item.moves[0]); return true;
+    });
+  }
+}
+
 export function parseEngineLine(text: string, fen: string): { rank: number; line: AnalysisLine } | null {
   const depth = text.match(/\bdepth (\d+)/), score = text.match(/\bscore (cp|mate) (-?\d+)/), pv = text.match(/\bpv (.+)$/);
   if (!depth || !score || !pv || /\b(lowerbound|upperbound)\b/.test(text)) return null;

@@ -91,3 +91,16 @@ class SeoTests(TestCase):
     def test_descriptor_rejects_external_targets_and_preserves_unknown_status(self):
         self.assertEqual(self.client.get("/api/seo/", {"path": "https://evil.test/"}).status_code, 400)
         self.assertEqual(self.client.get("/api/seo/", {"path": "/missing"}).json()["status"], 404)
+
+    def test_head_retains_document_security_metadata_and_discovery_headers(self):
+        with TemporaryDirectory() as temp:
+            template = Path(temp) / "index.html"
+            template.write_text("<html><head></head><body></body></html>", encoding="utf8")
+            with override_settings(FRONTEND_INDEX_PATH=str(template)):
+                for path in ["/analysis", "/analysis?master=morphy-opera-1858", "/robots.txt", "/sitemap.xml"]:
+                    get = self.client.get(path)
+                    head = self.client.head(path)
+                    self.assertEqual(head.status_code, 200, path)
+                    self.assertEqual(head.content, b"", path)
+                    self.assertEqual(head["Content-Type"], get["Content-Type"])
+                    self.assertEqual(head["Cross-Origin-Opener-Policy"], "same-origin")

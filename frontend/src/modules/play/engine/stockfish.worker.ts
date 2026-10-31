@@ -1,13 +1,13 @@
-import { parseEngineLine } from "./uci";
+import { Chess } from "chess.js";
+import { MultiPvBuffer, parseEngineLine } from "./uci";
 import type { EngineCommand, EngineMessage } from "./protocol";
-import type { AnalysisLine } from "../types";
 
 interface Engine {
   uci: (command: string) => void;
   setNnueBuffer: (buffer: Uint8Array) => void;
   getRecommendedNnue: () => string;
 }
-type Search = Extract<EngineCommand, { type: "search" }> & { phase: "ready" | "search"; cancelled: boolean; lines: Map<number, AnalysisLine>; lastUpdate: number };
+type Search = Extract<EngineCommand, { type: "search" }> & { phase: "ready" | "search"; cancelled: boolean; lines: MultiPvBuffer; lastUpdate: number };
 const scope = self as unknown as { onmessage: ((event: MessageEvent<EngineCommand>) => void) | null; postMessage: (message: EngineMessage) => void; location: Location };
 let engine: Engine | null = null;
 let loading: Promise<void> | null = null;
@@ -16,7 +16,7 @@ let queued: Search | null = null;
 const assetBase = new URL("/engine/stockfish19-v0.5.0/", scope.location.origin).href;
 
 const sendLines = (job: Search, type: "update" | "done") => {
-  if (!job.cancelled) scope.postMessage({ type, id: job.id, lines: [...job.lines.entries()].sort((a, b) => a[0] - b[0]).map(([, line]) => line) });
+  if (!job.cancelled) scope.postMessage({ type, id: job.id, lines: job.lines.lines() });
 };
 function pump() {
   if (!engine || active || !queued) return;
@@ -39,7 +39,7 @@ function receive(text: string) {
   } else if (!job.cancelled && text.startsWith("info ")) {
     const parsed = parseEngineLine(text, job.fen);
     if (!parsed || parsed.rank > job.settings.multipv) return;
-    job.lines.set(parsed.rank, parsed.line);
+    job.lines.accept(parsed.rank, parsed.line);
     if (Date.now() - job.lastUpdate > 120) { job.lastUpdate = Date.now(); sendLines(job, "update"); }
   }
 }
@@ -67,7 +67,7 @@ scope.onmessage = (event) => {
     if (active?.id === command.id) { active.cancelled = true; if (active.phase === "search") engine?.uci("stop"); }
     return;
   }
-  queued = { ...command, phase: "ready", cancelled: false, lines: new Map(), lastUpdate: 0 };
+  queued = { ...command, phase: "ready", cancelled: false, lines: new MultiPvBuffer(command.settings.multipv, new Chess(command.fen).moves().length), lastUpdate: 0 };
   if (active) { active.cancelled = true; if (active.phase === "search") engine?.uci("stop"); }
   void initialize().then(pump).catch((error) => {
     const id = queued?.id || active?.id || command.id;
