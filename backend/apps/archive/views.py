@@ -79,6 +79,13 @@ def calendar_status(start, end, today, complete=False):
     return "finished" if complete or end < today else "ongoing"
 
 
+def is_uzbekistan_location(location):
+    return bool(re.search(
+        r"\b(?:uzbekistan|o[‘’ʻʼ']?zbekiston|uzb|tashkent|toshkent|samarkand|samarqand)\b",
+        location, re.I,
+    ))
+
+
 @api_view(["GET"])
 def world_tournaments(request):
     today = timezone.localdate()
@@ -107,7 +114,7 @@ def world_tournaments(request):
             "source": "lichess",
             "results": results,
             "standings_checked_at": broadcast.standings_checked_at,
-            "host_uzbekistan": bool(re.search(r"\bUzbekistan\b", details["location"], re.I)),
+            "host_uzbekistan": is_uzbekistan_location(details["location"]),
         })
 
     def words(value):
@@ -123,6 +130,7 @@ def world_tournaments(request):
         ]
         if matching:
             for event in matching:
+                event["featured"] = True
                 event["uzbek_participants"] = item.get("uzbek_participants", [])
                 event["host_uzbekistan"] |= item.get("host_uzbekistan", False)
             continue
@@ -142,6 +150,7 @@ def world_tournaments(request):
             "archive_slug": event.slug,
             "status": "finished",
             "source": "archive",
+            "host_uzbekistan": is_uzbekistan_location(event.location),
             "results": [{**row, "federation": "UZB"} for row in data["results"]],
         })
     return Response({

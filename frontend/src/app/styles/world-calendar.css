@@ -3,27 +3,27 @@
   border-radius: 16px;
   box-shadow: var(--shadow-panel);
 }
+.world-calendar-sections { display: grid; gap: 24px; }
 .world-calendar-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 510px);
+}
+.world-calendar-tools .MuiTextField-root { width: 100%; min-width: 0; }
+.world-calendar-tools .MuiInputBase-root { background: var(--surface); }
+.world-calendar-tools .MuiFormControlLabel-root { margin: 0; white-space: nowrap; }
+.world-calendar-tools .MuiFormControlLabel-label { font-size: 13px; }
+.world-calendar-section-heading {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  padding: 8px 18px;
-  background: var(--subtle);
+  gap: 12px;
+  margin-bottom: 10px;
 }
-.world-calendar-tools .MuiTabs-root { max-width: 100%; }
-.world-calendar-tools .MuiTab-root { min-width: auto; padding-inline: 14px; }
-.world-calendar-filters {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-}
-.world-calendar-filters .MuiTextField-root { width: min(220px, 100%); }
-.world-calendar-filters .MuiInputBase-root { background: var(--surface); }
-.world-calendar-filters .MuiFormControlLabel-root { margin: 0; }
-.world-calendar-filters .MuiFormControlLabel-label { font-size: 13px; }
+.world-calendar-section-heading h2 { font-size: clamp(19px, 2vw, 24px); line-height: 1.3; }
+.world-calendar-section-heading > span { color: var(--muted); font-size: 12px; white-space: nowrap; }
 .world-calendar-row.MuiAccordion-root {
   border: 0;
   border-bottom: 1px solid var(--line);
@@ -32,6 +32,7 @@
   box-shadow: none;
 }
 .world-calendar-row.MuiAccordion-root::before { display: none; }
+.world-calendar-row.MuiAccordion-root:last-child { border-bottom: 0; }
 .world-calendar-row .MuiAccordionSummary-root { min-height: 75px; padding: 0 18px; }
 .world-calendar-row .MuiAccordionSummary-content {
   display: grid;
@@ -68,7 +69,8 @@
 .world-standings small { display: block; font-size: 11px; color: var(--muted); }
 .world-rank, .world-score { font-variant-numeric: tabular-nums; }
 .world-score { text-align: right; }
-.world-calendar-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; color: var(--muted); font-size: 12px; }
+.world-calendar-empty { padding: 14px 18px; color: var(--muted); font-size: 13px; }
+.world-calendar-more { padding: 8px 18px; }
 .world-calendar-skeleton-row { display: grid; grid-template-columns: 208px minmax(0, 1fr) 18px; align-items: center; min-height: 75px; gap: 16px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
 @media (max-width: 900px) {
   .world-calendar-row .MuiAccordionSummary-content { grid-template-columns: 180px minmax(0, 1fr); gap: 5px 12px; }
@@ -76,11 +78,9 @@
   .world-event-detail { margin-left: 0; }
 }
 @media (max-width: 600px) {
-  .world-calendar-tools { padding: 4px 12px 10px; }
-  .world-calendar-tools .MuiTab-root { padding-inline: 8px; font-size: 12px; }
-  .world-calendar-filters { width: 100%; gap: 7px; }
-  .world-calendar-filters .MuiTextField-root { flex: 1 1 130px; width: auto; }
-  .world-calendar-filters .MuiFormControlLabel-label { font-size: 12px; }
+  .world-calendar-sections { gap: 20px; }
+  .world-calendar-tools { gap: 8px; }
+  .world-calendar-tools .MuiFormControlLabel-label { font-size: 12px; }
   .world-calendar-row .MuiAccordionSummary-root { min-height: 92px; padding-inline: 12px; }
   .world-calendar-row .MuiAccordionSummary-content { grid-template-columns: minmax(0, 1fr); }
   .world-event-highlight { grid-column: 1; }

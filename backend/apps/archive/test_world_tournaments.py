@@ -34,6 +34,31 @@ class WorldTournamentTests(TestCase):
         self.assertEqual([(row["federation"], row["rank"]) for row in rows], [("KAZ", 1), ("UZB", 16)])
         self.assertEqual(rows[1]["score"], 4.5)
 
+    @patch("apps.archive.views.official_calendar")
+    def test_calendar_event_keeps_featured_status_when_broadcast_becomes_available(self, calendar):
+        start = timezone.localdate() + timedelta(days=3)
+        starts_at = datetime.combine(start, datetime.min.time(), utc.utc)
+        external_id, fields = parse_broadcast({
+            "tour": {
+                "id": "Master01",
+                "name": "Official Masters",
+                "tier": 3,
+                "dates": [int(starts_at.timestamp() * 1000)],
+                "info": {"location": "Tashkent"},
+            },
+        })
+        TournamentBroadcast.objects.create(external_id=external_id, **fields)
+        calendar.return_value = [{
+            "id": "official-masters",
+            "match": "official masters",
+            "start_date": start.isoformat(),
+            "end_date": start.isoformat(),
+        }]
+        events = self.client.get("/api/world-tournaments/").json()["events"]
+        self.assertEqual([event["id"] for event in events], ["lichess-Master01"])
+        self.assertTrue(events[0]["featured"])
+        self.assertTrue(events[0]["host_uzbekistan"])
+
     @patch("apps.archive.management.commands.sync_world_tournaments.fetch_standings")
     @patch("apps.archive.management.commands.sync_world_tournaments.fetch_broadcasts")
     def test_sync_updates_metadata_and_preserves_last_standings_on_feed_error(self, fetch, standings):

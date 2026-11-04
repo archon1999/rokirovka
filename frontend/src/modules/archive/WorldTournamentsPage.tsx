@@ -1,25 +1,26 @@
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link, Navigate, useSearchParams } from "react-router";
 import {
   Accordion, AccordionDetails, AccordionSummary, Button, FormControlLabel, Paper,
-  Switch, Tab, Tabs, TextField,
+  Switch, TextField,
 } from "@mui/material";
 import { Icon } from "../../shared/Icon";
 import { uzbekDate } from "../../shared/date";
-import { Empty, ErrorMessage, PageIntro } from "../../shared/ui";
+import { ErrorMessage, PageIntro } from "../../shared/ui";
+import { searchText } from "../../shared/text";
 import { useResource } from "../../shared/useResource";
 import { WorldTournamentsSkeleton } from "./ArchiveSkeletons";
 
 const statuses = [
-  ["ongoing", "Davom etmoqda"],
-  ["upcoming", "Bo‘lajak"],
-  ["finished", "Tugagan"],
+  ["ongoing", "Davom etayotgan turnirlar"],
+  ["upcoming", "Bo‘lajak turnirlar"],
+  ["finished", "Tugagan turnirlar"],
 ] as const;
 type Status = typeof statuses[number][0];
 const disciplines: Record<string, string> = {
   standard: "Klassik", rapid: "Rapid", blitz: "Blits", mixed: "Aralash",
 };
-const PAGE_SIZE = 12;
+const FINISHED_PAGE_SIZE = 6;
 
 interface Standing {
   name: string;
@@ -47,6 +48,8 @@ interface WorldEvent {
   participants?: string;
   uzbek_participants?: string[];
   host_uzbekistan?: boolean;
+  tier?: number;
+  featured?: boolean;
   format?: string;
   time_control?: string;
   archive_slug?: string;
@@ -73,6 +76,13 @@ function uzbekHighlight(event: WorldEvent) {
     return [player.name, player.rank ? `${player.rank}-o‘rin` : "", resultScore(player.score)].filter(Boolean).join(" · ");
   }
   return event.uzbek_participants?.join(", ") || "";
+}
+
+function isFeatured(event: WorldEvent, hasUzbekPlayers: boolean) {
+  if (event.source !== "lichess" || event.featured || event.host_uzbekistan) return true;
+  const tier = event.tier ?? 0;
+  const fideChampionship = /^FIDE World .*Championship/i.test(event.group || event.title);
+  return tier >= 5 || (tier >= 4 && (hasUzbekPlayers || fideChampionship));
 }
 
 function EventDetails({ event }: { event: WorldEvent }) {
@@ -115,75 +125,114 @@ function EventDetails({ event }: { event: WorldEvent }) {
   );
 }
 
+function CalendarRow({ group }: { group: WorldEvent[] }) {
+  const first = group[0];
+  const start = group.map((event) => event.start_date).sort()[0];
+  const end = group.map((event) => event.end_date).sort().at(-1)!;
+  const highlight = group.map(uzbekHighlight).find(Boolean);
+  const kind = group.every((event) => event.kind === first.kind)
+    ? disciplines[first.kind] || first.kind
+    : "Aralash";
+  const meta = [first.location, kind, group.length > 1 ? `${group.length} yo‘nalish` : ""].filter(Boolean);
+  return (
+    <Accordion disableGutters elevation={0} className="world-calendar-row">
+      <AccordionSummary
+        id={`event-${first.id}`}
+        aria-controls={`event-${first.id}-details`}
+        expandIcon={<Icon name="ChevronDown" size={18} />}
+      >
+        <span className="world-event-date"><Icon name="CalendarDays" size={17} />{dateRange(start, end)}</span>
+        <span className="world-event-name">
+          <strong>{first.group || first.title}</strong>
+          <small>{meta.join(" · ")}</small>
+        </span>
+        {highlight && <span className="world-event-highlight"><Icon name="Flag" size={15} />{highlight}</span>}
+      </AccordionSummary>
+      <AccordionDetails>{group.map((event) => <EventDetails key={event.id} event={event} />)}</AccordionDetails>
+    </Accordion>
+  );
+}
+
 export default function WorldTournamentsPage() {
   const { data, error, loading, reload } = useResource<{ checked_at: string | null; events: WorldEvent[] }>("/world-tournaments/");
-  const [params, setParams] = useSearchParams();
-  const status = statuses.find(([value]) => value === params.get("status"))?.[0] || "upcoming";
+  const [params] = useSearchParams();
+  const previousTab = statuses.find(([value]) => value === params.get("status"))?.[0];
   const [uzbekOnly, setUzbekOnly] = useState(false);
   const [query, setQuery] = useState("");
-  const [limit, setLimit] = useState(PAGE_SIZE);
-  const normalized = query.trim().toLocaleLowerCase();
+  const [finishedLimit, setFinishedLimit] = useState(FINISHED_PAGE_SIZE);
+  const normalized = searchText(query);
   const events = (data?.events ?? []).filter((event) => {
-    if (uzbekOnly && !event.host_uzbekistan && !uzbekHighlight(event)) return false;
+    const hasUzbekPlayers = !!event.uzbek_participants?.length || event.results.some((row) => row.federation === "UZB");
+    if (!isFeatured(event, hasUzbekPlayers)) return false;
+    if (uzbekOnly && !event.host_uzbekistan && !hasUzbekPlayers) return false;
     const searchable = [event.title, event.group, event.location, event.participants, uzbekHighlight(event), ...event.results.map((row) => row.name)];
-    return searchable.join(" ").toLocaleLowerCase().includes(normalized);
+    return searchText(searchable.join(" ")).includes(normalized);
   });
-  const filtered = events.filter((event) => event.status === status).sort((a, b) =>
-    status === "finished" ? b.end_date.localeCompare(a.end_date) : a.start_date.localeCompare(b.start_date),
-  );
-  const groups = new Map<string, WorldEvent[]>();
-  for (const event of filtered) {
-    const key = event.group ? `${event.group}-${event.start_date.slice(0, 4)}` : event.id;
-    const group = groups.get(key);
-    if (group) group.push(event);
-    else groups.set(key, [event]);
-  }
+
+  if (previousTab) return <Navigate to={`/tournaments#tournaments-${previousTab}`} replace />;
+
   return (
     <>
-      <PageIntro eyebrow="SHAXMAT OLAMI" title="Jahon shaxmat turnirlari" description="Musobaqalar taqvimi, jadvallar va O‘zbekiston shaxmatchilarining natijalari." />
+      <PageIntro
+        eyebrow="SHAXMAT OLAMI"
+        title="Jahon shaxmat turnirlari"
+        description="Yirik xalqaro musobaqalar, O‘zbekistondagi turnirlar va shaxmatchilarimizning natijalari."
+      />
       {loading ? <WorldTournamentsSkeleton /> : error ? <ErrorMessage message={error} onRetry={reload} /> : (
-        <Paper className="world-calendar">
+        <div className="world-calendar-sections">
           <div className="world-calendar-tools">
-            <Tabs value={status} onChange={(_, value: Status) => {
-              setParams(value === "upcoming" ? {} : { status: value }, { replace: true });
-              setLimit(PAGE_SIZE);
-            }} variant="scrollable" scrollButtons="auto" aria-label="Turnir holati">
-              {statuses.map(([value, label]) => <Tab key={value} value={value} label={label} />)}
-            </Tabs>
-            <div className="world-calendar-filters">
-              <TextField size="small" placeholder="Turnir yoki shaxmatchi" value={query} onChange={(event) => { setQuery(event.target.value); setLimit(PAGE_SIZE); }} slotProps={{ htmlInput: { "aria-label": "Turnir yoki shaxmatchi qidirish" } }} />
-              <FormControlLabel label="O‘zbekistonga oid" control={<Switch size="small" checked={uzbekOnly} onChange={(_, value) => { setUzbekOnly(value); setLimit(PAGE_SIZE); }} />} />
-            </div>
+            <TextField
+              size="small"
+              type="search"
+              placeholder="Turnir yoki shaxmatchi"
+              value={query}
+              onChange={(event) => { setQuery(event.target.value); setFinishedLimit(FINISHED_PAGE_SIZE); }}
+              slotProps={{ htmlInput: { "aria-label": "Turnir yoki shaxmatchi qidirish" } }}
+            />
+            <FormControlLabel
+              label="O‘zbekistonga oid"
+              control={<Switch size="small" checked={uzbekOnly} onChange={(_, value) => {
+                setUzbekOnly(value);
+                setFinishedLimit(FINISHED_PAGE_SIZE);
+              }} />}
+            />
           </div>
-          {groups.size === 0 ? <Empty title="Turnir topilmadi" text="Boshqa holatni tanlang yoki qidiruvni o‘zgartiring." /> : (
-            <div className="world-calendar-list">
-              {[...groups.entries()].slice(0, limit).map(([key, group]) => {
-                const first = group[0];
-                const start = group.map((event) => event.start_date).sort()[0];
-                const end = group.map((event) => event.end_date).sort().at(-1)!;
-                const highlight = group.map(uzbekHighlight).find(Boolean);
-                const kind = group.every((event) => event.kind === first.kind) ? disciplines[first.kind] || first.kind : "Aralash";
-                return (
-                  <Accordion key={key} disableGutters elevation={0} className="world-calendar-row">
-                    <AccordionSummary expandIcon={<Icon name="ChevronDown" size={18} />}>
-                      <span className="world-event-date"><Icon name="CalendarDays" size={17} />{dateRange(start, end)}</span>
-                      <span className="world-event-name">
-                        <strong>{first.group || first.title}</strong>
-                        <small>{[first.location, kind, group.length > 1 ? `${group.length} yo‘nalish` : ""].filter(Boolean).join(" · ")}</small>
-                      </span>
-                      {highlight && <span className="world-event-highlight"><Icon name="Flag" size={15} />{highlight}</span>}
-                    </AccordionSummary>
-                    <AccordionDetails>{group.map((event) => <EventDetails key={event.id} event={event} />)}</AccordionDetails>
-                  </Accordion>
-                );
-              })}
-            </div>
-          )}
-          <footer className="world-calendar-footer">
-            <span>{groups.size} ta turnir{data?.checked_at ? ` · Broadcast yangilangan kun ${uzbekDate(data.checked_at)}` : ""}</span>
-            {groups.size > limit && <Button size="small" onClick={() => setLimit((value) => value + PAGE_SIZE)}>Yana ko‘rsatish</Button>}
-          </footer>
-        </Paper>
+          {statuses.map(([status, label]) => {
+            const filtered = events.filter((event) => event.status === status).sort((a, b) =>
+              status === "finished" ? b.end_date.localeCompare(a.end_date) : a.start_date.localeCompare(b.start_date),
+            );
+            const groups = new Map<string, WorldEvent[]>();
+            for (const event of filtered) {
+              const key = event.group ? `${event.group}-${event.start_date.slice(0, 4)}` : event.id;
+              const group = groups.get(key);
+              if (group) group.push(event);
+              else groups.set(key, [event]);
+            }
+            const limit = status === "finished" ? finishedLimit : groups.size;
+            return (
+              <section key={status} id={`tournaments-${status}`} aria-labelledby={`tournaments-${status}-title`}>
+                <div className="world-calendar-section-heading">
+                  <h2 id={`tournaments-${status}-title`}>{label}</h2>
+                  <span>{groups.size} ta</span>
+                </div>
+                <Paper className="world-calendar">
+                  {groups.size === 0 && <p className="world-calendar-empty">Bu bo‘limda mos turnir yo‘q.</p>}
+                  {[...groups.entries()].slice(0, limit).map(([key, group]) => (
+                    <CalendarRow key={key} group={group} />
+                  ))}
+                  {groups.size > limit && (
+                    <div className="world-calendar-more">
+                      <Button size="small" onClick={() => setFinishedLimit((value) => value + FINISHED_PAGE_SIZE)}>
+                        Yana tugagan turnirlarni ko‘rish
+                      </Button>
+                    </div>
+                  )}
+                </Paper>
+              </section>
+            );
+          })}
+          {data?.checked_at && <p className="world-checked">Broadcast yangilangan kun · {uzbekDate(data.checked_at)}</p>}
+        </div>
       )}
     </>
   );
