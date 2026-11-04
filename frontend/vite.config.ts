@@ -8,7 +8,6 @@ export default defineConfig({
     watch: { awaitWriteFinish: { stabilityThreshold: 150, pollInterval: 50 } },
     proxy: {
       "/api": { target: "http://127.0.0.1:8026", changeOrigin: false },
-      "/admin": { target: "http://127.0.0.1:8026", changeOrigin: false },
       "/static": { target: "http://127.0.0.1:8026", changeOrigin: false },
     },
     allowedHosts: ["localhost", "127.0.0.1"],

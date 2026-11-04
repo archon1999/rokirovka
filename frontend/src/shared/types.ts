@@ -3,6 +3,7 @@ export interface User {
   name: string;
   email: string;
   is_guest: boolean;
+  can_access_admin?: boolean;
   puzzle_rating: number;
   play_rating: number;
   daily_goal: number;

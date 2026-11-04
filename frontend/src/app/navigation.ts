@@ -55,6 +55,7 @@ export const pageTitles: Record<string, string> = {
   "/uzbekistan": "O‘zbekiston shaxmati",
   "/games": "O‘quv o‘yinlari",
   "/dashboard": "Mening mashg‘ulotim",
+  "/admin": "Mehmonlar va tashriflar",
   "/analysis": "Tahlil doskasi",
   "/tournaments": "Turnirlar",
   "/play/tournaments": "Do‘stona turnirlar",

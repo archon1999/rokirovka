@@ -155,6 +155,9 @@ def metadata(target):
     elif path in {"/login", "/register", "/dashboard"}:
         title = {"/login": "Kirish", "/register": "Ro‘yxatdan o‘tish", "/dashboard": "Mashg‘ulotlarim"}[path]
         status, indexable = 200, False
+    elif path in {"/admin", "/admin/visitors"}:
+        title, description = "Mehmonlar va tashriflar", "Rokirovka boshqaruv paneli."
+        status, indexable = 200, False
     elif path == "/play/tournaments":
         title, status, indexable = "Do‘stona turnirlar", 200, False
     elif re.fullmatch(r"/(play|play/tournaments|review|tournaments|puzzles/race)/[a-fA-F0-9-]+", path):

@@ -48,6 +48,7 @@ import {
 } from "../modules/studies/StudySkeletons";
 import { DashboardSkeleton } from "../modules/dashboard/DashboardSkeleton";
 import { SetupSkeleton } from "../modules/training/SetupSkeleton";
+import { VisitorSkeleton } from "../modules/admin/VisitorSkeleton";
 
 function Toolbar({ count = 4 }: { count?: number }) {
   return (
@@ -63,6 +64,7 @@ export function RouteSkeleton() {
   const { pathname, search } = useLocation();
   const { user } = useSession();
   const params = new URLSearchParams(search);
+  if (/^\/admin(?:\/visitors)?\/?$/.test(pathname)) return <VisitorSkeleton />;
   if (pathname === "/") return <HomeSkeleton member={!!user} />;
   if (pathname.startsWith("/learn/")) return <LessonSkeleton />;
   if (pathname.startsWith("/guides/")) return <GuideReaderSkeleton />;

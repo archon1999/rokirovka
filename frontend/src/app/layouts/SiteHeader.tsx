@@ -169,6 +169,12 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
           <Icon name="BarChart3" size={18} />
           Mening mashg‘ulotim
         </MenuItem>
+        {user?.can_access_admin && (
+          <MenuItem component={Link} to="/admin/" onClick={() => setAnchor(null)}>
+            <Icon name="ShieldCheck" size={18} />
+            Mehmonlar va tashriflar
+          </MenuItem>
+        )}
         {user?.is_guest && (
           <MenuItem component={Link} to={authLink("register", next)}>
             <Icon name="UserPlus" size={18} />

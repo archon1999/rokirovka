@@ -1,8 +1,9 @@
-from django.contrib import admin
 from django.urls import path, re_path
 
 from apps.academy import views as academy
 from apps.accounts import views as accounts
+from apps.accounts.admin_views import admin_dashboard, visitor_report
+from apps.accounts.visits import record_visit
 from apps.archive import views as archive
 from apps.play import reviews, tournaments
 from apps.play import views as play
@@ -15,9 +16,11 @@ urlpatterns = [
     path("robots.txt", seo.robots),
     path("sitemap.xml", seo.sitemap),
     path("api/seo/", seo.descriptor),
-    path("admin/", admin.site.urls),
+    re_path(r"^admin(?:/visitors)?/?$", admin_dashboard),
     path("api/health/", health),
     path("api/session/", accounts.session_view),
+    path("api/visits/", record_visit),
+    path("api/admin/visitors/", visitor_report),
     path("api/session/guest/", accounts.guest),
     path("api/auth/register/", accounts.register),
     path("api/auth/login/", accounts.sign_in),

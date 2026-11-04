@@ -10,6 +10,7 @@ import { AuthFormSkeleton } from "../modules/auth/AuthSkeleton";
 import { Icon } from "../shared/Icon";
 import { RouteErrorBoundary } from "./RouteErrorBoundary";
 import { SeoManager } from "../shared/SeoManager";
+import { VisitAnalytics } from "./VisitAnalytics";
 
 const Home = lazy(() => import("../modules/home/HomePage"));
 const Learn = lazy(() => import("../modules/learning/LearnPage"));
@@ -35,6 +36,7 @@ const Guides = lazy(() => import("../modules/guides/GuidesPage"));
 const Studies = lazy(() => import("../modules/studies/StudiesPage"));
 const Study = lazy(() => import("../modules/studies/StudyPage"));
 const Review = lazy(() => import("../modules/play/GameReviewPage"));
+const Visitors = lazy(() => import("../modules/admin/VisitorsPage"));
 
 function MissingPage() {
   return (
@@ -56,6 +58,7 @@ export default function App() {
         <SessionProvider>
           <BrowserRouter>
             <SeoManager />
+            <VisitAnalytics />
             <RouteErrorBoundary>
               <Routes>
                 <Route
@@ -95,6 +98,8 @@ export default function App() {
                   <Route path="puzzles/race/:id" element={<Race />} />
                   <Route path="library" element={<Library />} />
                   <Route path="dashboard" element={<Dashboard />} />
+                  <Route path="admin" element={<Visitors />} />
+                  <Route path="admin/visitors" element={<Visitors />} />
                   <Route path="glossary" element={<Glossary />} />
                   <Route path="guides" element={<Guides />} />
                   <Route path="guides/:slug" element={<Guides />} />

@@ -30,6 +30,7 @@ def identity(user):
         "name": user.display_name,
         "email": user.email,
         "is_guest": user.is_guest,
+        "can_access_admin": user.can_access_admin,
         "puzzle_rating": user.puzzle_rating,
         "play_rating": user.play_rating,
         "daily_goal": user.daily_goal,
