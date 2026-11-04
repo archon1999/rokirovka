@@ -1,0 +1,84 @@
+[
+  {
+    "id": "total-chess-2026",
+    "match": "total chess",
+    "title": "Total Chess 2026 Pilot",
+    "start_date": "2026-11-10",
+    "end_date": "2026-11-20",
+    "location": "Budapesht, Vengriya",
+    "kind": "mixed",
+    "summary": "24 shaxmatchi tezlashtirilgan klassik, rapid va blitsda bellashadi.",
+    "uzbek_participants": ["Nodirbek Abdusattorov"],
+    "source_url": "https://www.fide.com/total-chess-unveils-star-studded-broadcast-team-and-new-highlight-show-for-budapest-pilot/"
+  },
+  {
+    "id": "world-championship-2026",
+    "match": "world championship",
+    "title": "FIDE Jahon chempionligi bahsi 2026",
+    "start_date": "2026-11-22",
+    "end_date": "2026-12-12",
+    "location": "Jeneva, Shveytsariya",
+    "kind": "standard",
+    "summary": "Amaldagi jahon chempioni Gukesh D va Nomzodlar turniri g‘olibi Javohir Sindarov 14 klassik partiyagacha o‘ynaydi.",
+    "participants": "Gukesh D, Javohir Sindarov",
+    "uzbek_participants": ["Javohir Sindarov"],
+    "source_url": "https://worldchampionship.fide.com/"
+  },
+  {
+    "id": "london-classic-masters-2026",
+    "match": "london chess classic masters",
+    "title": "London Chess Classic Masters 2026",
+    "start_date": "2026-11-25",
+    "end_date": "2026-12-04",
+    "location": "London, Angliya",
+    "kind": "standard",
+    "summary": "Amaldagi g‘olib Nodirbek Abdusattorov London Masters tarkibida.",
+    "uzbek_participants": ["Nodirbek Abdusattorov"],
+    "source_url": "https://www.londonchessclassic.com/elite"
+  },
+  {
+    "id": "us-masters-2026",
+    "match": "us masters",
+    "title": "US Masters 2026",
+    "start_date": "2026-11-25",
+    "end_date": "2026-11-29",
+    "location": "Sharlott, AQSh",
+    "kind": "standard",
+    "summary": "FIDE Circuit taqvimidagi AQSh Masters turniri.",
+    "source_url": "https://new.uschess.org/2026-us-masters"
+  },
+  {
+    "id": "president-cup-2026",
+    "match": "president cup",
+    "title": "5-Prezident kubogi",
+    "start_date": "2026-11-28",
+    "end_date": "2026-12-06",
+    "location": "Toshkent, O‘zbekiston",
+    "kind": "standard",
+    "summary": "FIDE Circuit taqvimiga kiritilgan Toshkent turniri.",
+    "host_uzbekistan": true,
+    "source_url": "https://www.fide.com/fide-circuit-2026-2027/"
+  },
+  {
+    "id": "world-rapid-blitz-2026",
+    "match": "world rapid blitz",
+    "title": "FIDE Rapid va blits jahon chempionati 2026",
+    "start_date": "2026-12-25",
+    "end_date": "2026-12-30",
+    "location": "Istanbul, Turkiya",
+    "kind": "mixed",
+    "summary": "Ochiq va ayollar yo‘nalishlarida to‘rtta jahon unvoni. 25-dekabr kelish kuni.",
+    "source_url": "https://www.fide.com/istanbul-to-host-fide-world-rapid-and-blitz-championships-2026/"
+  },
+  {
+    "id": "tata-steel-2027",
+    "match": "tata steel",
+    "title": "Tata Steel Chess 2027",
+    "start_date": "2027-01-15",
+    "end_date": "2027-01-31",
+    "location": "Veyk-an-Ze, Niderlandiya",
+    "kind": "standard",
+    "summary": "Tata Steel Chess festivalining 89-nashri. Masters va Challengers partiyalari De Moriaan markazida o‘tkaziladi.",
+    "source_url": "https://tatasteelchess.com/en/news-media/amateurs-can-register-tata-steel-chess-tournament-2027-starting-november-1-1000am"
+  }
+]

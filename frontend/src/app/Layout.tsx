@@ -45,12 +45,13 @@ export function Layout() {
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, []);
+  const gameRoute = /^\/play\/(?!tournaments(?:\/|$))[^/]+$/.test(location.pathname);
   const focused =
-    /^\/(play\/|analysis|puzzles\/race\/)/.test(location.pathname) ||
+    gameRoute || /^\/(analysis|puzzles\/race\/)/.test(location.pathname) ||
     location.search.includes("run=") ||
     location.search.includes("attempt=");
   const playing =
-    /^\/(play\/[^/]+|puzzles\/race\/[^/]+)$/.test(location.pathname) ||
+    gameRoute || /^\/puzzles\/race\/[^/]+$/.test(location.pathname) ||
     (location.pathname === "/puzzles" && !!params.get("run")) ||
     (location.pathname.startsWith("/studies/") && !!params.get("run")) ||
     (location.pathname === "/games" && !!params.get("attempt"));

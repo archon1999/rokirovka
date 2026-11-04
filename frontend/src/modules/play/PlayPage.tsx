@@ -171,12 +171,12 @@ export default function PlayPage() {
           <div className="setup-secondary-links">
             <Button
               component={Link}
-              to="/tournaments"
+              to="/play/tournaments"
               size="small"
               color="inherit"
             >
               <Icon name="Trophy" size={16} />
-              Turnirlar
+              Do‘stona turnirlar
             </Button>
             <Button component={Link} to="/games" size="small" color="inherit">
               <Icon name="Grid2X2" size={16} />

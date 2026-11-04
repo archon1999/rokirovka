@@ -55,7 +55,9 @@
 }
 .desktop-nav a,
 .desktop-nav button.nav-more,
-.explore-menu .MuiMenuItem-root {
+.explore-menu .MuiMenuItem-root,
+.mobile-menu > a strong,
+.mobile-explore a {
   font: 400 14px/1.75 var(--font-ui);
   letter-spacing: 0.00938em;
 }
@@ -67,7 +69,7 @@
   padding: 10px 12px;
   border-radius: 10px;
   white-space: nowrap;
-  color: var(--muted);
+  color: var(--ink);
   transition:
     color var(--motion-duration) var(--motion-easing),
     background-color var(--motion-duration) var(--motion-easing);
@@ -233,8 +235,6 @@
 }
 .mobile-menu > a strong {
   display: block;
-  font-size: 14px;
-  font-weight: 600;
 }
 .mobile-menu > a small {
   display: block;
@@ -257,8 +257,7 @@
   gap: 8px;
   align-items: center;
   padding: 10px 5px;
-  font-size: 12px;
-  color: var(--muted);
+  color: var(--ink);
 }
 .search-dialog-heading {
   display: flex;

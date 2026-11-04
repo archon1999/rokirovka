@@ -226,7 +226,7 @@ export default function GamePage() {
         {game.white.name} — {game.black.name}: shaxmat partiyasi
       </p>
       <FocusHeader
-        backTo={game.tournament ? `/tournaments/${game.tournament}` : "/play"}
+        backTo={game.tournament ? `/play/tournaments/${game.tournament}` : "/play"}
         backLabel={game.tournament ? "Turnir jadvali" : "Barcha o‘yinlar"}
         title={
           game.rated
@@ -354,7 +354,7 @@ export default function GamePage() {
               <Button
                 component={Link}
                 to={
-                  game.tournament ? `/tournaments/${game.tournament}` : "/play"
+                  game.tournament ? `/play/tournaments/${game.tournament}` : "/play"
                 }
                 fullWidth
               >
@@ -373,7 +373,7 @@ export default function GamePage() {
                 <Icon name="Download" size={17} /><span className="game-tool-text">PGN yuklab olish</span>
               </Button>
             </Tooltip>
-            <Button component={Link} to={game.tournament ? `/tournaments/${game.tournament}` : "/play"} className="game-tool-back">
+            <Button component={Link} to={game.tournament ? `/play/tournaments/${game.tournament}` : "/play"} className="game-tool-back">
               <Icon name={game.tournament ? "Trophy" : "Swords"} size={17} /><span>{game.tournament ? "Turnir jadvali" : "O‘yin tanlash"}</span>
             </Button>
           </nav>

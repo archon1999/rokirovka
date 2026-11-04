@@ -21,7 +21,7 @@ const groups = [
       ["/play", "Shaxmat o‘ynash"],
       ["/analysis", "Tahlil doskasi"],
       ["/games", "O‘quv o‘yinlari"],
-      ["/tournaments", "Turnirlar"],
+      ["/play/tournaments", "Do‘stona turnirlar"],
     ],
   },
   {
@@ -30,6 +30,7 @@ const groups = [
       ["/master-games", "Mashhur partiyalar"],
       ["/uzbekistan", "O‘zbekiston shaxmati"],
       ["/ratings", "Jahon reytingi"],
+      ["/tournaments", "Turnirlar"],
       ["/dashboard", "Mashg‘ulotlarim"],
       ["/library?tab=saved", "Saqlanganlar"],
     ],

@@ -130,7 +130,7 @@ export default function TournamentsPage() {
         );
       setTournament(t);
       setCreate(false);
-      if (kind === "create") navigate(`/tournaments/${t.id}`);
+      if (kind === "create") navigate(`/play/tournaments/${t.id}`);
     } catch (e) {
       notify((e as Error).message);
     } finally {
@@ -145,11 +145,9 @@ export default function TournamentsPage() {
         : "Yakunlangan";
   return (
     <>
-      {id && (
-        <Link to="/tournaments" className="back-link">
-          <Icon name="ArrowLeft" size={16} /> Barcha turnirlar
-        </Link>
-      )}
+      <Link to={id ? "/play/tournaments" : "/play"} className="back-link">
+        <Icon name="ArrowLeft" size={16} /> {id ? "Do‘stona turnirlar" : "O‘ynash"}
+      </Link>
       <PageIntro
         eyebrow="TURNIRLAR"
         title={tournament?.title || "Do‘stona turnirlar"}
@@ -200,7 +198,7 @@ export default function TournamentsPage() {
               <Paper
                 component={Link}
                 key={t.id}
-                to={`/tournaments/${t.id}`}
+                to={`/play/tournaments/${t.id}`}
                 className="tournament-card panel"
               >
                 <div className="tournament-icon">

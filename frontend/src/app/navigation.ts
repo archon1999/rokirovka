@@ -23,21 +23,23 @@ export const primaryNavigation = [
     icon: "BookOpen",
     description: "Kitoblar va qo‘llanmalar",
   },
+];
+export const worldNavigation = [
   {
     to: "/uzbekistan",
     label: "O‘zbekiston",
     icon: "Flag",
     description: "Shaxmatchilar va mavsumlar",
   },
+  { to: "/ratings", label: "Jahon reytingi", icon: "BarChart3" },
+  { to: "/tournaments", label: "Turnirlar", icon: "Trophy" },
 ];
 export const exploreNavigation = [
   { to: "/studies", label: "Interaktiv darslar", icon: "GraduationCap" },
   { to: "/master-games", label: "Mashhur partiyalar", icon: "Crown" },
-  { to: "/ratings", label: "Jahon reytingi", icon: "BarChart3" },
   { to: "/guides", label: "Qo‘llanmalar", icon: "Compass" },
   { to: "/games", label: "O‘quv o‘yinlari", icon: "Grid2X2" },
   { to: "/analysis", label: "Tahlil doskasi", icon: "Focus" },
-  { to: "/tournaments", label: "Turnirlar", icon: "Trophy" },
   { to: "/glossary", label: "Atamalar", icon: "BookOpen" },
 ];
 export const pageTitles: Record<string, string> = {
@@ -55,6 +57,7 @@ export const pageTitles: Record<string, string> = {
   "/dashboard": "Mening mashg‘ulotim",
   "/analysis": "Tahlil doskasi",
   "/tournaments": "Turnirlar",
+  "/play/tournaments": "Do‘stona turnirlar",
   "/glossary": "Atamalar",
   "/guides": "Qo‘llanmalar",
 };

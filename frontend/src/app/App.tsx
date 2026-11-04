@@ -22,6 +22,7 @@ const Glossary = lazy(() => import("../modules/learning/GlossaryPage"));
 const Games = lazy(() => import("../modules/games/GamesPage"));
 const Play = lazy(() => import("../modules/play/PlayPage"));
 const Tournaments = lazy(() => import("../modules/play/TournamentsPage"));
+const WorldTournaments = lazy(() => import("../modules/archive/WorldTournamentsPage"));
 const Game = lazy(() => import("../modules/play/GamePage"));
 const Analysis = lazy(() => import("../modules/play/AnalysisPage"));
 const Uzbekistan = lazy(() => import("../modules/archive/UzbekistanPage"));
@@ -99,8 +100,10 @@ export default function App() {
                   <Route path="guides/:slug" element={<Guides />} />
                   <Route path="games" element={<Games />} />
                   <Route path="play" element={<Play />} />
-                  <Route path="tournaments" element={<Tournaments />} />
+                  <Route path="tournaments" element={<WorldTournaments />} />
                   <Route path="tournaments/:id" element={<Tournaments />} />
+                  <Route path="play/tournaments" element={<Tournaments />} />
+                  <Route path="play/tournaments/:id" element={<Tournaments />} />
                   <Route path="play/:id" element={<Game />} />
                   <Route path="analysis" element={<Analysis />} />
                   <Route path="studies" element={<Studies />} />

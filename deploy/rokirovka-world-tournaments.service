@@ -1,0 +1,15 @@
+[Unit]
+Description=Refresh Rokirovka world tournament broadcasts and standings
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=1h
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+ExecStart=/opt/rokirovka/current/deploy/sync-world-tournaments.sh
+TimeoutStartSec=15min
+Restart=on-failure
+RestartSec=15min
+UMask=0077

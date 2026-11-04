@@ -1,5 +1,7 @@
 import json
-from datetime import timedelta
+import re
+from datetime import date, timedelta
+from functools import lru_cache
 
 from django.conf import settings
 from django.shortcuts import get_object_or_404
@@ -10,7 +12,7 @@ from rest_framework.response import Response
 from apps.play.services import parse_pgn
 
 from .master_games import TOPICS
-from .models import Event, MasterGame, Player, Season
+from .models import Event, MasterGame, Player, Season, TournamentBroadcast
 from .ratings import REFRESH_SECONDS, get_rating_list, source_url
 
 
@@ -63,6 +65,89 @@ def event_data(event):
             for r in event.results.all()
         ],
     }
+
+
+@lru_cache(maxsize=1)
+def official_calendar():
+    path = settings.BASE_DIR.parent / "content" / "world-calendar.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def calendar_status(start, end, today, complete=False):
+    if start > today:
+        return "upcoming"
+    return "finished" if complete or end < today else "ongoing"
+
+
+@api_view(["GET"])
+def world_tournaments(request):
+    today = timezone.localdate()
+    broadcasts = list(TournamentBroadcast.objects.filter(end_date__gte=today - timedelta(days=120)))
+    profiles = {
+        player.fide_id: player
+        for player in Player.objects.filter(is_listed=True)
+    }
+    entries = []
+    for broadcast in broadcasts:
+        details = broadcast.details
+        results = []
+        for row in broadcast.standings:
+            profile = profiles.get(row["fide_id"]) if row["federation"] == "UZB" else None
+            results.append({
+                **row,
+                "name": profile.name if profile else row["name"],
+                "player_slug": profile.slug if profile else None,
+            })
+        entries.append({
+            **details,
+            "id": f"lichess-{broadcast.external_id}",
+            "start_date": broadcast.start_date,
+            "end_date": broadcast.end_date,
+            "status": calendar_status(broadcast.start_date, broadcast.end_date, today, details["complete"]),
+            "source": "lichess",
+            "results": results,
+            "standings_checked_at": broadcast.standings_checked_at,
+            "host_uzbekistan": bool(re.search(r"\bUzbekistan\b", details["location"], re.I)),
+        })
+
+    def words(value):
+        return " ".join(re.findall(r"\w+", value.casefold()))
+
+    for item in official_calendar():
+        start, end = date.fromisoformat(item["start_date"]), date.fromisoformat(item["end_date"])
+        matching = [
+            event for event in entries
+            if event["source"] == "lichess"
+            and abs((event["start_date"] - start).days) <= 7
+            and item["match"] in words(event["group"] + " " + event["title"])
+        ]
+        if matching:
+            for event in matching:
+                event["uzbek_participants"] = item.get("uzbek_participants", [])
+                event["host_uzbekistan"] |= item.get("host_uzbekistan", False)
+            continue
+        entries.append({
+            **{key: value for key, value in item.items() if key != "match"},
+            "source": "calendar",
+            "start_date": start,
+            "end_date": end,
+            "status": calendar_status(start, end, today),
+            "results": [],
+        })
+    for event in Event.objects.filter(end_date__lt=today).prefetch_related("results__player"):
+        data = event_data(event)
+        entries.append({
+            **data,
+            "id": f"archive-{event.slug}",
+            "archive_slug": event.slug,
+            "status": "finished",
+            "source": "archive",
+            "results": [{**row, "federation": "UZB"} for row in data["results"]],
+        })
+    return Response({
+        "checked_at": max((broadcast.checked_at for broadcast in broadcasts), default=None),
+        "events": entries,
+    })
 
 
 def game_data(game, include_moves=False):

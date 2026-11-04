@@ -19,6 +19,26 @@ import {
 } from "../../shared/LoadingSkeleton";
 import { DataTable } from "../../shared/DataTable";
 
+export function WorldTournamentsSkeleton() {
+  return (
+    <SkeletonLayout>
+      <Paper className="world-calendar">
+        <div className="world-calendar-tools">
+          <SkBlock width={312} height={45} />
+          <SkBlock width={290} height={36} />
+        </div>
+        {[0, 1, 2, 3, 4].map((index) => (
+          <div key={index} className="world-calendar-skeleton-row">
+            <SkText width={165} />
+            <div><SkText width="72%" /><SkText width="45%" /></div>
+            <SkBlock width={18} height={18} />
+          </div>
+        ))}
+      </Paper>
+    </SkeletonLayout>
+  );
+}
+
 export function PlayerCardsSkeleton() {
   return (
     <SkeletonLayout>

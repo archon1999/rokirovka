@@ -89,6 +89,16 @@ class Result(models.Model):
     source_url = models.URLField(max_length=700)
 
 
+class TournamentBroadcast(models.Model):
+    external_id = models.CharField(max_length=8, primary_key=True)
+    start_date = models.DateField()
+    end_date = models.DateField(db_index=True)
+    details = models.JSONField()
+    standings = models.JSONField(default=list)
+    standings_checked_at = models.DateTimeField(null=True)
+    checked_at = models.DateTimeField(default=timezone.now)
+
+
 class MasterGame(models.Model):
     slug = models.SlugField(unique=True)
     white = models.CharField(max_length=120)

@@ -31,6 +31,7 @@ import {
   PlayerSkeleton,
   RatingsTableSkeleton,
   SeasonsSkeleton,
+  WorldTournamentsSkeleton,
 } from "../modules/archive/ArchiveSkeletons";
 import {
   AnalysisSkeleton,
@@ -67,7 +68,8 @@ export function RouteSkeleton() {
   if (pathname.startsWith("/guides/")) return <GuideReaderSkeleton />;
   if (pathname.startsWith("/uzbekistan/players/")) return <PlayerSkeleton />;
   if (pathname.startsWith("/uzbekistan/events/")) return <EventSkeleton />;
-  if (pathname.startsWith("/play/")) return <WorkspaceSkeleton kind="game" />;
+  if (pathname.startsWith("/play/") && !pathname.startsWith("/play/tournaments"))
+    return <WorkspaceSkeleton kind="game" />;
   if (pathname.startsWith("/review/")) return <ReviewSkeleton />;
   if (pathname.startsWith("/studies/"))
     return params.has("run") ? (
@@ -93,7 +95,7 @@ export function RouteSkeleton() {
         <RaceLobbySkeleton />
       </SkeletonLayout>
     );
-  if (pathname.startsWith("/tournaments/"))
+  if (pathname.startsWith("/tournaments/") || pathname.startsWith("/play/tournaments/"))
     return (
       <SkeletonLayout>
         <SkBack />
@@ -103,6 +105,7 @@ export function RouteSkeleton() {
     );
   return (
     <SkeletonLayout>
+      {pathname === "/play/tournaments" && <SkBack />}
       <SkIntro
         {...pageIntros[pathname as keyof typeof pageIntros]}
         action={[
@@ -112,7 +115,7 @@ export function RouteSkeleton() {
           "/master-games",
           "/ratings",
           "/play",
-          "/tournaments",
+          "/play/tournaments",
           "/dashboard",
         ].includes(pathname)}
       />
@@ -209,7 +212,8 @@ export function RouteSkeleton() {
       {["/play", "/puzzles"].includes(pathname) && (
         <SetupSkeleton puzzle={pathname === "/puzzles"} />
       )}
-      {pathname === "/tournaments" && <TournamentListSkeleton />}
+      {pathname === "/play/tournaments" && <TournamentListSkeleton />}
+      {pathname === "/tournaments" && <WorldTournamentsSkeleton />}
       {pathname === "/puzzles/race" && <RaceWelcomeSkeleton />}
       {pathname === "/games" && (
         <div className="educational-games">

@@ -76,8 +76,8 @@ PAGES = {
         "FIDE Top 100: ochiq va ayollar reytinglari, klassik, rapid va blits yo‘nalishlari. Rasmiy oylik reyting va dastlabki hisob alohida ko‘rsatiladi.",
     ),
     "/tournaments": (
-        "Shaxmat turnirlari",
-        "Rokirovka shaxmat turnirlari: ishtirokchilar, jadval va natijalarni ko‘ring, o‘yinlarga qo‘shiling.",
+        "Jahon shaxmat turnirlari",
+        "Davom etayotgan, bo‘lajak va tugagan shaxmat turnirlari, taqvim va O‘zbekiston shaxmatchilari natijalari.",
     ),
 }
 
@@ -155,7 +155,9 @@ def metadata(target):
     elif path in {"/login", "/register", "/dashboard"}:
         title = {"/login": "Kirish", "/register": "Ro‘yxatdan o‘tish", "/dashboard": "Mashg‘ulotlarim"}[path]
         status, indexable = 200, False
-    elif re.fullmatch(r"/(play|review|tournaments|puzzles/race)/[a-fA-F0-9-]+", path):
+    elif path == "/play/tournaments":
+        title, status, indexable = "Do‘stona turnirlar", 200, False
+    elif re.fullmatch(r"/(play|play/tournaments|review|tournaments|puzzles/race)/[a-fA-F0-9-]+", path):
         try:
             UUID(path.rsplit("/", 1)[-1])
             title, status = "Shaxmat mashg‘uloti", 200

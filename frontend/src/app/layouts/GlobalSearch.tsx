@@ -12,7 +12,7 @@ import { Icon } from "../../shared/Icon";
 import { ErrorMessage } from "../../shared/ui";
 import { useResource } from "../../shared/useResource";
 import { searchText } from "../../shared/text";
-import { exploreNavigation, primaryNavigation } from "../navigation";
+import { exploreNavigation, primaryNavigation, worldNavigation } from "../navigation";
 
 export function GlobalSearch({
   open,
@@ -45,7 +45,7 @@ export function GlobalSearch({
     Turnir: "Trophy",
     Partiya: "Crown",
   };
-  const pages = [...primaryNavigation, ...exploreNavigation];
+  const pages = [...primaryNavigation, ...worldNavigation, ...exploreNavigation];
   const pageMatches =
     debounced.length >= 2
       ? pages
@@ -137,10 +137,7 @@ export function GlobalSearch({
               <span className="nav-section-label">Tezkor o‘tish</span>
               {[
                 ...primaryNavigation.slice(0, 3),
-                ...exploreNavigation.filter((item) => item.to === "/ratings"),
-                ...exploreNavigation
-                  .filter((item) => item.to !== "/ratings")
-                  .slice(0, 2),
+                ...worldNavigation,
               ].map((item) => (
                 <Link key={item.to} to={item.to} onClick={close}>
                   <span className="search-result-icon">

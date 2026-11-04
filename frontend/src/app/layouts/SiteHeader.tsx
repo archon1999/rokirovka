@@ -16,7 +16,7 @@ import { Icon } from "../../shared/Icon";
 import { authLink } from "../../shared/navigation";
 import { post } from "../../shared/api";
 import { useSession } from "../Session";
-import { exploreNavigation, primaryNavigation } from "../navigation";
+import { exploreNavigation, primaryNavigation, worldNavigation } from "../navigation";
 import { useToast } from "../providers/Toast";
 
 export function SiteHeader({ onSearch }: { onSearch: () => void }) {
@@ -25,14 +25,14 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
   const navigate = useNavigate();
   const [drawer, setDrawer] = useState(false);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
-  const [explore, setExplore] = useState<HTMLElement | null>(null);
+  const [menu, setMenu] = useState<{ anchor: HTMLElement; group: "world" | "more" } | null>(null);
   const [busy, setBusy] = useState(false);
   const notify = useToast();
   const next = location.pathname + location.search;
   useEffect(() => {
     setDrawer(false);
     setAnchor(null);
-    setExplore(null);
+    setMenu(null);
   }, [location.key]);
   const logout = async () => {
     setBusy(true);
@@ -59,28 +59,29 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
                 <span>{item.label}</span>
               </NavLink>
             ))}
-            <ButtonBase
-              type="button"
-              className={
-                "nav-more" +
-                (exploreNavigation.some(
-                  (item) =>
-                    location.pathname === item.to ||
-                    location.pathname.startsWith(item.to + "/"),
-                )
-                  ? " active"
-                  : "")
-              }
-              aria-label="Boshqa bo‘limlar"
-              aria-haspopup="menu"
-              aria-expanded={!!explore}
-              aria-controls={explore ? "explore-menu" : undefined}
-              onClick={(event) => setExplore(event.currentTarget)}
-            >
-              <Icon name="MoreHorizontal" size={18} />
-              Yana
-              <Icon name="ChevronDown" size={13} />
-            </ButtonBase>
+            {([
+              { group: "world", label: "Shaxmat olami", icon: "Globe", items: worldNavigation },
+              { group: "more", label: "Yana", icon: "MoreHorizontal", items: exploreNavigation },
+            ] as const).map(({ group, label, icon, items }) => {
+              const expanded = menu?.group === group;
+              const active = items.some(({ to }) => location.pathname === to || location.pathname.startsWith(to + "/"));
+              return (
+                <ButtonBase
+                  key={group}
+                  type="button"
+                  className={`nav-more${active ? " active" : ""}`}
+                  aria-label={group === "world" ? label : "Boshqa bo‘limlar"}
+                  aria-haspopup="menu"
+                  aria-expanded={expanded}
+                  aria-controls={expanded ? "explore-menu" : undefined}
+                  onClick={(event) => setMenu({ anchor: event.currentTarget, group })}
+                >
+                  <Icon name={icon} size={18} />
+                  {label}
+                  <Icon name="ChevronDown" size={13} />
+                </ButtonBase>
+              );
+            })}
           </nav>
           <div className="header-actions">
             <Tooltip title="Qidirish · Ctrl K">
@@ -137,14 +138,14 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
       </header>
       <Menu
         id="explore-menu"
-        anchorEl={explore}
-        open={!!explore}
-        onClose={() => setExplore(null)}
+        anchorEl={menu?.anchor}
+        open={!!menu}
+        onClose={() => setMenu(null)}
         anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
         transformOrigin={{ vertical: "top", horizontal: "right" }}
         slotProps={{ paper: { className: "explore-menu" } }}
       >
-        {exploreNavigation.map((item) => (
+        {(menu?.group === "world" ? worldNavigation : exploreNavigation).map((item) => (
           <MenuItem component={NavLink} to={item.to} key={item.to}>
             <Icon name={item.icon} size={19} />
             {item.label}
@@ -212,6 +213,15 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
               <Icon name="ChevronRight" size={16} />
             </NavLink>
           ))}
+          <span className="nav-section-label">Shaxmat olami</span>
+          <div className="mobile-explore">
+            {worldNavigation.map((item) => (
+              <NavLink key={item.to} to={item.to}>
+                <Icon name={item.icon} size={18} />
+                {item.label}
+              </NavLink>
+            ))}
+          </div>
           <span className="nav-section-label">Boshqa bo‘limlar</span>
           <div className="mobile-explore">
             {exploreNavigation.map((item) => (
