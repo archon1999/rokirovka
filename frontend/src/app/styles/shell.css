@@ -54,15 +54,18 @@
   margin: auto;
 }
 .desktop-nav a,
+.desktop-nav button.nav-more,
+.explore-menu .MuiMenuItem-root {
+  font: 400 14px/1.75 var(--font-ui);
+  letter-spacing: 0.00938em;
+}
+.desktop-nav a,
 .desktop-nav .nav-more {
   display: flex;
   align-items: center;
   gap: 7px;
   padding: 10px 12px;
   border-radius: 10px;
-  font-size: 13px;
-  font-weight: 550;
-  line-height: 1.4;
   white-space: nowrap;
   color: var(--muted);
   transition:
@@ -72,7 +75,6 @@
 .desktop-nav .nav-more {
   background: transparent;
   border: 0;
-  font-family: inherit;
 }
 .desktop-nav a:hover,
 .desktop-nav .nav-more:hover {
@@ -363,7 +365,6 @@ kbd {
   .desktop-nav a,
   .desktop-nav .nav-more {
     padding: 10px 9px;
-    font-size: 12px;
   }
   .desktop-nav a svg {
     width: 16px;
