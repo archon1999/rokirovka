@@ -3,6 +3,7 @@ from datetime import timedelta
 
 import chess
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
@@ -128,18 +129,30 @@ def run_payload(run):
 
 
 @transaction.atomic
-def start_run(user, mode, theme="", count=None):
+def start_run(user, mode, theme="", count=None, *, resume_daily=False):
     if mode not in ("practice", "storm", "streak", "daily", "review"):
         raise ValidationError("Mashq rejimi noto‘g‘ri.")
-    ids = select_puzzles(user, mode, theme)
     if count is not None:
         count = integer(count)
         if mode not in ("practice", "review") or not 1 <= count <= 20:
             raise ValidationError("Qisqa mashq 1–20 ta vaziyatdan iborat bo‘lsin.")
-        ids = ids[:count]
     if mode == "daily":
+        if resume_daily:
+            Account.objects.select_for_update().get(pk=user.pk)
+        today = timezone.localdate()
+        if resume_daily:
+            previous = TrainingRun.objects.filter(
+                Q(finished=False) | Q(puzzle_done=True),
+                user=user, mode="daily", created_at__date=today,
+            ).order_by("-created_at").first()
+            if previous:
+                return previous
         ordered = list(Puzzle.objects.order_by("key").values_list("id", flat=True))
-        ids = [ordered[timezone.localdate().toordinal() % len(ordered)]]
+        if not ordered:
+            raise ValidationError("Bugungi masala hozircha mavjud emas.")
+        ids = [ordered[today.toordinal() % len(ordered)]]
+    else:
+        ids = select_puzzles(user, mode, theme)[:count]
     run = TrainingRun(user=user, mode=mode, theme=theme, puzzle_ids=ids)
     if mode == "storm":
         run.expires_at = timezone.now() + timedelta(minutes=3)

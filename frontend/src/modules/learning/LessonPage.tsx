@@ -12,7 +12,7 @@ import { post } from "../../shared/api";
 import { useSession } from "../../app/Session";
 import type { Lesson } from "../../shared/types";
 import { usePageTitle } from "../../shared/usePageTitle";
-import { stagePractice } from "../../shared/study";
+import { lessonPractice, stagePractice } from "../../shared/study";
 
 export default function LessonPage() {
   const { slug } = useParams();
@@ -37,8 +37,10 @@ export default function LessonPage() {
   const [reviewSaved, setReviewSaved] = useState(false);
   const exercise = lesson?.exercises[index];
   useEffect(() => {
-    setIndex(0);
-    setSolved(review ? [] : lesson?.progress.solved || []);
+    const completedExercises = review ? [] : lesson?.progress.solved || [];
+    const remaining = lesson?.exercises.findIndex((item) => !completedExercises.includes(item.id));
+    setIndex(remaining != null && remaining >= 0 ? remaining : 0);
+    setSolved(completedExercises);
     setAnswers({});
     setReviewSaved(false);
   }, [lesson, review]);
@@ -95,25 +97,23 @@ export default function LessonPage() {
       <ErrorMessage message={error || "Dars topilmadi."} onRetry={reload} />
     );
   const completed = solved.length === lesson.exercises.length;
-  const practice = stagePractice[lesson.stage] || stagePractice.poydevor;
+  const themedPractice = lessonPractice(lesson.slug);
+  const practice = themedPractice || stagePractice[lesson.stage] || stagePractice.poydevor;
+  const needsReviewSave = review && !reviewSaved;
+  const nextLesson = {
+    title: lesson.next_lesson ? "Keyingi dars" : "Yo‘l xaritasiga qaytish",
+    to: lesson.next_lesson ? "/learn/" + lesson.next_lesson.slug : "/learn",
+    icon: "ArrowRight",
+  };
+  const nextSteps = themedPractice ? [practice, nextLesson] : [nextLesson, practice];
   return (
     <>
       <Link to={`/learn?stage=${lesson.stage}`} className="back-link">
         <Icon name="ChevronLeft" size={16} />
         {lesson.stage_title}
       </Link>
-      <Button
-        className="lesson-board-jump"
-        component="a"
-        href="#lesson-board"
-        variant="outlined"
-        size="small"
-      >
-        <Icon name="Grid2X2" size={16} />
-        Doskadagi mashqqa o‘tish
-      </Button>
       <div className="lesson-layout">
-        <article className="lesson-article">
+        <header className="lesson-intro">
           <div className="eyebrow">
             <span />
             {review
@@ -133,74 +133,8 @@ export default function LessonPage() {
             </span>
             <span>Rokirovka darslari</span>
           </div>
-          {lesson.sections.map((s, i) => (
-            <section key={s.title}>
-              <span className="article-section-number">0{i + 1}</span>
-              <h2>{s.title}</h2>
-              <p>{s.text}</p>
-            </section>
-          ))}
-          <div className="article-note">
-            <Icon name="Lightbulb" />
-            <p>
-              Donani bosib, keyin manzilni bosing yoki doskada sudrab yuring.
-              Doskaga o‘ng tugma bilan chiziqlar chizib fikringizni
-              tekshirishingiz mumkin.
-            </p>
-          </div>
-          <div className="sources">
-            <span className="overline">QO‘SHIMCHA O‘RGANISH</span>
-            {lesson.sources.map((s) => (
-              <a href={s.url} target="_blank" rel="noreferrer" key={s.url}>
-                {s.title}
-                <Icon name="ExternalLink" size={14} />
-              </a>
-            ))}
-            <small>Rokirovka uchun tayyorlangan dars va mashqlar.</small>
-          </div>
-          <Link
-            className="lesson-reading-link"
-            to={
-              "/guides/" +
-              ({
-                poydevor: "birinchi-hafta",
-                xavfsizlik: "yurishdan-oldin",
-                taktika: "20-daqiqalik-mashgulot",
-                debyut: "debyutni-tushunish",
-                endshpil: "endshpil-hisoblash",
-                amaliyot: "xatodan-rejaga",
-              }[lesson.stage] || "birinchi-hafta")
-            }
-          >
-            <Icon name="Compass" size={22} />
-            <div>
-              <span>Yana bir qarash</span>
-              <strong>Mavzu bo‘yicha amaliy qo‘llanma</strong>
-            </div>
-            <Icon name="ArrowUpRight" size={17} />
-          </Link>
-          <nav className="lesson-pager" aria-label="Darslar orasida o‘tish">
-            {lesson.previous_lesson && (
-              <Link to={"/learn/" + lesson.previous_lesson.slug}>
-                <Icon name="ArrowLeft" size={16} />
-                <span>
-                  <small>Oldingi dars</small>
-                  <strong>{lesson.previous_lesson.title}</strong>
-                </span>
-              </Link>
-            )}
-            {lesson.next_lesson && (
-              <Link to={"/learn/" + lesson.next_lesson.slug}>
-                <span>
-                  <small>Keyingi dars</small>
-                  <strong>{lesson.next_lesson.title}</strong>
-                </span>
-                <Icon name="ArrowRight" size={16} />
-              </Link>
-            )}
-          </nav>
-        </article>
-        <Paper component="aside" className="exercise-panel" id="lesson-board">
+        </header>
+        <Paper component="section" aria-label="Doskadagi mashq" className="exercise-panel" id="lesson-board">
           <div className="exercise-heading">
             <Pill>
               <Icon name="Target" size={14} />
@@ -212,7 +146,7 @@ export default function LessonPage() {
           </div>
           {exercise && (
             <>
-              <h3>{exercise.prompt}</h3>
+              <h2>{exercise.prompt}</h2>
               <div className="turn-label">
                 <span
                   className={
@@ -298,7 +232,7 @@ export default function LessonPage() {
                       ? "Navbatdagi takrorlash profilingizda ko‘rinadi."
                       : "G‘oyani tushundingiz va doskada qo‘lladingiz."}
                   </p>
-                  {review && !reviewSaved ? (
+                  {needsReviewSave ? (
                     <Button
                       fullWidth
                       variant="contained"
@@ -310,37 +244,91 @@ export default function LessonPage() {
                     >
                       Takrorlashni saqlash
                     </Button>
-                  ) : (
+                  ) : nextSteps.map((step, i) => (
                     <Button
+                      key={step.to}
                       component={Link}
-                      to={
-                        lesson.next_lesson
-                          ? "/learn/" + lesson.next_lesson.slug
-                          : "/learn"
-                      }
+                      to={step.to}
                       fullWidth
-                      variant="contained"
+                      variant={i === 0 ? "contained" : "outlined"}
+                      startIcon={<Icon name={step.icon} size={17} />}
                     >
-                      {lesson.next_lesson
-                        ? "Keyingi dars"
-                        : "Yo‘l xaritasiga qaytish"}
-                      <Icon name="ArrowRight" size={17} />
+                      {step.title}
                     </Button>
-                  )}
-                  <Button
-                    component={Link}
-                    to={practice.to}
-                    fullWidth
-                    variant="outlined"
-                  >
-                    <Icon name={practice.icon} size={17} />
-                    {practice.title}
-                  </Button>
+                  ))}
                 </div>
               )}
             </>
           )}
         </Paper>
+        <article className="lesson-article">
+          {lesson.sections.map((s, i) => (
+            <section key={s.title}>
+              <span className="article-section-number">0{i + 1}</span>
+              <h2>{s.title}</h2>
+              <p>{s.text}</p>
+            </section>
+          ))}
+          <div className="article-note">
+            <Icon name="Lightbulb" />
+            <p>
+              Donani bosib, keyin manzilni bosing yoki doskada sudrab yuring.
+              Doskaga o‘ng tugma bilan chiziqlar chizib fikringizni
+              tekshirishingiz mumkin.
+            </p>
+          </div>
+          <div className="sources">
+            <span className="overline">QO‘SHIMCHA O‘RGANISH</span>
+            {lesson.sources.map((s) => (
+              <a href={s.url} target="_blank" rel="noreferrer" key={s.url}>
+                {s.title}
+                <Icon name="ExternalLink" size={14} />
+              </a>
+            ))}
+            <small>Rokirovka uchun tayyorlangan dars va mashqlar.</small>
+          </div>
+          <Link
+            className="lesson-reading-link"
+            to={
+              "/guides/" +
+              ({
+                poydevor: "birinchi-hafta",
+                xavfsizlik: "yurishdan-oldin",
+                taktika: "20-daqiqalik-mashgulot",
+                debyut: "debyutni-tushunish",
+                endshpil: "endshpil-hisoblash",
+                amaliyot: "xatodan-rejaga",
+              }[lesson.stage] || "birinchi-hafta")
+            }
+          >
+            <Icon name="Compass" size={22} />
+            <div>
+              <span>Yana bir qarash</span>
+              <strong>Mavzu bo‘yicha amaliy qo‘llanma</strong>
+            </div>
+            <Icon name="ArrowUpRight" size={17} />
+          </Link>
+          <nav className="lesson-pager" aria-label="Darslar orasida o‘tish">
+            {lesson.previous_lesson && (
+              <Link to={"/learn/" + lesson.previous_lesson.slug}>
+                <Icon name="ArrowLeft" size={16} />
+                <span>
+                  <small>Oldingi dars</small>
+                  <strong>{lesson.previous_lesson.title}</strong>
+                </span>
+              </Link>
+            )}
+            {lesson.next_lesson && (
+              <Link to={"/learn/" + lesson.next_lesson.slug}>
+                <span>
+                  <small>Keyingi dars</small>
+                  <strong>{lesson.next_lesson.title}</strong>
+                </span>
+                <Icon name="ArrowRight" size={16} />
+              </Link>
+            )}
+          </nav>
+        </article>
       </div>
     </>
   );

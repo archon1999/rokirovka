@@ -88,9 +88,6 @@
   padding: 16px;
   font-size: 13px;
 }
-.sk-mobile-lesson-jump {
-  display: none;
-}
 .sk-toolbar,
 .sk-inline-actions {
   display: flex;
@@ -224,12 +221,6 @@
   }
   .sk-toolbar {
     gap: 8px;
-  }
-}
-@media (max-width: 900px) {
-  .sk-mobile-lesson-jump {
-    display: block;
-    margin-bottom: 18px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

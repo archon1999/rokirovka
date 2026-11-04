@@ -11,12 +11,14 @@ import { usePageNavigation } from "./usePageNavigation";
 import { RouteSkeleton } from "./RouteSkeleton";
 import { ChessBackdrop } from "../shared/ChessBackdrop";
 import { usePageMotion } from "./usePageMotion";
+import { trainingLaunch } from "../shared/training";
 
 export function Layout() {
   const { error } = useSession();
   const [search, setSearch] = useState(false);
   const location = useLocation();
   const params = new URLSearchParams(location.search);
+  const launchingPuzzle = location.pathname === "/puzzles" && !!trainingLaunch(params);
   const workspace =
     params.get("run") ||
     params.get("attempt") ||
@@ -47,11 +49,11 @@ export function Layout() {
   }, []);
   const gameRoute = /^\/play\/(?!tournaments(?:\/|$))[^/]+$/.test(location.pathname);
   const focused =
-    gameRoute || /^\/(analysis|puzzles\/race\/)/.test(location.pathname) ||
+    gameRoute || launchingPuzzle || /^\/(analysis|puzzles\/race\/)/.test(location.pathname) ||
     location.search.includes("run=") ||
     location.search.includes("attempt=");
   const playing =
-    gameRoute || /^\/puzzles\/race\/[^/]+$/.test(location.pathname) ||
+    gameRoute || launchingPuzzle || /^\/puzzles\/race\/[^/]+$/.test(location.pathname) ||
     (location.pathname === "/puzzles" && !!params.get("run")) ||
     (location.pathname.startsWith("/studies/") && !!params.get("run")) ||
     (location.pathname === "/games" && !!params.get("attempt"));

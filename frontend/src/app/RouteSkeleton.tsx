@@ -49,6 +49,7 @@ import {
 import { DashboardSkeleton } from "../modules/dashboard/DashboardSkeleton";
 import { SetupSkeleton } from "../modules/training/SetupSkeleton";
 import { VisitorSkeleton } from "../modules/admin/VisitorSkeleton";
+import { trainingLaunch } from "../shared/training";
 
 function Toolbar({ count = 4 }: { count?: number }) {
   return (
@@ -79,7 +80,7 @@ export function RouteSkeleton() {
     ) : (
       <StudyIntroSkeleton />
     );
-  if (pathname === "/puzzles" && params.has("run"))
+  if (pathname === "/puzzles" && (params.has("run") || trainingLaunch(params)))
     return <WorkspaceSkeleton />;
   if (pathname === "/games" && params.has("attempt"))
     return <WorkspaceSkeleton kind="drill" />;

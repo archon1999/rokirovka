@@ -154,11 +154,8 @@ export function LessonSkeleton() {
   return (
     <SkeletonLayout>
       <SkBack />
-      <div className="lesson-board-jump sk-mobile-lesson-jump">
-        <SkButton width="100%" />
-      </div>
       <div className="lesson-layout">
-        <article className="lesson-article">
+        <header className="lesson-intro">
           <div className="eyebrow">
             <SkText width={90} />
           </div>
@@ -172,6 +169,30 @@ export function LessonSkeleton() {
             <SkText width={110} />
             <SkText width={130} />
           </div>
+        </header>
+        <Paper component="section" className="exercise-panel">
+          <div className="exercise-heading">
+            <SkBlock width={180} height={28} />
+            <SkText width={35} />
+          </div>
+          <h2>
+            <SkText width="80%" />
+          </h2>
+          <div className="turn-label">
+            <SkText width={90} />
+          </div>
+          <SkBoard />
+          <div className="exercise-controls">
+            <SkButton width={120} />
+            <SkButton width={80} />
+          </div>
+          <div className="exercise-progress">
+            <SkText width="70%" />
+            <SkBlock height={5} />
+          </div>
+          <SkButton width="100%" />
+        </Paper>
+        <article className="lesson-article">
           {[0, 1, 2, 3].map((i) => (
             <section key={i}>
               <span className="article-section-number">
@@ -220,28 +241,6 @@ export function LessonSkeleton() {
             </div>
           </div>
         </article>
-        <Paper component="aside" className="exercise-panel">
-          <div className="exercise-heading">
-            <SkBlock width={180} height={28} />
-            <SkText width={35} />
-          </div>
-          <h3>
-            <SkText width="80%" />
-          </h3>
-          <div className="turn-label">
-            <SkText width={90} />
-          </div>
-          <SkBoard />
-          <div className="exercise-controls">
-            <SkButton width={120} />
-            <SkButton width={80} />
-          </div>
-          <div className="exercise-progress">
-            <SkText width="70%" />
-            <SkBlock height={5} />
-          </div>
-          <SkButton width="100%" />
-        </Paper>
       </div>
     </SkeletonLayout>
   );

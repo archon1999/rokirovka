@@ -29,6 +29,30 @@ export const stagePractice: Record<
     icon: "Focus",
   },
 };
+
+const lessonTopics: Record<string, { theme: string; title: string; icon: string }> = {
+  "qosh-hujum": { theme: "fork", title: "Qo‘sh hujum", icon: "Swords" },
+  boglash: { theme: "pin", title: "Bog‘lash", icon: "LockKeyhole" },
+  "shish-hujum": { theme: "skewer", title: "Shish hujum", icon: "Target" },
+  "ochilgan-hujum": { theme: "discoveredAttack", title: "Ochilgan hujum", icon: "Target" },
+  "ikki-shoh": { theme: "discoveredAttack", title: "Ochilgan hujum", icon: "Target" },
+  "himoyani-sanash": { theme: "hangingPiece", title: "Himoyasiz dona", icon: "Shield" },
+  "farzin-bilan-mot": { theme: "mateIn1", title: "Bir yurishda mot", icon: "Crown" },
+  "rux-bilan-mot": { theme: "mateIn1", title: "Bir yurishda mot", icon: "Crown" },
+  oppozitsiya: { theme: "endgame", title: "Endshpil", icon: "Flag" },
+  "piyodani-aylantirish": { theme: "promotion", title: "Piyodaning aylanishi", icon: "ArrowUp" },
+};
+
+export function lessonPractice(slug: string) {
+  const topic = lessonTopics[slug];
+  if (!topic) return null;
+  return {
+    title: `${topic.title} · 5 ta masala`,
+    icon: topic.icon,
+    to: `/puzzles?mode=practice&theme=${topic.theme}&count=5&start=1`,
+  };
+}
+
 export function bookReading(topics: string[]) {
   const text = topics.join(" ").toLocaleLowerCase();
   if (/endshpil|endgame/.test(text)) return "/guides/shoh-va-piyoda";

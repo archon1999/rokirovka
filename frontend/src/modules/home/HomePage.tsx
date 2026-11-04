@@ -9,7 +9,7 @@ import { GuideCardsSkeleton } from "../guides/GuideSkeletons";
 import { MasterRowsSkeleton } from "../archive/ArchiveSkeletons";
 import { useState } from "react";
 import { Link } from "react-router";
-import { Button, IconButton, Tooltip, Paper } from "@mui/material";
+import { Button, IconButton, Tooltip, Paper, Stack } from "@mui/material";
 import { Chess } from "chess.js";
 import Board from "../../shared/Board";
 import { Icon } from "../../shared/Icon";
@@ -24,6 +24,7 @@ import { useSession } from "../../app/Session";
 import { useResource } from "../../shared/useResource";
 import type { Dashboard, Stage, TrainingCatalog } from "../../shared/types";
 import { LearningPlanCard } from "../../shared/LearningPlanCard";
+import { dailyPuzzleLink } from "../../shared/training";
 import type { Archive, MasterGameCatalog } from "../archive/types";
 import { MasterGameRow } from "../archive/UzbekistanPage";
 import type { GuideSummary } from "../guides/types";
@@ -131,10 +132,16 @@ export default function HomePage() {
             title="Bugungi mashg‘ulot"
             description="Qolgan joyingizdan davom eting yoki bugungi rejangizdagi vazifani tanlang."
             action={
-              <Button component={Link} to="/dashboard">
-                Barcha natijalar
-                <Icon name="ArrowRight" size={16} />
-              </Button>
+              <Stack direction="row" spacing={1}>
+                <Button component={Link} to={dailyPuzzleLink} variant="contained"
+                  startIcon={<Icon name="Sun" size={16} />}>
+                  Kunlik masala
+                </Button>
+                <Button component={Link} to="/dashboard">
+                  Barcha natijalar
+                  <Icon name="ArrowRight" size={16} />
+                </Button>
+              </Stack>
             }
           />
           <ErrorMessage message={planError} onRetry={reloadPlan} />
@@ -176,7 +183,7 @@ export default function HomePage() {
                 O‘ynash
               </Button>
             </div>
-            <Link className="hero-quiet-link" to="/puzzles?mode=daily">
+            <Link className="hero-quiet-link" to={dailyPuzzleLink}>
               <Icon name="Sun" size={16} />
               Kunlik masala
               <Icon name="ArrowUpRight" size={14} />

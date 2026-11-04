@@ -343,15 +343,25 @@
 .lesson-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(350px, 420px);
-  gap: 66px;
+  grid-template-areas: "intro board" "article board";
+  grid-template-rows: auto 1fr;
+  column-gap: 66px;
   align-items: start;
 }
+.lesson-intro,
 .lesson-article {
   min-width: 0;
   max-width: 660px;
+}
+.lesson-intro {
+  grid-area: intro;
+  padding-top: 12px;
+}
+.lesson-article {
+  grid-area: article;
   padding: 12px 0;
 }
-.lesson-article > h1 {
+.lesson-intro > h1 {
   font-size: 41px;
   line-height: 1.2;
   letter-spacing: -0.045em;
@@ -439,6 +449,7 @@
   color: var(--muted);
 }
 .exercise-panel {
+  grid-area: board;
   padding: 22px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -480,8 +491,10 @@
   background: var(--green);
   color: var(--surface);
 }
-.exercise-panel > h3 {
+.exercise-panel > h2 {
+  font-family: var(--font-ui);
   font-size: 18px;
+  font-weight: 600;
   line-height: 1.5;
   letter-spacing: -0.02em;
   margin-bottom: 12px;
@@ -537,9 +550,6 @@
   line-height: 1.7;
   color: var(--muted);
   margin-bottom: 6px;
-}
-.lesson-board-jump {
-  display: none !important;
 }
 .lesson-reading-link {
   display: flex;
@@ -712,9 +722,9 @@
   }
   .lesson-layout {
     grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
-    gap: 35px;
+    column-gap: 35px;
   }
-  .lesson-article > h1 {
+  .lesson-intro > h1 {
     font-size: 35px;
   }
   .lesson-article section p {
@@ -780,10 +790,16 @@
   }
   .lesson-layout {
     grid-template-columns: 1fr;
-    gap: 30px;
+    grid-template-areas: "intro" "board" "article";
+    grid-template-rows: auto;
+    gap: 18px;
   }
+  .lesson-intro,
   .lesson-article {
     max-width: none;
+  }
+  .lesson-intro .article-meta {
+    margin-bottom: 0;
   }
   .exercise-panel {
     position: static;
@@ -792,11 +808,7 @@
     margin: 0 auto;
     padding: 22px;
   }
-  .lesson-board-jump {
-    display: inline-flex !important;
-    margin: 0 0 24px !important;
-  }
-  .lesson-article > h1 {
+  .lesson-intro > h1 {
     font-size: 38px;
   }
   .lesson-article section p {
@@ -936,20 +948,20 @@
   .course-note p {
     font-size: 12px;
   }
-  .lesson-article {
+  .lesson-intro {
     padding-top: 5px;
   }
-  .lesson-article > h1 {
+  .lesson-intro > h1 {
     font-size: 33px;
   }
   .article-lead {
     font-size: 16px;
-    margin: 17px 0;
+    margin: 12px 0;
   }
   .article-meta {
     gap: 10px 15px;
-    margin: 23px 0 28px;
-    padding: 15px 0;
+    margin: 14px 0 0;
+    padding: 9px 0;
   }
   .article-meta > span {
     font-size: 12px;
@@ -973,7 +985,13 @@
   .exercise-panel {
     padding: 18px;
   }
-  .exercise-panel > h3 {
+  .lesson-layout {
+    row-gap: 14px;
+  }
+  .exercise-heading {
+    margin-bottom: 12px;
+  }
+  .exercise-panel > h2 {
     font-size: 18px;
   }
   .lesson-pager {

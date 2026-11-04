@@ -1,6 +1,6 @@
 import { pageIntros } from "../../shared/pageIntros";
 import { ChessIllustration } from "../../shared/ChessIllustration";
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import {
   Button,
@@ -20,9 +20,11 @@ import { post } from "../../shared/api";
 import type { Dashboard, Run, TrainingCatalog } from "../../shared/types";
 import { SkeletonLayout, SkText, SkField } from "../../shared/LoadingSkeleton";
 import { TopicsSkeleton } from "./SetupSkeleton";
-import { trainingName as modeName } from "../../shared/training";
+import { trainingLaunch, trainingName as modeName } from "../../shared/training";
 import { TrainingSession } from "./TrainingSession";
 import { SetupModePicker } from "../../shared/SetupModePicker";
+import { FocusHeader } from "../../shared/FocusHeader";
+import { WorkspaceSkeleton } from "../play/PlaySkeletons";
 
 const modes = [
   {
@@ -107,7 +109,51 @@ const topicDetails: Record<string, string[]> = {
   endgame: ["Flag", "Kam dona bilan aniq o‘yin"],
   promotion: ["ArrowUp", "Piyodani oxirgi qatorga olib boring"],
 };
+function TrainingLaunch({ options }: { options: NonNullable<ReturnType<typeof trainingLaunch>> }) {
+  const { ensureUser, loading } = useSession();
+  const [, setParams] = useSearchParams();
+  const request = useRef<Promise<Run> | null>(null);
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    if (loading) return;
+    let active = true;
+    request.current ??= ensureUser().then(() => post<Run>("/training/start/", options));
+    void request.current.then((run) => {
+      if (!active) return;
+      setParams({
+        mode: options.mode,
+        run: run.id,
+        ...("theme" in options ? { theme: options.theme, count: String(options.count) } : {}),
+      }, { replace: true });
+    }, (failure: Error) => {
+      if (active) setError(failure.message);
+    });
+    return () => { active = false; };
+  }, [attempt, ensureUser, loading, options, setParams]);
+
+  return (
+    <>
+      <FocusHeader title={modeName(options.mode)} backTo="/puzzles" backLabel="Barcha mashqlar" />
+      {error ? (
+        <ErrorMessage message={error} onRetry={() => {
+          request.current = null;
+          setError("");
+          setAttempt((value) => value + 1);
+        }} />
+      ) : <WorkspaceSkeleton header={false} />}
+    </>
+  );
+}
+
 export default function PuzzlesPage() {
+  const [params] = useSearchParams();
+  const launch = useMemo(() => trainingLaunch(params), [params]);
+  return launch ? <TrainingLaunch key={JSON.stringify(launch)} options={launch} /> : <PuzzleSetup />;
+}
+
+function PuzzleSetup() {
   const [params, setParams] = useSearchParams();
   const { ensureUser, user, loading: sessionLoading } = useSession();
   const notify = useToast();

@@ -47,6 +47,7 @@ def begin(request):
                 request.data.get("mode", "practice"),
                 request.data.get("theme", ""),
                 request.data.get("count"),
+                resume_daily=request.data.get("resume_daily") is True,
             )
         ),
         status=201,

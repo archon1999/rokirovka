@@ -5,7 +5,7 @@ from django.test import TestCase
 from django.utils import timezone
 
 from apps.accounts.models import Account
-from apps.training.models import Puzzle, PuzzleAttempt
+from apps.training.models import Puzzle, PuzzleAttempt, TrainingRun
 from apps.training.services import play_move, start_run
 
 
@@ -45,6 +45,29 @@ class PuzzleTests(TestCase):
         self.user.refresh_from_db()
         self.assertEqual(self.user.puzzle_rating, rating)
         self.assertEqual(PuzzleAttempt.objects.filter(user=self.user, rated=True).count(), 1)
+
+    def test_direct_daily_open_reuses_todays_result_and_rolls_over(self):
+        def open_daily():
+            response = self.client.post(
+                "/api/training/start/", {"mode": "daily", "resume_daily": True},
+                content_type="application/json",
+            )
+            self.assertEqual(response.status_code, 201)
+            return response.json()
+
+        first = open_daily()
+        self.assertEqual(open_daily()["id"], first["id"])
+        self.assertTrue(play_move(self.user, first["id"], "g6g7")["correct"])
+        result = open_daily()
+        self.assertEqual(result["id"], first["id"])
+        self.assertTrue(result["finished"])
+        self.assertEqual(result["score"], 1)
+        self.assertEqual(TrainingRun.objects.filter(user=self.user, mode="daily").count(), 1)
+
+        TrainingRun.objects.filter(pk=first["id"]).update(created_at=timezone.now() - timedelta(days=1))
+        tomorrow = open_daily()
+        self.assertNotEqual(tomorrow["id"], first["id"])
+        self.assertFalse(tomorrow["finished"])
 
     def test_wrong_move_marks_failure_and_reduces_rating(self):
         run = start_run(self.user, "practice")
