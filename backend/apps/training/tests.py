@@ -143,6 +143,18 @@ class PuzzleTests(TestCase):
             400,
         )
 
+    def test_finished_short_practice_keeps_the_last_board_and_solution(self):
+        run = start_run(self.user, "practice", count=1)
+        play_move(self.user, run.pk, "g6g7")
+        response = self.client.post(f"/api/training/runs/{run.pk}/next/")
+        self.assertEqual(response.status_code, 200)
+        result = response.json()
+        self.assertTrue(result["finished"])
+        self.assertEqual((result["position"], result["total"]), (1, 1))
+        self.assertEqual(result["puzzle"]["id"], self.puzzle.pk)
+        self.assertEqual(result["solution"]["moves"], ["g6g7"])
+        self.assertTrue(result["correct"])
+
     def test_reveal_counts_as_failed_attempt(self):
         run = start_run(self.user, "practice")
         response = self.client.post(f"/api/training/runs/{run.id}/reveal/")

@@ -40,7 +40,7 @@ export default function GamePage() {
   const [confirm, setConfirm] = useState(false);
   const moving = useRef(false);
   const terminal = useRef(false);
-  const latest = useRef({ id: "", revision: -1 });
+  const latest = useRef({ id: id || "", revision: -1 });
   const moveList = useRef<HTMLDivElement>(null);
   const count = index ?? game?.moves.length ?? 0;
   const selectPosition = useCallback((position: number | null) => {
@@ -70,23 +70,25 @@ export default function GamePage() {
     if (element && index === null) element.scrollTop = element.scrollHeight;
   }, [game?.moves.length, index]);
   const receive = useCallback((incoming: Game) => {
-    setError("");
-    if (
-      latest.current.id === incoming.id &&
-      incoming.revision < latest.current.revision
-    )
+    if (incoming.id !== latest.current.id || incoming.revision < latest.current.revision)
       return;
+    setError("");
     latest.current = { id: incoming.id, revision: incoming.revision };
     terminal.current = incoming.status === "finished";
     setGame((previous) =>
-      !previous || incoming.revision >= previous.revision ? incoming : previous,
+      !previous || previous.id !== incoming.id || incoming.revision >= previous.revision ? incoming : previous,
     );
     setOffset(new Date(incoming.server_now).getTime() - Date.now());
   }, []);
   useEffect(() => {
     let active = true;
+    setGame(null);
+    setIndex(null);
+    setError("");
+    setFlipped(false);
+    setConfirm(false);
     terminal.current = false;
-    latest.current = { id: "", revision: -1 };
+    latest.current = { id: id || "", revision: -1 };
     const controller = new AbortController();
     const load = () => {
       if (moving.current || terminal.current) return;

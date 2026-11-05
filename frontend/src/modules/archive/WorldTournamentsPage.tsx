@@ -155,11 +155,18 @@ function CalendarRow({ group }: { group: WorldEvent[] }) {
 
 export default function WorldTournamentsPage() {
   const { data, error, loading, reload } = useResource<{ checked_at: string | null; events: WorldEvent[] }>("/world-tournaments/");
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const previousTab = statuses.find(([value]) => value === params.get("status"))?.[0];
-  const [uzbekOnly, setUzbekOnly] = useState(false);
-  const [query, setQuery] = useState("");
+  const uzbekOnly = params.get("uzbek") === "1";
+  const query = params.get("q") || "";
   const [finishedLimit, setFinishedLimit] = useState(FINISHED_PAGE_SIZE);
+  const updateFilter = (key: string, value: string) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setFinishedLimit(FINISHED_PAGE_SIZE);
+    setParams(next, { replace: key === "q" });
+  };
   const normalized = searchText(query);
   const events = (data?.events ?? []).filter((event) => {
     const hasUzbekPlayers = !!event.uzbek_participants?.length || event.results.some((row) => row.federation === "UZB");
@@ -169,7 +176,11 @@ export default function WorldTournamentsPage() {
     return searchText(searchable.join(" ")).includes(normalized);
   });
 
-  if (previousTab) return <Navigate to={`/tournaments#tournaments-${previousTab}`} replace />;
+  if (previousTab) {
+    const next = new URLSearchParams(params);
+    next.delete("status");
+    return <Navigate to={{ pathname: "/tournaments", search: next.toString(), hash: `#tournaments-${previousTab}` }} replace />;
+  }
 
   return (
     <>
@@ -186,15 +197,12 @@ export default function WorldTournamentsPage() {
               type="search"
               placeholder="Turnir yoki shaxmatchi"
               value={query}
-              onChange={(event) => { setQuery(event.target.value); setFinishedLimit(FINISHED_PAGE_SIZE); }}
+              onChange={(event) => updateFilter("q", event.target.value)}
               slotProps={{ htmlInput: { "aria-label": "Turnir yoki shaxmatchi qidirish" } }}
             />
             <FormControlLabel
               label="O‘zbekistonga oid"
-              control={<Switch size="small" checked={uzbekOnly} onChange={(_, value) => {
-                setUzbekOnly(value);
-                setFinishedLimit(FINISHED_PAGE_SIZE);
-              }} />}
+              control={<Switch size="small" checked={uzbekOnly} onChange={(_, value) => updateFilter("uzbek", value ? "1" : "")} />}
             />
           </div>
           {statuses.map(([status, label]) => {

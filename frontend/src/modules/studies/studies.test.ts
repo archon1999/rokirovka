@@ -42,15 +42,15 @@ describe("Guided lesson content in the browser", () => {
         (item: { slug: string }) => item.slug === lesson.game_slug,
       );
       expect(game, lesson.slug).toBeTruthy();
+      const board = new Chess();
+      board.loadPgn(game.pgn);
+      const moves = board.history({ verbose: true });
       for (const point of lesson.checkpoints) {
-        const board = new Chess();
-        board.loadPgn(game.pgn);
-        const original = board.history({ verbose: true })[point.ply];
+        const original = moves[point.ply];
         expect(point.accepted[0], lesson.slug).toBe(
           original.from + original.to + (original.promotion || ""),
         );
-        while (board.history().length > point.ply) board.undo();
-        expect(board.fen().split(" ").slice(0, 4).join(" "), lesson.slug).toBe(
+        expect(original.before.split(" ").slice(0, 4).join(" "), lesson.slug).toBe(
           point.fen.split(" ").slice(0, 4).join(" "),
         );
       }

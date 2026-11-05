@@ -283,7 +283,7 @@ export function TrainingSession({
                   run.puzzle?.color === "black" ? "black-dot" : "white-dot"
                 }
               />
-              {waiting ? "Startga tayyorlaning" : run.puzzle_done ? run.correct === false ? "Yechimni ko‘ring" : "Masala yechildi" : `${run.puzzle?.color === "black" ? "Qora" : "Oq"} yuradi`}
+              {run.finished ? "Mashq yakunlandi" : waiting ? "Startga tayyorlaning" : run.puzzle_done ? run.correct === false ? "Yechimni ko‘ring" : "Masala yechildi" : `${run.puzzle?.color === "black" ? "Qora" : "Oq"} yuradi`}
             </span>
             <span className="puzzle-position">Vaziyat #{run.position}</span>
             {run.expires_at && !run.finished && !waiting && (
@@ -323,9 +323,9 @@ export function TrainingSession({
               onMove={(uci) => action("move", { move: uci })}
             />
           )}
-          <div className="focus-board-hint">
+          {!run.finished && <div className="focus-board-hint">
             Donani suring yoki ikki katakni bosing
-          </div>
+          </div>}
         </div>
         <Paper
           component="aside"

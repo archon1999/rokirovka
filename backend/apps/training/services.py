@@ -62,9 +62,10 @@ def run_payload(run):
     if run.expires_at and run.expires_at <= timezone.now() and not run.finished:
         run.finished = True
         run.save(update_fields=["finished"])
+    index = min(run.index, len(run.puzzle_ids) - 1)
     puzzle = (
-        Puzzle.objects.filter(pk=run.puzzle_ids[run.index]).first()
-        if run.index < len(run.puzzle_ids)
+        Puzzle.objects.filter(pk=run.puzzle_ids[index]).first()
+        if run.puzzle_ids
         else None
     )
     data = {
@@ -78,7 +79,7 @@ def run_payload(run):
         "expires_at": run.expires_at,
         "server_now": timezone.now(),
         "rating": Account.objects.get(pk=run.user_id).puzzle_rating,
-        "position": run.index + 1,
+        "position": index + 1,
         "total": len(run.puzzle_ids),
     }
     if run.room_id:

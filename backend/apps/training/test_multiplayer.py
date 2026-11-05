@@ -57,3 +57,18 @@ class RaceTests(TestCase):
         room.save()
         self.client.force_login(self.other)
         self.assertEqual(self.client.post(f"/api/races/{room.id}/").status_code, 400)
+
+    def test_race_finishes_when_all_players_stop_before_the_clock_expires(self):
+        self.client.force_login(self.other)
+        joined = self.client.post(f"/api/races/{self.room['id']}/").json()
+        self.client.force_login(self.owner)
+        started = self.client.post(f"/api/races/{self.room['id']}/start/").json()
+        self.assertFalse(started["finished"])
+        self.client.delete(f"/api/training/runs/{self.room['run_id']}/")
+        self.assertFalse(self.client.get(f"/api/races/{self.room['id']}/").json()["finished"])
+        self.client.force_login(self.other)
+        self.client.delete(f"/api/training/runs/{joined['run_id']}/")
+        finished = self.client.get(f"/api/races/{self.room['id']}/").json()
+        self.assertTrue(finished["finished"])
+        self.assertGreater(RaceRoom.objects.get(pk=self.room["id"]).expires_at, timezone.now())
+        self.assertEqual(len(finished["players"]), 2)

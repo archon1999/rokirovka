@@ -16,13 +16,18 @@ from .services import load_puzzle, select_puzzles
 def room_payload(room, user):
     runs = list(room.runs.select_related("user").order_by("-score", "mistakes", "created_at"))
     own = next((run for run in runs if user.is_authenticated and run.user_id == user.pk), None)
+    now = timezone.now()
+    finished = bool(
+        room.starts_at
+        and ((room.expires_at and room.expires_at <= now) or (runs and all(run.finished for run in runs)))
+    )
     return {
         "id": str(room.id),
         "owner_id": room.owner_id,
         "starts_at": room.starts_at,
         "expires_at": room.expires_at,
-        "server_now": timezone.now(),
-        "finished": bool(room.expires_at and room.expires_at <= timezone.now()),
+        "server_now": now,
+        "finished": finished,
         "run_id": str(own.id) if own else None,
         "players": [
             {"id": r.user_id, "name": r.user.display_name, "score": r.score, "mistakes": r.mistakes}
