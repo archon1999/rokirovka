@@ -25,6 +25,7 @@ import {
 import type { AnalysisLine, Game } from "./types";
 import { usePageTitle } from "../../shared/usePageTitle";
 import { analysisLink } from "../../shared/training";
+import { safeReturnPath } from "../../shared/navigation";
 import type { MasterGame } from "../archive/types";
 import { AnalysisMoveList } from "./AnalysisMoveList";
 import { AnalysisImportDialog } from "./AnalysisImportDialog";
@@ -59,6 +60,8 @@ export interface AnalysisSource {
 }
 export default function AnalysisPage() {
   const [params] = useSearchParams();
+  const back = params.get("back");
+  const trainingBack = back && /^\/puzzles(?:\?|$|\/race\/[a-f0-9-]{36}(?:\?|$))/.test(back) && safeReturnPath(back) === back ? back : null;
   const gameId = params.get("game"),
     masterId = params.get("master"),
     linkedFen = params.get("fen"),
@@ -536,6 +539,7 @@ export default function AnalysisPage() {
     <div className="analysis-workbench">
       <header className="analysis-workbench-heading">
         <div className="analysis-heading-copy">
+          {trainingBack && <Tooltip title="Mashqqa qaytish"><IconButton component={Link} to={trainingBack} aria-label="Mashqqa qaytish"><Icon name="ArrowLeft" size={19} /></IconButton></Tooltip>}
           {masterId && <Tooltip title="Mashhur partiyalarga qaytish"><IconButton component={Link} to="/master-games" aria-label="Mashhur partiyalarga qaytish"><Icon name="ArrowLeft" size={19} /></IconButton></Tooltip>}
           <div><h1>{source?.master?.details.title || "Tahlil doskasi"}</h1>{source?.master?.event_title && <p>{source.master.event_title}</p>}</div>
         </div>

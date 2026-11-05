@@ -19,5 +19,8 @@ export function trainingLaunch(params: URLSearchParams) {
   }
   return null;
 }
-export const analysisLink = (fen: string) =>
-  "/analysis?" + new URLSearchParams({ fen }).toString();
+export function analysisLink(fen: string, back?: string) {
+  const params = new URLSearchParams({ fen });
+  if (back) params.set("back", back);
+  return "/analysis?" + params.toString();
+}

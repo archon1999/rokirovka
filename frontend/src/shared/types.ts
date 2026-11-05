@@ -102,17 +102,27 @@ export interface Run {
     color: "white" | "black";
     themes: string[];
   };
-  solution?: {
-    moves: string[];
-    san: string[];
-    fen: string;
-    explanation: string;
-    source: string;
-    source_url: string;
-  };
+  solution?: PuzzleSolution;
+  results?: TrainingResult[];
   correct?: boolean;
   message?: string;
   last_move?: string | null;
+}
+export interface PuzzleSolution {
+  moves: string[];
+  san: string[];
+  fen: string;
+  explanation: string;
+  source: string;
+  source_url: string;
+}
+export interface TrainingResult {
+  puzzle_id: number;
+  position: number;
+  solved: boolean;
+  rating: number;
+  rating_change: number;
+  solution: PuzzleSolution;
 }
 export interface TrainingHistory {
   id: string;

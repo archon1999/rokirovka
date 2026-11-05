@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Link } from "react-router";
+import { Link, useLocation, useSearchParams } from "react-router";
 import {
   Button,
   ButtonBase,
@@ -24,11 +24,12 @@ import { useResource } from "../../shared/useResource";
 import { useSession } from "../../app/Session";
 import { api, post } from "../../shared/api";
 import Board from "../../shared/Board";
-import type { Run } from "../../shared/types";
+import type { Run, TrainingResult } from "../../shared/types";
 import { usePageTitle } from "../../shared/usePageTitle";
 import { analysisLink, trainingName } from "../../shared/training";
 import { autoAdvanceDelay } from "./auto-advance";
 import { RaceClock } from "./RaceTrack";
+import { TrainingResults } from "./TrainingResults";
 
 export function TrainingSession({
   id,
@@ -41,6 +42,8 @@ export function TrainingSession({
   embedded?: boolean;
   standings?: ReactNode | ((run: Run) => ReactNode);
 }) {
+  const [params, setParams] = useSearchParams();
+  const location = useLocation();
   const { data, loading, error, reload } = useResource<Run>(
     `/training/runs/${id}/`,
   );
@@ -51,6 +54,7 @@ export function TrainingSession({
   const [startsIn, setStartsIn] = useState(3);
   const [step, setStep] = useState<number | null>(null);
   const [showSolution, setShowSolution] = useState(false);
+  const boardPane = useRef<HTMLDivElement>(null);
   const { refresh } = useSession();
   const notify = useToast();
   useEffect(() => {
@@ -59,7 +63,16 @@ export function TrainingSession({
   const expired = useRef(false);
   const requestPending = useRef(false);
   const timed = run?.mode === "storm" || run?.mode === "race";
+  const reviewId = params.get("review");
+  const reviewed = run?.finished ? run.results?.find((result) => String(result.puzzle_id) === reviewId) : undefined;
+  const errorsOnly = params.get("mistakes") === "1" && !!run?.results?.some((result) => !result.solved);
   usePageTitle(run ? trainingName(run.mode) : undefined);
+
+  useEffect(() => {
+    if (!reviewed) return;
+    setStep(0);
+    setShowSolution(true);
+  }, [reviewed?.puzzle_id]);
 
   useEffect(() => {
     setRun(data);
@@ -218,10 +231,33 @@ export function TrainingSession({
       </>
     );
 
-  let fen = run.puzzle?.fen;
-  if (step !== null && run.solution) {
-    const board = new Chess(run.solution.fen);
-    for (const move of run.solution.moves.slice(0, step))
+  const solution = reviewed?.solution || run.solution;
+  const position = reviewed?.position || run.position;
+  const color = reviewed ? reviewed.solution.fen.split(" ")[1] === "b" ? "black" : "white" : run.puzzle?.color;
+  const selectResult = (result: TrainingResult) => {
+    setStep(0);
+    setShowSolution(true);
+    const next = new URLSearchParams(params);
+    next.set("review", String(result.puzzle_id));
+    setParams(next);
+    if (window.matchMedia("(max-width: 800px)").matches) {
+      boardPane.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  };
+  const filterResults = (errors: boolean) => {
+    const next = new URLSearchParams(params);
+    if (errors) {
+      next.set("mistakes", "1");
+      const first = run.results?.find((result) => !result.solved);
+      const selected = reviewed || run.results?.find((result) => result.puzzle_id === run.puzzle?.id);
+      if (first && (!selected || selected.solved)) next.set("review", String(first.puzzle_id));
+    } else next.delete("mistakes");
+    setParams(next, { replace: true });
+  };
+  let fen = reviewed?.solution.fen || run.puzzle?.fen;
+  if (step !== null && solution) {
+    const board = new Chess(solution.fen);
+    for (const move of solution.moves.slice(0, step))
       board.move({
         from: move.slice(0, 2),
         to: move.slice(2, 4),
@@ -275,17 +311,17 @@ export function TrainingSession({
         </FocusHeader>
       )}
       <div className={"focus-layout puzzle-focus-layout" + (run.mode === "race" ? " race-focus-layout" : "")}>
-        <div className="training-board-wrap">
+        <div className="training-board-wrap" ref={boardPane}>
           <div className="board-players focus-board-meta">
             <span>
               <span
                 className={
-                  run.puzzle?.color === "black" ? "black-dot" : "white-dot"
+                  color === "black" ? "black-dot" : "white-dot"
                 }
               />
               {run.finished ? "Mashq yakunlandi" : waiting ? "Startga tayyorlaning" : run.puzzle_done ? run.correct === false ? "Yechimni ko‘ring" : "Masala yechildi" : `${run.puzzle?.color === "black" ? "Qora" : "Oq"} yuradi`}
             </span>
-            <span className="puzzle-position">Vaziyat #{run.position}</span>
+            <span className="puzzle-position">Vaziyat #{position}</span>
             {run.expires_at && !run.finished && !waiting && (
               <span
                 className={
@@ -307,12 +343,12 @@ export function TrainingSession({
           )}
           {fen && (
             <Board
-              key={`${run.id}-${run.puzzle?.id}`}
+              key={`${run.id}-${reviewed?.puzzle_id || run.puzzle?.id}`}
               fen={fen}
               lastMove={
-                step !== null ? run.solution?.moves[step - 1] : run.last_move
+                step !== null ? solution?.moves[step - 1] : reviewed ? undefined : run.last_move
               }
-              orientation={run.puzzle?.color}
+              orientation={color}
               disabled={
                 busy ||
                 run.puzzle_done ||
@@ -329,11 +365,11 @@ export function TrainingSession({
         </div>
         <Paper
           component="aside"
-          className={"focus-panel puzzle-controls" + (run.mode === "race" ? " race-controls" : "")}
+          className={"focus-panel puzzle-controls" + (run.mode === "race" ? " race-controls" : "") + (run.finished ? " is-finished" : "")}
           aria-label="Mashq boshqaruvi"
           aria-busy={busy}
         >
-          {run.mode === "race" ? <RaceClock seconds={seconds} finished={run.finished} waiting={waiting} /> : <div className="focus-primary-stat">
+          {run.mode === "race" ? <RaceClock seconds={seconds} finished={run.finished} waiting={waiting} /> : !run.finished && <div className="focus-primary-stat">
             <span>
               {run.expires_at && !run.finished
                 ? "Qolgan vaqt"
@@ -370,7 +406,7 @@ export function TrainingSession({
               <span>{run.mode === "practice" ? "Reyting" : "Seriya"}</span>
             </div>
           </div>
-          <div
+          {!run.finished && <div
             className={
               "focus-feedback" +
               (run.puzzle_done
@@ -385,37 +421,13 @@ export function TrainingSession({
               <Icon name={run.correct === false ? "X" : "Check"} size={18} />
             )}
             <span>{status}</span>
-          </div>
+          </div>}
           {moveError && (
             <Button size="small" onClick={reload}>
               <Icon name="RotateCcw" size={15} /> Qayta yuklash
             </Button>
           )}
-          {run.finished ? (
-            <div className="focus-result-actions">
-              <Button
-                variant="contained"
-                fullWidth
-                disabled={busy}
-                onClick={restart}
-              >
-                Yana mashq qilish <Icon name="RotateCcw" size={17} />
-              </Button>
-              {run.mistakes > 0 && (
-                <Button component={Link} to="/puzzles?mode=review" fullWidth>
-                  Xatolarni mashq qilish
-                </Button>
-              )}
-              <Button
-                component={Link}
-                to="/dashboard"
-                fullWidth
-                color="inherit"
-              >
-                Natijalarim
-              </Button>
-            </div>
-          ) : run.puzzle_done ? (
+          {!run.finished && (run.puzzle_done ? (
             <div className="focus-next">
               <Button
                 variant={continuing ? "text" : "contained"}
@@ -439,13 +451,14 @@ export function TrainingSession({
               {timed ? "O‘tkazish" : "Yechimni ochish"}
               {run.mode === "storm" && <small>−10 s</small>}
             </Button>
-          ) : null}
+          ) : null)}
           {!run.finished && !timed && !run.puzzle_done && (
             <small className="focus-note">
               Yechimni ochish xato urinish sifatida saqlanadi.
             </small>
           )}
-          {run.solution && (!timed || run.finished) && (
+          {!!run.results?.length && run.finished && <TrainingResults results={run.results} selectedId={reviewed?.puzzle_id || run.puzzle?.id} errorsOnly={errorsOnly} onFilterChange={filterResults} onSelect={selectResult} />}
+          {solution && (!timed || run.finished) && (
             <div className="focus-solution">
               <Button
                 fullWidth
@@ -453,7 +466,7 @@ export function TrainingSession({
                 aria-controls="puzzle-solution"
                 onClick={() => {
                   setShowSolution((value) => !value);
-                  setStep(null);
+                  setStep(reviewed ? 0 : null);
                 }}
               >
                 {showSolution ? "Yechimni yopish" : "Yechimni ko‘rish"}
@@ -464,7 +477,7 @@ export function TrainingSession({
               </Button>
               <Collapse in={showSolution} unmountOnExit>
                 <div id="puzzle-solution" className="solution">
-                  <p>{run.solution.explanation}</p>
+                  <p>{solution.explanation}</p>
                   <div className="solution-moves">
                     <ButtonBase
                       className={step === 0 ? "active" : ""}
@@ -473,7 +486,7 @@ export function TrainingSession({
                     >
                       <Icon name="RotateCcw" size={14} />
                     </ButtonBase>
-                    {run.solution.san.map((move, i) => (
+                    {solution.san.map((move, i) => (
                       <ButtonBase
                         key={i}
                         className={step === i + 1 ? "active" : ""}
@@ -486,15 +499,15 @@ export function TrainingSession({
                   </div>
                   <Button
                     component={Link}
-                    to={analysisLink(run.solution.fen)}
+                    to={analysisLink(solution.fen, location.pathname + location.search)}
                     fullWidth
                   >
                     Tahlilda ko‘rish <Icon name="ArrowUpRight" size={15} />
                   </Button>
-                  {run.solution.source_url && (
+                  {solution.source_url && (
                     <a
                       className="source-link"
-                      href={run.solution.source_url}
+                      href={solution.source_url}
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -504,6 +517,31 @@ export function TrainingSession({
                   )}
                 </div>
               </Collapse>
+            </div>
+          )}
+          {run.finished && (
+            <div className="focus-result-actions">
+              <Button
+                variant="contained"
+                fullWidth
+                disabled={busy}
+                onClick={restart}
+              >
+                Yana mashq qilish <Icon name="RotateCcw" size={17} />
+              </Button>
+              {run.mistakes > 0 && (
+                <Button component={Link} to="/puzzles?mode=review" fullWidth>
+                  Xatolarni mashq qilish
+                </Button>
+              )}
+              <Button
+                component={Link}
+                to="/dashboard"
+                fullWidth
+                color="inherit"
+              >
+                Natijalarim
+              </Button>
             </div>
           )}
           {run.mode !== "race" && (typeof standings === "function" ? standings(run) : standings)}

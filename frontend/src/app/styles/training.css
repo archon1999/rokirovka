@@ -15,6 +15,124 @@
 .training-mobile-clock {
   display: none;
 }
+.MuiPaper-root.puzzle-controls.is-finished {
+  max-height: calc(100dvh - 132px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.puzzle-controls.is-finished .focus-result-actions {
+  margin-top: 20px;
+}
+@media (max-width: 800px) {
+  .MuiPaper-root.puzzle-controls.is-finished {
+    max-height: none;
+    overflow: visible;
+  }
+}
+.training-results {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.training-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.training-results-heading h2 {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.training-results-heading p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.training-results-heading > svg {
+  color: var(--green);
+  flex-shrink: 0;
+}
+.training-results .MuiToggleButtonGroup-root {
+  display: flex;
+  padding: 3px;
+  background: var(--subtle);
+  border-radius: 9px;
+}
+.training-results .MuiToggleButton-root {
+  flex: 1;
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 8px;
+  font-size: 11px;
+  text-transform: none;
+  color: var(--muted);
+}
+.training-results .MuiToggleButton-root.Mui-selected {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-control);
+}
+.training-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 6px;
+  max-height: 194px;
+  overflow-y: auto;
+  padding: 3px;
+  margin: 9px -3px 0;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.training-result.MuiButtonBase-root {
+  display: flex;
+  gap: 4px;
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--green) 8%, var(--surface));
+  color: var(--green);
+}
+.training-result.MuiButtonBase-root.is-wrong {
+  background: color-mix(in srgb, #bd5e41 10%, var(--surface));
+  color: color-mix(in srgb, #bd5e41 85%, var(--ink));
+}
+.training-result.MuiButtonBase-root[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.training-result.MuiButtonBase-root:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.training-result-detail {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 12px;
+}
+.training-result-detail > div {
+  min-width: 0;
+  flex: 1;
+}
+.training-result-detail strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 550;
+}
+.training-result-detail > div > span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.training-result-detail .MuiIconButton-root {
+  width: 36px;
+  height: 44px;
+}
 @media (max-width: 700px) {
   .board-players .training-mobile-clock {
     display: inline-flex;

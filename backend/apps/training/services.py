@@ -58,16 +58,29 @@ def load_puzzle(run):
     return puzzle
 
 
+def puzzle_solution(puzzle):
+    board = chess.Board(puzzle.fen)
+    san = []
+    for move in puzzle.moves:
+        parsed = chess.Move.from_uci(move)
+        san.append(board.san(parsed))
+        board.push(parsed)
+    return {
+        "moves": puzzle.moves,
+        "san": san,
+        "fen": puzzle.fen,
+        "explanation": puzzle.explanation,
+        "source": puzzle.source,
+        "source_url": puzzle.source_url,
+    }
+
+
 def run_payload(run):
     if run.expires_at and run.expires_at <= timezone.now() and not run.finished:
         run.finished = True
         run.save(update_fields=["finished"])
     index = min(run.index, len(run.puzzle_ids) - 1)
-    puzzle = (
-        Puzzle.objects.filter(pk=run.puzzle_ids[index]).first()
-        if run.puzzle_ids
-        else None
-    )
+    puzzle = Puzzle.objects.filter(pk=run.puzzle_ids[index]).first() if run.puzzle_ids else None
     data = {
         "id": str(run.id),
         "mode": run.mode,
@@ -112,20 +125,24 @@ def run_payload(run):
                     .values_list("solved", flat=True)
                     .first()
                 )
-            board = chess.Board(puzzle.fen)
-            san = []
-            for move in puzzle.moves:
-                parsed = chess.Move.from_uci(move)
-                san.append(board.san(parsed))
-                board.push(parsed)
-            data["solution"] = {
-                "moves": puzzle.moves,
-                "san": san,
-                "fen": puzzle.fen,
-                "explanation": puzzle.explanation,
-                "source": puzzle.source,
-                "source_url": puzzle.source_url,
+            data["solution"] = puzzle_solution(puzzle)
+    if run.finished:
+        attempts = {
+            attempt.puzzle_id: attempt
+            for attempt in PuzzleAttempt.objects.filter(run=run, user_id=run.user_id).select_related("puzzle")
+        }
+        data["results"] = [
+            {
+                "puzzle_id": puzzle_id,
+                "position": position,
+                "solved": attempts[puzzle_id].solved,
+                "rating": attempts[puzzle_id].puzzle.rating,
+                "rating_change": attempts[puzzle_id].rating_change,
+                "solution": puzzle_solution(attempts[puzzle_id].puzzle),
             }
+            for position, puzzle_id in enumerate(run.puzzle_ids, 1)
+            if puzzle_id in attempts
+        ]
     return data
 
 
@@ -142,10 +159,16 @@ def start_run(user, mode, theme="", count=None, *, resume_daily=False):
             Account.objects.select_for_update().get(pk=user.pk)
         today = timezone.localdate()
         if resume_daily:
-            previous = TrainingRun.objects.filter(
-                Q(finished=False) | Q(puzzle_done=True),
-                user=user, mode="daily", created_at__date=today,
-            ).order_by("-created_at").first()
+            previous = (
+                TrainingRun.objects.filter(
+                    Q(finished=False) | Q(puzzle_done=True),
+                    user=user,
+                    mode="daily",
+                    created_at__date=today,
+                )
+                .order_by("-created_at")
+                .first()
+            )
             if previous:
                 return previous
         ordered = list(Puzzle.objects.order_by("key").values_list("id", flat=True))
