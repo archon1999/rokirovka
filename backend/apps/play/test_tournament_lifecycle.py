@@ -1,12 +1,14 @@
 import importlib
 import io
 from datetime import timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
 from django.apps import apps
 from django.core.management import call_command
-from django.test import SimpleTestCase, TestCase
+from django.test import SimpleTestCase, TestCase, TransactionTestCase
 from django.utils import timezone
 
 from apps.accounts.models import Account
@@ -317,11 +319,6 @@ class TournamentLifecycleTests(TestCase):
         self.assertIn('[Round "1"]', response.content.decode())
         self.assertIn("attachment;", response["Content-Disposition"])
 
-    def test_worker_once_command_runs_lifecycle(self):
-        output = io.StringIO()
-        call_command("run_tournaments", once=True, stdout=output)
-        self.assertIn("Checked", output.getvalue())
-
     def test_exhausted_pairings_finish_without_a_rematch(self):
         TournamentEntry.objects.filter(tournament_id=self.pk).exclude(user__in=self.users[:2]).delete()
         self.start()
@@ -329,3 +326,25 @@ class TournamentLifecycleTests(TestCase):
         result = self.start().json()
         self.assertEqual((result["status"], result["finish_reason"]), ("finished", "no_pairings"))
         self.assertEqual(len(result["games"]), 1)
+
+
+class TournamentWorkerCommandTests(TransactionTestCase):
+    def test_worker_once_command_runs_lifecycle(self):
+        # The command closes obsolete connections, just like a standalone worker.
+        # Its fixtures must be committed rather than hidden in TestCase's atomic block.
+        users = [Account.objects.create_user(username=f"worker-player-{i}") for i in range(2)]
+        tournament = Tournament.objects.create(
+            owner=users[0], title="Scheduled worker cup", starts_at=timezone.now() - timedelta(seconds=1)
+        )
+        TournamentEntry.objects.bulk_create(
+            [TournamentEntry(tournament=tournament, user=user) for user in users]
+        )
+        output = io.StringIO()
+        with TemporaryDirectory() as folder:
+            heartbeat = Path(folder) / "heartbeat"
+            call_command("run_tournaments", once=True, heartbeat=str(heartbeat), stdout=output)
+            self.assertTrue(heartbeat.exists())
+        tournament.refresh_from_db()
+        self.assertEqual((tournament.status, tournament.current_round), ("active", 1))
+        self.assertEqual(tournament.games.count(), 1)
+        self.assertIn("Checked 1 tournaments.", output.getvalue())
