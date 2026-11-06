@@ -51,6 +51,7 @@ export function TournamentForm({
   return (
     <Dialog
       open
+      className="tournament-dialog"
       onClose={() => {
         if (!busy) onClose();
       }}

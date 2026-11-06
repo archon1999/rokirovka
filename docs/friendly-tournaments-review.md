@@ -30,6 +30,7 @@ Haqiqiy brauzerda olti alohida sessiya bilan:
 - Ro‘yxatdan chiqish, faol partiyani turnirdan chiqib yakunlash, qaytish, kech kirishdagi 0 ochko, kirish oynasining yopilishi va avvalgi natijalarni o‘zgartirmaydigan bekor qilish.
 - Barcha test sahifalari turnirdan chiqib ketganda haqiqiy fon jarayoni rejalangan start, keyingi tur, no-show va yakunlashni bajardi. Uzun kutishlar faqat QA bazasidagi soat fixture’larini oldinga surish bilan tezlashtirildi; production bazaga test o‘yinchilari kiritilmaydi.
 - 375×812 partiya oynasida sahifa scrolli yo‘q, turnir jadvali mobil sahifa kengligini oshirmaydi. Desktop va qorong‘i ko‘rinish tekshirildi; brauzer sinovida JavaScript xatolari qayd etilmadi.
+- Yaratish oynasi 320×568, 375×812, 667×375 va 1440×1000 da tekshirildi: vaqt presetlari bir qatorda, sarlavha va pastki tugmalar doim ko‘rinadi; uzun sozlamalar faqat oyna ichida suriladi.
 
 Mahalliy dalillar `output/tournament-*-result.*`, loglar va `output/playwright/tournament-*.png` fayllarida. Ular Git’dan chiqarilgan.
 
