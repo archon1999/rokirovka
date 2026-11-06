@@ -58,7 +58,19 @@ class Tournament(models.Model):
     current_round = models.PositiveSmallIntegerField(default=0)
     initial_ms = models.PositiveIntegerField(default=300000)
     increment_ms = models.PositiveIntegerField(default=3000)
+    description = models.TextField(blank=True)
+    max_players = models.PositiveSmallIntegerField(default=32)
+    auto_rounds = models.BooleanField(default=False)
+    round_interval = models.PositiveSmallIntegerField(default=15)
+    starts_at = models.DateTimeField(null=True, blank=True)
+    next_round_at = models.DateTimeField(null=True, blank=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+    finish_reason = models.CharField(max_length=40, blank=True)
+    revision = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["status", "starts_at"])]
 
 
 class TournamentEntry(models.Model):
@@ -66,6 +78,10 @@ class TournamentEntry(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     points = models.DecimalField(max_digits=5, decimal_places=1, default=0)
     byes = models.PositiveSmallIntegerField(default=0)
+    bye_rounds = models.JSONField(default=list)
+    withdrawn = models.BooleanField(default=False)
+    rating = models.PositiveIntegerField(default=1200)
+    joined_round = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["tournament", "user"], name="unique_tournament_entry")]

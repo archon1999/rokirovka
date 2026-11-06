@@ -102,7 +102,6 @@ export function RouteSkeleton() {
     return (
       <SkeletonLayout>
         <SkBack />
-        <SkIntro action />
         <TournamentDetailSkeleton />
       </SkeletonLayout>
     );
@@ -215,7 +214,7 @@ export function RouteSkeleton() {
       {["/play", "/puzzles"].includes(pathname) && (
         <SetupSkeleton puzzle={pathname === "/puzzles"} />
       )}
-      {pathname === "/play/tournaments" && <TournamentListSkeleton />}
+      {pathname === "/play/tournaments" && <TournamentListSkeleton tools />}
       {pathname === "/tournaments" && <WorldTournamentsSkeleton />}
       {pathname === "/puzzles/race" && <RaceWelcomeSkeleton />}
       {pathname === "/games" && (

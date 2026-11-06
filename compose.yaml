@@ -13,10 +13,11 @@ services:
       retries: 12
     restart: unless-stopped
   backend:
+    image: rokirovka-backend:local
     build:
       context: .
       dockerfile: backend/Dockerfile
-    environment:
+    environment: &backend-env
       DATABASE_URL: postgresql://rokirovka:${POSTGRES_PASSWORD}@db:5432/rokirovka
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
       DJANGO_DEBUG: "0"
@@ -33,6 +34,13 @@ services:
       dockerfile: frontend/Dockerfile
     ports: ["127.0.0.1:8086:80"]
     depends_on: [backend]
+    restart: unless-stopped
+  tournaments:
+    image: rokirovka-backend:local
+    command: ["python", "manage.py", "run_tournaments"]
+    environment: *backend-env
+    depends_on:
+      db: {condition: service_healthy}
     restart: unless-stopped
 volumes:
   postgres-data:

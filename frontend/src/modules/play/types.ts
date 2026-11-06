@@ -28,6 +28,15 @@ export interface Game {
   rated: boolean;
   created_at: string;
   tournament: string | null;
+  tournament_info?: {
+    id: string;
+    title: string;
+    round: number;
+    rounds: number;
+    status: string;
+  } | null;
+  ready_at?: string | null;
+  first_move_deadline?: string | null;
   check: boolean;
   can_claim_draw: boolean;
 }

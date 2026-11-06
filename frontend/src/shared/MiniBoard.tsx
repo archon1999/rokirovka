@@ -1,17 +1,4 @@
-const symbols: Record<string, string> = {
-  K: "♔",
-  Q: "♕",
-  R: "♖",
-  B: "♗",
-  N: "♘",
-  P: "♙",
-  k: "♚",
-  q: "♛",
-  r: "♜",
-  b: "♝",
-  n: "♞",
-  p: "♟",
-};
+import { useId } from "react";
 export function MiniBoard({
   fen,
   highlights = [],
@@ -19,8 +6,9 @@ export function MiniBoard({
   fen: string;
   highlights?: string[];
 }) {
+  const clip = useId().replace(/:/g, "");
   const rows = fen.split(" ")[0].split("/");
-  const pieces: { square: string; symbol: string; white: boolean }[] = [];
+  const pieces: { square: string; name: string }[] = [];
   rows.forEach((row, rank) => {
     let file = 0;
     for (const piece of row) {
@@ -28,8 +16,8 @@ export function MiniBoard({
       else {
         pieces.push({
           square: String.fromCharCode(97 + file++) + (8 - rank),
-          symbol: symbols[piece],
-          white: piece === piece.toUpperCase(),
+          name:
+            (piece === piece.toUpperCase() ? "w" : "b") + piece.toUpperCase(),
         });
       }
     }
@@ -43,15 +31,11 @@ export function MiniBoard({
       aria-hidden="true"
     >
       <defs>
-        <clipPath id={"mini-clip-" + pieces.map((p) => p.square).join("")}>
+        <clipPath id={"mini-clip-" + clip}>
           <rect width="160" height="160" rx="6" />
         </clipPath>
       </defs>
-      <g
-        clipPath={
-          "url(#mini-clip-" + pieces.map((p) => p.square).join("") + ")"
-        }
-      >
+      <g clipPath={"url(#mini-clip-" + clip + ")"}>
         {Array.from({ length: 64 }, (_, i) => {
           const square =
             String.fromCharCode(97 + (i % 8)) + (8 - Math.floor(i / 8));
@@ -73,20 +57,14 @@ export function MiniBoard({
           );
         })}
         {pieces.map((piece) => (
-          <text
+          <image
             key={piece.square}
-            x={(piece.square.charCodeAt(0) - 97) * 20 + 10}
-            y={(8 - Number(piece.square[1])) * 20 + 16}
-            textAnchor="middle"
-            fontSize="19"
-            fontFamily="Georgia,serif"
-            fill={piece.white ? "#fffef3" : "#23382a"}
-            stroke={piece.white ? "#23382a" : "none"}
-            strokeWidth=".35"
-            paintOrder="stroke"
-          >
-            {piece.symbol}
-          </text>
+            x={(piece.square.charCodeAt(0) - 97) * 20}
+            y={(8 - Number(piece.square[1])) * 20}
+            width={20}
+            height={20}
+            href={`/pieces/standard-v1/${piece.name}.svg`}
+          />
         ))}
       </g>
       {highlights.map((square) => (

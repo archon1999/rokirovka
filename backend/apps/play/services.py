@@ -62,7 +62,9 @@ def expire_clock(game):
     board = board_of(game)
     elapsed = max(0, int((timezone.now() - game.last_move_at).total_seconds() * 1000))
     remaining = game.white_ms if board.turn else game.black_ms
-    if elapsed >= remaining:
+    opening = game.mode == "tournament" and len(game.moves) < 2
+    limit = min(remaining, 60000) if opening else remaining
+    if elapsed >= limit:
         if board.turn:
             game.white_ms = 0
         else:
@@ -70,7 +72,7 @@ def expire_clock(game):
         result = (
             "1/2-1/2" if board.has_insufficient_material(not board.turn) else ("0-1" if board.turn else "1-0")
         )
-        finish(game, result, "time")
+        finish(game, result, "no_show" if opening else "time")
         game.save()
 
 
@@ -143,6 +145,22 @@ def game_payload(game, user):
         "rated": game.rated,
         "created_at": game.created_at,
         "tournament": str(game.tournament_id) if game.tournament_id else None,
+        "tournament_info": {
+            "id": str(game.tournament_id),
+            "title": game.tournament.title,
+            "round": game.round,
+            "rounds": game.tournament.rounds,
+            "status": game.tournament.status,
+        }
+        if game.tournament_id
+        else None,
+        "ready_at": game.last_move_at
+        if game.mode == "tournament" and game.last_move_at and game.last_move_at > timezone.now()
+        else None,
+        "first_move_deadline": game.last_move_at
+        + timedelta(milliseconds=min(game.white_ms if board.turn else game.black_ms, 60000))
+        if game.mode == "tournament" and game.status == "active" and len(game.moves) < 2 and game.last_move_at
+        else None,
         "check": board.is_check(),
         "can_claim_draw": board.can_claim_draw(),
     }
@@ -214,10 +232,12 @@ def move_game(user, pk, uci, revision):
     color = color_of(game, user)
     if not color:
         raise PermissionDenied("Bu o‘yinda siz ishtirokchi emassiz.")
-    if game.status == "finished" and game.termination == "time":
+    if game.status == "finished" and game.termination in ("time", "no_show"):
         return game
     if game.status != "active":
         raise ValidationError("O‘yin hozir faol emas.")
+    if game.mode == "tournament" and game.last_move_at and game.last_move_at > timezone.now():
+        raise ValidationError("Tur boshlanishini kuting.")
     if revision != game.revision:
         raise ValidationError("Vaziyat yangilandi. Doskani yangilab yana yuring.")
     board = board_of(game)
@@ -269,7 +289,7 @@ def export_pgn(game):
     pgn = chess.pgn.Game.from_board(board_of(game))
     pgn.headers.update(
         {
-            "Event": "Rokirovka",
+            "Event": game.tournament.title if game.tournament_id else "Rokirovka",
             "Site": "Rokirovka",
             "Date": game.created_at.strftime("%Y.%m.%d"),
             "White": game.white.display_name
@@ -283,6 +303,10 @@ def export_pgn(game):
             if game.mode == "computer"
             else "Qora tomon",
             "Result": game.result,
+            "Round": str(game.round) if game.tournament_id else "?",
+            "TimeControl": f"{game.initial_ms // 1000}+{game.increment_ms // 1000}"
+            if game.mode != "local"
+            else "-",
         }
     )
     return str(pgn)

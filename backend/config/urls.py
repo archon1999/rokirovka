@@ -75,5 +75,7 @@ urlpatterns = [
     path("api/tournaments/", tournaments.collection),
     path("api/tournaments/<uuid:pk>/", tournaments.detail),
     path("api/tournaments/<uuid:pk>/advance/", tournaments.advance),
+    path("api/tournaments/<uuid:pk>/cancel/", tournaments.cancel),
+    path("api/tournaments/<uuid:pk>/pgn/", tournaments.pgn),
     re_path(r"^(?P<path>.*)$", seo.document),
 ]
