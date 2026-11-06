@@ -3,7 +3,7 @@ from datetime import timedelta
 from threading import Barrier
 from unittest import skipUnless
 
-from django.db import close_old_connections, connection
+from django.db import close_old_connections, connection, connections
 from django.test import TransactionTestCase
 from django.utils import timezone
 from rest_framework.test import APIClient
@@ -33,7 +33,9 @@ class TournamentConcurrencyTests(TransactionTestCase):
                 gate.wait(timeout=15)
                 return job()
             finally:
-                close_old_connections()
+                # Thread-local connections outlive their requests when CONN_MAX_AGE
+                # is enabled. Close them before the test database is destroyed.
+                connections.close_all()
 
         with ThreadPoolExecutor(max_workers=len(jobs)) as executor:
             futures = [executor.submit(run, job) for job in jobs]
