@@ -13,6 +13,7 @@ import {
 import { useResource } from "../../shared/useResource";
 import { PageIntro, ErrorMessage, Pill, SectionTitle } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
+import { Disclosure } from "../../shared/Disclosure";
 import { dateLabel, MasterGameRow } from "./UzbekistanPage";
 import type { Event } from "./types";
 import { DataTable } from "../../shared/DataTable";
@@ -113,10 +114,9 @@ export default function EventPage() {
               </li>
             ))}
           </Paper>
-          <details className="event-complete-results">
-            <summary>To‘liq jadvalni ochish</summary>
+          <Disclosure className="event-complete-results" title="To‘liq jadvalni ochish">
             <EventResultsTable event={event} />
-          </details>
+          </Disclosure>
         </>
       ) : (
         <EventResultsTable event={event} />

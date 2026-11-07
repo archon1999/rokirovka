@@ -2,6 +2,7 @@ import { PlayerSkeleton } from "./ArchiveSkeletons";
 import { useState } from "react";
 import { useParams, Link } from "react-router";
 import { Button, ButtonBase, IconButton, Paper, Tooltip } from "@mui/material";
+import { Disclosure } from "../../shared/Disclosure";
 import { useResource } from "../../shared/useResource";
 import { ErrorMessage, SectionTitle } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
@@ -278,8 +279,7 @@ export default function PlayerPage() {
                 akkaunti tasdiqlanmagan.
               </p>
             )}
-            <details className="profile-link-sources">
-              <summary>Havolalar manbasi</summary>
+            <Disclosure className="profile-link-sources" title="Havolalar manbasi">
               {details.accounts?.map((account) => (
                 <a
                   key={account.platform}
@@ -291,7 +291,7 @@ export default function PlayerPage() {
                   <Icon name="ExternalLink" size={12} />
                 </a>
               ))}
-            </details>
+            </Disclosure>
           </Paper>
           <section className="profile-learning-note">
             <Icon name="BookOpen" size={21} />

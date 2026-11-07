@@ -22,7 +22,7 @@ import {
   TournamentDetailSkeleton,
   TournamentListSkeleton,
 } from "./PlaySkeletons";
-import { PageIntro, ErrorMessage, Empty } from "../../shared/ui";
+import { PageIntro, ErrorMessage } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { useSession } from "../../app/Session";
 import { useToast } from "../../app/providers/Toast";
@@ -121,10 +121,6 @@ export default function TournamentsPage() {
     ) || [];
   return (
     <>
-      <Link to={id ? "/play/tournaments" : "/play"} className="back-link">
-        <Icon name="ArrowLeft" size={16} />
-        {id ? "Do‘stona turnirlar" : "O‘ynash"}
-      </Link>
       {id && !tournament && !error ? (
         <TournamentDetailSkeleton />
       ) : (
@@ -263,21 +259,20 @@ export default function TournamentsPage() {
                 </div>
               ) : (
                 !list.error && (
-                  <div className="tournament-empty">
-                    <Empty
-                      title={
-                        query || filter === "mine"
-                          ? "Mos turnir topilmadi"
-                          : filter === "finished"
-                            ? "Hozircha yakunlangan turnir yo‘q"
-                            : "Yangi turnirni siz boshlang"
-                      }
-                      text={
-                        query
-                          ? "Boshqa nom bilan qidiring yoki filtrni o‘zgartiring."
-                          : "3 + 2 blits, 5 + 3 yoki 10 + 5 rapid. Do‘stlaringizga havola yuborish kifoya."
-                      }
-                    />
+                  <Paper className="tournament-empty">
+                    <Icon name="Compass" size={36} />
+                    <h2>
+                      {query || filter === "mine"
+                        ? "Mos turnir topilmadi"
+                        : filter === "finished"
+                          ? "Hozircha yakunlangan turnir yo‘q"
+                          : "Yangi turnirni siz boshlang"}
+                    </h2>
+                    <p>
+                      {query
+                        ? "Boshqa nom bilan qidiring yoki filtrni o‘zgartiring."
+                        : "3 + 2 blits, 5 + 3 yoki 10 + 5 rapid. Do‘stlaringizga havola yuborish kifoya."}
+                    </p>
                     {!query && (
                       <Button
                         onClick={() => setForm("create")}
@@ -287,7 +282,7 @@ export default function TournamentsPage() {
                         <Icon name="ArrowRight" size={17} />
                       </Button>
                     )}
-                  </div>
+                  </Paper>
                 )
               )}
               <div className="tournament-world-link">

@@ -349,13 +349,10 @@
   color: var(--muted);
   font-size: 13px;
 }
-.learning-evidence summary {
-  cursor: pointer;
-}
-.learning-evidence > p {
+.learning-evidence .MuiAccordionDetails-root > p {
   line-height: 1.8;
 }
-.learning-evidence > div {
+.learning-evidence-topics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 16px;
@@ -416,13 +413,12 @@
 .event-complete-results {
   margin: 20px 0;
 }
-.event-complete-results summary {
-  cursor: pointer;
+.event-complete-results .MuiAccordionSummary-root {
   color: var(--green);
   font-size: 13px;
   padding: 8px 0;
 }
-.event-complete-results[open] > .data-table {
+.event-complete-results .MuiAccordionDetails-root > .data-table {
   margin-top: 12px;
 }
 @media (max-width: 1050px) {

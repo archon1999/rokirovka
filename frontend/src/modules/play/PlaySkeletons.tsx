@@ -1,6 +1,9 @@
 import { useAnalysisSize } from "./useAnalysisSize";
 import {
+  ButtonBase,
   Paper,
+  Tab,
+  Tabs,
   Table,
   TableHead,
   TableRow,
@@ -277,9 +280,9 @@ export function AnalysisSkeleton({
               </span>
               <SkBlock width={36} height={36} />
             </div>
-            <div className="analysis-console-tabs MuiTabs-root">
-              <SkText width={130} />
-            </div>
+            <Tabs className="analysis-console-tabs" value={false}>
+              <Tab disabled label={<SkText width={130} />} />
+            </Tabs>
             <div className="analysis-console-content">
               <div className="analysis-tree-toolbar">
                 <SkText width={80} />
@@ -297,9 +300,9 @@ export function AnalysisSkeleton({
                           {[0, 1].map((side) => (
                             <div className="analysis-turn-cell" key={side}>
                               <span className="analysis-tree-token">
-                                <span className="analysis-tree-move MuiButtonBase-root">
+                                <ButtonBase component="span" disabled className="analysis-tree-move">
                                   <SkText width={40} />
-                                </span>
+                                </ButtonBase>
                               </span>
                             </div>
                           ))}
@@ -361,7 +364,7 @@ export function TournamentListSkeleton({ tools = false }: { tools?: boolean }) {
       <div className="tournament-event-list">
         {[0, 1, 2].map((i) => (
           <Paper key={i}>
-            <div className="tournament-event-row MuiButtonBase-root">
+            <ButtonBase component="div" disabled className="tournament-event-row">
               <div className="tournament-event-icon">
                 <SkBlock width={30} height={30} />
               </div>
@@ -380,7 +383,7 @@ export function TournamentListSkeleton({ tools = false }: { tools?: boolean }) {
                 ))}
               </div>
               <SkBlock width={19} height={19} />
-            </div>
+            </ButtonBase>
           </Paper>
         ))}
       </div>

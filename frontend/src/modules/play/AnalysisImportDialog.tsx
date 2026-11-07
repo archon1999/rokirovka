@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Tab, Tabs, TextField } from "@mui/material";
+import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, InputBase, Tab, Tabs, TextField } from "@mui/material";
 import { Icon } from "../../shared/Icon";
 
 export function AnalysisImportDialog({ open, close, pgn, setPgn, fen, setFen, busy, error, onFile, onPgn, onFen }: {
@@ -22,8 +22,10 @@ export function AnalysisImportDialog({ open, close, pgn, setPgn, fen, setFen, bu
         </Tabs>
         {error && <Alert severity="error" role="alert">{error}</Alert>}
         <div role="tabpanel" hidden={tab !== "pgn"} id="import-pgn-panel" aria-labelledby="import-pgn-tab">
-          <input ref={fileInput} type="file" accept=".pgn,application/x-chess-pgn,text/plain" hidden aria-label="PGN fayli" onChange={(event) => {
-            onFile(event.target.files?.[0]); event.target.value = "";
+          <InputBase inputRef={fileInput} type="file" sx={{ display: "none" }} disabled={busy}
+            inputProps={{ accept: ".pgn,application/x-chess-pgn,text/plain", "aria-label": "PGN fayli" }} onChange={(event) => {
+            const input = event.target as HTMLInputElement;
+            onFile(input.files?.[0]); input.value = "";
           }} />
           <Button variant="outlined" fullWidth disabled={busy} onClick={() => fileInput.current?.click()}>
             <Icon name="Upload" size={17} /> PGN faylini tanlash

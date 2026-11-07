@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { Paper } from "@mui/material";
 import { Icon } from "./Icon";
+import { Disclosure } from "./Disclosure";
 import { uzbekDate } from "./date";
 import type { LearningPlan } from "./types";
 
@@ -36,10 +37,9 @@ export function LearningPlanCard({ plan }: { plan?: LearningPlan }) {
         ))}
       </ol>
       {plan.topics.length > 0 && (
-        <details className="learning-evidence">
-          <summary>Mavzular bo‘yicha natijalar</summary>
+        <Disclosure className="learning-evidence" title="Mavzular bo‘yicha natijalar">
           <p>{plan.basis}</p>
-          <div>
+          <div className="learning-evidence-topics">
             {plan.topics.map((topic) => (
               <Link key={topic.key} to={`/puzzles?theme=${topic.key}&count=5`}>
                 <strong>{topic.title}</strong>
@@ -52,7 +52,7 @@ export function LearningPlanCard({ plan }: { plan?: LearningPlan }) {
               </Link>
             ))}
           </div>
-        </details>
+        </Disclosure>
       )}
     </Paper>
   );

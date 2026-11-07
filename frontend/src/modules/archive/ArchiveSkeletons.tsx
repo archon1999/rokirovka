@@ -171,7 +171,7 @@ export function PlayerSkeleton() {
           </div>
           <div className="profile-rating-tabs">
             {[0, 1, 2].map((i) => (
-              <button type="button" disabled className="sk-rating-tab" key={i}>
+              <ButtonBase disabled className="sk-rating-tab" key={i}>
                 <span className="rating-discipline-label">
                   <SkBlock width={17} height={17} />
                   <SkText width={55} />
@@ -182,7 +182,7 @@ export function PlayerSkeleton() {
                 <small>
                   <SkText width={80} />
                 </small>
-              </button>
+              </ButtonBase>
             ))}
           </div>
           <Paper className="sk-history">

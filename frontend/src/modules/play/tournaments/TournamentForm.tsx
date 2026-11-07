@@ -10,20 +10,17 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  FormControl,
   FormControlLabel,
+  FormLabel,
   MenuItem,
   TextField,
 } from "@mui/material";
+import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
+import type { DateTimeValidationError } from "@mui/x-date-pickers/models";
+import dayjs, { type Dayjs } from "dayjs";
 import { Icon } from "../../../shared/Icon";
 import type { Tournament, TournamentSettings } from "./types";
-
-function localTime(value?: string | null) {
-  if (!value) return "";
-  const date = new Date(value);
-  return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
-    .toISOString()
-    .slice(0, 16);
-}
 
 export function TournamentForm({
   initial,
@@ -45,9 +42,13 @@ export function TournamentForm({
   const [auto, setAuto] = useState(initial?.auto_rounds ?? true);
   const [interval, setInterval] = useState(initial?.round_interval || 15);
   const [scheduled, setScheduled] = useState(!!initial?.starts_at);
-  const [start, setStart] = useState(localTime(initial?.starts_at));
+  const [start, setStart] = useState<Dayjs | null>(() =>
+    initial?.starts_at ? dayjs(initial.starts_at) : null,
+  );
+  const [startError, setStartError] = useState<DateTimeValidationError>(null);
   const [participate, setParticipate] = useState(true);
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const invalidStart = scheduled && (!start?.isValid() || startError !== null);
   return (
     <Dialog
       open
@@ -61,6 +62,7 @@ export function TournamentForm({
       <form
         onSubmit={(event) => {
           event.preventDefault();
+          if (busy || title.trim().length < 3 || invalidStart) return;
           onSave({
             title: title.trim(),
             description: description.trim(),
@@ -70,7 +72,9 @@ export function TournamentForm({
             max_players: capacity,
             auto_rounds: auto,
             round_interval: interval,
-            starts_at: scheduled ? new Date(start).toISOString() : null,
+            starts_at: scheduled && start
+              ? start.second(0).millisecond(0).toISOString()
+              : null,
             participate,
           });
         }}
@@ -90,8 +94,8 @@ export function TournamentForm({
             placeholder="Maktab klubi · juma blitsi"
             disabled={busy}
           />
-          <fieldset>
-            <legend>Vaqt nazorati</legend>
+          <FormControl component="fieldset" className="tournament-time-control">
+            <FormLabel component="legend">Vaqt nazorati</FormLabel>
             <div className="tournament-time-presets">
               {[
                 [3, 2],
@@ -114,7 +118,7 @@ export function TournamentForm({
                 </ButtonBase>
               ))}
             </div>
-          </fieldset>
+          </FormControl>
           <div className="tournament-form-pair">
             <TextField
               select
@@ -247,15 +251,26 @@ export function TournamentForm({
                 label="Belgilangan vaqtda boshlansin"
               />
               {scheduled && (
-                <TextField
-                  type="datetime-local"
+                <DateTimePicker
                   label="Boshlanish vaqti"
-                  required
-                  fullWidth
+                  ampm={false}
+                  format="DD.MM.YYYY HH:mm"
+                  timeSteps={{ minutes: 1 }}
                   value={start}
-                  onChange={(event) => setStart(event.target.value)}
-                  slotProps={{ inputLabel: { shrink: true } }}
-                  helperText={`${timezone} · boshlash uchun kamida ikki o‘yinchi kerak`}
+                  onChange={(value, context) => {
+                    setStart(value);
+                    setStartError(context.validationError);
+                  }}
+                  onError={setStartError}
+                  slotProps={{
+                    textField: {
+                      required: true,
+                      fullWidth: true,
+                      helperText: startError
+                        ? "Sana va vaqtni to‘g‘ri kiriting."
+                        : `${timezone} · boshlash uchun kamida ikki o‘yinchi kerak`,
+                    },
+                  }}
                   disabled={busy}
                 />
               )}
@@ -269,7 +284,7 @@ export function TournamentForm({
           <Button
             type="submit"
             variant="contained"
-            disabled={busy || title.trim().length < 3}
+            disabled={busy || title.trim().length < 3 || invalidStart}
           >
             {busy
               ? "Saqlanmoqda…"

@@ -12,6 +12,7 @@ import {
 import { useId, useRef, useState } from "react";
 import { DataTable } from "../../shared/DataTable";
 import { Icon } from "../../shared/Icon";
+import { Disclosure } from "../../shared/Disclosure";
 import {
   disciplines,
   ratingHistory,
@@ -293,8 +294,7 @@ export function PlayerHistory({
           </div>
         </div>
       </ClickAwayListener>
-      <details className="rating-details">
-        <summary>Oylik qiymatlar va FIDE manbalari</summary>
+      <Disclosure className="rating-details" title="Oylik qiymatlar va FIDE manbalari">
         <DataTable
           label={player.name + " oylik FIDE reytinglari"}
           panel={false}
@@ -326,7 +326,7 @@ export function PlayerHistory({
             </TableBody>
           </Table>
         </DataTable>
-      </details>
+      </Disclosure>
     </Paper>
   );
 }

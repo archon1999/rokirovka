@@ -1,4 +1,5 @@
 import { createTheme } from "@mui/material/styles";
+import type {} from "@mui/x-date-pickers/themeAugmentation";
 import { palettes, typography } from "./palette";
 import { motion, surfaceTransition } from "./motion";
 
@@ -156,6 +157,35 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
         },
       },
       MuiInputLabel: { styleOverrides: { root: { fontSize: 14 } } },
+      MuiDatePicker: { defaultProps: { format: "DD.MM.YYYY" } },
+      MuiTimePicker: { defaultProps: { ampm: false, format: "HH:mm" } },
+      MuiDateTimePicker: {
+        defaultProps: { ampm: false, format: "DD.MM.YYYY HH:mm", timeSteps: { minutes: 1 } },
+      },
+      MuiPickersOutlinedInput: {
+        styleOverrides: {
+          root: {
+            minHeight: 46,
+            fontSize: 14,
+            borderRadius: 10,
+            backgroundColor: p.surface,
+            boxShadow: "var(--shadow-control)",
+            transition: surfaceTransition,
+            "&:hover:not(.Mui-focused):not(.Mui-error) .MuiPickersOutlinedInput-notchedOutline": {
+              borderColor: "transparent",
+            },
+            "&.Mui-focused:not(.Mui-error)": {
+              boxShadow: "0 0 0 3px " + (dark ? "#c1dca114" : "#28563c0c"),
+            },
+            "&.Mui-focused:not(.Mui-error) .MuiPickersOutlinedInput-notchedOutline": {
+              borderWidth: 1,
+              borderColor: p.green,
+            },
+          },
+          sectionsContainer: { padding: "12px 0" },
+          notchedOutline: { borderColor: "transparent" },
+        },
+      },
       MuiPaper: {
         defaultProps: { elevation: 0 },
         styleOverrides: { root: { backgroundImage: "none" } },

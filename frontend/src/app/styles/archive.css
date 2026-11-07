@@ -177,9 +177,6 @@
   font-size: 12px;
   color: var(--muted);
 }
-.rating-details > summary {
-  cursor: pointer;
-}
 .rating-details table {
   margin-top: 20px;
 }
@@ -473,8 +470,7 @@
   color: var(--muted);
   margin-top: 24px;
 }
-.rating-details > summary {
-  cursor: pointer;
+.rating-details .MuiAccordionSummary-root {
   padding: 10px 0;
 }
 .rating-details .table-scroll {

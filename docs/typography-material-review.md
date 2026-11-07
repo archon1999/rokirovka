@@ -26,7 +26,9 @@ Existing MUI forms, dialogs, menus, alerts, pagination and navigation controls w
 | Shared UI | `Typography`, `Chip` and `LinearProgress`; the goal selector uses `TextField select` and `MenuItem` |
 | Shared icons | MUI `SvgIcon` with the existing Lucide geometry, outline fill and explicit dimensions |
 
-The application source has no remaining raw visible button, select, textarea or table controls. Semantic content markup, native disclosure summaries, the hidden PGN file input and the specialized chess board are deliberate exceptions. This does not turn every HTML element into a Material component.
+All authored interface controls use MUI. The follow-up control pass replaces native disclosure summaries with a shared MUI `Accordion`, the hidden PGN upload with `InputBase`, the reader's progress indicator with `LinearProgress`, and remaining fieldsets with `FormControl`/`FormLabel`. Loading states also use real MUI components instead of imitating their class names. Semantic content markup and the specialized chess board remain HTML/SVG.
+
+Tournament scheduling uses MUI X `DateTimePicker` instead of a native `datetime-local` input. The shared Day.js localization provider supplies Uzbek calendar names and control labels; theme defaults use a 24-hour clock and `DD.MM.YYYY` dates. The accessible section-based field shares the application's input styling in both themes. Empty or invalid schedules cannot be submitted, and local times are serialized to UTC without a timezone shift. Future frontend work follows the same rules in `frontend/AGENTS.md`.
 
 Elevated surfaces share the existing soft shadow tokens. The Paper rules preserve intentional colored surfaces, including the dark green Storm card. Result chips render as spans so row flex rules cannot stretch them. Keyboard focus is visible on Material button primitives.
 
@@ -38,6 +40,7 @@ Thirty-three superseded footer CSS rules were removed so the old panel and colum
 
 ## Verification
 
+- MUI control follow-up (2026-11-07): 115 frontend tests passed; TypeScript and production build passed. Twenty-four skeleton/theme/viewport combinations passed without JavaScript errors, horizontal overflow, or active placeholder buttons. Browser checks also covered Uzbek desktop/touch date pickers at 320/375/1440 px, invalid/empty schedules, UTC preservation when creating/editing, schedule removal, repeated PGN file upload, all six disclosures, keyboard toggling, mobile chapter navigation, and knowledge-check answers. Temporary harness pages were removed after verification.
 - Frontend: 44 tests passed in six files; TypeScript and production build passed; dependency audit reported zero vulnerabilities.
 - Nineteen workflow checks passed: lesson completion and persistence, book saving, goal preference saving, study replay/castling, a real local board move, rating table, analysis variation/restore, PGN disclosure, footer navigation/top return, real font loading and official photographs. No JavaScript errors were observed.
 - The layout sweep covered 321 route/state/viewport/theme combinations: all route families, six player profiles, four event pages, active training/game/tournament states, all 30 lessons and 15 guides, and anonymous/auth pages. The only two reported layout issues were the same anonymous 320 px header overflow in light/dark mode. A narrower wordmark treatment fixed it.

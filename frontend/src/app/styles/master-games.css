@@ -318,20 +318,20 @@
   color: var(--green);
   margin: 12px 0;
 }
-.master-study-note details {
+.master-study-sources {
   margin-top: 14px;
   font-size: 12px;
   color: var(--muted);
 }
-.master-study-note summary {
+.master-study-sources .MuiAccordionSummary-root {
   cursor: pointer;
   color: var(--ink);
 }
-.master-study-note details p {
+.master-study-sources p {
   margin: 9px 0;
   font-size: 12px;
 }
-.master-study-note details a {
+.master-study-sources a {
   display: flex;
   align-items: center;
   gap: 6px;

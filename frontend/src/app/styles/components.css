@@ -1,6 +1,33 @@
 .muted {
   color: var(--muted);
 }
+.mui-disclosure.MuiAccordion-root {
+  min-width: 0;
+  background: transparent;
+  border-radius: 0;
+  color: inherit;
+}
+.mui-disclosure.MuiAccordion-root::before {
+  display: none;
+}
+.mui-disclosure > .MuiAccordion-heading {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.mui-disclosure .MuiAccordionSummary-root {
+  min-height: 40px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+.mui-disclosure .MuiAccordionSummary-content {
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+.mui-disclosure .MuiAccordionDetails-root {
+  padding: 8px 0 0;
+}
 .brand svg {
   width: 25px;
   height: 30px;

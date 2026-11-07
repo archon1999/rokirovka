@@ -3,7 +3,8 @@ import { GuideCardsSkeleton, GuideReaderSkeleton } from "./GuideSkeletons";
 import { LetterSkeleton } from "../learning/LearningSkeletons";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
-import { Button, IconButton, Tooltip } from "@mui/material";
+import { Button, IconButton, LinearProgress, Tooltip } from "@mui/material";
+import { Disclosure } from "../../shared/Disclosure";
 import { useResource } from "../../shared/useResource";
 import { Empty, ErrorMessage, PageIntro, SectionTitle } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
@@ -145,7 +146,7 @@ function GuideReader({ slug }: { slug: string }) {
   const [progress, setProgress] = useState(0);
   const [active, setActive] = useState(0);
   const article = useRef<HTMLElement>(null);
-  const mobileToc = useRef<HTMLDetailsElement>(null);
+  const [mobileTocOpen, setMobileTocOpen] = useState(false);
   useEffect(() => {
     if (!data?.slug || !/^#chapter-\d+$/.test(window.location.hash)) return;
     const frame = requestAnimationFrame(() =>
@@ -283,27 +284,26 @@ function GuideReader({ slug }: { slug: string }) {
               </Tooltip>
             </div>
           </div>
-          <details className="reader-mobile-toc" ref={mobileToc}>
-            <summary>
-              <Icon name="Layers" size={17} />
-              Qo‘llanma mazmuni
-              <Icon name="ChevronDown" size={16} />
-            </summary>
+          <Disclosure
+            className="reader-mobile-toc"
+            title={<><Icon name="Layers" size={17} /> Qo‘llanma mazmuni</>}
+            expanded={mobileTocOpen}
+            onChange={(_, expanded) => setMobileTocOpen(expanded)}
+            slotProps={{ transition: { timeout: 0 } }}
+          >
             <nav>
               {data.sections.map((section, i) => (
                 <a
                   key={section.title}
                   href={"#chapter-" + i}
                   aria-current={active === i ? "location" : undefined}
-                  onClick={() => {
-                    if (mobileToc.current) mobileToc.current.open = false;
-                  }}
+                  onClick={() => setMobileTocOpen(false)}
                 >
                   {section.title}
                 </a>
               ))}
             </nav>
-          </details>
+          </Disclosure>
           {data.sections.map((section, i) => (
             <section
               id={"chapter-" + i}
@@ -385,15 +385,11 @@ function GuideReader({ slug }: { slug: string }) {
               <span>
                 O‘qish jarayoni<strong>{progress}%</strong>
               </span>
-              <div
-                role="progressbar"
+              <LinearProgress
+                variant="determinate"
                 aria-label="Qo‘llanmani o‘qish"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={progress}
-              >
-                <i style={{ width: progress + "%" }} />
-              </div>
+                value={progress}
+              />
             </div>
           </div>
           <div className="reader-practice">

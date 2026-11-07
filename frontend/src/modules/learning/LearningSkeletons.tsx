@@ -1,4 +1,4 @@
-import { Paper } from "@mui/material";
+import { ButtonBase, Paper } from "@mui/material";
 import {
   SkeletonLayout,
   SkBack,
@@ -71,7 +71,7 @@ export function CurriculumSkeleton() {
           <div className="course-sections">
             {Array.from({ length: 6 }, (_, i) => (
               <Paper className="course-section" key={i}>
-                <div className="course-section-toggle MuiButtonBase-root">
+                <ButtonBase component="div" disabled className="course-section-toggle">
                   <span className="course-stage-icon">
                     <SkBlock width={23} height={23} />
                   </span>
@@ -87,7 +87,7 @@ export function CurriculumSkeleton() {
                     <SkText width={25} />
                   </span>
                   <SkBlock width={18} height={18} />
-                </div>
+                </ButtonBase>
                 {i === 0 && (
                   <div>
                     <p className="course-section-description">

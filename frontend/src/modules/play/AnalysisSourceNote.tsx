@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { Button } from "@mui/material";
 import { Icon } from "../../shared/Icon";
+import { Disclosure } from "../../shared/Disclosure";
 import type { AnalysisSource } from "./AnalysisPage";
 
 export function AnalysisSourceNote({ source, disabled, onSeek }: {
@@ -55,8 +56,7 @@ export function AnalysisSourceNote({ source, disabled, onSeek }: {
                   </Link>
                 )}
               </div>
-              <details>
-                <summary>Manbalar va partiya yozuvi</summary>
+              <Disclosure className="master-study-sources" title="Manbalar va partiya yozuvi">
                 <a href={source.source_url} target="_blank" rel="noreferrer">
                   {source.master.details.source_label || "Partiya manbasi"}
                   <Icon name="ExternalLink" size={13} />
@@ -79,7 +79,7 @@ export function AnalysisSourceNote({ source, disabled, onSeek }: {
                   Yurishlar — havoladagi partiya yozuvidan. O‘quv savoli va
                   qisqa izoh — Rokirovka.
                 </p>
-              </details>
+              </Disclosure>
             </section>
 
   );

@@ -98,7 +98,9 @@ export function RouteSkeleton() {
         <RaceLobbySkeleton />
       </SkeletonLayout>
     );
-  if (pathname.startsWith("/tournaments/") || pathname.startsWith("/play/tournaments/"))
+  if (pathname.startsWith("/play/tournaments/"))
+    return <TournamentDetailSkeleton />;
+  if (pathname.startsWith("/tournaments/"))
     return (
       <SkeletonLayout>
         <SkBack />
@@ -107,7 +109,6 @@ export function RouteSkeleton() {
     );
   return (
     <SkeletonLayout>
-      {pathname === "/play/tournaments" && <SkBack />}
       <SkIntro
         {...pageIntros[pathname as keyof typeof pageIntros]}
         action={[

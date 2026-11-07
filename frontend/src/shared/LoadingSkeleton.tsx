@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Skeleton, Typography } from "@mui/material";
+import { Button, Skeleton, Typography } from "@mui/material";
 
 /** Keep the real layout classes around placeholders so responsive geometry stays shared. */
 export function SkeletonLayout({ children }: { children: ReactNode }) {
@@ -70,7 +70,9 @@ export function SkBlock({
 
 export function SkButton({ width = 160 }: { width?: string | number }) {
   return (
-    <SkBlock className="sk-button MuiButton-root" width={width} height={44} />
+    <Button disabled className="sk-button" sx={{ width, maxWidth: "100%", padding: 0 }}>
+      <SkBlock height={44} />
+    </Button>
   );
 }
 

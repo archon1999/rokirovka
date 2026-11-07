@@ -1,4 +1,4 @@
-import { Paper } from "@mui/material";
+import { ButtonBase, FormControl, FormLabel, List, Paper, Typography } from "@mui/material";
 import {
   SkeletonLayout,
   SkBlock,
@@ -40,14 +40,15 @@ export function SetupSkeleton({ puzzle = false }: { puzzle?: boolean }) {
     <SkeletonLayout>
       <div className="activity-setup">
         <aside className="setup-sidebar">
-          <div className="setup-section-label MuiTypography-root">
+          <Typography component="div" className="setup-section-label">
             <SkText width={100} />
-          </div>
+          </Typography>
           <div className="setup-mode-group">
             {Array.from({ length: puzzle ? 6 : 4 }, (_, i) => (
-              <div
+              <ButtonBase
+                disabled
                 className={
-                  "setup-mode MuiButtonBase-root" +
+                  "setup-mode" +
                   (i === 0 ? " is-selected" : "")
                 }
                 key={i}
@@ -64,7 +65,7 @@ export function SetupSkeleton({ puzzle = false }: { puzzle?: boolean }) {
                   </span>
                 </span>
                 <SkBlock width={17} height={17} />
-              </div>
+              </ButtonBase>
             ))}
           </div>
           <div className="setup-secondary-links">
@@ -83,35 +84,35 @@ export function SetupSkeleton({ puzzle = false }: { puzzle?: boolean }) {
             </p>
           </div>
           {puzzle && (
-            <div className="setup-facts MuiList-root">
+            <List component="div" disablePadding className="setup-facts">
               <SkText width={120} />
               <SkText width={90} />
-            </div>
+            </List>
           )}
           <div className="setup-card-body">
             <SkField />
             {!puzzle && (
               <>
-                <fieldset className="setup-fieldset">
-                  <legend>
+                <FormControl component="fieldset" className="setup-fieldset">
+                  <FormLabel component="legend">
                     <SkText width={90} />
-                  </legend>
+                  </FormLabel>
                   <div className="setup-colors">
                     {[0, 1, 2].map((i) => (
                       <SkBlock height={44} key={i} />
                     ))}
                   </div>
-                </fieldset>
-                <fieldset className="setup-fieldset">
-                  <legend>
+                </FormControl>
+                <FormControl component="fieldset" className="setup-fieldset">
+                  <FormLabel component="legend">
                     <SkText width={110} />
-                  </legend>
+                  </FormLabel>
                   <div className="setup-time-presets">
                     {Array.from({ length: 6 }, (_, i) => (
                       <SkBlock height={62} key={i} />
                     ))}
                   </div>
-                </fieldset>
+                </FormControl>
                 <SkText width={140} />
               </>
             )}

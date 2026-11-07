@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { Alert, ButtonBase } from "@mui/material";
+import { Alert, ButtonBase, FormControl, FormLabel } from "@mui/material";
 import { Icon } from "../../shared/Icon";
 import type { StudyQuestion } from "./types";
 
@@ -13,8 +13,8 @@ export function KnowledgeCheck({ question }: { question: StudyQuestion }) {
         <Icon name="CircleHelp" size={16} />
         O‘zingizni tekshiring
       </span>
-      <fieldset>
-        <legend>{question.prompt}</legend>
+      <FormControl component="fieldset" fullWidth>
+        <FormLabel component="legend">{question.prompt}</FormLabel>
         <div
           className="knowledge-choices"
           aria-describedby={choice === null ? undefined : id}
@@ -34,7 +34,7 @@ export function KnowledgeCheck({ question }: { question: StudyQuestion }) {
             </ButtonBase>
           ))}
         </div>
-      </fieldset>
+      </FormControl>
       {choice !== null && (
         <Alert id={id} severity={correct ? "success" : "info"}>
           <strong>{correct ? "To‘g‘ri." : "Bu javob mos kelmadi."}</strong>{" "}
