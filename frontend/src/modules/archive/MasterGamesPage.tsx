@@ -488,15 +488,6 @@ export default function MasterGamesPage() {
               />
             </nav>
           )}
-          <aside className="master-archive-note">
-            <Icon name="BookOpen" size={20} />
-            <p>
-              Har bir partiyada to‘liq yurishlar va manba havolasi bor. Izohlar
-              o‘zbekcha tayyorlangan. Tarixiy partiyaning aniq kuni noma’lum
-              bo‘lsa, faqat yili ko‘rsatiladi; o‘ynalmagan tahlil variantlari
-              asosiy yozuvga kiritilmagan.
-            </p>
-          </aside>
         </>
       )}
     </>

@@ -38,14 +38,15 @@ export function TournamentSeat({
   const finished =
     tournament.status === "finished" || tournament.status === "cancelled";
   const left = tournament.round_games - tournament.round_finished;
-  let title = "Turnirga qo‘shiling";
-  let text = "Taklif havolasi orqali do‘stlaringiz ham qatnashishi mumkin.";
+  if (finished && !row) return null;
+  let title = tournament.can_join ? "Ishtirok etish" : "Ro‘yxat yopilgan";
+  let text = tournament.can_join ? "" : "Yangi ishtirokchilar qabul qilinmaydi.";
   let icon = "Users";
   if (game) {
     title =
       ready && ready > 0
         ? `Tur ${ready} soniyadan keyin boshlanadi`
-        : "Partiyangiz tayyor";
+        : "Partiyangiz";
     text = `${game.white_id === userId ? "Oq" : "Qora"} bilan o‘ynaysiz · ${game.white_id === userId ? game.black : game.white}`;
     icon = "Swords";
   } else if (finished) {
@@ -55,46 +56,42 @@ export function TournamentSeat({
         : row
           ? `${row.rank}-o‘rin · ${pointsText(row.points)} ochko`
           : "Turnir yakunlandi";
-    text = row
-      ? "Tur natijalarini jadvaldan ochib, partiyalaringizni qayta ko‘ring."
-      : "Barcha natijalar va partiyalar jadvalda saqlanadi.";
+    text = "";
     icon = "Trophy";
   } else if (row?.withdrawn) {
     title = "Siz tanaffusdasiz";
     text = tournament.can_join
-      ? "Qayta qo‘shilsangiz, keyingi turda juftlanasiz."
-      : "Bu turnirda qayta qo‘shilish vaqti tugagan.";
+      ? "Keyingi turdan davom etasiz."
+      : "Qayta qo‘shilish yopilgan.";
     icon = "Pause";
   } else if (tournament.joined && tournament.status === "registration") {
     title = "Ro‘yxatdasiz";
     text = tournament.starts_at
       ? countdown === 0 && tournament.active_players < 2
         ? "Boshlash uchun kamida ikki o‘yinchi kerak."
-        : "Turnir belgilangan vaqtda avtomatik boshlanadi."
-      : "Tashkilotchi start bergach, partiyangiz shu yerda ko‘rinadi.";
+        : ""
+      : tournament.owner_id === userId ? "" : "Tashkilotchi boshlashi kutilmoqda.";
     icon = "CheckCircle2";
   } else if (tournament.joined && tournament.my_bye) {
-    title = "Bu turda raqibsizsiz · 1 ochko";
-    text =
-      "Hisobingizga bir ochko qo‘shildi. Keyingi turda yangi raqib kuting.";
+    title = "Raqibsiz tur · +1 ochko";
+    text = "";
     icon = "Pause";
   } else if (tournament.joined && current) {
     title = "Partiyangiz yakunlandi";
     text =
       left > 0
-        ? `Yana ${left} ta partiya davom etmoqda. Ularni quyida kuzatishingiz mumkin.`
+        ? `${left} ta partiya davom etmoqda.`
         : tournament.auto_rounds
-          ? "Keyingi turga tayyorlaning."
+          ? ""
           : "Keyingi turni tashkilotchi boshlaydi.";
     icon = "CheckCircle2";
   } else if (tournament.joined) {
     title = "Keyingi turdan o‘ynaysiz";
-    text = "Joriy turdagi partiyalar tugagach, sizga ham raqib belgilanadi.";
+    text = "Joriy tur tugashi kutilmoqda.";
     icon = "Clock3";
   } else if (tournament.owner_id === userId) {
-    title = "Turnirni boshqarasiz";
-    text =
-      "Ishtirokchilarni kuzating yoki o‘zingiz ham o‘yinchi sifatida qo‘shiling.";
+    title = "Ishtirok etmayapsiz";
+    text = "";
     icon = "Trophy";
   }
   return (
@@ -109,7 +106,7 @@ export function TournamentSeat({
         </span>
         <div>
           <h2>{title}</h2>
-          <p>{text}</p>
+          {text && <p>{text}</p>}
         </div>
       </div>
       {game ? (

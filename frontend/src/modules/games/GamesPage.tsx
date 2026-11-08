@@ -27,8 +27,7 @@ const games = [
     icon: "Focus",
     color: "#dbe8ce",
     description:
-      "Doska xaritasini yodda tuting. Aytilgan katakni tez va aniq toping.",
-    tag: "DOSKANI TANISH",
+      "Berilgan katakni doskada toping.",
   },
   {
     key: "knight",
@@ -36,7 +35,6 @@ const games = [
     icon: "Compass",
     color: "#d8d3eb",
     description: "Otni a1 dan h8 ga eng kam yurishda olib boring.",
-    tag: "TASAVVUR VA YO‘L",
   },
   {
     key: "memory",
@@ -45,15 +43,13 @@ const games = [
     color: "#cddfe8",
     description:
       "Vaziyatni besh soniya ko‘ring. Doska yopilgach donani eslang.",
-    tag: "VIZUAL XOTIRA",
   },
   {
     key: "hanging",
     title: "Himoyasiz dona",
     icon: "Shield",
     color: "#f1dcb9",
-    description: "Oq hujum qilayotgan, himoyasiz qolgan qora donani aniqlang.",
-    tag: "XAVFNI KO‘RISH",
+    description: "Oq hujum qilayotgan himoyasiz qora donani toping.",
   },
   {
     key: "guess",
@@ -61,16 +57,14 @@ const games = [
     icon: "Crown",
     color: "#ead4c8",
     description:
-      "Haqiqiy partiyada o‘ynalgan yurishni toping. O‘z fikringizni ustaning tanlovi bilan solishtiring.",
-    tag: "USTADAN O‘RGANISH",
+      "Partiyada o‘ynalgan grossmeyster yurishini toping.",
   },
   {
     key: "endgame",
-    title: "Endshpil missiyasi",
+    title: "Rux bilan mot",
     icon: "Flag",
     color: "#c6dfcf",
-    description: "Rux va shoh bilan kompyuter himoyasini yengib, mot qo‘ying.",
-    tag: "RUX BILAN MOT",
+    description: "Rux va shoh bilan kompyuterga mot qo‘ying.",
   },
 ];
 const previews: Record<string, { fen: string; highlights?: string[] }> = {
@@ -240,11 +234,11 @@ export default function GamesPage() {
         </FocusHeader>
       ) : (
         <PageIntro
-          eyebrow="O‘QUV O‘YINLARI"
+          eyebrow=""
           title={current?.title || "O‘quv o‘yinlari"}
           description={
             current?.description ||
-            "Diqqat, xotira va tasavvur uchun oltita qisqa doska o‘yini."
+            ""
           }
         />
       )}
@@ -272,19 +266,16 @@ export default function GamesPage() {
                 <MiniBoard {...previews[game.key]} />
               </div>
               <div>
-                <span className="overline">{game.tag}</span>
                 <h2>{game.title}</h2>
                 <p>{game.description}</p>
-                <div className="drill-stats">
+                {(statsLoading || (stats?.find((s) => s.kind === game.key)?.played || 0) > 0) && <div className="drill-stats">
                   <span>
                     {statsLoading ? (
                       <SkeletonLayout>
                         <SkText width={170} />
                       </SkeletonLayout>
-                    ) : statsError ? (
-                      "Natijalar yuklanmadi"
                     ) : (
-                      `${stats?.find((s) => s.kind === game.key)?.played || 0} ta yakunlangan mashq`
+                      `${stats?.find((s) => s.kind === game.key)?.played || 0} marta o‘ynalgan`
                     )}
                   </span>
                   {typeof stats?.find((s) => s.kind === game.key)?.best ===
@@ -294,14 +285,14 @@ export default function GamesPage() {
                       {stats?.find((s) => s.kind === game.key)?.best || 0}
                     </strong>
                   )}
-                </div>
+                </div>}
                 <Button
                   variant="outlined"
                   fullWidth
                   onClick={() => start(game.key)}
                   disabled={busy}
                 >
-                  O‘yinni boshlash
+                  Boshlash
                   <Icon name="ArrowUpRight" size={17} />
                 </Button>
               </div>
@@ -377,18 +368,17 @@ export default function GamesPage() {
               <div className="focus-result-actions">
                 <Icon name="CheckCircle2" size={30} />
                 <h2>Mashq yakunlandi</h2>
-                <p>Natija saqlandi.</p>
                 <Button
                   variant="contained"
                   fullWidth
                   disabled={busy}
                   onClick={() => start(challenge.kind)}
                 >
-                  Yana mashq qilish
+                  Qayta o‘ynash
                   <Icon name="RotateCcw" size={16} />
                 </Button>
                 <Button component={Link} to="/games" color="inherit" fullWidth>
-                  Boshqa o‘yinni tanlash
+                  Boshqa o‘yinlar
                 </Button>
               </div>
             ) : (

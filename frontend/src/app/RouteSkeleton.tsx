@@ -111,7 +111,7 @@ export function RouteSkeleton() {
     <SkeletonLayout>
       <SkIntro
         {...pageIntros[pathname as keyof typeof pageIntros]}
-        action={[
+        action={pathname === "/play/tournaments" ? <div className="tournament-header-actions"><SkButton width={130} /><SkButton /></div> : [
           "/learn",
           "/library",
           "/uzbekistan",
@@ -227,18 +227,12 @@ export function RouteSkeleton() {
                 <SkBlock width={145} height={145} />
               </div>
               <div>
-                <span className="overline">
-                  <SkText width={110} />
-                </span>
                 <h2>
                   <SkText width="70%" />
                 </h2>
                 <p>
                   <SkText lines={2} width="85%" />
                 </p>
-                <div className="drill-stats">
-                  <SkText width={180} />
-                </div>
                 <SkButton width="100%" />
               </div>
             </Paper>

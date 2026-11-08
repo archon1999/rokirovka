@@ -2,6 +2,7 @@ import { useAnalysisSize } from "./useAnalysisSize";
 import {
   ButtonBase,
   Paper,
+  Stack,
   Tab,
   Tabs,
   Table,
@@ -19,6 +20,7 @@ import {
   SkFocusHeader,
   SkIntro,
   SkText,
+  SkCopy,
 } from "../../shared/LoadingSkeleton";
 import { DataTable } from "../../shared/DataTable";
 
@@ -32,9 +34,7 @@ export function WorkspaceSkeleton({
   const game = kind === "game";
   const player = () => (
     <div className="player-bar">
-      <span className="player-avatar">
-        <SkBlock width={28} height={28} />
-      </span>
+      <SkBlock width={10} height={10} />
       <div>
         <strong>
           <SkText width={160} />
@@ -361,10 +361,9 @@ export function TournamentListSkeleton({ tools = false }: { tools?: boolean }) {
           <SkBlock width={190} height={42} />
         </div>
       )}
-      <div className="tournament-event-list">
+      <Paper className="tournament-event-list">
         {[0, 1, 2].map((i) => (
-          <Paper key={i}>
-            <ButtonBase component="div" disabled className="tournament-event-row">
+            <ButtonBase key={i} component="div" disabled className="tournament-event-row">
               <div className="tournament-event-icon">
                 <SkBlock width={30} height={30} />
               </div>
@@ -384,9 +383,8 @@ export function TournamentListSkeleton({ tools = false }: { tools?: boolean }) {
               </div>
               <SkBlock width={19} height={19} />
             </ButtonBase>
-          </Paper>
         ))}
-      </div>
+      </Paper>
     </SkeletonLayout>
   );
 }
@@ -394,9 +392,9 @@ export function TournamentListSkeleton({ tools = false }: { tools?: boolean }) {
 export function TournamentDetailSkeleton() {
   return (
     <SkeletonLayout>
-      <SkIntro action />
+      <SkIntro action description="" />
       <div className="tournament-overview">
-        {[0, 1, 2, 3, 4].map((i) => (
+        {[0, 1, 2, 3].map((i) => (
           <SkText width={100} key={i} />
         ))}
       </div>
@@ -473,7 +471,7 @@ export function TournamentDetailSkeleton() {
               <SkText width={140} />
             </h2>
             <dl>
-              {[0, 1, 2, 3, 4].map((i) => (
+              {[0, 1, 2].map((i) => (
                 <div key={i}>
                   <SkText width={85} />
                   <SkText width={85} />
@@ -492,15 +490,7 @@ export function RaceLobbySkeleton() {
     <SkeletonLayout>
       <Paper className="race-grid-lobby">
         <div className="race-grid-lobby-heading">
-          <div>
-            <SkText width={150} />
-            <h2>
-              <SkText width={280} />
-            </h2>
-            <p>
-              <SkText width={300} />
-            </p>
-          </div>
+          <h2><SkText width={180} /></h2>
           <SkText width={60} />
         </div>
         <div className="race-grid-seats">
@@ -517,9 +507,9 @@ export function RaceLobbySkeleton() {
               </span>
               <div>
                 <SkText width={120} />
-                <small>
+                {i === 0 && <small>
                   <SkText width={75} />
-                </small>
+                </small>}
               </div>
             </div>
           ))}
@@ -620,40 +610,12 @@ export function RaceWorkspaceSkeleton() {
 export function RaceWelcomeSkeleton() {
   return (
     <div className="race-welcome">
-      <Paper className="race-start-card">
-        <div className="race-start-copy">
-          <SkText width={160} />
-          <h2>
-            <SkText lines={2} width="85%" />
-          </h2>
-          <p>
-            <SkText lines={3} width="95%" />
-          </p>
+      <Paper className="panel">
+        <Stack spacing={3} alignItems="flex-start">
+          <p><SkCopy>2–8 kishi · 3 daqiqa · bir xil masalalar. Teng ochkoda xatosi kamroq o‘yinchi yutadi.</SkCopy></p>
           <SkButton width={180} />
-          <small>
-            <SkText width={240} />
-          </small>
-        </div>
-        <div className="race-start-art">
-          <SkBlock width="85%" height={210} />
-        </div>
+        </Stack>
       </Paper>
-      <div className="race-rules">
-        {[0, 1, 2].map((i) => (
-          <div key={i}>
-            <span className="race-rule-icon">
-              <SkBlock width={24} height={24} />
-            </span>
-            <SkText width={20} />
-            <h3>
-              <SkText width={160} />
-            </h3>
-            <p>
-              <SkText lines={2} width="90%" />
-            </p>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }

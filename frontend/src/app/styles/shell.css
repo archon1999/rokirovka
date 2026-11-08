@@ -136,33 +136,20 @@
   height: 44px;
 }
 .header-actions .header-profile {
-  padding: 4px 8px 4px 4px;
+  padding: 8px 10px;
   gap: 8px;
   color: var(--ink);
   min-width: 0;
   max-width: 170px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-.user-avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--subtle);
-  font-size: 12px;
-  color: var(--green);
-  font-weight: 700;
-  text-transform: uppercase;
+  border: 0;
+  background: transparent;
 }
 .header-profile-name {
   max-width: 82px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: 14px;
 }
 .site-header,
 .header-inner,
@@ -429,17 +416,15 @@ kbd {
   .header-login svg {
     display: none;
   }
-  .header-actions .header-profile {
+  .header-actions .header-profile.MuiButton-root {
     padding: 3px;
+    min-width: 44px;
+    min-height: 44px;
     border: 0;
     background: transparent;
   }
-  .header-profile > svg {
+  .header-profile > svg:last-child {
     display: none;
-  }
-  .user-avatar {
-    height: 30px;
-    width: 30px;
   }
   .search-dialog-heading {
     padding: 18px 18px 0;

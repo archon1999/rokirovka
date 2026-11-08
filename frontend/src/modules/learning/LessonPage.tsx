@@ -131,7 +131,6 @@ export default function LessonPage() {
               <Icon name="Target" size={15} />
               {lesson.exercises.length} ta amaliy mashq
             </span>
-            <span>Rokirovka darslari</span>
           </div>
         </header>
         <Paper component="section" aria-label="Doskadagi mashq" className="exercise-panel" id="lesson-board">
@@ -224,14 +223,10 @@ export default function LessonPage() {
                   <Icon name="CheckCircle2" size={28} />
                   <strong>
                     {reviewSaved
-                      ? "Takrorlash saqlandi!"
-                      : "Dars mashqlari bajarildi!"}
+                      ? "Takrorlash saqlandi"
+                      : "Dars mashqlari bajarildi"}
                   </strong>
-                  <p>
-                    {reviewSaved
-                      ? "Navbatdagi takrorlash profilingizda ko‘rinadi."
-                      : "G‘oyani tushundingiz va doskada qo‘lladingiz."}
-                  </p>
+                  {reviewSaved && <p>Navbatdagi takrorlash profilingizda ko‘rinadi.</p>}
                   {needsReviewSave ? (
                     <Button
                       fullWidth
@@ -269,14 +264,6 @@ export default function LessonPage() {
               <p>{s.text}</p>
             </section>
           ))}
-          <div className="article-note">
-            <Icon name="Lightbulb" />
-            <p>
-              Donani bosib, keyin manzilni bosing yoki doskada sudrab yuring.
-              Doskaga o‘ng tugma bilan chiziqlar chizib fikringizni
-              tekshirishingiz mumkin.
-            </p>
-          </div>
           <div className="sources">
             <span className="overline">QO‘SHIMCHA O‘RGANISH</span>
             {lesson.sources.map((s) => (
@@ -285,7 +272,6 @@ export default function LessonPage() {
                 <Icon name="ExternalLink" size={14} />
               </a>
             ))}
-            <small>Rokirovka uchun tayyorlangan dars va mashqlar.</small>
           </div>
           <Link
             className="lesson-reading-link"
@@ -303,7 +289,7 @@ export default function LessonPage() {
           >
             <Icon name="Compass" size={22} />
             <div>
-              <span>Yana bir qarash</span>
+              <span>Qo‘shimcha o‘qish</span>
               <strong>Mavzu bo‘yicha amaliy qo‘llanma</strong>
             </div>
             <Icon name="ArrowUpRight" size={17} />

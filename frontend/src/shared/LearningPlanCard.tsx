@@ -11,8 +11,7 @@ export function LearningPlanCard({ plan }: { plan?: LearningPlan }) {
     <Paper component="section" className="learning-plan">
       <div className="learning-plan-heading">
         <div>
-          <span className="overline">BUGUNGI REJA</span>
-          <h2>O‘qing, mashq qiling, partiyada sinang</h2>
+          <h2>Kunlik reja</h2>
         </div>
         <span>{uzbekDate(plan.date, false)}</span>
       </div>
@@ -47,7 +46,7 @@ export function LearningPlanCard({ plan }: { plan?: LearningPlan }) {
                   {topic.solved} / {topic.attempts} to‘g‘ri · {topic.accuracy}%
                 </span>
                 {!topic.enough && (
-                  <small>Yana mashq qilib ko‘ring · xulosa qilish uchun urinishlar hali kam</small>
+                  <small>Baholash uchun ma’lumot yetarli emas</small>
                 )}
               </Link>
             ))}

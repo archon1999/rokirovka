@@ -7,6 +7,7 @@ import { useResource } from "../../shared/useResource";
 import { Empty, ErrorMessage, PageIntro, ProgressBar } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import { SearchField } from "../../shared/SearchField";
+import { Disclosure } from "../../shared/Disclosure";
 import { searchText } from "../../shared/text";
 import { useSession } from "../../app/Session";
 import type { Stage } from "../../shared/types";
@@ -81,7 +82,7 @@ export default function LearnPage() {
             <Paper component="div" className="course-progress">
               <span>
                 <Icon name="GraduationCap" size={18} />
-                Sizning yo‘lingiz
+                Bajarilgan darslar
               </span>
               <div>
                 <strong>{completed}</strong>
@@ -143,14 +144,14 @@ export default function LearnPage() {
             <Link to="/glossary" className="course-glossary-link">
               <Icon name="BookOpen" size={18} />
               <span>
-                Atama tushunarsizmi?<strong>Lug‘atni oching</strong>
+                <strong>Shaxmat atamalari</strong>
               </span>
               <Icon name="ArrowUpRight" size={15} />
             </Link>
             <Link to="/studies" className="course-glossary-link">
               <Icon name="Target" size={18} />
               <span>
-                Doskada mashq qiling<strong>Interaktiv darslar</strong>
+                <strong>Interaktiv darslar</strong>
               </span>
               <Icon name="ArrowUpRight" size={15} />
             </Link>
@@ -184,21 +185,21 @@ export default function LearnPage() {
                     {next
                       ? completed
                         ? "Qolgan joyingizdan"
-                        : "Tavsiya etilgan boshlanish"
+                        : "Birinchi dars"
                       : query.trim()
                         ? "Topilgan darslar bajarildi"
                         : active === "all"
                           ? "Barcha darslar bajarildi"
                           : "Bu bosqich bajarildi"}
                   </span>
-                  <h2>{next?.title || "Endi bilimingizni amalda sinang."}</h2>
+                  <h2>{next?.title || "Darslar bajarildi"}</h2>
                   <p>
                     {next
                       ? next.minutes +
                         " daqiqa · " +
                         next.exercise_count +
                         " amaliy mashq"
-                      : "Masala, partiya yoki yangi qo‘llanma tanlang."}
+                      : ""}
                   </p>
                 </div>
                 <Button
@@ -314,38 +315,28 @@ export default function LearnPage() {
                       </div>
                       {stage.study_plan && (
                         <div className="stage-study-plan">
-                          <div>
-                            <span className="overline">
-                              15 daqiqalik amaliyot
-                            </span>
+                          <Disclosure title="15 daqiqalik mashg‘ulot">
                             <h3>{stage.study_plan.goal}</h3>
-                          </div>
-                          <ol>
-                            {stage.study_plan.routine.map((step) => (
-                              <li key={step}>{step}</li>
-                            ))}
-                          </ol>
-                          <p>
-                            <strong>Keyingi bosqichga tayyormisiz?</strong>{" "}
-                            {stage.study_plan.checkpoint}
-                          </p>
-                          <Link to={"/guides/" + stage.study_plan.guide}>
-                            Bosqich qo‘llanmasini ochish
-                            <Icon name="ArrowUpRight" size={15} />
-                          </Link>
+                            <ol>
+                              {stage.study_plan.routine.map((step) => (
+                                <li key={step}>{step}</li>
+                              ))}
+                            </ol>
+                            <p>
+                              <strong>Tekshirish:</strong>{" "}
+                              {stage.study_plan.checkpoint}
+                            </p>
+                            <Link className="term-guide-link" to={"/guides/" + stage.study_plan.guide}>
+                              Bosqich qo‘llanmasini ochish
+                              <Icon name="ArrowUpRight" size={15} />
+                            </Link>
+                          </Disclosure>
                         </div>
                       )}
                     </div>
                   </Paper>
                 );
               })}
-            </div>
-            <div className="course-note">
-              <Icon name="CircleHelp" size={17} />
-              <p>
-                Barcha darslar ochiq. Bosqichlar — tavsiya etilgan ketma-ketlik;
-                kerakli mavzuga istalgan payt qayting.
-              </p>
             </div>
           </div>
         </div>

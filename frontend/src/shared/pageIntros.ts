@@ -2,50 +2,50 @@
 export const pageIntros = {
   "/learn": {
     title: "O‘rganish yo‘l xaritasi",
-    description:
-      "Qoidalar, taktika, endshpil va debyut bo‘yicha olti bosqich. Darsdan keyin doskada mashq qiling.",
+    description: "",
   },
   "/guides": {
     title: "Shaxmat qo‘llanmalari",
-    description:
-      "Qoidalar va o‘yin usullarini misollar bilan o‘rganing. Yurishlarni doskada ko‘rib, savollarga javob bering.",
+    description: "",
   },
   "/library": {
     title: "Shaxmat kutubxonasi",
-    description:
-      "Kitoblar, videodarslar va bepul mashqlar. Darajangiz va mavzuga qarab tanlang.",
+    description: "",
   },
   "/glossary": {
     title: "Shaxmat atamalari",
-    description: "Shaxmat atamalari va FIDE unvonlari: o‘zbekcha izohlar, inglizcha va ruscha nomlar.",
+    description: "Inglizcha va ruscha muqobillari bilan.",
   },
   "/master-games": {
     title: "Mashhur partiyalar",
     description:
-      "Tarixiy va zamonaviy mashhur partiyalar: klassik, rapid va blits. Yurishlarni ko‘ring yoki muhim vaziyatdan mashq qiling.",
+      "Tarixiy va zamonaviy partiyalar: klassik, rapid va blits.",
   },
   "/ratings": {
     title: "Jahon reytingi",
     description:
-      "FIDE’ning klassik, rapid va blits bo‘yicha Top 100 ro‘yxatlari. Rasmiy oylik reytinglar va kutilayotgan o‘zgarishlar.",
+      "FIDE Top 100 · klassik, rapid va blits.",
   },
   "/uzbekistan": {
     title: "O‘zbekiston shaxmati",
-    description:
-      "O‘zbekiston shaxmatchilari, FIDE reytinglari va musobaqa natijalari. Partiyalarni tahlil doskasida ko‘ring.",
+    description: "",
   },
   "/studies": {
     title: "Interaktiv darslar",
-    description:
-      "Partiyalardan olingan vaziyatlar va endshpil mashqlari. Yurishni toping va uning izohini o‘qing.",
+    description: "",
   },
   "/play": {
     title: "Shaxmat o‘ynash",
-    description: "Raqib, rang va vaqtni tanlab partiyani boshlang.",
+    description: "",
   },
   "/puzzles": {
     title: "Shaxmat mashqlari",
-    description:
-      "Darajangizga mos masalalar, mavzuli mashqlar va vaqt bilan o‘ynaladigan rejimlar.",
+    description: "",
   },
+  "/play/tournaments": {
+    title: "Do‘stona turnirlar",
+    description: "",
+  },
+  "/puzzles/race": { title: "Masalalar poygasi", description: "" },
+  "/games": { title: "O‘quv o‘yinlari", description: "" },
 } as const;

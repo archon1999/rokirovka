@@ -132,13 +132,6 @@ export default function EventPage() {
           </Paper>
         </section>
       )}
-      <div className="info-callout">
-        <Icon name="Shield" />
-        <p>
-          Tanlangan O‘zbekiston natijalari keltirilgan. Jamoaviy ochkolar,
-          individual ochkolar va tay-brek hisobi alohida belgilangan.
-        </p>
-      </div>
     </>
   );
 }

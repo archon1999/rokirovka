@@ -224,7 +224,7 @@ export default function PlayerPage() {
           {player.games.length > 0 && (
             <section className="home-section">
               <SectionTitle
-                title="Doska ustida o‘rganing"
+                title="Partiyalar"
                 to={`/master-games?collection=uzbek&player=${player.slug}`}
                 label="To‘plamda ko‘rish"
               />
@@ -239,7 +239,6 @@ export default function PlayerPage() {
         <aside className="player-links-sidebar">
           <Paper component="section" className="panel player-accounts">
             <h2>Onlayn profillar</h2>
-            <p>Shaxmatchining partiyalari va ochiq akkauntlari.</p>
             {details.accounts?.map((account) => (
               <a
                 key={account.platform}
@@ -275,8 +274,7 @@ export default function PlayerPage() {
             )}
             {!lichessAccount && (
               <p className="account-note">
-                Lichess havolasi turnir profiliga olib boradi. Shaxsiy o‘yin
-                akkaunti tasdiqlanmagan.
+                Bu Lichess turnir profili; shaxsiy akkaunt tasdiqlanmagan.
               </p>
             )}
             <Disclosure className="profile-link-sources" title="Havolalar manbasi">
@@ -293,17 +291,6 @@ export default function PlayerPage() {
               ))}
             </Disclosure>
           </Paper>
-          <section className="profile-learning-note">
-            <Icon name="BookOpen" size={21} />
-            <h2>Partiyani tahlil qiling</h2>
-            <p>
-              PGN faylini tahlil doskasida oching. Avval o‘zingiz davom toping,
-              keyin Stockfish variantlari bilan solishtiring.
-            </p>
-            <Link to="/analysis" className="text-link">
-              Tahlil doskasini ochish <Icon name="ArrowRight" size={15} />
-            </Link>
-          </section>
         </aside>
       </div>
     </>

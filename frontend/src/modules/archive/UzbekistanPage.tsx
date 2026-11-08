@@ -383,7 +383,7 @@ export default function UzbekistanPage() {
       {(loading || (data?.games.length || 0) > 0) && (
         <section className="home-section" id="master-games">
           <SectionTitle
-            title="Partiyalarni qayta ko‘ring"
+            title="Partiyalar"
             to="/master-games?collection=uzbek"
             label={`Barcha ${data?.game_count || ""} partiya`}
           />
@@ -398,22 +398,6 @@ export default function UzbekistanPage() {
           )}
         </section>
       )}
-      <div className="info-callout">
-        <Icon name="Shield" />
-        <p>
-          Oylik reytinglar FIDE profillaridan olingan. Portret muallifi va
-          manbasi shaxmatchi sahifasida berilgan. Har bir musobaqa natijasining
-          manbasi turnir sahifasida ko‘rsatilgan.
-        </p>
-        <a
-          href="https://ratings.fide.com/download_lists.phtml"
-          target="_blank"
-          rel="noreferrer"
-        >
-          FIDE ro‘yxatlari
-          <Icon name="ExternalLink" size={14} />
-        </a>
-      </div>
     </>
   );
 }

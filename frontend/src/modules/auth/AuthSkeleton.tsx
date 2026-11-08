@@ -1,6 +1,5 @@
 import {
   SkeletonLayout,
-  SkBlock,
   SkButton,
   SkField,
   SkText,
@@ -10,15 +9,9 @@ export function AuthFormSkeleton({ register = false }: { register?: boolean }) {
   return (
     <SkeletonLayout>
       <div className="auth-form-card">
-        <span className="auth-form-icon">
-          <SkBlock width={24} height={24} />
-        </span>
         <h1>
           <SkText width="85%" />
         </h1>
-        <p>
-          <SkText width="80%" />
-        </p>
         <div className="auth-form">
           {register && <SkField height={56} />}
           <SkField height={56} />

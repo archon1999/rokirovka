@@ -127,14 +127,9 @@ export default function StudyPage() {
                 ? "USTANING YURISHINI TOPING"
                 : "Endshpil kursi"}
             </span>
-            <h2>{lesson.count} vaziyatda o‘zingiz yuring</h2>
-            <p>
-              Avval yurishni mustaqil tanlang. Ishorani ochishingiz yoki
-              yechimni ko‘rishingiz mumkin. Har javobdan keyin qisqa izoh
-              beriladi.
-            </p>
+            <h2>{lesson.count} vaziyat</h2>
             <p className="muted">
-              {lesson.minutes} daqiqa · natijangiz profilingizda saqlanadi
+              Taxminan {lesson.minutes} daqiqa
             </p>
             <Button variant="contained" onClick={start} disabled={busy}>
               {busy

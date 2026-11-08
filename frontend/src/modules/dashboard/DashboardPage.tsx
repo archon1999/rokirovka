@@ -58,11 +58,10 @@ export default function DashboardPage() {
         <PageIntro
           eyebrow="PROFIL"
           title="Mashg‘ulotlarim"
-          description="Bajarilgan darslar, yechilgan masalalar va takrorlashlar."
         />
         <Empty
-          title="Natijalarni saqlash uchun profil oching"
-          text="Mehmon profilini oching va hoziroq o‘rganishni boshlang. Natijalaringizni boshqa qurilmada ham ko‘rish uchun akkaunt yarating."
+          title="Hozircha mashg‘ulotlar yo‘q"
+          text="Mehmon sifatida boshlang yoki akkauntingizga kiring."
         />
         <div className="center-actions">
           <Button
@@ -92,19 +91,19 @@ export default function DashboardPage() {
       "Target",
       "Yechilgan masala",
       data?.puzzles_solved || 0,
-      "Har bir yechim — yangi tajriba",
+      "",
     ],
     [
       "Flame",
-      "Kunlik davomiylik",
+      "Ketma-ket mashq kunlari",
       `${data?.streak || 0} kun`,
-      "Bugun ham mashq qiling",
+      "",
     ],
     [
       "Zap",
       "Storm rekordi",
       data?.storm_best || 0,
-      "Shaxsiy eng yaxshi natija",
+      "",
     ],
   ];
   const allLessonsDone =
@@ -116,7 +115,6 @@ export default function DashboardPage() {
       <PageIntro
         eyebrow="MENING MASHG‘ULOTIM"
         title="Mashg‘ulotlarim"
-        description="Bajarilgan darslar, yechilgan masalalar va takrorlashlar."
         action={
           <div className="profile-rating">
             <Icon name="Target" />
@@ -134,13 +132,12 @@ export default function DashboardPage() {
               component={Link}
               to="/register?next=%2Fdashboard"
             >
-              Saqlash
+              Akkaunt yaratish
             </Button>
           }
           sx={{ mb: 3 }}
         >
-          Siz mehmon sifatida o‘rganyapsiz. Natijalaringizni boshqa qurilmalarda ham
-          ochish uchun akkaunt yarating.
+          Natijalaringizni boshqa qurilmada ham ochish uchun akkaunt yarating.
         </Alert>
       )}
       <ErrorMessage message={error} onRetry={error ? reload : undefined} />
@@ -157,7 +154,7 @@ export default function DashboardPage() {
                   {title}
                 </span>
                 <strong>{value}</strong>
-                <small>{note}</small>
+                {note && <small>{note}</small>}
               </Paper>
             ))}
           </div>
@@ -194,13 +191,13 @@ export default function DashboardPage() {
               </div>
               <h2>
                 {allLessonsDone
-                  ? "Yo‘l xaritasini yakunladingiz!"
+                  ? "Barcha darslar bajarildi"
                   : data?.continue_lesson?.title ||
                     "64 katak va birinchi yurish"}
               </h2>
               <p>
                 {allLessonsDone
-                  ? "Endi bilimni partiyalarda qo‘llang va takrorlashlar bilan mustahkamlang."
+                  ? "Takrorlash uchun dars tanlashingiz yoki masala yechishingiz mumkin."
                   : data?.continue_lesson?.summary ||
                     "Doska bilan tanishing va birinchi amaliy mashqingizni bajaring."}
               </p>
@@ -290,7 +287,7 @@ export default function DashboardPage() {
           </Paper>
           <div className="dashboard-grid">
             <Paper component="section" className="panel">
-              <SectionTitle title="Takrorlash vaqti keldi" />
+              <SectionTitle title="Takrorlashlar" />
               {data?.review_lessons.length ? (
                 data.review_lessons.map((l) => (
                   <Link
@@ -305,8 +302,7 @@ export default function DashboardPage() {
                 ))
               ) : (
                 <p className="muted">
-                  Bajarilgan darslar keyingi takrorlash vaqti kelganda shu yerda
-                  ko‘rinadi.
+                  Hozircha rejalangan takrorlash yo‘q.
                 </p>
               )}
             </Paper>
@@ -329,7 +325,7 @@ export default function DashboardPage() {
                 ))
               ) : (
                 <p className="muted">
-                  Birinchi mashqdan keyin natijalaringiz shu yerda ko‘rinadi.
+                  Hozircha mashq tarixi yo‘q.
                 </p>
               )}
             </Paper>

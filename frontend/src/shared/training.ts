@@ -3,7 +3,7 @@ const names: Record<string, string> = {
   storm: "Puzzle Storm",
   streak: "Puzzle Streak",
   daily: "Kunlik masala",
-  review: "Xatolardan o‘rganing",
+  review: "Xatolarni takrorlash",
   race: "Masalalar poygasi",
 };
 export const trainingName = (mode: string) => names[mode] || "Masala yechish";

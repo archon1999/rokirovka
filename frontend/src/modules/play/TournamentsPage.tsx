@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import {
   Accordion,
   AccordionDetails,
@@ -28,7 +28,7 @@ import { useSession } from "../../app/Session";
 import { useToast } from "../../app/providers/Toast";
 import { post } from "../../shared/api";
 import { searchText } from "../../shared/text";
-import { uzbekDate } from "../../shared/date";
+import { useQueuedSearchParams } from "../../shared/useQueuedSearchParams";
 import { TournamentForm } from "./tournaments/TournamentForm";
 import { TournamentStandings } from "./tournaments/TournamentStandings";
 import { TournamentGames } from "./tournaments/TournamentGames";
@@ -44,7 +44,7 @@ import {
 export default function TournamentsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useQueuedSearchParams();
   const { user, ensureUser } = useSession();
   const list = useTournamentList(!id, user?.id);
   const { data: tournament, error, busy, act, reload } = useTournament(id);
@@ -58,10 +58,12 @@ export default function TournamentsPage() {
     setConfirm(null);
   }, [id]);
   const updateFilter = (key: string, value: string) => {
-    const next = new URLSearchParams(params);
-    if (value) next.set(key, value);
-    else next.delete(key);
-    setParams(next, { replace: key === "q" });
+    setParams((current) => {
+      const next = new URLSearchParams(current);
+      if (value) next.set(key, value);
+      else next.delete(key);
+      return next;
+    }, { replace: key === "q" });
   };
   const save = async (settings: TournamentSettings) => {
     if (pending.current) return;
@@ -126,39 +128,20 @@ export default function TournamentsPage() {
       ) : (
         <>
           <PageIntro
-            eyebrow={id ? "SWISS TURNIRI" : "DO‘STLAR BILAN"}
             title={tournament?.title || "Do‘stona turnirlar"}
-            description={
-              tournament?.description ||
-              (id
-                ? finished
-                  ? "Tur natijalari va partiyalar arxivi."
-                  : `${tournament?.rounds || 3} turlik do‘stona Swiss turniri.`
-                : "Turnir yarating, havolani ulashing va birga o‘ynang.")
-            }
-            action={
-              !id ? (
+            description={tournament?.description}
+            action={!id ? (
+              <div className="tournament-header-actions">
+                <Button component={Link} to="/tournaments">Jahon turnirlari</Button>
                 <Button variant="contained" onClick={() => setForm("create")}>
-                  <Icon name="Trophy" size={18} />
-                  Turnir yaratish
+                  <Icon name="Plus" size={18} /> Turnir yaratish
                 </Button>
-              ) : (
-                tournament && (
-                  <Tooltip
-                    title={
-                      finished
-                        ? "Natijalar va partiyalarni qayta ochishingiz mumkin"
-                        : "Sahifadagi ma’lumotlar avtomatik yangilanadi"
-                    }
-                  >
-                    <span className="tournament-live-indicator">
-                      <i />
-                      {finished ? "Natijalar saqlangan" : "Jonli yangilanish"}
-                    </span>
-                  </Tooltip>
-                )
-              )
-            }
+              </div>
+            ) : tournament && tournament.games.length > 0 ? (
+              <Button component="a" href={`/api/tournaments/${id}/pgn/`} download>
+                <Icon name="Download" size={17} /> PGN
+              </Button>
+            ) : undefined}
           />
           <ErrorMessage
             message={id ? error : list.error}
@@ -212,10 +195,10 @@ export default function TournamentsPage() {
               {!list.data && !list.error ? (
                 <TournamentListSkeleton />
               ) : tournaments.length ? (
-                <div className="tournament-event-list">
+                <Paper className="tournament-event-list">
                   {tournaments.map((item) => (
-                    <Paper key={item.id}>
                       <ButtonBase
+                        key={item.id}
                         component={Link}
                         to={`/play/tournaments/${item.id}`}
                         className="tournament-event-row"
@@ -254,45 +237,20 @@ export default function TournamentsPage() {
                         </div>
                         <Icon name="ArrowUpRight" size={19} />
                       </ButtonBase>
-                    </Paper>
                   ))}
-                </div>
+                </Paper>
               ) : (
                 !list.error && (
                   <Paper className="tournament-empty">
-                    <Icon name="Compass" size={36} />
-                    <h2>
-                      {query || filter === "mine"
-                        ? "Mos turnir topilmadi"
-                        : filter === "finished"
-                          ? "Hozircha yakunlangan turnir yo‘q"
-                          : "Yangi turnirni siz boshlang"}
-                    </h2>
-                    <p>
-                      {query
-                        ? "Boshqa nom bilan qidiring yoki filtrni o‘zgartiring."
-                        : "3 + 2 blits, 5 + 3 yoki 10 + 5 rapid. Do‘stlaringizga havola yuborish kifoya."}
-                    </p>
-                    {!query && (
-                      <Button
-                        onClick={() => setForm("create")}
-                        variant="contained"
-                      >
-                        Turnir yaratish
-                        <Icon name="ArrowRight" size={17} />
+                    <h2>{query ? "Turnir topilmadi" : filter === "finished" ? "Yakunlangan turnir yo‘q" : filter === "mine" ? "Siz qatnashgan turnir yo‘q" : "Ochiq turnir yo‘q"}</h2>
+                    {(query || filter !== "all") && (
+                      <Button onClick={() => setParams({ filter: "all" })}>
+                        Barcha turnirlar <Icon name="ArrowRight" size={17} />
                       </Button>
                     )}
                   </Paper>
                 )
               )}
-              <div className="tournament-world-link">
-                <Icon name="Globe" size={18} />
-                <span>Professional musobaqalarni izlayapsizmi?</span>
-                <Button component={Link} to="/tournaments">
-                  Shaxmat olamidagi turnirlar
-                  <Icon name="ArrowUpRight" size={15} />
-                </Button>
-              </div>
             </>
           ) : (
             tournament && (
@@ -318,23 +276,13 @@ export default function TournamentsPage() {
                       : ""}
                     {tournament.rounds} tur
                   </span>
-                  <span>
-                    <Icon
-                      name={tournament.auto_rounds ? "Zap" : "UserRound"}
-                      size={16}
-                    />
-                    {tournament.auto_rounds
-                      ? "Avtomatik turlar"
-                      : "Tashkilotchi boshqaradi"}
-                  </span>
                 </div>
                 {tournament.status === "finished" && (
                   <Paper className="tournament-finish-banner">
                     <span>
-                      <Icon name="Trophy" size={29} />
+                      <Icon name="Trophy" size={22} />
                     </span>
                     <div>
-                      <small>TURNIR YAKUNLANDI</small>
                       <h2>
                         {winners.length > 1
                           ? "Birinchi o‘rin bo‘lishildi"
@@ -359,14 +307,6 @@ export default function TournamentsPage() {
                             : ""}
                       </p>
                     </div>
-                    <Button
-                      component="a"
-                      href={`/api/tournaments/${id}/pgn/`}
-                      download
-                    >
-                      <Icon name="Download" size={17} />
-                      PGN
-                    </Button>
                   </Paper>
                 )}
                 <div className="tournament-layout">
@@ -414,7 +354,7 @@ export default function TournamentsPage() {
                       <Paper className="tournament-host">
                         <h2>
                           <Icon name="Settings2" size={17} />
-                          Tashkilotchi uchun
+                          Boshqarish
                         </h2>
                         <Button
                           variant="contained"
@@ -443,7 +383,7 @@ export default function TournamentsPage() {
                             onClick={() => setForm("edit")}
                           >
                             <Icon name="SlidersHorizontal" size={16} />
-                            Sozlamalarni o‘zgartirish
+                            Sozlamalar
                           </Button>
                         )}
                         <Button
@@ -456,7 +396,7 @@ export default function TournamentsPage() {
                         </Button>
                       </Paper>
                     )}
-                    <Paper className="tournament-invite">
+                    {!finished && <Paper className="tournament-invite">
                       <h2>
                         <Icon name="Copy" size={17} />
                         Taklif havolasi
@@ -486,7 +426,7 @@ export default function TournamentsPage() {
                           },
                         }}
                       />
-                    </Paper>
+                    </Paper>}
                     <Paper className="tournament-rules">
                       <h2>
                         <Icon name="CircleHelp" size={18} />
@@ -502,20 +442,12 @@ export default function TournamentsPage() {
                           <dd>Swiss · do‘stona</dd>
                         </div>
                         <div>
-                          <dt>Ochko</dt>
-                          <dd>1 / ½ / 0</dd>
-                        </div>
-                        <div>
                           <dt>Turlar oralig‘i</dt>
                           <dd>
                             {tournament.auto_rounds
                               ? `${tournament.round_interval} soniya`
                               : "Qo‘lda"}
                           </dd>
-                        </div>
-                        <div>
-                          <dt>Yaratilgan</dt>
-                          <dd>{uzbekDate(tournament.created_at)}</dd>
                         </div>
                       </dl>
                       <Accordion disableGutters>
@@ -547,17 +479,6 @@ export default function TournamentsPage() {
                           </p>
                         </AccordionDetails>
                       </Accordion>
-                      {tournament.games.length > 0 && (
-                        <Button
-                          component="a"
-                          href={`/api/tournaments/${id}/pgn/`}
-                          download
-                          fullWidth
-                        >
-                          <Icon name="Download" size={16} />
-                          Barcha partiyalarni yuklab olish
-                        </Button>
-                      )}
                     </Paper>
                   </aside>
                 </div>

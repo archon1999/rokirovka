@@ -13,11 +13,8 @@ export function PlanSkeleton() {
       <Paper className="learning-plan">
         <div className="learning-plan-heading">
           <div>
-            <span className="overline">
-              <SkText width={110} />
-            </span>
             <h2>
-              <SkCopy>O‘qing, mashq qiling, partiyada sinang</SkCopy>
+              <SkCopy>Kunlik reja</SkCopy>
             </h2>
           </div>
           <SkText width={90} />
@@ -68,9 +65,7 @@ export function DashboardSkeleton() {
             <strong>
               <SkText width="55%" />
             </strong>
-            <small>
-              <SkText width="80%" />
-            </small>
+            {i === 0 && <small><SkText width="80%" /></small>}
           </Paper>
         ))}
       </div>

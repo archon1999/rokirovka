@@ -1,13 +1,12 @@
 import { RaceLobbySkeleton } from "../play/PlaySkeletons";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import { Button, Paper, TextField, InputAdornment, IconButton, Tooltip } from "@mui/material";
+import { Button, Paper, Stack, TextField, InputAdornment, IconButton, Tooltip, Typography } from "@mui/material";
 import { useSession } from "../../app/Session";
 import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
 import { useToast } from "../../app/providers/Toast";
 import { Icon } from "../../shared/Icon";
 import { FocusHeader } from "../../shared/FocusHeader";
-import { ChessIllustration } from "../../shared/ChessIllustration";
 import { api, post } from "../../shared/api";
 import { TrainingSession } from "./TrainingSession";
 import { RaceKnight, RaceTrack } from "./RaceTrack";
@@ -64,42 +63,35 @@ export default function RacePage() {
   };
   const copyInvite = async () => {
     try { await navigator.clipboard.writeText(window.location.href); notify("Poyga havolasi nusxalandi.", "success"); }
-    catch { notify("Havolani manzil satridan nusxalang.", "info"); }
+    catch { notify("Havolani taklif maydonidan nusxalang.", "info"); }
   };
   return <>
     {id ? <FocusHeader title="Masalalar poygasi" backTo="/puzzles/race" backLabel="Poyga sahifasi">
-      {room && <Pill><Icon name="Users" size={13} />{room.players.length} / 8</Pill>}
-    </FocusHeader> : <PageIntro eyebrow="DO‘STLAR BILAN" title="Masalalar poygasi" description="Bir xil vaziyatlar. Uch daqiqa. Kim ko‘proq masala yechadi?" />}
+      {room?.starts_at && <Pill><Icon name="Users" size={13} />{room.players.length} / 8</Pill>}
+    </FocusHeader> : <PageIntro eyebrow="" title="Masalalar poygasi" description="" />}
     {!room && <ErrorMessage message={error} />}
     {!id ? <div className="race-welcome">
-      <Paper className="race-start-card">
-        <div className="race-start-copy"><span className="race-overline"><Icon name="Flag" size={15} />2–8 ISHTIROKCHI</span><h2>Start chizig‘ida uchrashamiz.</h2>
-          <p>Xona yarating, do‘stlaringizni taklif qiling va birga boshlang. Har yechilgan masala sizni oldinga olib chiqadi.</p>
-          <Button variant="contained" size="large" onClick={() => void action("create")} disabled={busy}>Xona yaratish<Icon name="ArrowRight" size={18} /></Button>
-          <small>Mehmon sifatida ham qatnashish mumkin.</small>
-        </div><div className="race-start-art"><ChessIllustration variant="storm" /><span className="race-checkered" /></div>
+      <Paper className="panel">
+        <Stack spacing={3} alignItems="flex-start">
+          <Typography component="p" color="text.secondary">2–8 kishi · 3 daqiqa · bir xil masalalar. Teng ochkoda xatosi kamroq o‘yinchi yutadi.</Typography>
+          <Button variant="contained" onClick={() => void action("create")} disabled={busy}>Poyga yaratish<Icon name="ArrowRight" size={18} /></Button>
+        </Stack>
       </Paper>
-      <div className="race-rules">{[
-        ["Users", "Do‘stlarni yig‘ing", "Kamida ikki kishi. Havola orqali kirish kifoya."],
-        ["Clock3", "Bir vaqtda boshlang", "3 soniyalik start, keyin 3 daqiqa poyga."],
-        ["Trophy", "Ko‘proq masala yeching", "Hisob teng bo‘lsa, kamroq xato qilgan oldinda."],
-      ].map(([icon, title, text], i) => <div key={title}><span className="race-rule-icon"><Icon name={icon} size={20} /></span><small>0{i + 1}</small><h3>{title}</h3><p>{text}</p></div>)}</div>
     </div> : !room ? !error && <RaceLobbySkeleton /> : !room.starts_at ? <Paper className="race-grid-lobby">
-      <div className="race-grid-lobby-heading"><div><span className="race-overline"><Icon name="Flag" size={15} />START OLDIDAN</span><h2>{room.players.length} ishtirokchi tayyor</h2><p>Hamma yig‘ilgach, xona egasi start beradi.</p></div><span className="race-lobby-count">{room.players.length}<small> / 8</small></span></div>
+      <div className="race-grid-lobby-heading"><h2>Ishtirokchilar</h2><span className="race-lobby-count">{room.players.length}<small> / 8</small></span></div>
       <div className="race-grid-seats" role="list" aria-label="Poyga ishtirokchilari">
         {Array.from({ length: 8 }, (_, i) => {
           const player = room.players[i];
           return <div role="listitem" className={"race-grid-seat" + (!player ? " is-empty" : player.id === user?.id ? " is-own" : "")} key={i}>
             <span className="race-grid-number">{String(i + 1).padStart(2, "0")}</span><span className="race-seat-knight">{player ? <RaceKnight /> : <Icon name="UserPlus" size={21} />}</span>
-            <div><strong>{player?.name || "Bo‘sh joy"}</strong><small>{!player ? "Do‘stingiz uchun" : player.id === room.owner_id ? "Xona egasi" : "Tayyor"}{player?.id === user?.id ? " · siz" : ""}</small></div>
-            {player && <Icon name="CheckCircle2" size={17} />}
+            <div><strong>{player?.name || "Bo‘sh joy"}</strong>{player && (player.id === room.owner_id || player.id === user?.id) && <small>{player.id === room.owner_id ? "Xona egasi" : "Siz"}{player.id === room.owner_id && player.id === user?.id ? " · siz" : ""}</small>}</div>
           </div>;
         })}
       </div>
       <div className="race-lobby-invite"><TextField fullWidth size="small" label="Taklif havolasi" value={window.location.href} slotProps={{ input: { readOnly: true, endAdornment: <InputAdornment position="end"><Tooltip title="Havolani nusxalash"><IconButton aria-label="Poyga havolasini nusxalash" onClick={() => void copyInvite()}><Icon name="Copy" size={17} /></IconButton></Tooltip></InputAdornment> } }} />
-        {!room.run_id ? <Button variant="contained" disabled={busy || room.players.length >= 8} onClick={() => void action("join")}>Poygaga qo‘shilish<Icon name="ArrowRight" size={17} /></Button> : room.owner_id === user?.id ? <Button variant="contained" disabled={busy || room.players.length < 2} onClick={() => void action("start")}>Start berish<Icon name="Flag" size={17} /></Button> : <span className="race-waiting-owner"><Icon name="Clock3" size={16} />Xona egasi start berishini kuting</span>}
+        {!room.run_id ? <Button variant="contained" disabled={busy || room.players.length >= 8} onClick={() => void action("join")}>Qo‘shilish<Icon name="ArrowRight" size={17} /></Button> : room.owner_id === user?.id ? <Button variant="contained" disabled={busy || room.players.length < 2} onClick={() => void action("start")}>Boshlash<Icon name="Flag" size={17} /></Button> : <span className="race-waiting-owner"><Icon name="Clock3" size={16} />Xona egasi boshlashini kuting</span>}
       </div>
-      <p className="race-lobby-note">{room.players.length < 2 ? "Boshlash uchun yana bir ishtirokchini taklif qiling." : "3 daqiqa · bir xil masalalar · har to‘g‘ri yechimga bir ochko"}</p>
+      {room.players.length < 2 && <p className="race-lobby-note">Boshlash uchun kamida 2 kishi kerak.</p>}
     </Paper> : room.run_id ? <TrainingSession key={room.run_id} id={room.run_id} embedded onRestart={() => navigate("/puzzles/race")}
       standings={(run) => <RaceTrack players={room.players} ownId={user?.id} run={run} finished={room.finished} />} /> : <Paper className="race-spectator panel">
       <h2>{room.finished ? "Poyga yakunlandi" : "Poyga davom etmoqda"}</h2><RaceTrack players={room.players} finished={room.finished} /><Button onClick={() => navigate("/puzzles/race")}>Yangi poyga<Icon name="ArrowRight" size={17} /></Button>

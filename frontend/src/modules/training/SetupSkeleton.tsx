@@ -1,4 +1,4 @@
-import { ButtonBase, FormControl, FormLabel, List, Paper, Typography } from "@mui/material";
+import { ButtonBase, FormControl, FormLabel, Paper, Typography } from "@mui/material";
 import {
   SkeletonLayout,
   SkBlock,
@@ -75,20 +75,11 @@ export function SetupSkeleton({ puzzle = false }: { puzzle?: boolean }) {
         </aside>
         <Paper className="setup-card">
           <div className="setup-card-header">
-            <span className="setup-chess-illustration"><SkBlock width="100%" height="100%" /></span>
             <h2>
               <SkText width="65%" />
             </h2>
-            <p>
-              <SkText lines={2} width="80%" />
-            </p>
+            {puzzle && <p><SkText lines={2} width="80%" /></p>}
           </div>
-          {puzzle && (
-            <List component="div" disablePadding className="setup-facts">
-              <SkText width={120} />
-              <SkText width={90} />
-            </List>
-          )}
           <div className="setup-card-body">
             <SkField />
             {!puzzle && (
@@ -118,7 +109,7 @@ export function SetupSkeleton({ puzzle = false }: { puzzle?: boolean }) {
             )}
           </div>
           <div className="setup-footer">
-            <div className="setup-selection-summary">
+            {!puzzle && <div className="setup-selection-summary">
               <SkBlock width={20} height={20} />
               <div>
                 <strong>
@@ -128,12 +119,9 @@ export function SetupSkeleton({ puzzle = false }: { puzzle?: boolean }) {
                   <SkText width={130} />
                 </span>
               </div>
-            </div>
+            </div>}
             <SkButton width={190} />
           </div>
-          <p className="setup-guest-note">
-            <SkText width="85%" />
-          </p>
         </Paper>
       </div>
       {puzzle && (
@@ -142,9 +130,6 @@ export function SetupSkeleton({ puzzle = false }: { puzzle?: boolean }) {
             <h2>
               <SkText width={400} />
             </h2>
-            <p>
-              <SkText width="75%" />
-            </p>
           </div>
           <TopicsSkeleton />
         </section>

@@ -49,11 +49,8 @@ export function StudyIntroSkeleton() {
             <SkText width={180} />
           </span>
           <h2 className="sk-fill">
-            <SkText width="90%" />
+            <SkText width={110} />
           </h2>
-          <p>
-            <SkText lines={4} width="80%" />
-          </p>
           <p className="muted">
             <SkText width={220} />
           </p>

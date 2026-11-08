@@ -1,5 +1,4 @@
 import { pageIntros } from "../../shared/pageIntros";
-import { ChessIllustration } from "../../shared/ChessIllustration";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import {
@@ -8,8 +7,6 @@ import {
   TextField,
   Paper,
   Typography,
-  List,
-  ListItem,
 } from "@mui/material";
 import { PageIntro, ErrorMessage, Pill } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
@@ -32,7 +29,7 @@ const modes = [
     title: "O‘z darajangizda",
     subtitle: "Reyting va mavzular",
     description:
-      "Sizning darajangizga yaqin vaziyatlar. Birinchi mustaqil urinish reytingga ta’sir qiladi.",
+      "Birinchi urinish reytingga ta’sir qiladi. Vaqt cheklanmagan.",
     icon: "Target",
     color: "#dbe8ce",
     tag: "REYTINGLI",
@@ -40,9 +37,9 @@ const modes = [
   {
     key: "storm",
     title: "Puzzle Storm",
-    subtitle: "Vaqt bilan bellashing",
+    subtitle: "3 daqiqa",
     description:
-      "Uch daqiqada ko‘proq masala yeching. Ketma-ket to‘g‘ri yurishlar qo‘shimcha vaqt beradi; har xato 10 soniyani olib tashlaydi.",
+      "Ketma-ket to‘g‘ri yurishlar vaqt qo‘shadi. Har xato −10 soniya.",
     icon: "Zap",
     color: "#f1dcb9",
     tag: "3 DAQIQA",
@@ -52,7 +49,7 @@ const modes = [
     title: "Puzzle Streak",
     subtitle: "Birinchi xatogacha",
     description:
-      "Vaqt cheklanmagan. Birinchi xatogacha iloji boricha ko‘p vaziyatni yeching.",
+      "Birinchi xatoda mashq tugaydi. Vaqt cheklanmagan.",
     icon: "Flame",
     color: "#e9d7e2",
     tag: "BITTA IMKONIYAT",
@@ -62,47 +59,24 @@ const modes = [
     title: "Kunlik masala",
     subtitle: "Har kun yangi vaziyat",
     description:
-      "Bugun hamma uchun bir xil vaziyat. Shoshilmay yeching va yechimni doskada qayta ko‘ring.",
+      "Har kuni barchaga bir xil masala.",
     icon: "Sun",
     color: "#e8e4c3",
     tag: "KUNLIK",
   },
   {
     key: "review",
-    title: "Xatolardan o‘rganing",
-    subtitle: "Xato vaziyatlarga qayting",
+    title: "Xatolarni takrorlash",
+    subtitle: "Oldingi xatolar",
     description:
-      "Oldin xato qilingan vaziyatlarga qayting. G‘oyani mustahkamlang va javobni mustaqil toping.",
+      "Oldin xato yechgan masalalaringiz. Vaqt cheklanmagan.",
     icon: "RotateCcw",
     color: "#cddfe8",
     tag: "TAKRORLASH",
   },
 ];
-const modeFacts: Record<string, string[][]> = {
-  practice: [
-    ["Target", "Shaxsiy reyting"],
-    ["Clock3", "Vaqtsiz"],
-  ],
-  storm: [
-    ["Clock3", "3 daqiqa"],
-    ["X", "Xato −10 s"],
-    ["ArrowRight", "Avtomatik davom"],
-  ],
-  streak: [
-    ["Flame", "Birinchi xatogacha"],
-    ["Clock3", "Vaqtsiz"],
-  ],
-  daily: [
-    ["Sun", "Kuniga bitta"],
-    ["Users", "Barchaga bir xil"],
-  ],
-  review: [
-    ["RotateCcw", "Oldingi xatolar"],
-    ["Clock3", "Vaqtsiz"],
-  ],
-};
 const topicDetails: Record<string, string[]> = {
-  mateIn1: ["Crown", "Bir yurishda yakuniy zarba"],
+  mateIn1: ["Crown", "Bir yurishda mot"],
   fork: ["Swords", "Bir yurish bilan ikki nishon"],
   pin: ["LockKeyhole", "Harakati cheklangan dona"],
   hangingPiece: ["Shield", "Himoyasiz donani toping"],
@@ -242,7 +216,6 @@ function PuzzleSetup() {
   return (
     <>
       <PageIntro
-        eyebrow="KUNDALIK MASHG‘ULOT"
         {...pageIntros["/puzzles"]}
         action={
           <Pill>
@@ -296,35 +269,16 @@ function PuzzleSetup() {
           }}
         >
           <div className="setup-card-header">
-            <ChessIllustration variant={selected === "storm" ? "storm" : selected === "streak" ? "streak" : "strategy"} className="setup-chess-illustration" />
             <Typography component="h2" id="puzzle-setup-title">
               {modeName(selected)}
             </Typography>
             <Typography component="p">
-              {modes.find((mode) => mode.key === selected)?.description}
+              {reviewEmpty
+                ? "Hali xato yechilgan masala yo‘q."
+                : modes.find((mode) => mode.key === selected)?.description}
             </Typography>
           </div>
-          <List disablePadding className="setup-facts">
-            {modeFacts[selected].map(([icon, text]) => (
-              <ListItem disablePadding key={text}>
-                <Icon name={icon} size={15} />
-                <span>{text}</span>
-              </ListItem>
-            ))}
-          </List>
-          <div className="setup-card-body">
-            {reviewEmpty && (
-              <div className="setup-local-note">
-                <Icon name="CheckCircle2" size={23} />
-                <div>
-                  <strong>Hali xato qayd etilmagan</strong>
-                  <p>
-                    Oddiy mashqdan boshlang. Xato qilingan vaziyatlar keyin shu
-                    bo‘limda to‘planadi.
-                  </p>
-                </div>
-              </div>
-            )}
+          {!reviewEmpty && <div className="setup-card-body">
             {reviewLoading && (
               <Typography component="div" className="setup-loading-note">
                 <SkeletonLayout>
@@ -382,35 +336,8 @@ function PuzzleSetup() {
                   </div>
                 </div>
               )}
-          </div>
+          </div>}
           <div className="setup-footer">
-            <div className="setup-selection-summary">
-              <Icon name={selected === "daily" ? "Sun" : "Target"} size={18} />
-              <div>
-                <strong>
-                  {reviewEmpty
-                    ? "Xatolar ro‘yxati bo‘sh"
-                    : selected === "daily"
-                      ? "Bugungi vaziyat"
-                      : topic?.title || "Aralash"}
-                </strong>
-                <span>
-                  {loading ? (
-                    <SkText width={130} />
-                  ) : reviewEmpty ? (
-                    "Oddiy mashqda boshlang"
-                  ) : selected === "review" ? (
-                    "Oldingi xatolaringizdan"
-                  ) : selected === "daily" ? (
-                    "Barcha uchun bir xil"
-                  ) : selected === "practice" && params.get("count") ? (
-                    `${params.get("count")} ta vaziyat · qisqa mashq`
-                  ) : (
-                    `${(topic?.count || data?.total || 0).toLocaleString("uz-UZ")} ta vaziyat`
-                  )}
-                </span>
-              </div>
-            </div>
             <Button
               type="submit"
               variant="contained"
@@ -434,13 +361,12 @@ function PuzzleSetup() {
                         ? "Streak’ni boshlash"
                         : selected === "daily"
                           ? "Kunlik masalani ochish"
-                          : "Mashqni boshlash"}
+                          : selected === "practice" && params.get("count")
+                            ? `${params.get("count")} ta masala yechish`
+                            : "Mashqni boshlash"}
               <Icon name="ArrowRight" size={18} />
             </Button>
           </div>
-          <Typography component="p" className="setup-guest-note">
-            Mehmon sifatida ham boshlash mumkin. Natijalar saqlanadi.
-          </Typography>
         </Paper>
       </div>
       {(loading || data) && (
@@ -451,9 +377,6 @@ function PuzzleSetup() {
           <div className="setup-topics-heading">
             <Typography component="h2" id="topic-explorer-title">
               Mavzu bo‘yicha mashqlar
-            </Typography>
-            <Typography component="p">
-              Bir mavzuni tanlab, shu turdagi vaziyatlarni yeching.
             </Typography>
           </div>
           {loading ? (
@@ -487,9 +410,11 @@ function PuzzleSetup() {
                     </span>
                     <div>
                       <Typography component="h3">{item.title}</Typography>
-                      <Typography component="p">
-                        {topicDetails[item.key][1]}
-                      </Typography>
+                      {item.key !== "mateIn1" && (
+                        <Typography component="p">
+                          {topicDetails[item.key][1]}
+                        </Typography>
+                      )}
                       <span className="setup-topic-count">
                         {item.count.toLocaleString("uz-UZ")} ta masala
                       </span>

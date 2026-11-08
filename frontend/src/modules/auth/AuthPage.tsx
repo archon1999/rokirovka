@@ -78,15 +78,7 @@ export default function AuthPage() {
         <AuthFormSkeleton register={register} />
       ) : (
         <div className="auth-form-card">
-          <span className="auth-form-icon">
-            <Icon name={register ? "UserPlus" : "LogIn"} size={24} />
-          </span>
           <h1>{register ? "Akkaunt yaratish" : "Akkauntga kirish"}</h1>
-          <p>
-            {register
-              ? "Darslar va mashq natijalarini saqlang."
-              : "Email va parolingizni kiriting."}
-          </p>
           {user?.is_guest && register && (
             <Alert
               severity="success"

@@ -156,8 +156,8 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 28px;
-  margin-bottom: 32px;
-  padding-bottom: 30px;
+  margin-bottom: 28px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
 .page-intro > div:first-child {

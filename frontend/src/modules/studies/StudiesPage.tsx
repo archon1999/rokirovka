@@ -2,7 +2,7 @@ import { pageIntros } from "../../shared/pageIntros";
 import { SkeletonLayout, SkText } from "../../shared/LoadingSkeleton";
 import { StudyListSkeleton } from "./StudySkeletons";
 import { Link, useSearchParams } from "react-router";
-import { Button, ButtonBase, Paper } from "@mui/material";
+import { ButtonBase, Paper } from "@mui/material";
 import { useSession } from "../../app/Session";
 import { useResource } from "../../shared/useResource";
 import { ErrorMessage, PageIntro, Pill } from "../../shared/ui";
@@ -82,17 +82,6 @@ export default function StudiesPage() {
           ))}
         </Paper>
       )}
-      <div className="info-callout">
-        <Icon name="BookOpen" />
-        <p>
-          Har vaziyatda o‘zingiz qaror qabul qilasiz. To‘g‘ri javobdan keyin
-          izohni o‘qing; bir nechta kuchli davom bo‘lsa, ular ham qabul
-          qilinadi.
-        </p>
-        <Button component={Link} to="/master-games">
-          Partiyalar arxivi
-        </Button>
-      </div>
     </>
   );
 }

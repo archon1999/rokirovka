@@ -22,7 +22,7 @@ import {
 } from "../../shared/ui";
 import { useSession } from "../../app/Session";
 import { useResource } from "../../shared/useResource";
-import type { Dashboard, Stage, TrainingCatalog } from "../../shared/types";
+import type { Dashboard, Stage } from "../../shared/types";
 import { LearningPlanCard } from "../../shared/LearningPlanCard";
 import { dailyPuzzleLink } from "../../shared/training";
 import type { Archive, MasterGameCatalog } from "../archive/types";
@@ -37,7 +37,7 @@ const modes = [
   {
     key: "practice",
     title: "O‘z darajangizda",
-    text: "Vaqtsiz o‘ylang. Eng kuchli davomni toping.",
+    text: "Darajangizga mos masalalar. Vaqt cheklanmagan.",
     icon: "Target",
     tag: "REYTINGLI",
     scene: "strategy" as ChessScene,
@@ -45,7 +45,7 @@ const modes = [
   {
     key: "storm",
     title: "Puzzle Storm",
-    text: "Uch daqiqada ko‘proq masala yeching. Xato vaqtni kamaytiradi.",
+    text: "Ketma-ket to‘g‘ri yurishlar vaqt qo‘shadi. Xato −10 soniya.",
     icon: "Zap",
     tag: "3 DAQIQA",
     scene: "storm" as ChessScene,
@@ -53,7 +53,7 @@ const modes = [
   {
     key: "streak",
     title: "Puzzle Streak",
-    text: "Birinchi xatogacha qancha uzoqqa borasiz?",
+    text: "Birinchi xatogacha. Vaqt cheklanmagan.",
     icon: "Flame",
     tag: "BIR IMKONIYAT",
     scene: "streak" as ChessScene,
@@ -73,8 +73,6 @@ export default function HomePage() {
     error: lessonError,
     reload: reloadLessons,
   } = useResource<Stage[]>("/curriculum/", user?.id || 0);
-  const { data: training, loading: trainingLoading } =
-    useResource<TrainingCatalog>("/training/");
   const { data: guides, loading: guidesLoading } = useResource<GuideSummary[]>(
     "/guides/",
     user?.id || 0,
@@ -116,7 +114,7 @@ export default function HomePage() {
     if (board.isCheckmate()) {
       setSample(board.fen());
       setSolved(true);
-      setFeedback("Mot! Farzin va shoh birga ishladi.");
+      setFeedback("To‘g‘ri, mot.");
     } else
       setFeedback(
         "Bu yurish mot emas. Qora shohning qochish kataklarini tekshiring.",
@@ -128,9 +126,7 @@ export default function HomePage() {
       {user && (
         <>
           <PageIntro
-            eyebrow="MENING MASHG‘ULOTIM"
             title="Bugungi mashg‘ulot"
-            description="Qolgan joyingizdan davom eting yoki bugungi rejangizdagi vazifani tanlang."
             action={
               <Stack direction="row" spacing={1}>
                 <Button component={Link} to={dailyPuzzleLink} variant="contained"
@@ -155,13 +151,11 @@ export default function HomePage() {
       {!user && (
         <section className="home-hero">
           <div className="hero-copy">
-            <span className="hero-kicker">Darslar, mashqlar va partiyalar</span>
             <h1>
               Shaxmatni <span>o‘zbekcha</span> o‘rganing.
             </h1>
             <p>
-              Qoidalardan boshlab partiya tahliligacha. Darsni o‘qing, doskada
-              mashq qiling va o‘rganganingizni o‘yinda sinang.
+              O‘zbekcha darslar, shaxmat masalalari va partiya tahlili.
             </p>
             <div className="hero-buttons">
               <Button
@@ -190,9 +184,6 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="hero-art">
-            <span className="hero-art-caption">
-              Avval bitta vaziyatni sinang
-            </span>
             <Paper component="div" className="hero-board-shell">
               <div className="hero-board-title">
                 <span>
@@ -215,7 +206,7 @@ export default function HomePage() {
                     name={solved ? "CheckCircle2" : "Lightbulb"}
                     size={18}
                   />
-                  {feedback || "Farzinni yurgizib, mot qo‘yib ko‘ring."}
+                  {feedback || "Bir yurishda mot toping."}
                 </span>
                 <Tooltip title={solved ? "Qayta sinash" : "Ishora"}>
                   <IconButton
@@ -241,47 +232,11 @@ export default function HomePage() {
                 </Tooltip>
               </div>
             </Paper>
-            <div className="hero-art-footer">
-              <span>O‘quv namunasi</span>
-              <Link to="/puzzles">
-                Yana masala yechish
-                <Icon name="ArrowUpRight" size={14} />
-              </Link>
-            </div>
           </div>
         </section>
       )}
-      <nav className="home-catalog-line" aria-label="O‘quv materiallari">
-        <Link to="/learn">
-          <strong>
-            {stagesLoading ? <SkText width={45} /> : (total ?? "—")}
-          </strong>
-          <span>amaliy dars</span>
-        </Link>
-        <Link to="/puzzles">
-          <strong>
-            {trainingLoading ? (
-              <SkText width={75} />
-            ) : (
-              training?.total.toLocaleString() || "—"
-            )}
-          </strong>
-          <span>saralangan masala</span>
-        </Link>
-        <Link to="/guides">
-          <strong>
-            {guidesLoading ? <SkText width={45} /> : (guides?.length ?? "—")}
-          </strong>
-          <span>o‘zbekcha qo‘llanma</span>
-        </Link>
-        <Link to="/games">
-          <strong>6</strong>
-          <span>o‘quv o‘yini</span>
-        </Link>
-      </nav>
       <section className="home-section home-journey">
         <SectionTitle
-          eyebrow="YO‘L XARITASI"
           title="Darslar va yo‘l xaritasi"
           to="/learn"
           label="To‘liq yo‘l xaritasi"
@@ -292,7 +247,7 @@ export default function HomePage() {
             <Paper component="aside" className="home-lesson-pick">
               <span className="home-lesson-label">
                 <Icon name="GraduationCap" size={18} />
-                {user ? "Navbatdagi dars" : "Shu darsdan boshlang"}
+                {user ? "Navbatdagi dars" : "Birinchi dars"}
               </span>
               <h3>
                 {stagesLoading ? (
@@ -388,7 +343,6 @@ export default function HomePage() {
       </section>
       <section className="home-section">
         <SectionTitle
-          eyebrow="MASALALAR"
           title="Mashq rejimlari"
           to="/puzzles"
           label="Barcha mashqlar"
@@ -431,7 +385,6 @@ export default function HomePage() {
       </section>
       <section className="home-section">
         <SectionTitle
-          eyebrow="O‘QISH UCHUN"
           title="O‘zbekcha qo‘llanmalar"
           to="/guides"
           label="Barcha qo‘llanmalar"
@@ -454,8 +407,7 @@ export default function HomePage() {
           </span>
           <h2>Shaxmatchilar va natijalar</h2>
           <p>
-            FIDE reytinglari, tanlangan musobaqalar natijalari va qayta ko‘rish
-            uchun partiyalar.
+            FIDE reytinglari va O‘zbekiston shaxmatchilarining natijalari.
           </p>
           <Button component={Link} to="/uzbekistan" variant="contained">
             Arxivni ochish

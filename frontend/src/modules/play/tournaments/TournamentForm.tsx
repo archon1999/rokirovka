@@ -177,11 +177,6 @@ export function TournamentForm({
               ))}
             </TextField>
           </div>
-          <p className="tournament-form-note">
-            <Icon name="GitBranch" size={15} />
-            Swiss: har turda yangi raqib. Juftliklar tugasa, turnir ertaroq
-            yakunlanadi.
-          </p>
           <FormControlLabel
             control={
               <Checkbox
@@ -190,7 +185,7 @@ export function TournamentForm({
                 disabled={busy}
               />
             }
-            label="Keyingi turlar avtomatik boshlansin"
+            label="Turlarni avtomatik boshlash"
           />
           {auto && (
             <TextField
@@ -216,7 +211,7 @@ export function TournamentForm({
                   disabled={busy}
                 />
               }
-              label="Men ham o‘yinchi sifatida qatnashaman"
+              label="Turnirda qatnashaman"
             />
           )}
           <Accordion
@@ -268,7 +263,7 @@ export function TournamentForm({
                       fullWidth: true,
                       helperText: startError
                         ? "Sana va vaqtni to‘g‘ri kiriting."
-                        : `${timezone} · boshlash uchun kamida ikki o‘yinchi kerak`,
+                        : `${timezone}`,
                     },
                   }}
                   disabled={busy}

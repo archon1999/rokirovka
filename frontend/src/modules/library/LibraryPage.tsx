@@ -279,13 +279,6 @@ export default function LibraryPage() {
           )}
         </>
       )}
-      <div className="library-source-note">
-        <Icon name="CircleHelp" size={16} />
-        <p>
-          Kitoblar va videolar rasmiy manbalarda ochiladi. Qo‘llanmalar
-          Rokirovka tahririyati tomonidan o‘zbekcha yozilgan.
-        </p>
-      </div>
     </>
   );
 }

@@ -107,7 +107,7 @@ export function SkIntro({
   descriptionLines = 1,
   mobileDescriptionLines = descriptionLines,
 }: {
-  action?: boolean;
+  action?: boolean | ReactNode;
   title?: string;
   description?: string;
   titleLines?: number;
@@ -124,7 +124,7 @@ export function SkIntro({
             <SkText width="75%" lines={titleLines} />
           )}
         </Typography>
-        <Typography component="p">
+        {description !== "" && descriptionLines > 0 && <Typography component="p">
           {description ? (
             <SkCopy>{description}</SkCopy>
           ) : (
@@ -134,9 +134,9 @@ export function SkIntro({
               mobileLines={mobileDescriptionLines}
             />
           )}
-        </Typography>
+        </Typography>}
       </div>
-      {action && <SkButton />}
+      {action === true ? <SkButton /> : action}
     </div>
   );
 }

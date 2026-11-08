@@ -108,7 +108,7 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
                   aria-haspopup="menu"
                   aria-expanded={!!anchor}
                 >
-                  <span className="user-avatar">{user.name.charAt(0)}</span>
+                  <Icon name="UserRound" size={18} />
                   <span className="header-profile-name">
                     {user.is_guest ? "Mehmon" : user.name.split(" ")[0]}
                   </span>

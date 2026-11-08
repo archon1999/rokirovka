@@ -76,14 +76,10 @@ export function GuideReaderSkeleton() {
             <SkText lines={1} mobileLines={2} width="85%" />
           </p>
           <div className="reader-author">
-            <SkBlock width={36} height={36} circle />
             <div>
               <strong>
-                <SkText width={140} />
+                <SkText width={70} />
               </strong>
-              <span>
-                <SkText width={100} />
-              </span>
             </div>
             <div className="reader-actions">
               <SkBlock width={36} height={36} />

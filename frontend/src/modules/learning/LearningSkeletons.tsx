@@ -1,4 +1,5 @@
 import { ButtonBase, Paper } from "@mui/material";
+import { Disclosure } from "../../shared/Disclosure";
 import {
   SkeletonLayout,
   SkBack,
@@ -38,13 +39,13 @@ export function CurriculumSkeleton() {
           <div className="course-glossary-link">
             <SkBlock width={20} height={20} />
             <span>
-              <SkText lines={2} width="70%" />
+              <SkText width="70%" />
             </span>
           </div>
           <div className="course-glossary-link">
             <SkBlock width={20} height={20} />
             <span>
-              <SkText lines={2} width="70%" />
+              <SkText width="70%" />
             </span>
           </div>
         </aside>
@@ -123,21 +124,9 @@ export function CurriculumSkeleton() {
                       ))}
                     </div>
                     <div className="stage-study-plan">
-                      <div>
-                        <span className="overline">
-                          <SkText width={150} />
-                        </span>
-                        <h3>
-                          <SkText width="80%" />
-                        </h3>
-                      </div>
-                      <ol>
-                        {[0, 1, 2].map((n) => (
-                          <li key={n}>
-                            <SkText width="85%" mobileLines={2} />
-                          </li>
-                        ))}
-                      </ol>
+                      <Disclosure disabled title={<SkText width={180} />}>
+                        <></>
+                      </Disclosure>
                     </div>
                   </div>
                 )}

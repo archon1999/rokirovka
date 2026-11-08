@@ -44,8 +44,7 @@ export function SiteFooter() {
         <Box className="footer-brand">
           <Brand />
           <Typography component="p">
-            O‘zbek tilida shaxmat. Darslar, mashqlar va doskada o‘rganiladigan
-            haqiqiy partiyalar.
+            O‘zbekcha shaxmat.
           </Typography>
         </Box>
         {groups.map((group, index) => (

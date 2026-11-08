@@ -11,8 +11,8 @@
 .game-focus-layout .game-board-column { grid-area: board; }
 .game-focus-layout .player-bar { min-height: 56px; gap: 10px; padding-block: 6px; }
 .game-focus-layout .player-avatar { width: 32px; height: 32px; border: 0; border-radius: 9px; flex-shrink: 0; }
-.game-focus-layout .player-bar strong { font-size: 13px; line-height: 1.4; }
-.game-focus-layout .player-bar small { font-size: 10px; line-height: 1.5; margin-top: 2px; }
+.game-focus-layout .player-bar strong { font-size: 14px; font-weight: 600; line-height: 1.4; }
+.game-focus-layout .player-bar small { font-size: 12px; line-height: 1.5; margin-top: 2px; }
 .game-focus-layout .game-clock { min-width: 96px; padding: 4px 12px; font-size: 28px; font-weight: 550; letter-spacing: -.04em; background: var(--subtle); color: var(--muted); }
 .game-focus-layout .game-clock.running { background: color-mix(in srgb, var(--green) 12%, var(--surface)); color: var(--green); box-shadow: inset 3px 0 var(--green); }
 .game-focus-layout .MuiPaper-root.focus-panel { padding: 0; margin: var(--game-rail-offset) 0 0; border-radius: 14px; overflow: hidden; }

@@ -248,20 +248,10 @@ export default function GamePage() {
     <div
       className={`player-bar ${active && game.turn === color ? "on-turn" : ""}`}
     >
-      <div className="player-avatar">
-        {game[color].kind === "computer" ? (
-          <Icon name="Swords" size={22} />
-        ) : (
-          game[color].name.charAt(0)
-        )}
-      </div>
+      <span className={color === "white" ? "white-dot" : "black-dot"} aria-label={color === "white" ? "Oq" : "Qora"} />
       <div>
         <strong>{game[color].name}</strong>
-        <small>
-          {game[color].rating
-            ? `${game[color].rating} · Rokirovka`
-            : "Mashq partiyasi"}
-        </small>
+        {game[color].rating ? <small>{game[color].rating}</small> : null}
       </div>
       <span
         aria-label={`${color === "white" ? "Oq" : "Qora"} vaqti: ${clock(color)}`}
@@ -527,7 +517,7 @@ export default function GamePage() {
                     : nextRoundSeconds !== null
                       ? `Keyingi tur ${nextRoundSeconds} soniyadan so‘ng.`
                       : tournament.round_games > tournament.round_finished
-                        ? "Boshqa doskalarda o‘yin davom etmoqda. Keyingi raqibingiz shu yerda ko‘rinadi."
+                        ? "Boshqa partiyalar tugashi kutilmoqda."
                         : "Keyingi turni tashkilotchi boshlaydi."}
                 </p>
                 {nextGame && (

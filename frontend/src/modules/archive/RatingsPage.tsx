@@ -22,6 +22,7 @@ import { DataTable } from "../../shared/DataTable";
 import { Icon } from "../../shared/Icon";
 import { useResource } from "../../shared/useResource";
 import { PlayerPhoto } from "./PlayerPhoto";
+import { Disclosure } from "../../shared/Disclosure";
 import {
   disciplines,
   filterWorldRatings,
@@ -394,14 +395,11 @@ export default function RatingsPage() {
         )}
       </Paper>
       <div className="rating-method-note">
-        <Icon name="CircleHelp" size={18} />
-        <div>
-          <h2>Kutilayotgan reyting qanday o‘qiladi?</h2>
+        <Disclosure title="Kutilayotgan reyting haqida">
           <p>
-            Bu FIDE’ning “Show expected” ustunidagi taxminiy qiymat. Yakuniy
-            oylik reytingdan farq qilishi mumkin; turnir hisobotlari manbaga
-            tushgan sari o‘zgaradi. Sahifa 15 daqiqada qayta tekshiradi. Barcha
-            jonli partiyalar darhol hisobga kirishi kafolatlanmaydi.
+            FIDE’ning “Show expected” qiymati yakuniy oylik reytingdan farq qilishi
+            mumkin. Ro‘yxat 15 daqiqada tekshiriladi; yangi partiyalar manbaga
+            kechikib tushishi mumkin.
           </p>
           <a
             href="https://2700chess.com/"
@@ -409,10 +407,10 @@ export default function RatingsPage() {
             rel="noreferrer"
             className="text-link"
           >
-            Turnirlar bo‘yicha live reyting · 2700chess{" "}
+            2700chess’da jonli reyting{" "}
             <Icon name="ExternalLink" size={13} />
           </a>
-        </div>
+        </Disclosure>
       </div>
     </>
   );

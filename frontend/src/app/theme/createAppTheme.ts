@@ -39,16 +39,16 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
       fontFamily: typography.body,
       h1: {
         fontFamily: typography.display,
-        fontSize: "clamp(32px, 3.7vw, 48px)",
+        fontSize: "clamp(28px, 3.2vw, 40px)",
         fontWeight: 500,
-        letterSpacing: "-.035em",
-        lineHeight: 1.16,
+        letterSpacing: "-.025em",
+        lineHeight: 1.2,
       },
       h2: {
         fontFamily: typography.display,
-        fontSize: "clamp(27px, 2.6vw, 34px)",
+        fontSize: "clamp(23px, 2.2vw, 28px)",
         fontWeight: 500,
-        letterSpacing: "-.025em",
+        letterSpacing: "-.015em",
         lineHeight: 1.25,
       },
       h3: {

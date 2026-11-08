@@ -1,12 +1,12 @@
 import { pageIntros } from "../../shared/pageIntros";
-import { ChessIllustration } from "../../shared/ChessIllustration";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import {
   Accordion,
   AccordionDetails,
   AccordionSummary,
-  Box,
+  FormControl,
+  FormLabel,
   Button,
   MenuItem,
   TextField,
@@ -148,7 +148,6 @@ export default function PlayPage() {
   return (
     <>
       <PageIntro
-        eyebrow="O‘YIN"
         {...pageIntros["/play"]}
         action={
           <Button component={Link} to="/analysis" variant="outlined">
@@ -194,21 +193,20 @@ export default function PlayPage() {
           aria-labelledby="play-setup-title"
         >
           <div className="setup-card-header">
-            <ChessIllustration variant={mode === "computer" ? "strategy" : "castle"} className="setup-chess-illustration" />
             <Typography component="h2" id="play-setup-title">
               {playTitles[mode]}
             </Typography>
-            <Typography component="p">
-              {mode === "computer"
-                ? "O‘zingizga mos daraja va vaqtni tanlang."
-                : mode === "friend"
-                  ? "Taklif havolasini do‘stingizga yuborasiz."
+            {mode !== "computer" && (
+              <Typography component="p">
+                {mode === "friend"
+                  ? "O‘yin yaratilgach, taklif havolasi beriladi."
                   : mode === "rated"
-                    ? "Bir xil vaqt tanlagan o‘yinchi bilan juftlanasiz."
-                    : "Bitta qurilmada navbat bilan yuring. Vaqt cheklanmaydi."}
-            </Typography>
+                    ? "Bir xil vaqt nazoratini tanlagan raqib qidiriladi."
+                    : "Ikki kishi, bitta qurilma. Vaqt cheklanmagan."}
+              </Typography>
+            )}
           </div>
-          <div className="setup-card-body">
+          {mode !== "local" && <div className="setup-card-body">
             {mode === "computer" && (
               <TextField
                 select
@@ -235,8 +233,8 @@ export default function PlayPage() {
               </TextField>
             )}
             {mode !== "rated" && mode !== "local" && (
-              <Box component="fieldset" className="setup-fieldset">
-                <Typography component="legend">Dona rangi</Typography>
+              <FormControl component="fieldset" className="setup-fieldset">
+                <FormLabel component="legend">Dona rangi</FormLabel>
                 <div className="setup-colors">
                   {[
                     ["white", "Oq"],
@@ -266,11 +264,11 @@ export default function PlayPage() {
                     </ButtonBase>
                   ))}
                 </div>
-              </Box>
+              </FormControl>
             )}
             {mode !== "local" && (
-              <Box component="fieldset" className="setup-fieldset">
-                <Typography component="legend">Vaqt nazorati</Typography>
+              <FormControl component="fieldset" className="setup-fieldset">
+                <FormLabel component="legend">Vaqt nazorati</FormLabel>
                 <div className="setup-time-presets">
                   {timePresets.map((preset) => (
                     <ButtonBase
@@ -348,19 +346,7 @@ export default function PlayPage() {
                     </TextField>
                   </AccordionDetails>
                 </Accordion>
-              </Box>
-            )}
-            {mode === "local" && (
-              <div className="setup-local-note">
-                <Icon name="Users" size={24} />
-                <div>
-                  <strong>Ikki kishi, bir doska</strong>
-                  <p>
-                    Oq birinchi yuradi. Har bir yurishdan keyin navbat ikkinchi
-                    o‘yinchiga o‘tadi.
-                  </p>
-                </div>
-              </div>
+              </FormControl>
             )}
             {mode === "rated" && (!user || user.is_guest) && (
               <Typography component="p" className="setup-account-note">
@@ -368,7 +354,7 @@ export default function PlayPage() {
                 Reytingli partiya uchun akkauntga kiring.
               </Typography>
             )}
-          </div>
+          </div>}
           {waiting ? (
             <div className="setup-match-waiting" role="status">
               <div>

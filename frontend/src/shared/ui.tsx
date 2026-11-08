@@ -10,21 +10,21 @@ export function PageIntro({
   description,
   action,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
-  description: string;
+  description?: string;
   action?: ReactNode;
 }) {
   usePageTitle(title);
   return (
     <div className="page-intro">
       <div>
-        <div className="eyebrow">
+        {eyebrow && <div className="eyebrow">
           <span />
           {eyebrow}
-        </div>
+        </div>}
         <Typography variant="h1">{title.replace(/\.$/, "")}</Typography>
-        <Typography component="p">{description}</Typography>
+        {description && <Typography component="p">{description}</Typography>}
       </div>
       {action}
     </div>

@@ -73,21 +73,18 @@ export function HomeSkeleton({ member = false }: { member?: boolean }) {
           <SkIntro
             action
             title="Bugungi mashg‘ulot"
-            description="Qolgan joyingizdan davom eting yoki bugungi rejangizdagi vazifani tanlang."
+            description=""
           />
           <PlanSkeleton />
         </>
       ) : (
         <section className="home-hero">
           <div className="hero-copy">
-            <span className="hero-kicker">
-              <SkText width={220} />
-            </span>
             <h1>
               <SkCopy>Shaxmatni o‘zbekcha o‘rganing.</SkCopy>
             </h1>
             <p>
-              <SkText lines={3} width="80%" />
+              <SkCopy>O‘zbekcha darslar, shaxmat masalalari va partiya tahlili.</SkCopy>
             </p>
             <div className="hero-buttons">
               <SkButton width={180} />
@@ -98,9 +95,6 @@ export function HomeSkeleton({ member = false }: { member?: boolean }) {
             </div>
           </div>
           <div className="hero-art">
-            <span className="hero-art-caption">
-              <SkText width={210} />
-            </span>
             <Paper className="hero-board-shell">
               <div className="hero-board-title">
                 <SkText width={90} />
@@ -112,25 +106,9 @@ export function HomeSkeleton({ member = false }: { member?: boolean }) {
                 <SkBlock width={34} height={34} />
               </div>
             </Paper>
-            <div className="hero-art-footer">
-              <SkText width={100} />
-              <SkText width={150} />
-            </div>
           </div>
         </section>
       )}
-      <div className="home-catalog-line">
-        {[0, 1, 2, 3].map((i) => (
-          <div className="sk-home-count" key={i}>
-            <strong>
-              <SkText width={60} />
-            </strong>
-            <span>
-              <SkText width={120} />
-            </span>
-          </div>
-        ))}
-      </div>
       <section className="home-section home-journey">
         <SkSectionTitle />
         <div className="home-study-layout">
