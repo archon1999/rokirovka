@@ -118,7 +118,7 @@
 .header-actions .header-login {
   min-height: 38px;
   padding: 9px 15px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .header-actions .mobile-menu-toggle {
   display: none;
@@ -151,6 +151,10 @@
   white-space: nowrap;
   font-size: 14px;
 }
+.header-profile-skeleton.MuiSkeleton-root {
+  width: 88px;
+  height: 44px;
+}
 .site-header,
 .header-inner,
 .desktop-nav,
@@ -178,7 +182,7 @@
   font-size: 14px;
 }
 .profile-menu-heading span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .mobile-drawer-paper {
@@ -226,7 +230,7 @@
 .mobile-menu > a small {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 2px;
 }
 .mobile-menu a.active {
@@ -244,6 +248,7 @@
   gap: 8px;
   align-items: center;
   padding: 10px 5px;
+  min-height: 48px;
   color: var(--ink);
 }
 .search-dialog-heading {
@@ -287,7 +292,7 @@
 }
 .search-results > a small {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   margin-bottom: 2px;
   color: var(--muted);
 }
@@ -332,7 +337,7 @@
   align-items: center;
   border-top: 1px solid var(--line);
   padding-top: 13px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 kbd {
@@ -374,6 +379,9 @@ kbd {
   }
 }
 @media (max-width: 700px) {
+  .header-profile-skeleton.MuiSkeleton-root {
+    width: 44px;
+  }
   .site-header {
     height: 65px;
   }
@@ -396,8 +404,8 @@ kbd {
     gap: 0;
   }
   .header-actions > .MuiIconButton-root {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
   .header-actions .header-theme-toggle {
     display: none;
@@ -408,9 +416,9 @@ kbd {
   .header-actions .header-login {
     margin: 0 4px;
     min-width: 0;
-    min-height: 35px;
-    padding: 7px 11px;
-    font-size: 12px;
+    min-height: 44px;
+    padding: 9px 10px;
+    font-size: 14px;
     gap: 5px;
   }
   .header-login svg {
@@ -445,9 +453,16 @@ kbd {
     gap: 6px;
   }
   .header-actions > .MuiIconButton-root {
-    width: 32px;
+    width: 44px;
   }
   .header-login {
-    padding: 7px 9px !important;
+    width: 44px;
+    padding: 9px !important;
+  }
+  .header-login > span {
+    display: none;
+  }
+  .header-login svg {
+    display: block;
   }
 }

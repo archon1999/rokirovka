@@ -43,12 +43,12 @@
 }
 .training-results-heading h2 {
   font-family: var(--font-ui);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.5;
 }
 .training-results-heading p {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 3px;
 }
@@ -67,7 +67,8 @@
   border: 0;
   border-radius: 6px;
   padding: 7px 8px;
-  font-size: 11px;
+  font-size: 14px;
+  min-height: 44px;
   text-transform: none;
   color: var(--muted);
 }
@@ -92,7 +93,7 @@
   gap: 4px;
   min-height: 44px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   background: color-mix(in srgb, var(--green) 8%, var(--surface));
   color: var(--green);
@@ -120,17 +121,17 @@
 }
 .training-result-detail strong {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 550;
 }
 .training-result-detail > div > span {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 3px;
 }
 .training-result-detail .MuiIconButton-root {
-  width: 36px;
+  width: 44px;
   height: 44px;
 }
 @media (max-width: 700px) {
@@ -161,7 +162,7 @@
   letter-spacing: -0.05em;
 }
 .catalog-count span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .puzzles-layout {
@@ -199,7 +200,7 @@
   display: block;
 }
 .puzzle-mode-option small {
-  font-size: 12px;
+  font-size: 13px;
   display: block;
   color: var(--muted);
   margin-top: 6px;
@@ -234,17 +235,17 @@
   margin: 10px 0 20px;
 }
 .theme-select > label {
-  font-size: 12px;
+  font-size: 13px;
   display: block;
   margin-bottom: 8px;
   color: var(--muted);
 }
 .theme-select .MuiSelect-select {
-  font-size: 12px;
+  font-size: 13px;
 }
 .puzzle-start-card > small {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
   margin-top: 14px;
 }
@@ -253,7 +254,7 @@
   align-items: center;
   gap: 12px;
   padding: 21px 12px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--green);
 }
 .race-link svg:last-child {
@@ -270,7 +271,7 @@
 }
 .training-top > .MuiButton-root {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 13px;
 }
 .training-layout {
   display: grid;
@@ -304,7 +305,7 @@
 }
 .training-stat-main > span {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.12em;
   color: var(--muted);
   font-weight: 650;
@@ -338,7 +339,7 @@
   font-size: 20px;
 }
 .training-stats span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   display: block;
   margin-top: 4px;
@@ -355,7 +356,7 @@
 }
 .training-next > small {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
   text-align: center;
   margin-top: 12px;
@@ -372,7 +373,7 @@
   padding: 5px 8px;
   background: var(--subtle);
   color: var(--ink);
-  font-size: 12px;
+  font-size: 13px;
 }
 .solution-moves > button.active {
   background: var(--lime);
@@ -395,7 +396,7 @@
   margin: 12px 0 20px;
 }
 .run-finished .MuiButton-root {
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 6px;
 }
 @media (max-width: 1100px) {
@@ -413,10 +414,10 @@
     gap: 13px;
   }
   .puzzle-mode-option strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .puzzle-mode-option small {
-    font-size: 12px;
+    font-size: 13px;
   }
   .puzzle-start-card {
     padding: 25px;
@@ -444,7 +445,7 @@
     font-size: 27px;
   }
   .catalog-count span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .puzzles-layout {
     display: flex;
@@ -468,11 +469,11 @@
     border-radius: 8px;
   }
   .puzzle-mode-option strong {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5;
   }
   .puzzle-mode-option small {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5;
   }
   .puzzle-mode-option > svg {
@@ -480,7 +481,7 @@
   }
   .race-link {
     padding: 13px 8px;
-    font-size: 12px;
+    font-size: 13px;
     gap: 7px;
   }
   .race-link > svg {
@@ -515,17 +516,17 @@
     padding: 22px 0 8px;
   }
   .training-top .back-link {
-    font-size: 12px;
+    font-size: 13px;
   }
   .training-top > .MuiButton-root {
-    font-size: 12px;
+    font-size: 13px;
     padding: 7px 3px;
   }
   .training-top .pill {
-    font-size: 12px;
+    font-size: 13px;
   }
   .training-panel-heading > .overline {
-    font-size: 12px;
+    font-size: 13px;
   }
   .training-stat-main {
     padding: 16px 0;
@@ -538,7 +539,7 @@
     padding: 13px 0;
   }
   .training-stat-main > span {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 @media (max-width: 370px) {
@@ -570,7 +571,7 @@
   max-width: 420px;
 }
 .race-lobby .MuiButton-root {
-  font-size: 12px;
+  font-size: 13px;
   margin: 7px;
 }
 .race-scoreboard {
@@ -595,12 +596,12 @@
   background: var(--hero);
 }
 .race-scoreboard > div > span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   align-self: center;
 }
 .race-scoreboard strong {
-  font-size: 12px;
+  font-size: 13px;
   align-self: center;
 }
 .race-scoreboard b {
@@ -611,7 +612,7 @@
   letter-spacing: -0.04em;
 }
 .race-scoreboard small {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   grid-column: 2;
 }
@@ -636,13 +637,13 @@
     padding: 13px;
   }
   .race-scoreboard strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .race-scoreboard b {
     font-size: 21px;
   }
   .race-lobby .MuiButton-root {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 .race-countdown {
@@ -700,7 +701,7 @@
   font-weight: 600;
 }
 .puzzle-mode-option small {
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 5px;
 }
 .puzzle-mode-option .mode-icon {
@@ -723,7 +724,7 @@
 }
 .puzzle-start-card > .pill {
   align-self: flex-start;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
 }
 .puzzle-start-card h2 {
@@ -741,7 +742,7 @@
   margin: 10px 0 21px;
 }
 .theme-select > label {
-  font-size: 12px;
+  font-size: 13px;
 }
 .theme-select .MuiSelect-select {
   font-size: 13px;
@@ -750,7 +751,7 @@
   font-size: 14px;
 }
 .puzzle-start-card > small {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
   margin-top: 15px;
   color: var(--muted);
@@ -758,7 +759,7 @@
 }
 .race-link {
   padding: 18px 15px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
   gap: 10px;
   border-top: 1px solid var(--line);
@@ -772,14 +773,14 @@
   font-weight: 550;
 }
 .catalog-count span {
-  font-size: 12px;
+  font-size: 13px;
 }
 .training-top {
   padding: 6px 0 22px;
   gap: 15px;
 }
 .training-top .pill {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
 }
 .training-layout {
@@ -791,7 +792,7 @@
   margin-top: 0;
 }
 .training-panel-heading .overline {
-  font-size: 12px;
+  font-size: 13px;
 }
 .training-stat-main {
   padding: 28px 0 23px;
@@ -802,14 +803,14 @@
   letter-spacing: -0.06em;
 }
 .training-stat-main > span {
-  font-size: 12px;
+  font-size: 13px;
 }
 .training-stats strong {
   font-size: 22px;
   font-weight: 550;
 }
 .training-stats span {
-  font-size: 12px;
+  font-size: 13px;
 }
 .training-next h3 {
   font-size: 17px;
@@ -820,7 +821,7 @@
   line-height: 1.8;
 }
 .training-next > small {
-  font-size: 12px;
+  font-size: 13px;
 }
 .training-next > .MuiButton-root {
   font-size: 13px;
@@ -829,7 +830,7 @@
   gap: 7px;
 }
 .solution-moves > button {
-  font-size: 12px;
+  font-size: 13px;
   padding: 7px 10px;
   border-radius: 7px;
 }
@@ -892,7 +893,7 @@
   border-color: var(--green);
 }
 .race-scoreboard strong {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 .race-scoreboard b {
@@ -902,12 +903,12 @@
   font-weight: 550;
 }
 .race-scoreboard small {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   grid-column: 2;
 }
 .race-scoreboard > div > span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .race-countdown {
@@ -987,7 +988,7 @@
     font-size: 13px;
   }
   .puzzle-mode-option small {
-    font-size: 12px;
+    font-size: 13px;
   }
   .puzzle-start-card h2 {
     font-size: 25px;
@@ -1023,7 +1024,7 @@
     box-shadow: none;
   }
   .puzzle-mode-option strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .puzzle-mode-option small {
     display: none;
@@ -1042,7 +1043,7 @@
   .race-link {
     grid-column: 1/-1;
     margin: 0;
-    font-size: 12px;
+    font-size: 13px;
     padding: 13px 12px;
   }
   .puzzle-start-card {
@@ -1084,7 +1085,7 @@
 }
 @media (max-width: 480px) {
   .puzzle-mode-option strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .puzzle-mode-option {
     padding: 12px 10px;
@@ -1115,13 +1116,13 @@
     padding: 0 0 20px;
   }
   .training-top .back-link {
-    font-size: 12px;
+    font-size: 13px;
   }
   .training-top .pill {
-    font-size: 12px;
+    font-size: 13px;
   }
   .training-top > .MuiButton-root {
-    font-size: 12px;
+    font-size: 13px;
     padding: 6px 8px;
   }
   .training-panel {
@@ -1144,13 +1145,13 @@
     padding: 12px;
   }
   .race-scoreboard strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .race-countdown h2 {
     font-size: 22px;
   }
   .race-countdown p {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 .MuiPaper-root.race-create {
@@ -1221,7 +1222,7 @@
 }
 .puzzle-topic-note > small {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.8;
   color: var(--muted);
 }
@@ -1230,7 +1231,7 @@
   align-items: center;
   gap: 6px;
   color: var(--green);
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 12px;
 }
 .topic-explorer {
@@ -1282,7 +1283,7 @@
 .topic-card > span {
   margin-top: auto;
   color: var(--green);
-  font-size: 12px;
+  font-size: 13px;
 }
 @media (max-width: 800px) {
   .topic-cards {

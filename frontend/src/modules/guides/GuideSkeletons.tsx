@@ -32,7 +32,7 @@ export function GuideCardSkeleton() {
         <span>
           <SkText width={80} />
         </span>
-        <SkBlock width={34} height={34} />
+        <SkBlock width={44} height={44} />
       </div>
     </Paper>
   );
@@ -82,8 +82,8 @@ export function GuideReaderSkeleton() {
               </strong>
             </div>
             <div className="reader-actions">
-              <SkBlock width={36} height={36} />
-              <SkBlock width={36} height={36} />
+              <SkBlock width={44} height={44} />
+              <SkBlock width={44} height={44} />
             </div>
           </div>
           <div className="reader-mobile-toc sk-toc-summary">

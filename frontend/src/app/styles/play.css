@@ -42,7 +42,7 @@
   display: block;
 }
 .play-mode small {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   display: block;
   margin-top: 7px;
@@ -62,7 +62,7 @@
   align-items: center;
   gap: 8px;
   color: var(--green);
-  font-size: 12px;
+  font-size: 13px;
   padding: 10px;
 }
 .play-config {
@@ -106,7 +106,7 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 .color-select > button.selected {
   border-color: #8fae74;
@@ -126,7 +126,7 @@
   margin: 20px 0 25px;
 }
 .play-config > small {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
   display: block;
   margin-top: 17px;
@@ -173,11 +173,11 @@
   flex: 1;
 }
 .game-history-row strong {
-  font-size: 12px;
+  font-size: 13px;
 }
 .game-history-row small {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 7px;
 }
@@ -207,7 +207,7 @@
   min-width: 0;
 }
 .player-bar strong {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 650;
   display: block;
   overflow: hidden;
@@ -215,7 +215,7 @@
   white-space: nowrap;
 }
 .player-bar small {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   display: block;
   margin-top: 5px;
@@ -245,7 +245,7 @@
   border-bottom: 1px solid var(--line);
 }
 .game-status .overline {
-  font-size: 12px;
+  font-size: 13px;
 }
 .game-sidebar {
   padding: 23px;
@@ -257,7 +257,7 @@
 .move-list-heading {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.1em;
   color: var(--muted);
   font-weight: 700;
@@ -279,7 +279,7 @@
   min-height: 32px;
 }
 .move-pair > span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .move-pair > button {
@@ -288,7 +288,7 @@
   padding: 7px 9px;
   background: transparent;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 13px;
   text-align: left;
 }
 .move-pair:nth-child(even) {
@@ -310,11 +310,11 @@
   border-top: 1px solid var(--line);
   padding-top: 14px;
   margin-top: 16px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .replay-controls .MuiButton-root {
-  font-size: 12px;
+  font-size: 13px;
   padding: 5px;
 }
 .game-actions {
@@ -326,7 +326,7 @@
   gap: 5px;
 }
 .game-actions > .MuiButton-root {
-  font-size: 12px;
+  font-size: 13px;
   padding: 7px;
 }
 .invite-card {
@@ -346,13 +346,13 @@
   margin: 12px 0 18px;
 }
 .invite-card .MuiButton-root {
-  font-size: 12px;
+  font-size: 13px;
 }
 .invite-url {
   padding: 10px;
   background: var(--subtle);
   border-radius: 7px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   overflow-wrap: anywhere;
   color: var(--muted);
@@ -378,7 +378,7 @@
   color: var(--muted);
 }
 .game-result .MuiButton-root {
-  font-size: 12px;
+  font-size: 13px;
 }
 .analysis-sidebar {
   display: flex;
@@ -398,17 +398,17 @@
   font-size: 15px;
 }
 .engine-heading > .pill {
-  font-size: 12px;
+  font-size: 13px;
   margin-left: auto;
 }
 .analysis-sidebar > .panel > small {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
   display: block;
   margin-top: 16px;
 }
 .analysis-sidebar .MuiButton-root {
-  font-size: 12px;
+  font-size: 13px;
 }
 .engine-lines {
   margin-top: 20px;
@@ -446,12 +446,12 @@
   min-width: 45px;
 }
 .engine-lines span {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
 }
 .engine-lines small {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 5px;
 }
@@ -481,11 +481,11 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .analysis-position-bar strong {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   padding: 2px 7px;
   border: 1px solid var(--line);
@@ -494,7 +494,7 @@
   color: var(--green);
 }
 .analysis-position-bar > .MuiButton-root {
-  font-size: 12px;
+  font-size: 13px;
   padding: 3px 0;
   line-height: 1.6;
 }
@@ -516,10 +516,10 @@
 }
 .analysis-current-fen input {
   font-family: ui-monospace, Consolas, monospace;
-  font-size: 12px;
+  font-size: 13px;
 }
 .analysis-moves > button {
-  font-size: 12px;
+  font-size: 13px;
   padding: 7px 9px;
   border: 0;
   border-radius: 5px;
@@ -538,7 +538,7 @@
   gap: 16px;
 }
 .import-panel .MuiInputBase-input {
-  font-size: 12px;
+  font-size: 13px;
 }
 .analysis-players {
   display: flex;
@@ -557,7 +557,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--green);
   flex-shrink: 0;
 }
@@ -572,7 +572,7 @@
   height: 30px;
   border-radius: 8px;
   background: var(--subtle);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 @media (max-width: 1000px) {
@@ -618,10 +618,10 @@
     width: 18px;
   }
   .play-mode strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .play-mode small {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.6;
     margin-top: 5px;
   }
@@ -635,7 +635,7 @@
     justify-content: space-between;
   }
   .play-extra > a {
-    font-size: 12px;
+    font-size: 13px;
     padding: 7px;
   }
   .play-config {
@@ -649,7 +649,7 @@
     max-width: 270px;
   }
   .play-config > small {
-    font-size: 12px;
+    font-size: 13px;
   }
   .game-layout {
     display: flex;
@@ -671,13 +671,13 @@
     width: 33px;
     height: 33px;
     border-radius: 9px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .player-bar strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .player-bar small {
-    font-size: 12px;
+    font-size: 13px;
   }
   .game-clock {
     font-size: 24px;
@@ -688,20 +688,20 @@
     max-height: 240px;
   }
   .move-list-heading {
-    font-size: 12px;
+    font-size: 13px;
   }
   .game-history-row {
     padding: 17px;
     gap: 12px;
   }
   .game-history-row strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .game-history-row small {
-    font-size: 12px;
+    font-size: 13px;
   }
   .game-history-row .pill {
-    font-size: 12px;
+    font-size: 13px;
     max-width: 90px;
     text-align: center;
   }
@@ -715,11 +715,11 @@
     padding: 22px;
   }
   .analysis-players > strong {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.6;
   }
   .analysis-players > a {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 .tournament-list {
@@ -765,11 +765,11 @@
   margin-bottom: 27px;
 }
 .tournament-toolbar > span:nth-child(2) {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .tournament-toolbar .MuiButton-root {
-  font-size: 12px;
+  font-size: 13px;
 }
 .tournament-toolbar > .MuiButton-root:first-of-type {
   margin-left: auto;
@@ -827,7 +827,7 @@
     display: block;
     color: var(--muted);
     margin-top: 6px;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.6;
     overflow-wrap: anywhere;
   }
@@ -866,7 +866,7 @@
     gap: 12px;
   }
   .tournament-toolbar .MuiButton-root {
-    font-size: 12px;
+    font-size: 13px;
   }
   .tournament-toolbar > .MuiButton-root:first-of-type {
     margin-left: 0;
@@ -913,7 +913,7 @@
   font-weight: 600;
 }
 .play-mode small {
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 5px;
 }
 .play-mode > svg {
@@ -926,7 +926,7 @@
   border-top: 1px solid var(--line);
 }
 .play-extra > a {
-  font-size: 12px;
+  font-size: 13px;
   gap: 7px;
   padding: 11px 7px;
 }
@@ -973,7 +973,7 @@
 .color-select > button {
   padding: 13px 10px;
   border-radius: 11px;
-  font-size: 12px;
+  font-size: 13px;
   min-height: 76px;
   transition:
     background var(--motion-duration) var(--motion-easing),
@@ -991,7 +991,7 @@
   min-height: 46px;
 }
 .play-config > small {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.75;
   display: block;
   margin-top: 17px;
@@ -1015,7 +1015,7 @@
   font-weight: 600;
 }
 .player-bar small {
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 3px;
 }
 .game-clock {
@@ -1031,42 +1031,42 @@
   padding: 21px;
 }
 .game-status .overline {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.07em;
 }
 .game-result > strong {
   font-size: 21px;
 }
 .game-result > p {
-  font-size: 12px;
+  font-size: 13px;
 }
 .game-result .MuiButton-root {
-  font-size: 12px;
+  font-size: 13px;
 }
 .move-list {
   margin-top: 22px;
 }
 .move-list-heading {
-  font-size: 12px;
+  font-size: 13px;
 }
 .move-pair {
   font-size: 13px;
 }
 .move-pair > span {
-  font-size: 12px;
+  font-size: 13px;
 }
 .move-pair > button {
   font-size: 13px;
   padding: 9px;
 }
 .game-actions .MuiButton-root {
-  font-size: 12px;
+  font-size: 13px;
 }
 .replay-controls {
   gap: 4px;
 }
 .replay-controls .MuiButton-root {
-  font-size: 12px;
+  font-size: 13px;
 }
 .replay-controls .MuiIconButton-root {
   width: 34px;
@@ -1086,7 +1086,7 @@
   font-size: 14px;
 }
 .engine-heading .pill {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
 }
 .engine-lines > button {
@@ -1099,15 +1099,15 @@
   min-width: 50px;
 }
 .engine-lines > button > span {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
 }
 .engine-lines small {
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 5px;
 }
 .analysis-sidebar > section > small {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.8;
   display: block;
   margin-top: 15px;
@@ -1118,7 +1118,7 @@
   border-radius: 7px;
 }
 .import-panel > .MuiButton-root {
-  font-size: 12px;
+  font-size: 13px;
 }
 .analysis-players {
   padding: 12px 0 18px;
@@ -1128,7 +1128,7 @@
   font-size: 14px;
 }
 .analysis-players > a {
-  font-size: 12px;
+  font-size: 13px;
 }
 .tournament-card {
   padding: 24px;
@@ -1147,10 +1147,10 @@
   margin: 11px 0 8px;
 }
 .tournament-card p {
-  font-size: 12px;
+  font-size: 13px;
 }
 .tournament-card .pill {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
 }
 .tournament-toolbar {
@@ -1160,10 +1160,10 @@
   border-bottom: 1px solid var(--line);
 }
 .tournament-toolbar > .MuiButton-root {
-  font-size: 12px;
+  font-size: 13px;
 }
 .tournament-toolbar > span {
-  font-size: 12px;
+  font-size: 13px;
 }
 .tournament-list {
   gap: 17px;
@@ -1177,11 +1177,11 @@
   line-height: 1.6;
 }
 .game-history-row small {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
 }
 .game-history-row .pill {
-  font-size: 12px;
+  font-size: 13px;
 }
 .invite-card h3 {
   font-size: 22px;
@@ -1191,7 +1191,7 @@
   line-height: 1.8;
 }
 .invite-url {
-  font-size: 12px;
+  font-size: 13px;
   border-radius: 9px;
   line-height: 1.7;
   overflow-wrap: anywhere;
@@ -1216,7 +1216,7 @@
     font-size: 13px;
   }
   .play-mode small {
-    font-size: 12px;
+    font-size: 13px;
   }
   .game-layout {
     grid-template-columns: minmax(0, 1fr) 290px;
@@ -1265,7 +1265,7 @@
     width: 19px;
   }
   .play-mode strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .play-mode small,
   .play-mode > svg {
@@ -1277,7 +1277,7 @@
     padding-top: 6px;
   }
   .play-extra > a {
-    font-size: 12px;
+    font-size: 13px;
   }
   .play-config {
     padding: 25px;
@@ -1318,7 +1318,7 @@
     font-size: 20px;
   }
   .tournament-card p {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 @media (max-width: 480px) {
@@ -1327,7 +1327,7 @@
     gap: 9px;
   }
   .play-mode strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .play-mode > span {
     height: 29px;
@@ -1337,7 +1337,7 @@
     gap: 5px 15px;
   }
   .play-extra > a {
-    font-size: 12px;
+    font-size: 13px;
   }
   .play-config {
     padding: 22px;
@@ -1357,7 +1357,7 @@
     gap: 8px;
   }
   .color-select > button {
-    font-size: 12px;
+    font-size: 13px;
     padding: 12px 8px;
   }
   .color-select > button > span {
@@ -1370,22 +1370,22 @@
     font-size: 14px;
   }
   .play-config > small {
-    font-size: 12px;
+    font-size: 13px;
   }
   .player-bar {
     gap: 9px;
     padding: 13px 0;
   }
   .player-bar strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .player-bar small {
-    font-size: 12px;
+    font-size: 13px;
   }
   .player-avatar {
     width: 32px;
     height: 32px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .game-clock {
     font-size: 23px;
@@ -1398,13 +1398,13 @@
     flex-wrap: wrap;
   }
   .game-history-row strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .game-history-row small {
-    font-size: 12px;
+    font-size: 13px;
   }
   .game-history-row > .pill {
-    font-size: 12px;
+    font-size: 13px;
   }
   .game-history-row > svg:last-child {
     display: none;
@@ -1417,19 +1417,19 @@
     gap: 8px;
   }
   .engine-heading .pill {
-    font-size: 12px;
+    font-size: 13px;
   }
   .analysis-players > strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .analysis-moves > button {
     font-size: 13px;
   }
   .engine-lines > button > span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .game-status .overline {
-    font-size: 12px;
+    font-size: 13px;
   }
   .tournament-card {
     padding: 20px;
@@ -1447,17 +1447,17 @@
     font-size: 18px;
   }
   .tournament-card p {
-    font-size: 12px;
+    font-size: 13px;
   }
   .tournament-toolbar {
     gap: 12px;
     flex-wrap: wrap;
   }
   .tournament-toolbar > .MuiButton-root {
-    font-size: 12px;
+    font-size: 13px;
   }
   .tournament-toolbar > span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .invite-card h3 {
     font-size: 21px;
@@ -1466,7 +1466,7 @@
     font-size: 13px;
   }
   .invite-url {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 .analysis-tools {
@@ -1477,11 +1477,11 @@
 }
 .analysis-tools > .MuiButton-root {
   flex: 1;
-  font-size: 12px;
+  font-size: 13px;
   min-width: 0;
 }
 .analysis-keyboard {
-  font-size: 12px;
+  font-size: 13px;
   text-align: center;
   line-height: 1.7;
   margin: 13px 0;

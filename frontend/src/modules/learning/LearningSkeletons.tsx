@@ -23,7 +23,7 @@ export function CurriculumSkeleton() {
                 <SkText width={70} />
               </strong>
             </div>
-            <SkBlock height={4} />
+            <SkBlock className="progress-track" height={4} />
           </div>
           <div className="course-stage-nav sk-stage-nav">
             {Array.from({ length: 7 }, (_, i) => (
@@ -34,7 +34,7 @@ export function CurriculumSkeleton() {
             ))}
           </div>
           <div className="course-mobile-select">
-            <SkBlock height={40} />
+            <SkBlock height={47} />
           </div>
           <div className="course-glossary-link">
             <SkBlock width={20} height={20} />

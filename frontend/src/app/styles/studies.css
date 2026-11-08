@@ -36,13 +36,16 @@
 .study-catalog-row p {
   color: var(--muted);
   margin: 8px 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.7;
 }
 .study-order {
   color: var(--green);
-  font-size: 22px;
+  font-size: 16px;
   font-variant-numeric: tabular-nums;
+  min-width: 24px;
+  flex-shrink: 0;
+  line-height: 1.7;
 }
 .study-intro {
   display: grid;
@@ -259,7 +262,7 @@
 }
 .master-collection-copy small {
   margin-top: auto;
-  font-size: 11px;
+  font-size: 13px;
 }
 .master-collection-choice:hover {
   background: var(--subtle);
@@ -271,6 +274,7 @@
 }
 .master-collection-options small {
   color: var(--muted);
+  font-size: 13px;
 }
 .master-collection-intro {
   padding: 24px 0 0;
@@ -466,7 +470,7 @@
     flex-wrap: wrap;
   }
   .study-catalog-row h2 {
-    font-size: 16px;
+    font-size: 18px;
   }
   .study-catalog-row p {
     font-size: 13px;
@@ -511,5 +515,67 @@
   }
   .learning-plan li > a > svg {
     display: none;
+  }
+}
+
+.study-question h2 {
+  font-family: var(--font-ui);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.5;
+}
+.study-hint p,
+.study-answer p,
+.study-finish p,
+.study-recap p,
+.review-detail p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.study-catalog-toolbar .segmented-control > button {
+  min-height: 44px;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .study-catalog-toolbar > .segmented-control {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .study-catalog-toolbar .segmented-control > button {
+    padding: 10px 8px;
+    white-space: normal;
+    line-height: 1.45;
+  }
+  .study-catalog-row {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px 14px;
+  }
+  .study-catalog-row > div,
+  .study-catalog-row > .MuiChip-root {
+    grid-column: 2;
+  }
+  .study-catalog-row > .MuiChip-root {
+    justify-self: start;
+  }
+  .study-catalog-row > .sk-block:last-child {
+    display: none;
+  }
+  .study-catalog-row p {
+    font-size: 15px;
+  }
+  .study-intro-copy .MuiButton-root,
+  .study-finish-actions .MuiButton-root {
+    width: 100%;
+    min-height: 44px;
+  }
+  .study-question h2 {
+    font-size: 19px;
+  }
+  .study-question-actions .MuiButton-root {
+    flex: 1;
+    min-height: 44px;
   }
 }

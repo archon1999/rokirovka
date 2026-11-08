@@ -467,7 +467,7 @@ export function MasterGamesSkeleton({ series = false }: { series?: boolean }) {
               <SkText width={150} />
             </span>
             <h2>
-              <SkText width="85%" mobileLines={2} />
+              <SkText width="85%" mobileLines={3} />
             </h2>
             <p>
               <SkText lines={3} mobileLines={4} width="85%" />

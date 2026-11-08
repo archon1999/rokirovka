@@ -7,7 +7,7 @@
   border-radius: 10px;
   background: var(--surface);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
 }
 .library-start {
@@ -43,11 +43,11 @@
   margin: 0;
 }
 .library-tabs .MuiButton-root {
-  font-size: 12px;
+  font-size: 14px;
   padding: 8px 11px;
   gap: 7px;
   white-space: nowrap;
-  min-height: 38px;
+  min-height: 44px;
 }
 .library-toolbar > .MuiTextField-root {
   width: 245px;
@@ -69,7 +69,7 @@
 }
 .library-group-heading > span {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
 }
 .library-guide-list {
@@ -108,7 +108,7 @@
   padding: 0;
 }
 .library-guide-list .guide-category {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
 }
 .library-guide-list .guide-card h3 {
@@ -123,7 +123,7 @@
   display: block;
 }
 .library-guide-list .guide-card-format {
-  font-size: 11px;
+  font-size: 13px;
   margin-top: 8px;
 }
 .library-guide-list .guide-card-footer {
@@ -132,7 +132,7 @@
   gap: 9px;
 }
 .library-guide-list .guide-card-footer > span {
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
 }
 .library-guide-list .card-error {
@@ -219,13 +219,13 @@
   color: var(--green);
 }
 .resource-entry-heading .MuiIconButton-root {
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
 }
 .resource-entry-author {
   margin-top: 6px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.7;
   color: var(--muted);
 }
@@ -238,21 +238,21 @@
 }
 .resource-entry-meta span {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 .resource-entry-meta span + span::before {
   content: "·";
   margin-right: 8px;
 }
 .resource-entry-description {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
   margin-top: 12px;
   max-width: 640px;
 }
 .resource-entry-topics {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
   margin-top: 12px;
 }
@@ -267,7 +267,7 @@
   padding-left: 20px;
 }
 .resource-reading h4 {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--green);
   letter-spacing: 0;
@@ -275,7 +275,7 @@
 }
 .resource-reading p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.85;
 }
 .resource-entry-actions {
@@ -288,10 +288,10 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--green);
-  min-height: 32px;
+  min-height: 44px;
 }
 .library-source-note {
   display: flex;
@@ -307,7 +307,7 @@
   margin-top: 4px;
 }
 .library-source-note p {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.8;
   max-width: 800px;
 }
@@ -414,7 +414,7 @@
     font-size: 18px;
   }
   .resource-entry-number {
-    font-size: 12px;
+    font-size: 13px;
   }
   .resource-entry-author,
   .resource-entry-description {
@@ -422,5 +422,21 @@
   }
   .resource-entry-meta {
     margin-top: 10px;
+  }
+}
+
+.resource-entry .resource-entry-description {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.library-guide-list .guide-card-copy > p {
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .resource-entry-actions {
+    gap: 8px 18px;
+  }
+  .resource-entry-actions a {
+    line-height: 1.6;
   }
 }

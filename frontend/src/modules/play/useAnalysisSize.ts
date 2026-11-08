@@ -13,8 +13,7 @@ export function useAnalysisSize(active = true, layoutKey = "") {
       const bounds = element.getBoundingClientRect();
       const available = Math.floor(Math.max(200, window.innerHeight - bounds.top - window.scrollY - 22));
       const mobile = window.matchMedia("(max-width: 800px)").matches;
-      const narrow = window.matchMedia("(max-width: 480px)").matches;
-      const gutter = narrow ? 25 : 34;
+      const gutter = 34;
       const panel = window.innerWidth <= 1100 ? 330 : 370;
       const consolePanel = element.querySelector(".analysis-console");
       const fixed = consolePanel ? Array.from(consolePanel.children).filter((node) => !node.classList.contains("analysis-console-content")).reduce((height, node) => height + node.getBoundingClientRect().height, 0) : 0;

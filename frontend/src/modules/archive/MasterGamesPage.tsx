@@ -11,7 +11,7 @@ import {
   Paper,
   ButtonBase,
 } from "@mui/material";
-import { Chessboard } from "react-chessboard";
+import { MiniBoard } from "../../shared/MiniBoard";
 import { Icon } from "../../shared/Icon";
 import { SearchField } from "../../shared/SearchField";
 import { Empty, ErrorMessage, PageIntro, Pill } from "../../shared/ui";
@@ -271,18 +271,7 @@ export default function MasterGamesPage() {
             aria-label="Opera partiyasi: 16-yurish oldidagi vaziyatni ochish"
           >
             <div inert aria-hidden="true">
-              <Chessboard
-                options={{
-                  id: "opera-preview",
-                  position: featured.details.focus_fen,
-                  allowDragging: false,
-                  showNotation: false,
-                  animationDurationInMs: 0,
-                  darkSquareStyle: { backgroundColor: "#789780" },
-                  lightSquareStyle: { backgroundColor: "#eef0dc" },
-                  boardStyle: { borderRadius: 8, overflow: "hidden" },
-                }}
-              />
+              <MiniBoard fen={featured.details.focus_fen || "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"} />
             </div>
             <span>
               Oq yuradi · 16-yurish oldidan{" "}

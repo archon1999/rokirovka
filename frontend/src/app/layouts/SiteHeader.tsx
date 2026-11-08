@@ -95,8 +95,7 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
               <SkeletonLayout>
                 <SkBlock
                   className="header-profile-skeleton"
-                  width={88}
-                  height={36}
+                  sizeFromClass
                 />
               </SkeletonLayout>
             ) : user ? (
@@ -121,9 +120,10 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
                 to={authLink("login", next)}
                 variant="contained"
                 className="header-login"
+                aria-label="Kirish"
               >
                 <Icon name="LogIn" size={17} />
-                Kirish
+                <span>Kirish</span>
               </Button>
             )}
             <IconButton

@@ -1,57 +1,60 @@
-.analysis-draft-status { display: inline-flex; align-items: center; gap: 5px; min-width: 94px; color: var(--muted); font-size: 10px; white-space: nowrap; }
+.analysis-draft-status { display: inline-flex; align-items: center; gap: 5px; min-width: 94px; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .analysis-draft-status.is-saved > svg { color: var(--green); }
 .analysis-draft-status.is-error { color: #b05c4e; }
-.analysis-pv-line { display: grid; grid-template-columns: 46px minmax(0, 1fr) 28px; align-items: center; gap: 5px; min-height: 36px; padding-inline: 5px; border-radius: 7px; }
-.analysis-pv-line > strong { color: var(--ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.analysis-pv-line { display: grid; grid-template-columns: 52px minmax(0, 1fr) 36px; align-items: center; gap: 5px; min-height: 44px; padding-inline: 5px; border-radius: 7px; }
+.analysis-pv-line > strong { color: var(--ink); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .analysis-pv-moves { display: flex; min-width: 0; overflow-x: auto; scrollbar-width: thin; white-space: nowrap; }
-.analysis-pv-moves > .MuiButtonBase-root { min-height: 32px; flex-shrink: 0; gap: 3px; padding: 4px; border-radius: 5px; color: var(--ink); font-size: 12px; font-weight: 500; }
+.analysis-pv-moves > .MuiButtonBase-root { min-height: 40px; flex-shrink: 0; gap: 4px; padding: 5px; border-radius: 5px; color: var(--ink); font-size: 14px; font-weight: 500; }
 .analysis-pv-moves > .MuiButtonBase-root:hover, .analysis-pv-moves > .MuiButtonBase-root.Mui-focusVisible { background: var(--subtle); color: var(--green); }
-.analysis-pv-moves small { font-size: 10px; font-weight: 400; color: var(--muted); }
-.analysis-pv-line > .MuiIconButton-root { width: 28px; height: 30px; }
+.analysis-pv-moves small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.analysis-pv-line > .MuiIconButton-root { width: 36px; height: 40px; }
 .analysis-engine-expand.MuiIconButton-root { display: inline-flex; }
 .analysis-engine:not([data-expanded="true"]) .analysis-pv-line:nth-child(n+2) { display: none; }
-.analysis-engine:not([data-expanded="true"]) .analysis-principal-lines { min-height: 39px; }
+.analysis-engine:not([data-expanded="true"]) .analysis-principal-lines { min-height: 50px; }
 .analysis-engine.is-off .analysis-engine-empty { min-height: 48px; padding-block: 5px; }
-.analysis-engine-empty .MuiButton-root { font-size: 12px; gap: 8px; }
+.analysis-engine-empty .MuiButton-root { font-size: 14px; gap: 8px; min-height: 44px; }
 .analysis-engine-caption > div { display: flex; align-items: center; }
 .analysis-engine-error { display: flex; align-items: flex-start; gap: 9px; padding: 12px 14px; background: var(--subtle); }
 .analysis-engine-error > svg { color: var(--muted); flex-shrink: 0; margin-top: 2px; }
-.analysis-engine-error strong { font-size: 12px; font-weight: 600; }
-.analysis-engine-error p { color: var(--muted); font-size: 11px; line-height: 1.6; margin: 4px 0; }
-.analysis-engine-error .MuiButton-root { font-size: 11px; gap: 6px; padding-left: 0; }
+.analysis-engine-error strong { font-size: 14px; font-weight: 600; }
+.analysis-engine-error p { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 4px 0; }
+.analysis-engine-error .MuiButton-root { font-size: 14px; min-height: 44px; gap: 6px; padding-left: 0; }
 .analysis-engine:has(.analysis-engine-error) .analysis-principal-lines, .analysis-engine:has(.analysis-engine-error) .analysis-engine-caption { display: none; }
-.analysis-tree-toolbar > div { display: flex; align-items: center; gap: 0; margin-left: auto; }
+.analysis-tree-toolbar > div { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 0; margin-left: auto; }
 .analysis-tree-toolbar > div > span { display: inline-flex; }
-.analysis-tree-toolbar .MuiIconButton-root { width: 30px; height: 30px; border-radius: 7px; }
+.analysis-tree-toolbar .MuiIconButton-root { width: 36px; height: 40px; border-radius: 7px; }
 .analysis-tree-toolbar .MuiIconButton-root svg { width: 16px; height: 16px; }
 .analysis-turn-cells { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: 36px; gap: 3px; border-radius: 7px; }
 .analysis-turn:nth-child(odd) > .analysis-turn-cells { background: var(--subtle); }
-.analysis-turn-number { text-align: center; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.analysis-turn-number { text-align: center; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .analysis-turn-cell { min-width: 0; }
 .analysis-turn-cell > .analysis-tree-token { display: flex; align-items: center; min-width: 0; }
-.analysis-turn-cell .analysis-tree-move.MuiButtonBase-root { flex: 1; justify-content: flex-start; padding: 6px 10px; min-height: 36px; font-size: 14px; font-weight: 550; }
+.analysis-turn-cell .analysis-tree-move.MuiButtonBase-root { flex: 1; justify-content: flex-start; padding: 7px 10px; min-height: 40px; font-size: 15px; font-weight: 550; }
 .analysis-tree-comment.MuiIconButton-root { width: 26px; height: 30px; border-radius: 5px; }
 .analysis-tree-comment svg { flex-shrink: 0; }
 .analysis-turn > .analysis-tree-forks { margin: 5px 0 7px 25px; }
-.analysis-root-note { display: flex; align-items: flex-start; gap: 5px; padding: 8px 5px; font-size: 11px; color: var(--muted); line-height: 1.7; }
+.analysis-root-note { display: flex; align-items: flex-start; gap: 7px; padding: 10px 5px; font-size: 13px; color: var(--muted); line-height: 1.7; }
 .analysis-root-note > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: pre-wrap; }
 .analysis-note-editor.MuiDialogContent-root { display: flex; flex-direction: column; gap: 20px; padding-top: 8px; }
 .analysis-note-editor .MuiToggleButtonGroup-root { align-self: flex-start; }
-.analysis-note-editor .MuiToggleButton-root { min-width: 40px; min-height: 40px; font-size: 16px; font-weight: 600; }
+.analysis-note-editor .MuiToggleButton-root { min-width: 44px; min-height: 44px; font-size: 16px; font-weight: 600; }
 .analysis-note-editor .MuiFormControl-root { margin: 0; }
 .analysis-shortcuts > div { display: grid; grid-template-columns: minmax(112px, .9fr) minmax(0, 1fr); gap: 14px; align-items: center; padding-block: 10px; }
-.analysis-shortcuts kbd { font: 11px var(--font-ui); padding: 5px 7px; background: var(--subtle); border-radius: 5px; }
-.analysis-shortcuts dd { margin: 0; color: var(--muted); font-size: 12px; }
+.analysis-shortcuts kbd { font: 12px var(--font-ui); padding: 5px 7px; background: var(--subtle); border-radius: 5px; }
+.analysis-shortcuts dd { margin: 0; color: var(--muted); font-size: 13px; }
 .analysis-console-footer { padding-block: 4px; }
-.analysis-console-footer .MuiButton-root { min-height: 24px; padding: 1px 4px; gap: 5px; font-size: 10px; color: var(--muted); }
+.analysis-console-footer .MuiButton-root { min-height: 32px; padding: 3px 4px; gap: 5px; font-size: 12px; color: var(--muted); }
 @media (max-width: 800px) {
   body:has(.analysis-main):not(.analysis-navigation-visible) .site-header { display: none; }
-  .analysis-turn-cells, .analysis-turn-cell .analysis-tree-move.MuiButtonBase-root { min-height: 40px; }
-  .analysis-tree-fold.MuiIconButton-root { width: 28px; height: 36px; }
-  .analysis-tree-comment.MuiIconButton-root { width: 32px; height: 36px; }
-  .analysis-tree-toolbar .MuiIconButton-root { width: 34px; height: 36px; }
-  .analysis-pv-line { min-height: 35px; }
-  .analysis-pv-moves > .MuiButtonBase-root { min-height: 35px; }
+  .analysis-turn-cells, .analysis-turn-cell .analysis-tree-move.MuiButtonBase-root { min-height: 44px; }
+  .analysis-tree-fold.MuiIconButton-root { width: 36px; height: 44px; }
+  .analysis-tree-comment.MuiIconButton-root { width: 40px; height: 44px; }
+  .analysis-tree-toolbar .MuiIconButton-root { width: 44px; height: 44px; }
+  .analysis-tree-toolbar > .MuiButton-root { min-height: 44px; }
+  .analysis-engine-heading .MuiIconButton-root { width: 44px; height: 44px; }
+  .analysis-pv-line { grid-template-columns: 52px minmax(0, 1fr) 44px; min-height: 44px; }
+  .analysis-pv-line > .MuiIconButton-root { width: 44px; height: 44px; }
+  .analysis-pv-moves > .MuiButtonBase-root { min-height: 44px; }
   .analysis-draft-status { min-width: 0; }
   .analysis-draft-status > span { display: none; }
 }

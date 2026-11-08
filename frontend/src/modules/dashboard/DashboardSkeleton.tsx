@@ -71,7 +71,7 @@ export function DashboardSkeleton() {
       </div>
       <div className="dashboard-grid">
         <Paper className="continue-card">
-          <span className="overline">
+          <span className="eyebrow">
             <SkText width={150} />
           </span>
           <h2>
@@ -81,32 +81,22 @@ export function DashboardSkeleton() {
             <SkText lines={2} width="85%" />
           </p>
           <SkButton width={200} />
+          <div className="dashboard-course-progress"><span><SkText width="65%" /></span><SkBlock height={5} /></div>
         </Paper>
         <Paper className="daily-goal-card">
-          <h2>
-            <SkText width="65%" />
-          </h2>
-          <SkBlock height={8} />
+          <div className="goal-ring"><div><strong><SkText width={32} /></strong></div></div>
+          <h3><SkCopy>Bugungi maqsad</SkCopy></h3>
           <p>
-            <SkText lines={2} width="80%" />
+            <SkText width={130} />
           </p>
-          <SkButton width="100%" />
+          <SkButton width={160} />
         </Paper>
       </div>
-      <div className="home-section">
-        <h2>
-          <SkText width={250} />
-        </h2>
-        <Paper className="panel">
-          {[0, 1, 2].map((i) => (
-            <div className="sk-history-row" key={i}>
-              <SkText width="40%" />
-              <SkText width={80} />
-              <SkText width={100} />
-            </div>
-          ))}
-        </Paper>
-      </div>
+      <Paper className="panel activity-panel">
+        <div className="section-title"><h2><SkCopy>Mashg‘ulot kunlaringiz</SkCopy></h2></div>
+        <div className="activity-grid">{Array.from({ length: 28 }, (_, i) => <div key={i}><span><SkText width={16} /></span></div>)}</div>
+        <div className="activity-caption"><SkText width="55%" /><SkText width="25%" /></div>
+      </Paper>
     </SkeletonLayout>
   );
 }

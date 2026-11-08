@@ -1,6 +1,8 @@
 import { useAnalysisSize } from "./useAnalysisSize";
 import {
+  Button,
   ButtonBase,
+  IconButton,
   Paper,
   Stack,
   Tab,
@@ -10,6 +12,7 @@ import {
   TableRow,
   TableCell,
   TableBody,
+  Switch,
 } from "@mui/material";
 import {
   SkeletonLayout,
@@ -211,7 +214,7 @@ export function AnalysisSkeleton({
       <div className="analysis-workbench">
         <header className="analysis-workbench-heading">
           <div className="analysis-heading-copy">
-            {master && <SkBlock width={34} height={34} />}
+            {master && <IconButton disabled><SkBlock width={18} height={18} /></IconButton>}
             <div>
               <h1>
                 <SkText width={210} />
@@ -227,9 +230,9 @@ export function AnalysisSkeleton({
             <span className="analysis-draft-status">
               <SkText width={80} />
             </span>
-            <SkButton width={100} />
-            <SkBlock width={36} height={36} />
-            <SkBlock width={36} height={36} />
+            <Button variant="outlined" disabled><SkBlock width={16} height={16} /><span><SkText width={60} /></span></Button>
+            <IconButton disabled><SkBlock width={18} height={18} /></IconButton>
+            <IconButton disabled><SkBlock width={18} height={18} /></IconButton>
           </div>
         </header>
         <div className="analysis-workspace" ref={workspace}>
@@ -245,12 +248,14 @@ export function AnalysisSkeleton({
             </div>
             <section className={"analysis-engine" + (!engine ? " is-off" : "")}>
               <div className="analysis-engine-heading">
-                <SkBlock width={30} height={30} />
+                <span className="analysis-engine-icon"><SkBlock width={21} height={21} /></span>
                 <div>
-                  <SkText width={90} />
-                  <SkText width={110} />
+                  <strong><SkText width={110} /></strong>
+                  <span><SkText width={140} /></span>
                 </div>
-                <SkBlock width={36} height={20} />
+                <IconButton disabled><SkBlock width={18} height={18} /></IconButton>
+                {engine && <IconButton disabled className="analysis-engine-expand"><SkBlock width={16} height={16} /></IconButton>}
+                <Switch size="small" disabled checked={engine} />
               </div>
               <div className="analysis-engine-loading" />
               <div className="analysis-principal-lines">
@@ -273,20 +278,20 @@ export function AnalysisSkeleton({
             </section>
             <div className="analysis-board-navigation">
               {[0, 1, 2, 3, 4].map((i) => (
-                <SkBlock width={36} height={36} key={i} />
+                <IconButton disabled key={i}><SkBlock width={18} height={18} /></IconButton>
               ))}
               <span className="analysis-ply-count">
                 <SkText width={40} />
               </span>
-              <SkBlock width={36} height={36} />
+              <IconButton disabled><SkBlock width={18} height={18} /></IconButton>
             </div>
             <Tabs className="analysis-console-tabs" value={false}>
               <Tab disabled label={<SkText width={130} />} />
             </Tabs>
             <div className="analysis-console-content">
               <div className="analysis-tree-toolbar">
-                <SkText width={80} />
-                <SkBlock width={94} height={30} />
+                <span><SkText width={100} /></span>
+                <div>{[0, 1, 2].map((i) => <IconButton disabled key={i}><SkBlock width={16} height={16} /></IconButton>)}</div>
               </div>
               <div className="analysis-notation analysis-tree">
                 {source ? (

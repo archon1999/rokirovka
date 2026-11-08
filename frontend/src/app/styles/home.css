@@ -15,7 +15,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 550;
   color: var(--muted);
   letter-spacing: 0.02em;
@@ -47,7 +47,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 14px;
+  min-height: 44px;
   color: var(--muted);
 }
 .hero-quiet-link:hover {
@@ -63,7 +64,7 @@
 }
 .hero-art-caption {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.18em;
   color: var(--muted);
   text-align: center;
@@ -83,7 +84,7 @@
   justify-content: space-between;
   padding: 0 4px 12px;
   gap: 10px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .hero-board-title > span:first-child {
@@ -110,7 +111,7 @@
   padding: 10px 2px 0;
 }
 .hero-board-note > span {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.55;
   display: flex;
   align-items: center;
@@ -131,7 +132,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   padding: 15px 8px 0;
 }
@@ -139,7 +140,7 @@
   display: flex;
   gap: 6px;
   align-items: center;
-  font-size: 12px;
+  font-size: 13px;
 }
 .home-main > .home-section {
   padding: 0;
@@ -186,7 +187,7 @@
   color: var(--green);
 }
 .home-training-top > span:nth-child(2) {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.09em;
   color: var(--muted);
 }
@@ -201,7 +202,7 @@
   position: relative;
 }
 .home-training-card p {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.65;
   color: var(--muted);
   max-width: 240px;
@@ -212,7 +213,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--green);
   margin-top: 26px;
@@ -238,14 +239,15 @@
 }
 .home-race-strip > div {
   flex: 1;
+  min-width: 0;
 }
 .home-race-strip strong {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 550;
 }
 .home-race-strip > div > span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   display: block;
   margin-top: 3px;
@@ -275,7 +277,7 @@
   align-items: center;
 }
 .home-uzbek-copy .hero-kicker {
-  font-size: 12px;
+  font-size: 13px;
 }
 .home-uzbek-copy h2 {
   font-size: 42px;
@@ -303,7 +305,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
@@ -319,12 +321,12 @@
   flex: 1;
 }
 .home-players > :is(a, .sk-home-player) strong {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   display: block;
 }
 .home-players > :is(a, .sk-home-player) > div span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   display: block;
   margin-top: 3px;
@@ -374,7 +376,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--green);
 }
 .home-lesson-pick h3 {
@@ -394,7 +396,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 7px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 18px;
 }
@@ -402,7 +404,7 @@
   margin-top: 26px;
 }
 .home-lesson-pick > .text-link {
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 20px;
 }
 .home-learning-progress {
@@ -411,7 +413,7 @@
 }
 .home-learning-progress > span {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 9px;
 }
@@ -444,12 +446,12 @@
 }
 .home-stage-row > div > span {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 4px;
 }
 .home-stage-row > small {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -491,7 +493,7 @@
   .home-catalog-line :is(a, .sk-home-count) {
     flex-wrap: wrap;
     gap: 2px 7px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .home-catalog-line strong {
     font-size: 19px;
@@ -519,7 +521,7 @@
   color: var(--muted);
 }
 .home-players-source {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   padding: 14px 0;
   display: flex;
@@ -574,7 +576,7 @@
   }
   .hero-buttons .MuiButton-root {
     padding: 11px 15px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .home-training-grid {
     gap: 14px;
@@ -583,7 +585,7 @@
     padding: 20px 17px;
   }
   .home-training-top > span:nth-child(2) {
-    font-size: 12px;
+    font-size: 13px;
   }
   .home-training-icon {
     width: 37px;
@@ -593,7 +595,7 @@
     font-size: 22px;
   }
   .home-training-card p {
-    font-size: 12px;
+    font-size: 13px;
   }
   .home-guide-grid {
     gap: 14px;
@@ -605,7 +607,7 @@
     font-size: 19px;
   }
   .home-guide-grid .guide-card p {
-    font-size: 12px;
+    font-size: 15px;
   }
   .home-uzbek-section {
     gap: 25px;
@@ -636,7 +638,7 @@
     padding: 0 2px;
   }
   .hero-kicker {
-    font-size: 12px;
+    font-size: 13px;
   }
   .hero-copy h1 {
     font-size: clamp(42px, 10.3vw, 59px);
@@ -655,7 +657,7 @@
     padding: 12px 18px;
   }
   .hero-quiet-link {
-    font-size: 12px;
+    font-size: 13px;
   }
   .hero-art {
     max-width: 380px;
@@ -664,20 +666,20 @@
   }
   .hero-art-caption {
     margin-bottom: 13px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .hero-board-shell {
     padding: 12px;
     border-radius: 16px;
   }
   .hero-board-note > span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .hero-art-footer {
-    font-size: 12px;
+    font-size: 13px;
   }
   .hero-art-footer > a {
-    font-size: 12px;
+    font-size: 13px;
   }
   .home-main > .home-section:first-of-type {
     margin-top: 36px;
@@ -694,7 +696,7 @@
     gap: 12px;
   }
   .home-training-top > span:nth-child(2) {
-    font-size: 12px;
+    font-size: 13px;
   }
   .home-training-card h3 {
     font-size: 24px;
@@ -705,7 +707,7 @@
     max-width: 245px;
   }
   .training-card-link {
-    font-size: 12px;
+    font-size: 14px;
     margin-top: 20px;
   }
   .home-race-strip {
@@ -713,7 +715,7 @@
     gap: 13px;
   }
   .home-race-strip strong {
-    font-size: 12px;
+    font-size: 15px;
     line-height: 1.6;
   }
   .home-race-strip > span {
@@ -722,7 +724,7 @@
     flex-shrink: 0;
   }
   .home-race-strip > div > span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .home-guide-grid {
     grid-template-columns: 1fr;
@@ -738,7 +740,7 @@
     font-size: 22px;
   }
   .home-guide-grid .guide-card p {
-    font-size: 14px;
+    font-size: 15px;
   }
   .home-uzbek-section {
     margin-top: 39px;
@@ -759,16 +761,16 @@
     padding: 2px 15px 0;
   }
   .home-players > :is(a, .sk-home-player) > div:nth-child(2) > strong {
-    font-size: 12px;
+    font-size: 14px;
   }
   .home-players > :is(a, .sk-home-player) > div:nth-child(3) > strong {
     font-size: 17px;
   }
   .home-players-source {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5;
   }
   .home-players-heading {
-    font-size: 12px;
+    font-size: 13px;
   }
 }

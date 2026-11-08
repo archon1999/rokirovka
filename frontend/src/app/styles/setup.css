@@ -64,7 +64,7 @@
 }
 .setup-mode-copy > span {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--muted);
   margin-top: 3px;
@@ -83,7 +83,8 @@
   padding-inline: 4px;
 }
 .setup-secondary-links > .MuiButton-root {
-  font-size: 12px;
+  font-size: 14px;
+  min-height: 44px;
   color: var(--muted);
 }
 .MuiPaper-root.setup-card {
@@ -137,7 +138,7 @@
 }
 .setup-fieldset legend {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   padding: 0;
   margin-bottom: 10px;
@@ -190,7 +191,7 @@
   padding-inline: 3px;
 }
 .setup-time-preset > span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   line-height: 1.4;
 }
@@ -206,10 +207,10 @@
   display: none;
 }
 .setup-custom-time .MuiAccordionSummary-root {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 .setup-custom-time .MuiAccordionSummary-content {
   margin-block: 8px;
@@ -248,7 +249,7 @@
 .setup-selection-summary span {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
   margin-top: 3px;
 }
@@ -256,7 +257,7 @@
   flex-shrink: 0;
   min-height: 46px;
   padding-inline: 20px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .setup-local-note,
 .setup-topic-note {
@@ -287,7 +288,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--green);
   margin-top: 10px;
 }
@@ -311,13 +312,13 @@
   font-size: 14px;
 }
 .setup-match-waiting p {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 7px;
 }
 .setup-card .setup-guest-note {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
   margin-top: 16px;
 }
@@ -334,7 +335,7 @@
 .setup-facts .MuiListItem-root {
   width: auto;
   gap: 6px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .setup-facts .MuiListItem-root > svg {
@@ -386,16 +387,17 @@
 }
 .setup-topic-card p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
   margin: 5px 0 10px;
 }
 .setup-topic-count {
   color: var(--green);
-  font-size: 11px;
+  font-size: 12px;
 }
 .setup-study-link.MuiButton-root {
-  font-size: 12px;
+  font-size: 14px;
+  min-height: 44px;
   color: var(--muted);
   margin-top: 18px;
 }
@@ -410,7 +412,7 @@
     padding-inline: 10px;
   }
   .setup-mode-copy strong {
-    font-size: 13px;
+    font-size: 14px;
   }
   .setup-mode-icon {
     width: 32px;
@@ -449,7 +451,7 @@
     background: var(--subtle);
   }
   .setup-mode-copy > span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .setup-secondary-links {
     margin-top: 8px;
@@ -473,8 +475,8 @@
     display: none;
   }
   .setup-mode-copy strong {
-    font-size: 12px;
-    line-height: 1.55;
+    font-size: 14px;
+    line-height: 1.45;
   }
   .setup-mode-icon {
     width: 27px;
@@ -496,7 +498,7 @@
     font-size: 27px;
   }
   .setup-card-header p {
-    font-size: 13px;
+    font-size: 14px;
   }
   .setup-card-body {
     gap: 20px;
@@ -514,7 +516,7 @@
   }
   .setup-color.MuiButtonBase-root {
     gap: 6px;
-    font-size: 12px;
+    font-size: 14px;
     padding-inline: 5px;
   }
   .setup-footer {

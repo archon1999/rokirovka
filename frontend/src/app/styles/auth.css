@@ -23,7 +23,9 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 13px;
+  font-size: 14px;
+  min-height: 44px;
+  align-items: center;
   color: var(--muted);
 }
 .auth-main {
@@ -66,7 +68,7 @@
   height: 50px;
 }
 .auth-form .MuiFormHelperText-root {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
   margin-top: 8px;
 }
@@ -84,7 +86,7 @@
   justify-content: center;
   gap: 6px;
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: 14px;
   margin: 22px 0;
 }
 .auth-switch a {
@@ -112,7 +114,7 @@
   align-items: center;
   gap: 15px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   margin: 22px 0;
 }
 .auth-divider::before,
@@ -133,13 +135,14 @@
   gap: 20px;
   align-items: center;
   padding: 20px 0;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .auth-footer a {
   display: flex;
   gap: 6px;
   align-items: center;
+  min-height: 44px;
 }
 @media (max-width: 760px) {
   .auth-header {
@@ -151,7 +154,7 @@
     gap: 8px;
   }
   .auth-home-link {
-    font-size: 12px;
+    font-size: 14px;
   }
   .auth-home-link > svg {
     display: none;

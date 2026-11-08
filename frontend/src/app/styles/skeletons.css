@@ -200,7 +200,7 @@
 }
 @media (max-width: 700px) {
   .header-profile-skeleton.MuiSkeleton-root {
-    width: 40px;
+    width: 44px;
   }
 }
 @media (max-width: 600px) {

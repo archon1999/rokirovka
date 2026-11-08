@@ -17,14 +17,14 @@ h1 {
   line-height: 1.16;
 }
 h2 {
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   line-height: 1.25;
 }
 h3,
 h4 {
   font-family: var(--font-ui);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
 }
 button,
 input,
@@ -40,7 +40,7 @@ textarea {
 }
 .page-intro p {
   font-size: 15px;
-  line-height: 1.8;
+  line-height: 1.7;
   max-width: 68ch;
 }
 .section-title h2 {
@@ -54,6 +54,11 @@ textarea {
   font-size: clamp(46px, 5.4vw, 78px);
   line-height: 1.06;
   letter-spacing: -0.045em;
+  margin: 0 0 22px;
+  text-wrap: balance;
+}
+.main-container.home-main {
+  padding-top: 0;
 }
 .hero-copy > p {
   font-size: 16px;
@@ -165,8 +170,8 @@ textarea {
 }
 .MuiChip-root.pill {
   padding: 0;
-  height: 26px;
-  font-size: 12px;
+  height: 28px;
+  font-size: 13px;
   font-weight: 500;
   border-radius: 6px;
 }
@@ -230,11 +235,11 @@ textarea {
 }
 @media (max-width: 680px) {
   .hero-copy h1 {
-    font-size: clamp(43px, 10.5vw, 58px);
-    line-height: 1.09;
+    font-size: clamp(38px, 9.5vw, 54px);
+    line-height: 1.12;
   }
   .page-intro p {
-    font-size: 14px;
+    font-size: 15px;
   }
   .guide-article section > h2 {
     font-size: 27px;

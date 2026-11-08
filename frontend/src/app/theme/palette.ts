@@ -4,7 +4,7 @@ export const palettes = {
     surface: "#ffffff",
     subtle: "#f2f5f7",
     ink: "#1c252e",
-    muted: "#637381",
+    muted: "#596b78",
     line: "#e8edf1",
     green: "#286148",
     loss: "#a3463d",

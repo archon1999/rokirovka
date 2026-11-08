@@ -1,5 +1,5 @@
 .race-expand.MuiIconButton-root { display: none; }
-.race-lane-mistakes { font-size: 9px; color: var(--muted); margin-left: auto; white-space: nowrap; }
+.race-lane-mistakes { font-size: 12px; color: var(--muted); margin-left: auto; white-space: nowrap; }
 .race-lane-mistakes + .race-score { margin-left: 8px; }
 .focus-solution-quick.MuiIconButton-root { display: none; }
 .move-list-heading > span { display: inline-flex; align-items: center; gap: 7px; }
@@ -10,7 +10,7 @@
   .puzzle-controls .focus-stats { padding-block: 8px; }
   .puzzle-controls .focus-stats strong { font-size: 19px; }
   .puzzle-controls > .MuiButton-root, .puzzle-controls .focus-next .MuiButton-root, .puzzle-controls .focus-solution > .MuiButton-root { min-height: 44px; }
-  .puzzle-controls .focus-note { font-size: 10px; margin-top: 6px; }
+  .puzzle-controls .focus-note { font-size: 12px; margin-top: 6px; }
   .puzzle-controls .focus-next { display: flex; align-items: center; gap: 8px; }
   .focus-solution-quick.MuiIconButton-root { display: inline-flex; width: 44px; height: 44px; flex-shrink: 0; background: var(--subtle); border-radius: 10px; }
   .focus-next ~ .focus-solution { margin-top: 0; }
@@ -21,35 +21,34 @@
   .race-controls .race-track-heading > small { margin-left: auto; }
   .race-controls .race-position { padding: 5px 9px; margin-bottom: 7px; min-height: 36px; }
   .race-controls .race-position > strong { font-size: 22px; }
-  .race-controls .race-position > span { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: 1; }
+  .race-controls .race-position > span { display: block; flex: 1; line-height: 1.6; }
   .race-controls .race-position > svg { display: none; }
-  .race-controls .race-position > span > b { font-size: 10px; }
-  .race-controls .race-expand { display: inline-flex; width: 30px; height: 30px; }
-  .race-controls .race-expand::after { content: ""; position: absolute; inset: -7px; }
+  .race-controls .race-position > span > b { font-size: 12px; }
+  .race-controls .race-expand { display: inline-flex; width: 44px; height: 44px; }
   .race-track:not([data-expanded="true"]) .race-lane:not(.is-preview) { display: none; }
   .race-controls .race-lanes { max-height: 220px; }
   .race-controls .race-lane { padding-block: 3px; }
-  .race-controls .race-lane-label { font-size: 11px; line-height: 1.6; }
+  .race-controls .race-lane-label { font-size: 14px; line-height: 1.6; }
   .race-controls .race-score { font-size: 14px; line-height: 1.3; }
   .race-controls .race-lane-road { height: 14px; margin: 7px 0 0 20px; }
   .race-controls .race-lane-road::after { top: 6px; }
   .race-controls .race-lane-marker { width: 22px; height: 25px; bottom: 0; }
   .race-controls .race-track-scale { padding-bottom: 2px; }
-  .race-controls .focus-feedback { min-height: 30px; padding-block: 3px; }
+  .race-controls .focus-feedback { min-height: 44px; padding-block: 6px; }
   .race-controls .puzzle-skip.MuiButton-root { min-height: 44px; }
-  .race-controls > .MuiButton-root:last-child { min-height: 36px; color: var(--muted); }
+  .race-controls > .MuiButton-root:last-child { min-height: 44px; color: var(--muted); }
 }
 @media (max-height: 740px) and (max-width: 600px) {
   .race-controls .race-track { position: relative; }
   .race-controls .race-track-heading { position: absolute; top: 0; right: 0; padding: 0; z-index: 1; }
   .race-controls .race-track-heading > span, .race-controls .race-track-heading > small { display: none; }
-  .race-controls .race-position { padding-right: 40px; }
+  .race-controls .race-position { min-height: 48px; padding-right: 48px; }
   .race-controls .race-position > span { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.4; }
   .race-controls .race-track:not([data-expanded="true"]) .race-lanes, .race-controls .race-track:not([data-expanded="true"]) .race-track-scale { display: none; }
 }
 @media (max-width: 480px) {
-  .race-controls .race-track-heading > span > strong { font-size: 11px; }
-  .race-controls .race-position > span { font-size: 9px; }
+  .race-controls .race-track-heading > span > strong { font-size: 14px; }
+  .race-controls .race-position > span { font-size: 12px; }
 }
 @media (orientation: landscape) and (max-height: 600px) and (min-width: 600px) {
   .focus-layout.puzzle-focus-layout { --board-size: min(calc(100vw - 350px), calc(100dvh - 132px)); grid-template-columns: minmax(0, var(--board-size)) minmax(260px, 1fr); gap: 18px; }

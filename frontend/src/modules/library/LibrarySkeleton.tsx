@@ -54,7 +54,7 @@ export function LibrarySkeleton({ tab = "all" }: { tab?: string }) {
                           <SkText width="45%" />
                         </p>
                       </div>
-                      <SkBlock width={34} height={34} />
+                      <SkBlock width={44} height={44} />
                     </div>
                     <div className="resource-entry-meta">
                       <SkText width={90} />

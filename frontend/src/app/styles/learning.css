@@ -20,7 +20,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .course-progress > span > svg {
@@ -38,11 +38,11 @@
   font-weight: 550;
 }
 .course-progress > div > span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .course-progress small {
-  font-size: 12px;
+  font-size: 13px;
   margin-left: auto;
   color: var(--muted);
 }
@@ -78,11 +78,11 @@
 }
 .course-stage-nav > button > span {
   flex: 1;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 550;
 }
 .course-stage-nav > button > small {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .course-mobile-select {
@@ -98,12 +98,12 @@
   color: var(--muted);
 }
 .course-glossary-link > span {
-  font-size: 12px;
+  font-size: 14px;
   flex: 1;
 }
 .course-glossary-link strong {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--green);
   margin-top: 4px;
   font-weight: 550;
@@ -135,7 +135,7 @@
   flex: 1;
 }
 .course-continue > div > span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .course-continue h2 {
@@ -144,11 +144,11 @@
   line-height: 1.35;
 }
 .course-continue p {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 .course-continue > .MuiButton-root {
-  font-size: 12px;
+  font-size: 14px;
   padding: 10px 14px;
   flex-shrink: 0;
 }
@@ -209,7 +209,7 @@
 }
 .course-section-toggle small {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.06em;
   line-height: 1.5;
   color: var(--muted);
@@ -225,7 +225,7 @@
   line-height: 1.35;
 }
 .course-stage-count {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0;
   color: var(--muted);
@@ -240,7 +240,7 @@
 .course-section-description {
   padding: 0 25px 22px 85px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   max-width: 700px;
   line-height: 1.75;
 }
@@ -266,7 +266,7 @@
   height: 34px;
   display: grid;
   place-items: center;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   background: var(--subtle);
   border-radius: 9px;
@@ -282,25 +282,22 @@
   min-width: 0;
 }
 .course-lesson h3 {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.45;
   letter-spacing: -0.02em;
 }
 .course-lesson p {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 5px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 .course-lesson-meta {
   display: flex;
   align-items: center;
   gap: 5px;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .course-lesson > svg {
@@ -318,7 +315,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .course-outcomes svg {
@@ -337,7 +334,7 @@
   margin-top: 3px;
 }
 .course-note p {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.75;
 }
 .lesson-layout {
@@ -383,7 +380,7 @@
   margin: 25px 0 35px;
 }
 .article-meta > span {
-  font-size: 12px;
+  font-size: 13px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -396,7 +393,7 @@
   margin: 32px 0;
 }
 .article-section-number {
-  font-size: 12px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.1em;
   color: var(--muted);
@@ -440,12 +437,12 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--green);
   line-height: 1.6;
 }
 .sources > small {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .exercise-panel {
@@ -467,11 +464,11 @@
   margin-bottom: 18px;
 }
 .exercise-heading > span:last-child {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .exercise-heading .pill {
-  font-size: 12px;
+  font-size: 13px;
   padding: 5px 8px;
 }
 .exercise-heading > div {
@@ -485,7 +482,7 @@
   height: 26px;
   background: var(--surface);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 .exercise-heading button.selected {
   background: var(--green);
@@ -503,7 +500,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 14px;
 }
@@ -514,14 +511,14 @@
   margin-top: 12px;
 }
 .exercise-controls .MuiButton-root {
-  font-size: 12px;
+  font-size: 14px;
   padding: 6px 8px;
 }
 .exercise-progress {
   margin: 18px 0;
 }
 .exercise-progress > span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .exercise-progress .progress-track {
@@ -546,7 +543,7 @@
   font-weight: 650;
 }
 .lesson-success p {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
   color: var(--muted);
   margin-bottom: 6px;
@@ -568,11 +565,11 @@
 .lesson-reading-link span {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 .lesson-reading-link strong {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   margin-top: 4px;
 }
@@ -589,7 +586,7 @@
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  font-size: 12px;
+  font-size: 13px;
   background: var(--surface);
 }
 .lesson-pager > a > span {
@@ -598,12 +595,12 @@
 .lesson-pager small {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   margin-bottom: 5px;
 }
 .lesson-pager strong {
   font-weight: 600;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 .lesson-pager > a > svg {
@@ -620,7 +617,7 @@
   flex: 1;
 }
 .glossary-toolbar > span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -635,7 +632,7 @@
   min-width: 33px;
   min-height: 33px;
   padding: 6px 8px;
-  font-size: 12px;
+  font-size: 13px;
   border-radius: 7px;
 }
 .terms-grid {
@@ -656,13 +653,13 @@
 }
 .term-card > span {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--green);
   margin-top: 8px;
   line-height: 1.5;
 }
 .term-card p {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 14px;
   line-height: 1.8;
@@ -677,7 +674,7 @@
     gap: 8px;
   }
   .course-stage-nav > button > span {
-    font-size: 12px;
+    font-size: 14px;
   }
   .course-continue {
     padding: 21px;
@@ -707,13 +704,13 @@
     margin: 0 20px;
   }
   .course-lesson-meta {
-    font-size: 12px;
+    font-size: 13px;
   }
   .course-lesson h3 {
-    font-size: 14px;
+    font-size: 16px;
   }
   .course-lesson p {
-    font-size: 12px;
+    font-size: 14px;
   }
   .course-outcomes {
     gap: 10px;
@@ -728,7 +725,7 @@
     font-size: 35px;
   }
   .lesson-article section p {
-    font-size: 15px;
+    font-size: 16px;
   }
   .exercise-panel {
     padding: 18px;
@@ -754,7 +751,7 @@
     padding: 18px;
   }
   .course-progress > span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .course-progress > div:not(.progress-track) {
     margin-top: 10px;
@@ -779,10 +776,10 @@
     max-width: none;
   }
   .course-lesson-meta {
-    font-size: 12px;
+    font-size: 13px;
   }
   .course-lesson h3 {
-    font-size: 15px;
+    font-size: 16px;
   }
   .course-outcomes {
     flex-direction: row;
@@ -831,7 +828,7 @@
     gap: 9px;
   }
   .course-progress > span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .course-progress > div:not(.progress-track) {
     margin: 0;
@@ -865,7 +862,7 @@
   }
   .course-continue > .MuiButton-root {
     margin-left: 56px;
-    font-size: 12px;
+    font-size: 14px;
   }
   .MuiButtonBase-root.course-section-toggle {
     padding: 18px 16px;
@@ -880,21 +877,21 @@
     width: 21px;
   }
   .course-section-toggle small {
-    font-size: 12px;
+    font-size: 13px;
     margin-bottom: 5px;
   }
   .course-section-toggle strong {
     font-size: 17px;
   }
   .course-stage-count {
-    font-size: 12px;
+    font-size: 13px;
   }
   .course-section-toggle > svg:last-child {
     width: 16px;
   }
   .course-section-description {
     padding: 0 18px 20px;
-    font-size: 13px;
+    font-size: 14px;
   }
   .course-lessons {
     margin: 0 17px;
@@ -908,26 +905,21 @@
   .course-lesson-status {
     width: 30px;
     height: 30px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .course-lesson > div {
     padding-right: 19px;
   }
   .course-lesson h3 {
-    font-size: 14px;
+    font-size: 16px;
   }
   .course-lesson p {
-    font-size: 12px;
-    white-space: normal;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.7;
     margin-top: 6px;
   }
   .course-lesson-meta {
-    font-size: 12px;
+    font-size: 13px;
     margin-left: 41px;
     margin-top: -1px;
   }
@@ -943,10 +935,10 @@
     padding: 16px 18px;
   }
   .course-outcomes > span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .course-note p {
-    font-size: 12px;
+    font-size: 13px;
   }
   .lesson-intro {
     padding-top: 5px;
@@ -964,13 +956,13 @@
     padding: 9px 0;
   }
   .article-meta > span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .lesson-article section h2 {
     font-size: 24px;
   }
   .lesson-article section p {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.85;
   }
   .article-note {
@@ -980,7 +972,7 @@
     font-size: 13px;
   }
   .sources > a {
-    font-size: 12px;
+    font-size: 14px;
   }
   .exercise-panel {
     padding: 18px;
@@ -998,7 +990,7 @@
     grid-template-columns: 1fr;
   }
   .lesson-reading-link strong {
-    font-size: 12px;
+    font-size: 14px;
   }
   .terms-grid {
     grid-template-columns: 1fr;
@@ -1011,10 +1003,10 @@
     font-size: 21px;
   }
   .term-card > span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .term-card p {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.8;
   }
   .glossary-toolbar {
@@ -1026,13 +1018,13 @@
     max-width: none;
   }
   .glossary-toolbar > span {
-    font-size: 12px;
+    font-size: 13px;
   }
   .glossary-letters {
     gap: 5px;
   }
   .glossary-letters .MuiButton-root {
-    font-size: 12px;
+    font-size: 13px;
     min-width: 30px;
   }
 }
@@ -1053,11 +1045,11 @@
   padding-left: 18px;
   margin: 18px 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.8;
 }
 .stage-study-plan p {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
 }
 .stage-study-plan p > strong {
@@ -1068,7 +1060,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--green);
   margin-top: 13px;
 }
@@ -1093,7 +1085,7 @@
   max-width: 480px;
 }
 .course-lesson-search > span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -1105,5 +1097,75 @@
   }
   .course-lesson-search > .MuiTextField-root {
     max-width: none;
+  }
+}
+
+/* Reading controls stay comfortably tappable alongside the learning content. */
+.exercise-controls .MuiButton-root,
+.sources > a,
+.term-guide-link,
+.stage-study-plan > a {
+  min-height: 44px;
+}
+.glossary-letters .MuiButton-root {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .course-progress {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .course-continue {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .course-continue > div {
+    min-width: 0;
+  }
+  .course-continue > .MuiButton-root {
+    grid-column: 1 / -1;
+    margin-left: 0;
+    width: 100%;
+  }
+  .course-lesson {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) 16px;
+    gap: 8px 12px;
+  }
+  .course-lesson-status {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+  .course-lesson > div {
+    grid-column: 2;
+    grid-row: 1;
+    padding-right: 0;
+  }
+  .course-lesson-meta {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+  }
+  .course-lesson > :last-child {
+    grid-column: 3;
+    grid-row: 1;
+    position: static;
+    align-self: start;
+    margin-top: 4px;
+  }
+  .exercise-controls .MuiButton-root {
+    flex: 1;
+  }
+  .lesson-article section p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .exercise-controls .MuiButton-root {
+    padding-inline: 4px;
+    white-space: nowrap;
   }
 }

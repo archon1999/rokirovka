@@ -7,16 +7,17 @@
   padding: 14px 0;
 }
 .archive-section-nav > a {
-  font-size: 13px;
+  font-size: 14px;
   display: flex;
   gap: 8px;
   align-items: center;
+  min-height: 44px;
 }
 .archive-section-nav > a:hover {
   color: var(--green);
 }
 .archive-section-nav > a > span {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted);
 }
 .archive-section-nav > small {
@@ -108,8 +109,10 @@
   border-radius: var(--panel-radius);
   align-items: stretch;
   position: relative;
-  box-shadow: var(--panel-shadow);
+  border: 0;
+  box-shadow: var(--shadow-panel);
 }
+.player-entry:hover { box-shadow: var(--shadow-control-hover); }
 .player-photo {
   display: block;
   overflow: hidden;
@@ -143,7 +146,7 @@
   width: 14px;
 }
 .player-entry-info > span {
-  font-size: 11px;
+  font-size: 13px;
   padding-right: 12px;
   display: block;
 }
@@ -152,12 +155,12 @@
   color: var(--green);
 }
 .player-entry-info h3 {
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.35;
   margin: 8px 0 14px;
   min-height: 46px;
   padding-right: 6px;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
 }
 .player-entry-info > .player-card-ratings {
   display: grid;
@@ -169,11 +172,11 @@
   flex-direction: column;
 }
 .player-card-ratings small {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 .player-card-ratings strong {
-  font-size: 16px;
+  font-size: 20px;
   letter-spacing: -0.03em;
   line-height: 1.5;
 }
@@ -189,7 +192,7 @@
   letter-spacing: -0.04em;
 }
 .season-year > span {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.07em;
   margin-top: 6px;
 }
@@ -198,11 +201,11 @@
   left: 22px;
 }
 .event-copy h3 {
-  font-size: 19px;
+  font-size: 20px;
 }
 .event-copy p {
   max-width: 850px;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.75;
 }
 .event-copy > div {
@@ -287,11 +290,11 @@
   border-top: 1px solid var(--line);
 }
 .player-facts dt {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .player-facts dd {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   margin: 5px 0 0;
 }
@@ -325,13 +328,13 @@
   margin-bottom: 16px;
 }
 .profile-ratings-label h2 {
-  font-size: 21px;
+  font-size: 24px;
 }
 .profile-ratings-label > span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .profile-rating-tabs {
@@ -347,19 +350,21 @@
   text-align: left;
   background: var(--surface);
   color: var(--ink);
-  border: 1px solid var(--line);
+  border: 0;
+  box-shadow: var(--shadow-control);
   border-radius: 12px;
   padding: 16px 20px;
+  min-height: 124px;
 }
 .profile-rating-tabs > button[aria-pressed="true"] {
-  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
   background: var(--subtle);
 }
 .profile-rating-tabs > button:disabled {
   opacity: 0.55;
 }
 .profile-rating-tabs > button > span {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .rating-heading,
@@ -438,7 +443,7 @@
   font-variant-numeric: tabular-nums;
 }
 .rating-point-content small {
-  font-size: 11px;
+  font-size: 12px;
 }
 @media (max-width: 600px) {
   .rating-chart-points {
@@ -452,7 +457,7 @@
   font-variant-numeric: tabular-nums;
 }
 .profile-rating-tabs small {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 .rating-chart-heading {
@@ -461,7 +466,7 @@
   gap: 16px;
 }
 .rating-chart-heading h2 {
-  font-size: 20px;
+  font-size: 24px;
 }
 .rating-chart-summary {
   display: flex;
@@ -481,18 +486,18 @@
   font-variant-numeric: tabular-nums;
 }
 .rating-chart-summary span {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .rating-chart-summary b {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 500;
 }
 .rating-history-panel {
   padding: 24px;
 }
 .rating-chart-dates {
-  font-size: 11px;
+  font-size: 12px;
 }
 .rating-details {
   border-top: 1px solid var(--line);
@@ -500,7 +505,7 @@
   margin-top: 20px;
 }
 .rating-details .MuiAccordionSummary-root {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   cursor: pointer;
 }
@@ -529,7 +534,7 @@
   font-size: 18px;
 }
 .profile-highlights p {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 7px;
   line-height: 1.8;
@@ -541,7 +546,7 @@
   margin-top: 10px;
 }
 .profile-highlights a {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--green);
   display: inline-flex;
   align-items: center;
@@ -551,7 +556,7 @@
   font-size: 19px;
 }
 .player-accounts > p {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 9px;
   line-height: 1.75;
@@ -579,12 +584,12 @@
 }
 .player-account strong {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 .player-account small {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   margin-top: 3px;
   color: var(--muted);
   overflow-wrap: anywhere;
@@ -597,12 +602,12 @@
   flex-shrink: 0;
 }
 .player-accounts > .account-note {
-  font-size: 11px;
+  font-size: 13px;
   margin-top: 14px;
 }
 .profile-link-sources {
   margin-top: 18px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 .profile-link-sources a {
@@ -622,12 +627,12 @@
   font-size: 18px;
 }
 .profile-learning-note p {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   margin-block: 10px 14px;
 }
 .profile-learning-note a {
-  font-size: 12px;
+  font-size: 14px;
 }
 .profile-result {
   display: flex;
@@ -638,13 +643,13 @@
   padding: 20px 0;
 }
 .profile-result strong {
-  font-size: 14px;
+  font-size: 15px;
   display: block;
   font-weight: 550;
 }
 .profile-result small {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 6px;
 }
@@ -652,7 +657,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--green);
   text-align: right;
 }
@@ -662,7 +667,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 10px 24px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 20px;
 }
@@ -685,7 +690,7 @@
   background: var(--green);
 }
 .world-rating-panel {
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: var(--panel-radius);
   background: var(--surface);
   overflow: hidden;
@@ -726,7 +731,7 @@
   gap: 8px 16px;
   justify-content: space-between;
   padding: 0 24px 16px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .rating-table-caption strong {
@@ -743,7 +748,7 @@
   background: var(--subtle);
   padding: 13px 20px;
   text-align: left;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--muted);
   white-space: nowrap;
@@ -791,7 +796,7 @@
 }
 .rating-player-name small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 3px;
 }
@@ -816,7 +821,7 @@
   color: var(--muted);
 }
 .federation-code {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   letter-spacing: 0.03em;
 }
@@ -837,7 +842,7 @@
   padding: 18px 24px;
 }
 .rating-pagination > span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 .world-ratings-table td {
@@ -856,17 +861,16 @@
   flex-shrink: 0;
 }
 .rating-method-note h2 {
-  font-size: 14px;
-  font-weight: 550;
+  font: 600 16px/1.5 var(--font-ui);
 }
 .rating-method-note p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.9;
   margin-top: 8px;
 }
 .rating-method-note a {
-  font-size: 12px;
+  font-size: 14px;
   margin-top: 12px;
 }
 @media (max-width: 1200px) {
@@ -908,7 +912,7 @@
     gap: 24px;
   }
   .player-profile .player-biography > p {
-    font-size: 14px;
+    font-size: 15px;
   }
   .player-facts {
     gap: 12px 22px;
@@ -932,7 +936,7 @@
   .archive-section-nav > small {
     margin-left: 0;
     width: 100%;
-    font-size: 11px;
+    font-size: 12px;
   }
   .archive-player-toolbar {
     gap: 12px;
@@ -941,7 +945,7 @@
   .archive-player-toolbar > span {
     width: 100%;
     margin-left: 0;
-    font-size: 11px;
+    font-size: 12px;
   }
   .archive-player-toolbar .MuiTextField-root {
     min-width: 140px;
@@ -964,19 +968,19 @@
     margin-top: 0;
   }
   .player-card-ratings strong {
-    font-size: 17px;
+    font-size: 20px;
   }
   .archive-season {
     gap: 14px;
   }
   .season-year {
-    width: 48px;
+    width: auto;
   }
   .season-year > strong {
     font-size: 23px;
   }
   .season-year > span {
-    font-size: 8px;
+    font-size: 12px;
   }
   .season-year:after {
     left: 18px;
@@ -1005,10 +1009,10 @@
     margin-left: auto;
   }
   .event-copy h3 {
-    font-size: 17px;
+    font-size: 20px;
   }
   .event-copy p {
-    font-size: 12px;
+    font-size: 15px;
   }
   .player-profile {
     grid-template-columns: 1fr;
@@ -1027,14 +1031,14 @@
   .player-portrait figcaption {
     max-width: 140px;
     line-height: 1.8;
-    font-size: 10px;
+    font-size: 12px;
   }
   .player-biography h1 {
     font-size: 31px;
     margin-top: 14px;
   }
   .player-biography > p {
-    font-size: 14px;
+    font-size: 15px;
   }
   .player-facts {
     gap: 16px 24px;
@@ -1045,13 +1049,13 @@
     width: 100%;
   }
   .player-facts dt {
-    font-size: 11px;
+    font-size: 13px;
   }
   .profile-actions {
     gap: 10px;
   }
   .profile-actions > .MuiButton-root {
-    font-size: 12px;
+    font-size: 14px;
     padding-inline: 12px;
   }
   .player-detail-layout {
@@ -1062,19 +1066,19 @@
     margin-bottom: 18px;
   }
   .profile-rating-tabs > button {
-    padding: 14px 12px;
+    padding: 14px 8px;
   }
   .profile-rating-tabs strong {
-    font-size: 27px;
+    font-size: 30px;
   }
   .profile-rating-tabs small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .profile-ratings-label h2 {
-    font-size: 20px;
+    font-size: 24px;
   }
   .profile-ratings-label > span {
-    font-size: 11px;
+    font-size: 13px;
   }
   .rating-history-panel {
     padding: 18px;
@@ -1084,14 +1088,19 @@
     margin-bottom: 18px;
   }
   .rating-chart-heading h2 {
-    font-size: 19px;
+    font-size: 24px;
   }
   .rating-chart-summary {
-    gap: 12px 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
   .rating-chart-summary > div:first-child {
-    width: 100%;
+    grid-column: 1 / -1;
+    width: auto;
   }
+  .rating-chart-summary > div { min-width: 0; }
+  .rating-chart-summary span { line-height: 1.5; }
   .rating-chart-summary strong {
     font-size: 26px;
   }
@@ -1104,7 +1113,7 @@
     font-size: 17px;
   }
   .profile-highlights p {
-    font-size: 13px;
+    font-size: 15px;
   }
   .player-links-sidebar {
     grid-template-columns: 1fr;
@@ -1130,7 +1139,7 @@
   }
   .rating-table-caption {
     padding-inline: 18px;
-    font-size: 11px;
+    font-size: 13px;
   }
   .world-ratings-table {
     min-width: 0;
@@ -1161,7 +1170,7 @@
     padding-inline: 10px;
   }
   .world-ratings-table th:nth-child(4) {
-    font-size: 10px;
+    font-size: 13px;
   }
   .rating-player-name {
     gap: 9px;
@@ -1170,7 +1179,7 @@
     min-width: 0;
   }
   .rating-player-name a {
-    font-size: 13px;
+    font-size: 14px;
     display: inline;
     overflow-wrap: anywhere;
     line-height: 1.5;
@@ -1187,7 +1196,7 @@
   }
   .rating-mobile-change {
     display: block;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 400;
     margin-top: 2px;
   }
@@ -1195,12 +1204,12 @@
     display: block;
     margin-top: 3px;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 400;
     white-space: nowrap;
   }
   .rating-source-bar {
-    font-size: 11px;
+    font-size: 13px;
     margin-bottom: 15px;
   }
   .rating-source-bar > span {
@@ -1220,13 +1229,13 @@
     height: 116px;
   }
   .player-entry-info h3 {
-    font-size: 16px;
+    font-size: 18px;
   }
   .player-entry-info > .player-card-ratings {
     gap: 8px;
   }
   .player-card-ratings strong {
-    font-size: 16px;
+    font-size: 18px;
   }
   .player-portrait .player-photo {
     width: 120px;

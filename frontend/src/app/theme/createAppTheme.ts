@@ -54,12 +54,12 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
       h3: {
         fontFamily: typography.body,
         fontWeight: 600,
-        letterSpacing: "-.02em",
+        letterSpacing: "-.015em",
         lineHeight: 1.4,
       },
       body1: { fontSize: 16, lineHeight: 1.75 },
       body2: { fontSize: 14, lineHeight: 1.7 },
-      caption: { fontSize: 12, lineHeight: 1.6 },
+      caption: { fontSize: 13, lineHeight: 1.6 },
       button: {
         fontSize: 14,
         fontWeight: 600,
@@ -105,8 +105,12 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
             padding: "10px 17px",
             gap: 8,
             transition: surfaceTransition,
+            "@media (pointer: coarse)": { minHeight: 44 },
           },
-          sizeSmall: { minHeight: 34, padding: "6px 12px", fontSize: 13 },
+          sizeSmall: {
+            minHeight: 36, padding: "7px 12px", fontSize: 14,
+            "@media (pointer: coarse)": { minHeight: 44 },
+          },
           sizeLarge: { minHeight: 48, padding: "12px 22px", fontSize: 14 },
           outlined: {
             borderColor: "transparent",
@@ -128,6 +132,7 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
             borderRadius: 11,
             color: p.muted,
             transition: surfaceTransition,
+            "@media (pointer: coarse)": { width: 44, height: 44 },
             "&:hover": { backgroundColor: p.subtle, color: p.green },
           },
         },
@@ -136,7 +141,7 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
         styleOverrides: {
           root: {
             minHeight: 46,
-            fontSize: 14,
+            fontSize: 15,
             borderRadius: 10,
             backgroundColor: p.surface,
             boxShadow: "var(--shadow-control)",
@@ -156,7 +161,12 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
           notchedOutline: { borderColor: "transparent" },
         },
       },
-      MuiInputLabel: { styleOverrides: { root: { fontSize: 14 } } },
+      MuiInputBase: {
+        styleOverrides: {
+          input: { "@media (max-width: 680px)": { fontSize: 16 } },
+        },
+      },
+      MuiInputLabel: { styleOverrides: { root: { fontSize: 16 } } },
       MuiDatePicker: { defaultProps: { format: "DD.MM.YYYY" } },
       MuiTimePicker: { defaultProps: { ampm: false, format: "HH:mm" } },
       MuiDateTimePicker: {
@@ -166,7 +176,7 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
         styleOverrides: {
           root: {
             minHeight: 46,
-            fontSize: 14,
+            fontSize: 15,
             borderRadius: 10,
             backgroundColor: p.surface,
             boxShadow: "var(--shadow-control)",
@@ -197,9 +207,9 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
             borderRadius: 6,
             backgroundColor: p.subtle,
             color: p.muted,
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: 500,
-            height: 26,
+            height: 28,
           },
           label: { paddingInline: 9 },
         },
@@ -228,7 +238,7 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
             borderBottomColor: p.line,
           },
           head: {
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: 600,
             color: p.muted,
             backgroundColor: p.subtle,
@@ -241,6 +251,11 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
             borderRadius: 20,
             border: 0,
             boxShadow: "var(--shadow-dialog)",
+            "@media (max-width: 600px)": {
+              margin: 16,
+              width: "calc(100% - 32px)",
+              maxHeight: "calc(100% - 32px)",
+            },
           },
         },
       },
@@ -268,7 +283,7 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
       },
       MuiMenuItem: {
         styleOverrides: {
-          root: { minHeight: 42, borderRadius: 8, fontSize: 14, gap: 10 },
+          root: { minHeight: 44, borderRadius: 8, fontSize: 14, gap: 10 },
         },
       },
       MuiTooltip: {
@@ -280,7 +295,7 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
           tooltip: {
             borderRadius: 8,
             padding: "7px 11px",
-            fontSize: 12,
+            fontSize: 13,
             backgroundColor: dark ? "#e5eddd" : "#243c30",
             color: dark ? "#243c30" : "#fff",
           },
@@ -290,7 +305,7 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
         styleOverrides: {
           root: {
             borderRadius: 12,
-            fontSize: 13,
+            fontSize: 14,
             lineHeight: 1.6,
             alignItems: "center",
           },
