@@ -4,6 +4,7 @@ import {
   ArrowUp,
   LogIn,
   UserPlus,
+  Plus,
   Mail,
   LockKeyhole,
   Eye,
@@ -77,6 +78,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 const icons = {
+  Plus,
   ChevronUp,
   GitBranch,
   MessageSquare,
