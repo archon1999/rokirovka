@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Accordion,
   AccordionDetails,
@@ -46,9 +46,28 @@ export function TournamentForm({
     initial?.starts_at ? dayjs(initial.starts_at) : null,
   );
   const [startError, setStartError] = useState<DateTimeValidationError>(null);
+  const [minimumStart, setMinimumStart] = useState(() =>
+    dayjs().startOf("minute").add(1, "minute"),
+  );
   const [participate, setParticipate] = useState(true);
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const invalidStart = scheduled && (!start?.isValid() || startError !== null);
+  const unchangedStart = !!(
+    scheduled && initial?.starts_at && start?.isSame(initial.starts_at, "minute")
+  );
+  const pastStart = !!(
+    scheduled && !unchangedStart && start?.isValid() && start.isBefore(minimumStart)
+  );
+  const invalidStart = scheduled && (!start?.isValid() || startError !== null || pastStart);
+  useEffect(() => {
+    if (!scheduled) return;
+    const timer = window.setInterval(() => {
+      setMinimumStart((current) => {
+        const next = dayjs().startOf("minute").add(1, "minute");
+        return current.isSame(next) ? current : next;
+      });
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [scheduled]);
   return (
     <Dialog
       open
@@ -63,6 +82,10 @@ export function TournamentForm({
         onSubmit={(event) => {
           event.preventDefault();
           if (busy || title.trim().length < 3 || invalidStart) return;
+          if (scheduled && !unchangedStart && start && start.startOf("minute").valueOf() <= Date.now()) {
+            setMinimumStart(dayjs().startOf("minute").add(1, "minute"));
+            return;
+          }
           onSave({
             title: title.trim(),
             description: description.trim(),
@@ -72,9 +95,11 @@ export function TournamentForm({
             max_players: capacity,
             auto_rounds: auto,
             round_interval: interval,
-            starts_at: scheduled && start
-              ? start.second(0).millisecond(0).toISOString()
-              : null,
+            ...(!unchangedStart && {
+              starts_at: scheduled && start
+                ? start.second(0).millisecond(0).toISOString()
+                : null,
+            }),
             participate,
           });
         }}
@@ -251,6 +276,7 @@ export function TournamentForm({
                   ampm={false}
                   format="DD.MM.YYYY HH:mm"
                   timeSteps={{ minutes: 1 }}
+                  minDateTime={unchangedStart ? undefined : minimumStart}
                   value={start}
                   onChange={(value, context) => {
                     setStart(value);
@@ -261,9 +287,12 @@ export function TournamentForm({
                     textField: {
                       required: true,
                       fullWidth: true,
-                      helperText: startError
-                        ? "Sana va vaqtni to‘g‘ri kiriting."
-                        : `${timezone}`,
+                      error: startError !== null || pastStart,
+                      helperText: pastStart
+                        ? "Kelajakdagi sana va vaqtni tanlang."
+                        : startError
+                          ? "Sana va vaqtni to‘g‘ri kiriting."
+                          : timezone,
                     },
                   }}
                   disabled={busy}

@@ -1,6 +1,7 @@
+import { useQueuedSearchParams } from "../../shared/useQueuedSearchParams";
 import { pageIntros } from "../../shared/pageIntros";
 import { TermsSkeleton, LetterSkeleton } from "./LearningSkeletons";
-import { Link, useSearchParams } from "react-router";
+import { Link } from "react-router";
 import { Button, Paper } from "@mui/material";
 import { SearchField } from "../../shared/SearchField";
 import { searchText } from "../../shared/text";
@@ -17,7 +18,7 @@ interface Term {
 }
 export default function GlossaryPage() {
   const { data, loading, error, reload } = useResource<Term[]>("/glossary/");
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useQueuedSearchParams();
   const query = params.get("q") || "";
   const letters = [
     ...new Set(data?.map((term) => term.term.charAt(0).toLocaleUpperCase())),
@@ -26,10 +27,12 @@ export default function GlossaryPage() {
     ? params.get("letter")!
     : "all";
   const setLetter = (value: string) => {
-    const next = new URLSearchParams(params);
-    if (value === "all") next.delete("letter");
-    else next.set("letter", value);
-    setParams(next);
+    setParams((current) => {
+      const next = new URLSearchParams(current);
+      if (value === "all") next.delete("letter");
+      else next.set("letter", value);
+      return next;
+    });
   };
   const terms = data?.filter(
     (t) =>
@@ -47,10 +50,12 @@ export default function GlossaryPage() {
           label="Atamani qidiring"
           value={query}
           onChange={(value) => {
-            const next = new URLSearchParams(params);
-            if (value) next.set("q", value);
-            else next.delete("q");
-            setParams(next, { replace: true });
+            setParams((current) => {
+              const next = new URLSearchParams(current);
+              if (value) next.set("q", value);
+              else next.delete("q");
+              return next;
+            }, { replace: true });
           }}
         />
         <span role="status">{loading ? "…" : terms?.length || 0} ta atama</span>

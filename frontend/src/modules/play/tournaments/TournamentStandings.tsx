@@ -81,11 +81,11 @@ export function TournamentStandings({
           <Tooltip title="Jadvaldagi o‘rnim">
             <IconButton
               aria-label="Jadvaldagi o‘rnimni ko‘rsatish"
-              onClick={() =>
-                document
-                  .getElementById(`tournament-player-${userId}`)
-                  ?.scrollIntoView({ block: "center", behavior: "instant" })
-              }
+              onClick={() => {
+                const row = document.getElementById(`tournament-player-${userId}`);
+                row?.focus({ preventScroll: true });
+                row?.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+              }}
             >
               <Icon name="Focus" size={18} />
             </IconButton>
@@ -120,6 +120,7 @@ export function TournamentStandings({
             {tournament.standings.map((row, index) => (
               <TableRow
                 id={`tournament-player-${row.user_id}`}
+                tabIndex={row.user_id === userId ? -1 : undefined}
                 key={row.user_id}
                 className={row.user_id === userId ? "is-own" : ""}
               >

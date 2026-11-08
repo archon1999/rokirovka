@@ -67,7 +67,7 @@ export function GlobalSearch({
       className="global-search-dialog"
     >
       <div className="search-dialog-heading">
-        <h2 id="search-title">Nimani o‘rganamiz?</h2>
+        <h2 id="search-title">Qidiruv</h2>
         <IconButton onClick={close} aria-label="Qidiruvni yopish">
           <Icon name="X" size={19} />
         </IconButton>
@@ -75,13 +75,21 @@ export function GlobalSearch({
       <DialogContent
         ref={content}
         onKeyDown={(event) => {
-          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          if (event.nativeEvent.isComposing || pending) return;
+          if (!["ArrowDown", "ArrowUp", "Enter"].includes(event.key)) return;
           const links = [
             ...(content.current?.querySelectorAll<HTMLAnchorElement>(
               ".search-results a[href]",
             ) || []),
           ];
           if (!links.length) return;
+          if (event.key === "Enter") {
+            if (event.target === input.current) {
+              event.preventDefault();
+              links[0].click();
+            }
+            return;
+          }
           event.preventDefault();
           const index = links.indexOf(
             document.activeElement as HTMLAnchorElement,

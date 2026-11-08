@@ -95,7 +95,7 @@ export interface TournamentSettings {
   max_players: number;
   auto_rounds: boolean;
   round_interval: number;
-  starts_at: string | null;
+  starts_at?: string | null;
   participate: boolean;
 }
 export const statusLabel = (status: Tournament["status"]) =>

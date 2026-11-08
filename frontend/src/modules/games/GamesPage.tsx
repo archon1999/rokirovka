@@ -130,6 +130,7 @@ export default function GamesPage() {
     : 0;
   const id = params.get("attempt");
   const [loadingAttempt, setLoadingAttempt] = useState(!!id);
+  const [attemptRevision, setAttemptRevision] = useState(0);
   useEffect(() => {
     setError("");
     if (!id) {
@@ -155,7 +156,7 @@ export default function GamesPage() {
         if (!controller.signal.aborted) setLoadingAttempt(false);
       });
     return () => controller.abort();
-  }, [id]);
+  }, [id, attemptRevision]);
   useEffect(() => {
     if (!challenge?.preview_until) return;
     const offset = new Date(challenge.server_now).getTime() - Date.now();
@@ -225,7 +226,7 @@ export default function GamesPage() {
           backTo="/games"
           backLabel="Barcha o‘yinlar"
         >
-          {challenge && (
+          {challenge?.id === id && (
             <span className="focus-round-count">
               {Math.min(challenge.step + 1, challenge.total)} /{" "}
               {challenge.total}
@@ -244,10 +245,16 @@ export default function GamesPage() {
       )}
       <ErrorMessage
         message={error || (!id ? statsError : "")}
-        onRetry={statsError ? reloadStats : undefined}
+        onRetry={
+          error && id
+            ? () => setAttemptRevision((value) => value + 1)
+            : !id && statsError
+              ? reloadStats
+              : undefined
+        }
       />
-      {id && loadingAttempt && challenge?.id !== id ? (
-        <WorkspaceSkeleton kind="drill" header={false} />
+      {id && challenge?.id !== id ? (
+        loadingAttempt || !error ? <WorkspaceSkeleton kind="drill" header={false} /> : null
       ) : !challenge ? (
         <div className="educational-games">
           {games.map((game) => (

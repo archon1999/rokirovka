@@ -1,8 +1,8 @@
+import { useQueuedSearchParams } from "../../shared/useQueuedSearchParams";
 import { pageIntros } from "../../shared/pageIntros";
 import { SkText } from "../../shared/LoadingSkeleton";
 import { LibrarySkeleton } from "./LibrarySkeleton";
 import { useState } from "react";
-import { useSearchParams } from "react-router";
 import { Button } from "@mui/material";
 import { useResource } from "../../shared/useResource";
 import { useSession } from "../../app/Session";
@@ -37,7 +37,7 @@ export default function LibraryPage() {
   const { data, loading, error, reload } =
     useResource<Resource[]>("/resources/");
   const guides = useResource<GuideSummary[]>("/guides/");
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useQueuedSearchParams();
   const requestedTab = params.get("tab") || "all";
   const filter = tabs.some((tab) => tab.key === requestedTab)
     ? requestedTab
@@ -74,10 +74,12 @@ export default function LibraryPage() {
       matchGuide(guide),
   );
   const setFilter = (tab: string) => {
-    const next = new URLSearchParams(params);
-    if (tab === "all") next.delete("tab");
-    else next.set("tab", tab);
-    setParams(next);
+    setParams((current) => {
+      const next = new URLSearchParams(current);
+      if (tab === "all") next.delete("tab");
+      else next.set("tab", tab);
+      return next;
+    });
   };
   const save = async (resource: Resource) => {
     if (saving) return;
@@ -174,10 +176,12 @@ export default function LibraryPage() {
           label="Manba yoki muallif"
           value={query}
           onChange={(value) => {
-            const next = new URLSearchParams(params);
-            if (value) next.set("q", value);
-            else next.delete("q");
-            setParams(next, { replace: true });
+            setParams((current) => {
+              const next = new URLSearchParams(current);
+              if (value) next.set("q", value);
+              else next.delete("q");
+              return next;
+            }, { replace: true });
           }}
         />
       </div>

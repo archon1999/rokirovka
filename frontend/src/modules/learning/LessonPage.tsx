@@ -99,7 +99,10 @@ export default function LessonPage() {
   const completed = solved.length === lesson.exercises.length;
   const themedPractice = lessonPractice(lesson.slug);
   const practice = themedPractice || stagePractice[lesson.stage] || stagePractice.poydevor;
-  const needsReviewSave = review && !reviewSaved;
+  const scheduledReview = review && lesson.progress.completed && (
+    !lesson.progress.review_due || new Date(lesson.progress.review_due).getTime() <= Date.now()
+  );
+  const needsReviewSave = scheduledReview && !reviewSaved;
   const nextLesson = {
     title: lesson.next_lesson ? "Keyingi dars" : "Yo‘l xaritasiga qaytish",
     to: lesson.next_lesson ? "/learn/" + lesson.next_lesson.slug : "/learn",
@@ -117,7 +120,7 @@ export default function LessonPage() {
           <div className="eyebrow">
             <span />
             {review
-              ? "TAKRORLASH"
+              ? scheduledReview ? "TAKRORLASH" : "QAYTA MASHQ"
               : `DARS ${String(lesson.order).padStart(2, "0")}`}
           </div>
           <h1>{lesson.title}</h1>
@@ -224,7 +227,9 @@ export default function LessonPage() {
                   <strong>
                     {reviewSaved
                       ? "Takrorlash saqlandi"
-                      : "Dars mashqlari bajarildi"}
+                      : review && !scheduledReview
+                        ? "Qayta mashq bajarildi"
+                        : "Dars mashqlari bajarildi"}
                   </strong>
                   {reviewSaved && <p>Navbatdagi takrorlash profilingizda ko‘rinadi.</p>}
                   {needsReviewSave ? (

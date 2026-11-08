@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Link,
   Navigate,
@@ -33,6 +33,7 @@ export default function AuthPage() {
   const [password, setPassword] = useState("");
   const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
+  const submitting = useRef(false);
   const [error, setError] = useState("");
   useEffect(() => {
     setError("");
@@ -45,6 +46,8 @@ export default function AuthPage() {
   if (!loading && user && !user.is_guest) return <Navigate to={next} replace />;
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (submitting.current) return;
+    submitting.current = true;
     setError("");
     setBusy(true);
     try {
@@ -57,10 +60,13 @@ export default function AuthPage() {
     } catch (e) {
       setError((e as Error).message);
     } finally {
+      submitting.current = false;
       setBusy(false);
     }
   };
   const guest = async () => {
+    if (submitting.current) return;
+    submitting.current = true;
     setBusy(true);
     setError("");
     try {
@@ -69,6 +75,7 @@ export default function AuthPage() {
     } catch (e) {
       setError((e as Error).message);
     } finally {
+      submitting.current = false;
       setBusy(false);
     }
   };
@@ -97,6 +104,7 @@ export default function AuthPage() {
                 label="Ismingiz"
                 autoComplete="name"
                 autoFocus
+                disabled={busy}
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -118,6 +126,7 @@ export default function AuthPage() {
               autoComplete="email"
               inputProps={{ autoCapitalize: "none", spellCheck: false }}
               autoFocus={!register}
+              disabled={busy}
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -137,6 +146,7 @@ export default function AuthPage() {
               autoComplete={register ? "new-password" : "current-password"}
               required
               value={password}
+              disabled={busy}
               onChange={(e) => setPassword(e.target.value)}
               inputProps={{ minLength: register ? 8 : 1 }}
               helperText={
@@ -155,6 +165,7 @@ export default function AuthPage() {
                     <InputAdornment position="end">
                       <IconButton
                         type="button"
+                        disabled={busy}
                         aria-label={
                           visible ? "Parolni yashirish" : "Parolni ko‘rsatish"
                         }
@@ -187,10 +198,15 @@ export default function AuthPage() {
           </form>
           <p className="auth-switch">
             {register ? "Akkauntingiz bormi?" : "Akkauntingiz yo‘qmi?"}{" "}
-            <Link to={authLink(register ? "login" : "register", next)}>
+            <Button
+              component={Link}
+              variant="text"
+              disabled={busy}
+              to={authLink(register ? "login" : "register", next)}
+            >
               {register ? "Kirish" : "Ro‘yxatdan o‘tish"}
               <Icon name="ArrowUpRight" size={14} />
-            </Link>
+            </Button>
           </p>
           <div className="auth-divider">
             <span>yoki</span>

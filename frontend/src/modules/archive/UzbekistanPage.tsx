@@ -1,3 +1,4 @@
+import { useQueuedSearchParams } from "../../shared/useQueuedSearchParams";
 import { pageIntros } from "../../shared/pageIntros";
 import { SkText } from "../../shared/LoadingSkeleton";
 import {
@@ -5,7 +6,7 @@ import {
   SeasonsSkeleton,
   MasterRowsSkeleton,
 } from "./ArchiveSkeletons";
-import { Link, useSearchParams } from "react-router";
+import { Link } from "react-router";
 import { Button, MenuItem, TextField, Paper, ButtonBase } from "@mui/material";
 import { SearchField } from "../../shared/SearchField";
 import { searchText } from "../../shared/text";
@@ -99,7 +100,7 @@ export function MasterGameRow({ game }: { game: MasterGame }) {
 
 export default function UzbekistanPage() {
   const { data, loading, error, reload } = useResource<Archive>("/uzbekistan/");
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useQueuedSearchParams();
   const requested = params.get("season") || "all";
   const year = data?.seasons.some((season) => season.slug === requested)
     ? requested
@@ -144,19 +145,23 @@ export default function UzbekistanPage() {
       sort,
     );
   const setFilter = (key: string, value: string) => {
-    const next = new URLSearchParams(params);
-    next.set(key, value);
-    setParams(next, { preventScrollReset: true });
+    setParams((current) => {
+      const next = new URLSearchParams(current);
+      next.set(key, value);
+      return next;
+    }, { preventScrollReset: true });
   };
   const period = data?.players
     .flatMap((player) => (player.rating ? [player.rating.period] : []))
     .sort()
     .at(-1);
   const setYear = (value: string) => {
-    const next = new URLSearchParams(params);
-    if (value === "all") next.delete("season");
-    else next.set("season", value);
-    setParams(next, { preventScrollReset: true });
+    setParams((current) => {
+      const next = new URLSearchParams(current);
+      if (value === "all") next.delete("season");
+      else next.set("season", value);
+      return next;
+    }, { preventScrollReset: true });
   };
   return (
     <>
@@ -197,10 +202,12 @@ export default function UzbekistanPage() {
           label="Shaxmatchini topish"
           value={query}
           onChange={(value) => {
-            const next = new URLSearchParams(params);
-            if (value) next.set("q", value);
-            else next.delete("q");
-            setParams(next, { replace: true });
+            setParams((current) => {
+              const next = new URLSearchParams(current);
+              if (value) next.set("q", value);
+              else next.delete("q");
+              return next;
+            }, { replace: true });
           }}
         />
       </div>
@@ -248,9 +255,11 @@ export default function UzbekistanPage() {
           title="Shaxmatchi topilmadi"
           text="Ism yoki familiyaning bir qismini yozib ko‘ring."
           onAction={() => {
-            const next = new URLSearchParams(params);
-            next.delete("q");
-            setParams(next);
+            setParams((current) => {
+              const next = new URLSearchParams(current);
+              next.delete("q");
+              return next;
+            });
           }}
           action="Qidiruvni tozalash"
         />
@@ -269,10 +278,12 @@ export default function UzbekistanPage() {
             label="Turnir yoki shaxmatchini topish"
             value={eventQuery}
             onChange={(value) => {
-              const next = new URLSearchParams(params);
-              if (value) next.set("eventq", value);
-              else next.delete("eventq");
-              setParams(next, { replace: true, preventScrollReset: true });
+              setParams((current) => {
+                const next = new URLSearchParams(current);
+                if (value) next.set("eventq", value);
+                else next.delete("eventq");
+                return next;
+              }, { replace: true, preventScrollReset: true });
             }}
           />
           <TextField
@@ -373,9 +384,11 @@ export default function UzbekistanPage() {
             text="Boshqa yil yoki musobaqa turini tanlang, yoxud qidiruvni tozalang."
             action="Barcha musobaqalar"
             onAction={() => {
-              const next = new URLSearchParams(params);
-              for (const key of ["season", "kind", "eventq"]) next.delete(key);
-              setParams(next, { preventScrollReset: true });
+              setParams((current) => {
+                const next = new URLSearchParams(current);
+                for (const key of ["season", "kind", "eventq"]) next.delete(key);
+                return next;
+              }, { preventScrollReset: true });
             }}
           />
         )}

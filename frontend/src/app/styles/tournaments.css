@@ -389,7 +389,8 @@
 .tournament-crosstable .MuiTableRow-root.is-own {
   background: color-mix(in srgb, var(--green) 5%, var(--surface));
 }
-.tournament-crosstable .MuiTableRow-root:target {
+.tournament-crosstable .MuiTableRow-root:target,
+.tournament-crosstable .MuiTableRow-root:focus {
   outline: 2px solid var(--green);
   outline-offset: -2px;
 }
@@ -863,7 +864,7 @@ a.tournament-round-result:focus-visible {
   }
   .tournament-form.MuiDialogContent-root {
     gap: 16px;
-    padding-inline: 20px;
+    padding-inline: 16px;
     padding-top: 18px;
   }
   .tournament-time-presets strong {
@@ -927,5 +928,10 @@ a.tournament-round-result:focus-visible {
   }
   .tournament-form-pair {
     gap: 12px;
+  }
+  .tournament-form-pair .MuiSelect-select {
+    padding-left: 12px;
+    padding-right: 28px;
+    font-size: 13px;
   }
 }

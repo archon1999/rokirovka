@@ -1,7 +1,8 @@
+import { useQueuedSearchParams } from "../../shared/useQueuedSearchParams";
 import { pageIntros } from "../../shared/pageIntros";
 import { RatingsTableSkeleton } from "./ArchiveSkeletons";
 import { useEffect } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link } from "react-router";
 import {
   Alert,
   Button,
@@ -34,7 +35,7 @@ import {
 import type { WorldRatings } from "./types";
 
 export default function RatingsPage() {
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useQueuedSearchParams();
   const discipline = validDiscipline(params.get("discipline"));
   const category = params.get("category") === "women" ? "women" : "open";
   const expected = params.get("view") !== "official";
@@ -44,11 +45,13 @@ export default function RatingsPage() {
     `/ratings/?discipline=${discipline}&category=${category}`,
   );
   const update = (key: string, value: string, replace = false) => {
-    const next = new URLSearchParams(params);
-    if (value) next.set(key, value);
-    else next.delete(key);
-    if (key !== "page") next.delete("page");
-    setParams(next, { replace });
+    setParams((current) => {
+      const next = new URLSearchParams(current);
+      if (value) next.set(key, value);
+      else next.delete(key);
+      if (key !== "page") next.delete("page");
+      return next;
+    }, { replace });
   };
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -382,11 +385,13 @@ export default function RatingsPage() {
                   text="Qidiruv yoki federatsiya filtrini o‘zgartiring."
                   action="Filtrlarni tozalash"
                   onAction={() => {
-                    const next = new URLSearchParams(params);
-                    next.delete("q");
-                    next.delete("federation");
-                    next.delete("page");
-                    setParams(next);
+                    setParams((current) => {
+                      const next = new URLSearchParams(current);
+                      next.delete("q");
+                      next.delete("federation");
+                      next.delete("page");
+                      return next;
+                    });
                   }}
                 />
               )}

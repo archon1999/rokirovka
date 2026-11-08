@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import {
   Accordion,
@@ -408,7 +408,10 @@ export default function TournamentsPage() {
                           window.location.origin + `/play/tournaments/${id}`
                         }
                         slotProps={{
-                          htmlInput: { "aria-label": "Turnir taklif havolasi" },
+                          htmlInput: {
+                            "aria-label": "Turnir taklif havolasi",
+                            onFocus: (event: FocusEvent<HTMLInputElement>) => event.currentTarget.select(),
+                          },
                           input: {
                             readOnly: true,
                             endAdornment: (

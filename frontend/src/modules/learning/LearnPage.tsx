@@ -1,7 +1,8 @@
+import { useQueuedSearchParams } from "../../shared/useQueuedSearchParams";
 import { pageIntros } from "../../shared/pageIntros";
 import { CurriculumSkeleton } from "./LearningSkeletons";
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link } from "react-router";
 import { Button, MenuItem, Select, Paper, ButtonBase } from "@mui/material";
 import { useResource } from "../../shared/useResource";
 import { Empty, ErrorMessage, PageIntro, ProgressBar } from "../../shared/ui";
@@ -26,7 +27,7 @@ export default function LearnPage() {
     "/curriculum/",
     user?.id || 0,
   );
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useQueuedSearchParams();
   const requested = params.get("stage") || "all";
   const active = data?.some((stage) => stage.slug === requested)
     ? requested
@@ -51,11 +52,13 @@ export default function LearnPage() {
   const next = matchingLessons.find((lesson) => !lesson.completed);
   const total = lessons.length;
   const select = (slug: string) => {
-    const next = new URLSearchParams(params);
-    if (slug === "all") next.delete("stage");
-    else next.set("stage", slug);
-    setExpanded({});
-    setParams(next);
+    setParams((current) => {
+      const next = new URLSearchParams(current);
+      if (slug === "all") next.delete("stage");
+      else next.set("stage", slug);
+      setExpanded({});
+      return next;
+    });
   };
   return (
     <>
@@ -162,11 +165,13 @@ export default function LearnPage() {
                 label="Dars yoki mavzu"
                 value={query}
                 onChange={(value) => {
-                  const next = new URLSearchParams(params);
-                  if (value) next.set("q", value);
-                  else next.delete("q");
-                  setExpanded({});
-                  setParams(next, { replace: true });
+                  setParams((current) => {
+                    const next = new URLSearchParams(current);
+                    if (value) next.set("q", value);
+                    else next.delete("q");
+                    setExpanded({});
+                    return next;
+                  }, { replace: true });
                 }}
               />
               <span role="status">
@@ -222,10 +227,12 @@ export default function LearnPage() {
                 text="Boshqa mavzu bilan qidiring yoki tanlangan bosqichni o‘zgartiring."
                 action="Qidiruvni tozalash"
                 onAction={() => {
-                  const next = new URLSearchParams(params);
-                  next.delete("q");
-                  setExpanded({});
-                  setParams(next);
+                  setParams((current) => {
+                    const next = new URLSearchParams(current);
+                    next.delete("q");
+                    setExpanded({});
+                    return next;
+                  });
                 }}
               />
             )}

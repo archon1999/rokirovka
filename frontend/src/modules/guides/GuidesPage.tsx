@@ -1,8 +1,9 @@
+import { useQueuedSearchParams } from "../../shared/useQueuedSearchParams";
 import { pageIntros } from "../../shared/pageIntros";
 import { GuideCardsSkeleton, GuideReaderSkeleton } from "./GuideSkeletons";
 import { LetterSkeleton } from "../learning/LearningSkeletons";
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { Button, IconButton, LinearProgress, Tooltip } from "@mui/material";
 import { Disclosure } from "../../shared/Disclosure";
 import { useResource } from "../../shared/useResource";
@@ -22,17 +23,19 @@ function GuideCatalog() {
   const [saved, setSaved] = useState<Record<string, boolean>>({});
   const { data, loading, error, reload } =
     useResource<GuideSummary[]>("/guides/");
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useQueuedSearchParams();
   const categories = [...new Set(data?.map((guide) => guide.category))];
   const category = categories.includes(params.get("category") || "")
     ? params.get("category")!
     : "all";
   const query = params.get("q") || "";
   const selectCategory = (value: string) => {
-    const next = new URLSearchParams(params);
-    if (value === "all") next.delete("category");
-    else next.set("category", value);
-    setParams(next);
+    setParams((current) => {
+      const next = new URLSearchParams(current);
+      if (value === "all") next.delete("category");
+      else next.set("category", value);
+      return next;
+    });
   };
   const guides = data
     ?.map((guide) => ({ ...guide, saved: saved[guide.slug] ?? guide.saved }))
@@ -60,10 +63,12 @@ function GuideCatalog() {
           label="Qo‘llanmani qidiring"
           value={query}
           onChange={(value) => {
-            const next = new URLSearchParams(params);
-            if (value) next.set("q", value);
-            else next.delete("q");
-            setParams(next, { replace: true });
+            setParams((current) => {
+              const next = new URLSearchParams(current);
+              if (value) next.set("q", value);
+              else next.delete("q");
+              return next;
+            }, { replace: true });
           }}
         />
         <span role="status">

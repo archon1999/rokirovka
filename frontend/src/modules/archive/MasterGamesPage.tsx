@@ -1,7 +1,8 @@
+import { useQueuedSearchParams } from "../../shared/useQueuedSearchParams";
 import { pageIntros } from "../../shared/pageIntros";
 import { MasterGamesSkeleton } from "./ArchiveSkeletons";
 import { useEffect, useRef } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link } from "react-router";
 import {
   Button,
   MenuItem,
@@ -129,7 +130,7 @@ function GameCard({
 export default function MasterGamesPage() {
   const { data, loading, error, reload } =
     useResource<MasterGameCatalog>("/master-games/");
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useQueuedSearchParams();
   const collection = ["world", "uzbek"].includes(params.get("collection") || "")
     ? params.get("collection")!
     : "all";
@@ -177,13 +178,15 @@ export default function MasterGamesPage() {
     : 1;
   const displayed = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const update = (key: string, value: string) => {
-    const next = new URLSearchParams(params);
-    if (!value || value === "all" || value === "curated") next.delete(key);
-    else next.set(key, value);
-    if (key !== "page") next.delete("page");
-    if (key === "collection" && value !== "uzbek") next.delete("player");
-    if (key === "player" && value !== "all") next.set("collection", "uzbek");
-    setParams(next, { replace: key === "q" });
+    setParams((current) => {
+      const next = new URLSearchParams(current);
+      if (!value || value === "all" || value === "curated") next.delete(key);
+      else next.set(key, value);
+      if (key !== "page") next.delete("page");
+      if (key === "collection" && value !== "uzbek") next.delete("player");
+      if (key === "player" && value !== "all") next.set("collection", "uzbek");
+      return next;
+    }, { replace: key === "q" });
   };
   const featured = data?.games.find(
     (game) => game.slug === "morphy-opera-1858",
