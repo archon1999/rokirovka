@@ -187,8 +187,8 @@
   color: var(--green);
 }
 .home-training-top > span:nth-child(2) {
-  font-size: 13px;
-  letter-spacing: 0.09em;
+  font-size: var(--text-meta);
+  letter-spacing: 0;
   color: var(--muted);
 }
 .home-training-top > svg {
@@ -196,9 +196,9 @@
   color: var(--muted);
 }
 .home-training-card h3 {
-  font-size: 24px;
+  font-size: var(--text-card-title);
   margin-top: 24px;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.015em;
   position: relative;
 }
 .home-training-card p {
@@ -261,7 +261,7 @@
   gap: 20px;
 }
 .home-guide-grid .guide-card h3 {
-  font-size: 21px;
+  font-size: var(--text-card-title);
 }
 .home-guide-grid .guide-card-art {
   height: 125px;
@@ -552,9 +552,6 @@
   .home-training-card {
     padding: 21px;
   }
-  .home-training-card h3 {
-    font-size: 22px;
-  }
 }
 @media (max-width: 900px) {
   .home-hero {
@@ -591,9 +588,6 @@
     width: 37px;
     height: 37px;
   }
-  .home-training-card h3 {
-    font-size: 22px;
-  }
   .home-training-card p {
     font-size: 13px;
   }
@@ -602,9 +596,6 @@
   }
   .home-guide-grid .guide-card-copy {
     padding: 13px 17px 7px;
-  }
-  .home-guide-grid .guide-card h3 {
-    font-size: 19px;
   }
   .home-guide-grid .guide-card p {
     font-size: 15px;
@@ -699,7 +690,6 @@
     font-size: 13px;
   }
   .home-training-card h3 {
-    font-size: 24px;
     margin-top: 24px;
   }
   .home-training-card p {
@@ -735,9 +725,6 @@
   }
   .home-guide-grid .guide-card-copy {
     padding: 13px 22px 5px;
-  }
-  .home-guide-grid .guide-card h3 {
-    font-size: 22px;
   }
   .home-guide-grid .guide-card p {
     font-size: 15px;

@@ -1,4 +1,4 @@
-.main-container.analysis-main { padding-top: 16px; padding-bottom: 18px; }
+.main-container.analysis-main { padding-top: var(--header-gap); padding-bottom: 18px; }
 .analysis-tree-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 44px; padding: 2px 10px; gap: 0 8px; background: var(--subtle); flex-shrink: 0; }
 .analysis-tree-toolbar > span { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12px; }
 .analysis-tree-toolbar > .MuiButton-root { grid-column: 1 / -1; justify-self: start; font-size: 13px; min-height: 40px; padding: 5px 7px; }
@@ -155,7 +155,7 @@
   .analysis-engine-empty { min-height: 33px; padding: 6px 10px; flex-direction: row; gap: 7px; }
   .analysis-engine-empty > svg { width: 16px; height: 16px; margin: 0; }
   .analysis-engine-empty p { display: none; }
-  .main-container.analysis-main { padding-top: 12px; }
+  .main-container.analysis-main { padding-top: var(--header-gap); }
   .analysis-workbench { width: 100%; }
   .analysis-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--analysis-square) minmax(0, 1fr); gap: 12px; }
   .analysis-board-pane { width: calc(var(--analysis-square) + 34px); max-width: 100%; margin-inline: auto; }

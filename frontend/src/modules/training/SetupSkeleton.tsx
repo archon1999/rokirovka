@@ -1,4 +1,4 @@
-import { ButtonBase, FormControl, FormLabel, Paper, Typography } from "@mui/material";
+import { ButtonBase, FormControl, FormLabel, Paper } from "@mui/material";
 import {
   SkeletonLayout,
   SkBlock,
@@ -20,9 +20,7 @@ export function TopicsSkeleton() {
               <h3>
                 <SkText width="75%" />
               </h3>
-              <p>
-                <SkText lines={2} width="85%" />
-              </p>
+              {i !== 0 && <p><SkText width="85%" /></p>}
               <span className="setup-topic-count">
                 <SkText width={90} />
               </span>
@@ -40,9 +38,6 @@ export function SetupSkeleton({ puzzle = false }: { puzzle?: boolean }) {
     <SkeletonLayout>
       <div className="activity-setup">
         <aside className="setup-sidebar">
-          <Typography component="div" className="setup-section-label">
-            <SkText width={100} />
-          </Typography>
           <div className="setup-mode-group">
             {Array.from({ length: puzzle ? 6 : 4 }, (_, i) => (
               <ButtonBase
@@ -60,18 +55,15 @@ export function SetupSkeleton({ puzzle = false }: { puzzle?: boolean }) {
                   <strong>
                     <SkText width="90%" />
                   </strong>
-                  <span>
-                    <SkText width="80%" />
-                  </span>
                 </span>
-                <SkBlock width={17} height={17} />
+                <SkBlock className="setup-mode-status" width={17} height={17} />
               </ButtonBase>
             ))}
           </div>
-          <div className="setup-secondary-links">
+          {!puzzle && <div className="setup-secondary-links">
             <SkText width={120} />
             <SkText width={120} />
-          </div>
+          </div>}
         </aside>
         <Paper className="setup-card">
           <div className="setup-card-header">

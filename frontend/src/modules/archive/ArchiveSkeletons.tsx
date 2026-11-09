@@ -1,6 +1,9 @@
 import {
   ButtonBase,
+  InputAdornment,
+  MenuItem,
   Paper,
+  TextField,
   Table,
   TableHead,
   TableRow,
@@ -13,6 +16,7 @@ import {
   SkBlock,
   SkBoard,
   SkButton,
+  SkCopy,
   SkIntro,
   SkSectionTitle,
   SkText,
@@ -29,7 +33,7 @@ export function WorldTournamentsSkeleton() {
         </div>
         {[0, 1, 2].map((section) => (
           <div key={section}>
-            <div className="world-calendar-section-heading"><SkBlock width={190} height={26} /><SkText width={28} /></div>
+            <div className="world-calendar-section-heading"><SkBlock width={190} height={26} /></div>
             <Paper className="world-calendar">
               {[0, 1].map((row) => (
                 <div key={row} className="world-calendar-skeleton-row">
@@ -336,6 +340,30 @@ export function MasterRowsSkeleton({ count = 2 }: { count?: number }) {
   );
 }
 
+export function RatingsControlsSkeleton() {
+  return (
+    <>
+      <div className="ratings-controls">
+        {[["Klassik", "Rapid", "Blits"], ["Ochiq", "Ayollar"]].map((labels, i) => (
+          <div className="segmented-control" key={i}>
+            {labels.map((label) => <ButtonBase disabled key={label}><SkCopy>{label}</SkCopy></ButtonBase>)}
+          </div>
+        ))}
+      </div>
+      <div className="ratings-toolbar">
+        <TextField disabled type="search" label="Ism yoki FIDE ID"
+          slotProps={{ input: { startAdornment: <InputAdornment position="start"><SkBlock width={18} height={18} /></InputAdornment> } }} />
+        <TextField disabled select label="Federatsiya" value="all">
+          <MenuItem value="all"><SkCopy>Barcha davlatlar</SkCopy></MenuItem>
+        </TextField>
+        <div className="segmented-control rating-view">
+          {["Kutilayotgan", "Rasmiy oylik"].map((label) => <ButtonBase disabled key={label}><SkCopy>{label}</SkCopy></ButtonBase>)}
+        </div>
+      </div>
+    </>
+  );
+}
+
 export function RatingsTableSkeleton({
   expected = true,
 }: {
@@ -343,14 +371,6 @@ export function RatingsTableSkeleton({
 }) {
   return (
     <SkeletonLayout>
-      <div className="rating-table-caption">
-        <strong>
-          <SkText width={160} />
-        </strong>
-        <span>
-          <SkText width={360} />
-        </span>
-      </div>
       <DataTable panel={false} label="Reytinglar yuklanmoqda">
         <Table className="world-ratings-table">
           <TableHead>

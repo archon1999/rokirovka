@@ -253,7 +253,6 @@ export default function WorldTournamentsPage() {
               <section key={status} id={`tournaments-${status}`} aria-labelledby={`tournaments-${status}-title`}>
                 <div className="world-calendar-section-heading">
                   <h2 id={`tournaments-${status}-title`}>{label}</h2>
-                  <span>{groups.size} ta</span>
                 </div>
                 <Paper className="world-calendar">
                   {groups.size === 0 && <p className="world-calendar-empty">{query || uzbekOnly ? "Mos turnir topilmadi." : "Turnir yo‘q."}</p>}

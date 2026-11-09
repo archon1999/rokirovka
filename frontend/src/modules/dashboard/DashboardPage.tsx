@@ -30,7 +30,9 @@ export default function DashboardPage() {
   } = useSession();
   const [busy, setBusy] = useState(false);
   const notify = useToast();
-  const [displayName, setDisplayName] = useState("");
+  const [nameDraft, setNameDraft] = useState<{ userId: number; name: string } | null>(null);
+  const [savingName, setSavingName] = useState(false);
+  const displayName = user && nameDraft?.userId === user.id ? nameDraft.name : user?.name ?? "";
   const { data, loading, error, reload } = useResource<Dashboard>(
     user ? "/dashboard/" : null,
     user?.id || 0,
@@ -337,30 +339,35 @@ export default function DashboardPage() {
                 className="profile-name"
                 onSubmit={async (event) => {
                   event.preventDefault();
+                  if (savingName || !displayName.trim() || displayName.trim() === user.name) return;
+                  setSavingName(true);
                   try {
                     await api("/preferences/", {
                       method: "PATCH",
-                      body: JSON.stringify({ name: displayName }),
+                      body: JSON.stringify({ name: displayName.trim() }),
                     });
                     await refresh();
-                    setDisplayName("");
+                    setNameDraft(null);
                     notify("Ismingiz saqlandi.", "success");
                   } catch (error) {
                     notify((error as Error).message);
+                  } finally {
+                    setSavingName(false);
                   }
                 }}
               >
                 <TextField
                   size="small"
                   label="Ismingiz"
-                  placeholder={user.name}
                   value={displayName}
-                  onChange={(event) => setDisplayName(event.target.value)}
-                  inputProps={{ minLength: 2, maxLength: 80 }}
+                  onChange={(event) => setNameDraft({ userId: user.id, name: event.target.value })}
+                  autoComplete="name"
+                  disabled={savingName}
+                  slotProps={{ htmlInput: { minLength: 2, maxLength: 80 } }}
                   required
                 />
-                <Button type="submit" disabled={!displayName.trim()}>
-                  Saqlash
+                <Button type="submit" disabled={savingName || !displayName.trim() || displayName.trim() === user.name}>
+                  {savingName ? "Saqlanmoqda…" : "Saqlash"}
                 </Button>
               </form>
               <TextField

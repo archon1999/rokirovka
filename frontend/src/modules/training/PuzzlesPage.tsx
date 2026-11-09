@@ -27,7 +27,6 @@ const modes = [
   {
     key: "practice",
     title: "O‘z darajangizda",
-    subtitle: "Reyting va mavzular",
     description:
       "Birinchi urinish reytingga ta’sir qiladi. Vaqt cheklanmagan.",
     icon: "Target",
@@ -37,7 +36,6 @@ const modes = [
   {
     key: "storm",
     title: "Puzzle Storm",
-    subtitle: "3 daqiqa",
     description:
       "Ketma-ket to‘g‘ri yurishlar vaqt qo‘shadi. Har xato −10 soniya.",
     icon: "Zap",
@@ -47,7 +45,6 @@ const modes = [
   {
     key: "streak",
     title: "Puzzle Streak",
-    subtitle: "Birinchi xatogacha",
     description:
       "Birinchi xatoda mashq tugaydi. Vaqt cheklanmagan.",
     icon: "Flame",
@@ -57,7 +54,6 @@ const modes = [
   {
     key: "daily",
     title: "Kunlik masala",
-    subtitle: "Har kun yangi vaziyat",
     description:
       "Har kuni barchaga bir xil masala.",
     icon: "Sun",
@@ -67,7 +63,6 @@ const modes = [
   {
     key: "review",
     title: "Xatolarni takrorlash",
-    subtitle: "Oldingi xatolar",
     description:
       "Oldin xato yechgan masalalaringiz. Vaqt cheklanmagan.",
     icon: "RotateCcw",
@@ -236,13 +231,11 @@ function PuzzleSetup() {
               ...modes.map((mode) => ({
                 value: mode.key,
                 title: mode.title,
-                description: mode.subtitle,
                 icon: mode.icon,
               })),
               {
                 value: "race",
                 title: "Masalalar poygasi",
-                description: "2–8 kishi, bir xil vaziyatlar",
                 icon: "Users",
                 to: "/puzzles/race",
               },

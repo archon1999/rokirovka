@@ -661,34 +661,6 @@
   color: var(--green);
   text-align: right;
 }
-.rating-source-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px 24px;
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 20px;
-}
-.rating-source-bar > span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.rating-source-bar b {
-  font-weight: 500;
-}
-.rating-source-bar .MuiButton-root {
-  min-width: 32px;
-  padding: 4px;
-}
-.source-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--green);
-}
 .world-rating-panel {
   border: 0;
   border-radius: var(--panel-radius);
@@ -724,19 +696,6 @@
 .world-rating-panel .table-scroll {
   border: 0;
   border-radius: 0;
-}
-.rating-table-caption {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  justify-content: space-between;
-  padding: 0 24px 16px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.rating-table-caption strong {
-  color: var(--ink);
-  font-weight: 500;
 }
 .world-ratings-table {
   width: 100%;
@@ -1137,10 +1096,6 @@
   .ratings-toolbar .rating-view {
     margin-left: 0;
   }
-  .rating-table-caption {
-    padding-inline: 18px;
-    font-size: 13px;
-  }
   .world-ratings-table {
     min-width: 0;
     table-layout: fixed;
@@ -1207,13 +1162,6 @@
     font-size: 12px;
     font-weight: 400;
     white-space: nowrap;
-  }
-  .rating-source-bar {
-    font-size: 13px;
-    margin-bottom: 15px;
-  }
-  .rating-source-bar > span {
-    flex-wrap: wrap;
   }
   .rating-method-note {
     gap: 10px;

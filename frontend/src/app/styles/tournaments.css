@@ -929,9 +929,4 @@ a.tournament-round-result:focus-visible {
   .tournament-form-pair {
     gap: 12px;
   }
-  .tournament-form-pair .MuiSelect-select {
-    padding-left: 10px;
-    padding-right: 26px;
-    font-size: 14px;
-  }
 }

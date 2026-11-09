@@ -42,12 +42,24 @@
   color: var(--muted);
   margin-top: 5px;
 }
+.guide-reader-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  min-height: 44px;
+}
+.guide-reader-toolbar .back-link {
+  margin: 0;
+  min-height: 44px;
+}
 .guide-reader-grid {
   display: grid;
   grid-template-columns: minmax(0, 760px) 270px;
   justify-content: space-between;
   gap: 64px;
-  margin: 30px 0 0;
+  margin: 0;
 }
 .guide-article {
   min-width: 0;
@@ -61,16 +73,14 @@
   gap: 10px;
   font-size: 13px;
   color: var(--muted);
-  margin-bottom: 23px;
+  margin-bottom: 12px;
 }
 .guide-reader-icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  color: #36553d;
-  margin-right: 4px;
+  width: 18px;
+  height: 22px;
+  color: var(--green);
 }
 .reader-kicker > span:last-child {
   display: flex;
@@ -89,38 +99,8 @@
   font-size: 18px;
   line-height: 1.7;
   color: var(--muted);
-  margin-top: 23px;
+  margin: 16px 0 28px;
   max-width: 660px;
-}
-.reader-author {
-  display: flex;
-  gap: 11px;
-  align-items: center;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--line);
-  margin: 14px 0 38px;
-}
-.reader-author-mark {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--subtle);
-  color: var(--green);
-}
-.reader-author > div:first-child {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1;
-}
-.reader-author strong {
-  font-size: 13px;
-}
-.reader-author > div:first-child > span {
-  font-size: 13px;
-  color: var(--muted);
 }
 .reader-actions {
   display: flex;
@@ -324,7 +304,7 @@
 @media (max-width: 800px) {
   .guide-reader-grid {
     display: block;
-    margin-top: 25px;
+    margin-top: 0;
   }
   .reader-sidebar {
     display: none;
@@ -383,17 +363,6 @@
   .reader-kicker {
     font-size: 13px;
     gap: 7px;
-  }
-  .reader-author {
-    padding: 19px 0;
-    margin-top: 8px;
-    margin-bottom: 27px;
-  }
-  .reader-author strong {
-    font-size: 13px;
-  }
-  .reader-author > div:first-child > span {
-    font-size: 13px;
   }
   .reader-actions .MuiIconButton-root {
     width: 44px;
@@ -665,7 +634,7 @@
   color: var(--muted);
 }
 .guide-card h3 {
-  font-size: 18px;
+  font-size: var(--text-card-title);
   line-height: 1.5;
   letter-spacing: -0.025em;
   margin: 5px 0 9px;

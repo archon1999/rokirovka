@@ -225,18 +225,46 @@ function GuideReader({ slug }: { slug: string }) {
     );
   return (
     <>
-      <Link to="/guides" className="back-link">
-        <Icon name="ArrowLeft" size={15} />
-        Qo‘llanmalar
-      </Link>
+      <div className="guide-reader-toolbar">
+        <Link to="/guides" className="back-link">
+          <Icon name="ArrowLeft" size={15} />
+          Qo‘llanmalar
+        </Link>
+        <div className="reader-actions">
+          <Tooltip title={saved ? "Saqlanganlardan olish" : "Saqlash"}>
+            <IconButton
+              disabled={busy}
+              aria-pressed={saved}
+              aria-label={saved ? "Qo‘llanmani olib tashlash" : "Qo‘llanmani saqlash"}
+              onClick={save}
+            >
+              <Icon name={saved ? "Check" : "Bookmark"} size={19} />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title="Havolani nusxalash">
+            <IconButton
+              aria-label="Havolani nusxalash"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(window.location.href);
+                  notify("Qo‘llanma havolasi nusxalandi.", "success");
+                } catch {
+                  notify("Havolani brauzer manzil satridan nusxalang.", "info");
+                }
+              }}
+            >
+              <Icon name="Copy" size={18} />
+            </IconButton>
+          </Tooltip>
+        </div>
+      </div>
       <div className="guide-reader-grid">
         <article className="guide-article" ref={article}>
           <div className="reader-kicker">
             <span
               className="guide-reader-icon"
-              style={{ background: data.color }}
             >
-              <Icon name={data.icon} size={23} />
+              <Icon name={data.category === "Taktika" ? "Target" : data.icon} size={18} />
             </span>
             <span>{data.category}</span>
             <span className="reader-dot">·</span>
@@ -247,43 +275,6 @@ function GuideReader({ slug }: { slug: string }) {
           </div>
           <h1>{data.title}</h1>
           <p className="guide-lead">{data.summary}</p>
-          <div className="reader-author">
-            <div>
-              <strong>Rokirovka</strong>
-            </div>
-            <div className="reader-actions">
-              <Tooltip title={saved ? "Saqlanganlardan olish" : "Saqlash"}>
-                <IconButton
-                  disabled={busy}
-                  aria-pressed={saved}
-                  aria-label={
-                    saved ? "Qo‘llanmani olib tashlash" : "Qo‘llanmani saqlash"
-                  }
-                  onClick={save}
-                >
-                  <Icon name={saved ? "Check" : "Bookmark"} size={19} />
-                </IconButton>
-              </Tooltip>
-              <Tooltip title="Havolani nusxalash">
-                <IconButton
-                  aria-label="Havolani nusxalash"
-                  onClick={async () => {
-                    try {
-                      await navigator.clipboard.writeText(window.location.href);
-                      notify("Qo‘llanma havolasi nusxalandi.", "success");
-                    } catch {
-                      notify(
-                        "Havolani brauzer manzil satridan nusxalang.",
-                        "info",
-                      );
-                    }
-                  }}
-                >
-                  <Icon name="Copy" size={18} />
-                </IconButton>
-              </Tooltip>
-            </div>
-          </div>
           <Disclosure
             className="reader-mobile-toc"
             title={<><Icon name="Layers" size={17} /> Qo‘llanma mazmuni</>}

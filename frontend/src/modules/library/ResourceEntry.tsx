@@ -16,6 +16,9 @@ export function ResourceEntry({
   onSave: () => void;
 }) {
   const book = resource.kind === "book";
+  const language = resource.language.replace(/\b(EN|RU|UZ)\b/gi, (code) =>
+    ({ EN: "Inglizcha", RU: "Ruscha", UZ: "O‘zbekcha" })[code.toUpperCase()]!,
+  );
   return (
     <Paper
       component="article"
@@ -56,7 +59,7 @@ export function ResourceEntry({
         </div>
         <div className="resource-entry-meta">
           <span>{resource.level}</span>
-          <span>{resource.language}</span>
+          <span>{language}</span>
         </div>
         <p className="resource-entry-description">{resource.description}</p>
         <div className="resource-entry-topics">

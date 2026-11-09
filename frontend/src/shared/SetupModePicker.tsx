@@ -1,11 +1,10 @@
-import { Box, ButtonBase, Typography } from "@mui/material";
+import { Box, ButtonBase } from "@mui/material";
 import { Link } from "react-router";
 import { Icon } from "./Icon";
 
 export interface SetupMode {
   value: string;
   title: string;
-  description: string;
   icon: string;
   to?: string;
 }
@@ -25,9 +24,6 @@ export function SetupModePicker({
 }) {
   return (
     <Box className="setup-mode-picker">
-      <Typography component="h2" className="setup-section-label">
-        {label}
-      </Typography>
       <Box className="setup-mode-group" role="group" aria-label={label}>
         {modes.map((mode) => {
           const active = value === mode.value;
@@ -38,7 +34,6 @@ export function SetupModePicker({
               </span>
               <span className="setup-mode-copy">
                 <strong>{mode.title}</strong>
-                <span>{mode.description}</span>
               </span>
               <Icon
                 name={

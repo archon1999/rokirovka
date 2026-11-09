@@ -29,4 +29,5 @@ export const palettes = {
 export const typography = {
   body: '"Inter Variable", "Segoe UI", sans-serif',
   display: '"Source Serif 4 Variable", Georgia, serif',
+  size: { body: 16, ui: 14, meta: 13, card: 18 },
 };

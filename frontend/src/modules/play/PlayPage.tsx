@@ -31,25 +31,21 @@ const playModes: SetupMode[] = [
   {
     value: "computer",
     title: "Kompyuter bilan",
-    description: "Stockfish · 6 daraja",
     icon: "Swords",
   },
   {
     value: "friend",
     title: "Do‘st bilan",
-    description: "Havola yuborib taklif qiling",
     icon: "Users",
   },
   {
     value: "rated",
     title: "Raqib topish",
-    description: "Reytingli onlayn partiya",
     icon: "Trophy",
   },
   {
     value: "local",
     title: "Bir doskada",
-    description: "Ikki kishi, bitta qurilma",
     icon: "Grid2X2",
   },
 ];

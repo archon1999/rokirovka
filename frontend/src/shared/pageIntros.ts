@@ -14,7 +14,7 @@ export const pageIntros = {
   },
   "/glossary": {
     title: "Shaxmat atamalari",
-    description: "Inglizcha va ruscha muqobillari bilan.",
+    description: "",
   },
   "/master-games": {
     title: "Mashhur partiyalar",
@@ -23,8 +23,7 @@ export const pageIntros = {
   },
   "/ratings": {
     title: "Jahon reytingi",
-    description:
-      "FIDE Top 100 · klassik, rapid va blits.",
+    description: "",
   },
   "/uzbekistan": {
     title: "O‘zbekiston shaxmati",

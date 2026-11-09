@@ -14,7 +14,7 @@ h4 {
   letter-spacing: -0.035em;
 }
 .main-container {
-  padding-top: 36px;
+  padding-top: var(--header-gap);
 }
 .page-intro {
   padding-bottom: 0;
@@ -59,7 +59,7 @@ h4 {
   font-size: 21px;
 }
 .site-header {
-  margin: 12px auto 0;
+  margin: var(--header-gap) auto 0;
   width: min(var(--content-max-width), calc(100% - var(--content-gutter) * 2));
   height: 64px;
   border: 1px solid var(--line);
@@ -156,7 +156,7 @@ html[data-theme="dark"] .rank-3 {
   color: #dfbba1;
 }
 .home-hero {
-  padding: 28px 0 30px;
+  padding: 0 0 30px;
   gap: 70px;
 }
 .hero-art {
@@ -271,12 +271,12 @@ html[data-theme="dark"] .rank-3 {
 }
 @media (max-width: 768px) {
   .site-header {
-    margin-top: 8px;
+    margin-top: var(--header-gap);
     height: 60px;
     border-radius: 13px;
   }
   .main-container {
-    padding-top: 28px;
+    padding-top: var(--header-gap);
   }
   .page-intro {
     margin-bottom: 26px;
@@ -289,7 +289,7 @@ html[data-theme="dark"] .rank-3 {
     font-size: 23px;
   }
   .home-hero {
-    padding-block: 30px;
+    padding-block: 0 30px;
   }
   .hero-copy h1 {
     font-size: clamp(37px, 6vw, 52px);

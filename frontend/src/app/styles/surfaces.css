@@ -143,7 +143,6 @@ html[data-theme="dark"] .site-header {
 .guide-card-footer {
   border-color: transparent;
 }
-.reader-author,
 .guide-takeaways {
   border-color: transparent;
 }
@@ -250,8 +249,7 @@ html[data-theme="dark"] .site-header {
 .course-section-description {
   border-color: transparent;
 }
-.archive-section-nav,
-.rating-source-bar {
+.archive-section-nav {
   border-color: transparent;
 }
 .world-ratings-table th {

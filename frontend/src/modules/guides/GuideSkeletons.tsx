@@ -1,4 +1,4 @@
-import { Paper } from "@mui/material";
+import { IconButton, Paper } from "@mui/material";
 import {
   SkeletonLayout,
   SkBack,
@@ -59,12 +59,18 @@ export function GuideCardsSkeleton({
 export function GuideReaderSkeleton() {
   return (
     <SkeletonLayout>
-      <SkBack />
+      <div className="guide-reader-toolbar">
+        <SkBack />
+        <div className="reader-actions">
+          <IconButton disabled><SkBlock width={18} height={18} /></IconButton>
+          <IconButton disabled><SkBlock width={18} height={18} /></IconButton>
+        </div>
+      </div>
       <div className="guide-reader-grid">
         <article className="guide-article">
           <div className="reader-kicker">
             <span className="guide-reader-icon">
-              <SkBlock width={44} height={44} />
+              <SkBlock width={18} height={18} />
             </span>
             <SkText width={120} />
             <SkText width={80} />
@@ -75,17 +81,6 @@ export function GuideReaderSkeleton() {
           <p className="guide-lead">
             <SkText lines={1} mobileLines={2} width="85%" />
           </p>
-          <div className="reader-author">
-            <div>
-              <strong>
-                <SkText width={70} />
-              </strong>
-            </div>
-            <div className="reader-actions">
-              <SkBlock width={44} height={44} />
-              <SkBlock width={44} height={44} />
-            </div>
-          </div>
           <div className="reader-mobile-toc sk-toc-summary">
             <SkText width="70%" />
           </div>

@@ -28,9 +28,7 @@ import {
   disciplines,
   filterWorldRatings,
   ratingNumber,
-  ratingPeriod,
   validDiscipline,
-  checkedLabel,
 } from "./ratings";
 import type { WorldRatings } from "./types";
 
@@ -75,7 +73,6 @@ export default function RatingsPage() {
     Math.max(1, Math.floor(requestedPage)),
   );
   const visibleRows = rows.slice((currentPage - 1) * 25, currentPage * 25);
-  const checked = data && checkedLabel(data.checked_at);
   return (
     <>
       <PageIntro
@@ -95,23 +92,6 @@ export default function RatingsPage() {
           </Button>
         }
       />
-      <div className="rating-source-bar">
-        <span>
-          <span className="source-dot" /> FIDE reyting ro‘yxati{" "}
-          {data && <b>· {ratingPeriod(data.period)}</b>}
-        </span>
-        <span>
-          {checked ? `Tekshirildi: ${checked} · Toshkent` : "Manba yuklanmoqda"}
-          <Button
-            size="small"
-            onClick={reload}
-            disabled={loading}
-            aria-label="Reytinglarni qayta tekshirish"
-          >
-            <Icon name="RotateCcw" size={15} />
-          </Button>
-        </span>
-      </div>
       <Paper component="section" className="world-rating-panel">
         <div className="ratings-controls">
           <div className="segmented-control" aria-label="Reyting yo‘nalishi">
@@ -201,18 +181,6 @@ export default function RatingsPage() {
         ) : (
           data && (
             <>
-              <div className="rating-table-caption" role="status">
-                <strong>
-                  {rows.length
-                    ? `${(currentPage - 1) * 25 + 1}–${Math.min(currentPage * 25, rows.length)} / ${rows.length} shaxmatchi`
-                    : "0 shaxmatchi"}
-                </strong>
-                <span>
-                  {expected
-                    ? "Oylik Top 100 tarkibi · FIDE’ning kutilayotgan qiymatlari"
-                    : "O‘rin va reyting FIDE’ning rasmiy oylik ro‘yxatidan"}
-                </span>
-              </div>
               {rows.length ? (
                 <>
                   <DataTable panel={false} label="Jahon shaxmat reytingi">

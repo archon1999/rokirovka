@@ -57,9 +57,9 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
         letterSpacing: "-.015em",
         lineHeight: 1.4,
       },
-      body1: { fontSize: 16, lineHeight: 1.75 },
-      body2: { fontSize: 14, lineHeight: 1.7 },
-      caption: { fontSize: 13, lineHeight: 1.6 },
+      body1: { fontSize: typography.size.body, lineHeight: 1.75 },
+      body2: { fontSize: typography.size.ui, lineHeight: 1.7 },
+      caption: { fontSize: typography.size.meta, lineHeight: 1.6 },
       button: {
         fontSize: 14,
         fontWeight: 600,
@@ -80,6 +80,12 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
             "--font-body": typography.body,
             "--font-ui": typography.body,
             "--font-display": typography.display,
+            "--text-body": `${typography.size.body}px`,
+            "--text-ui": `${typography.size.ui}px`,
+            "--text-meta": `${typography.size.meta}px`,
+            "--text-card-title": `${typography.size.card}px`,
+            "--text-section-title": "clamp(23px, 2.2vw, 28px)",
+            "--text-page-title": "clamp(28px, 3.2vw, 40px)",
             "--motion-duration": `${duration}ms`,
             "--motion-easing": motion.easing,
           },
@@ -167,6 +173,17 @@ export function createAppTheme(dark: boolean, reducedMotion = false) {
         },
       },
       MuiInputLabel: { styleOverrides: { root: { fontSize: 16 } } },
+      MuiTextField: { defaultProps: { variant: "outlined", size: "small" } },
+      MuiSelect: {
+        defaultProps: { variant: "outlined", size: "small" },
+        styleOverrides: {
+          select: {
+            fontSize: 15,
+            padding: "12px 14px",
+            "@media (max-width: 680px)": { fontSize: 16 },
+          },
+        },
+      },
       MuiDatePicker: { defaultProps: { format: "DD.MM.YYYY" } },
       MuiTimePicker: { defaultProps: { ampm: false, format: "HH:mm" } },
       MuiDateTimePicker: {

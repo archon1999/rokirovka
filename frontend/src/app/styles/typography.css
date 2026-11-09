@@ -1,7 +1,7 @@
 /* Editorial headings; compact interface text and tabular chess numbers. */
 body {
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: var(--text-body);
   line-height: 1.65;
   letter-spacing: 0;
   font-optical-sizing: auto;
@@ -33,18 +33,18 @@ textarea {
   font-family: var(--font-ui);
 }
 .page-intro h1 {
-  font-size: clamp(28px, 3.2vw, 40px);
+  font-size: var(--text-page-title);
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
 .page-intro p {
-  font-size: 15px;
+  font-size: var(--text-ui);
   line-height: 1.7;
   max-width: 68ch;
 }
 .section-title h2 {
-  font-size: clamp(23px, 2.2vw, 28px);
+  font-size: var(--text-section-title);
   font-weight: 500;
   letter-spacing: -0.015em;
 }
@@ -58,7 +58,7 @@ textarea {
   text-wrap: balance;
 }
 .main-container.home-main {
-  padding-top: 0;
+  padding-top: var(--header-gap);
 }
 .hero-copy > p {
   font-size: 16px;
@@ -72,14 +72,14 @@ textarea {
   letter-spacing: -0.045em;
 }
 .guide-article > h1 {
-  font-size: clamp(34px, 4vw, 48px);
-  line-height: 1.18;
-  letter-spacing: -0.03em;
+  font-size: var(--text-page-title);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 .guide-article section > h2 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 30px;
+  font-size: var(--text-section-title);
 }
 .guide-article section > p,
 .lesson-article section > p {
@@ -87,8 +87,8 @@ textarea {
   line-height: 1.85;
 }
 .guide-lead {
-  font-size: 18px;
-  line-height: 1.8;
+  font-size: var(--text-body);
+  line-height: 1.75;
 }
 :is(
     .course-section,
@@ -165,8 +165,16 @@ textarea {
 .reader-kicker,
 .reader-meta,
 .guide-category,
+.guide-card-format,
+.resource-entry-meta,
+.resource-entry-topics,
+.home-training-top > span:nth-child(2),
 .home-players-source {
-  font-size: 12px;
+  font-size: var(--text-meta);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .MuiChip-root.pill {
   padding: 0;
@@ -239,10 +247,7 @@ textarea {
     line-height: 1.12;
   }
   .page-intro p {
-    font-size: 15px;
-  }
-  .guide-article section > h2 {
-    font-size: 27px;
+    font-size: var(--text-ui);
   }
   .guide-article section > p,
   .lesson-article section > p {

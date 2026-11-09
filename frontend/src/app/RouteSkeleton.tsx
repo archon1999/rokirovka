@@ -2,6 +2,7 @@ import { Paper } from "@mui/material";
 import { useLocation } from "react-router";
 import { useSession } from "./Session";
 import { pageIntros } from "../shared/pageIntros";
+import { Pill } from "../shared/ui";
 import {
   SkeletonLayout,
   SkBack,
@@ -30,6 +31,7 @@ import {
   PlayerCardsSkeleton,
   PlayerSkeleton,
   RatingsTableSkeleton,
+  RatingsControlsSkeleton,
   SeasonsSkeleton,
   WorldTournamentsSkeleton,
 } from "../modules/archive/ArchiveSkeletons";
@@ -111,7 +113,7 @@ export function RouteSkeleton() {
     <SkeletonLayout>
       <SkIntro
         {...pageIntros[pathname as keyof typeof pageIntros]}
-        action={pathname === "/play/tournaments" ? <div className="tournament-header-actions"><SkButton width={130} /><SkButton /></div> : [
+        action={pathname === "/puzzles" ? <Pill><SkText width={105} /></Pill> : pathname === "/play/tournaments" ? <div className="tournament-header-actions"><SkButton width={130} /><SkButton /></div> : [
           "/learn",
           "/library",
           "/uzbekistan",
@@ -157,26 +159,12 @@ export function RouteSkeleton() {
         <MasterGamesSkeleton series={params.has("series")} />
       )}
       {pathname === "/ratings" && (
-        <>
-          <div className="rating-source-bar">
-            <SkText width={280} />
-            <SkText width={260} />
-          </div>
-          <Paper className="world-rating-panel">
-            <div className="ratings-controls">
-              <SkBlock width={270} height={40} />
-              <SkBlock width={180} height={40} />
-            </div>
-            <div className="ratings-toolbar">
-              <SkBlock height={46} />
-              <SkBlock height={46} />
-              <SkBlock height={40} />
-            </div>
-            <RatingsTableSkeleton
-              expected={params.get("view") !== "official"}
-            />
-          </Paper>
-        </>
+        <Paper className="world-rating-panel">
+          <RatingsControlsSkeleton />
+          <RatingsTableSkeleton
+            expected={params.get("view") !== "official"}
+          />
+        </Paper>
       )}
       {pathname === "/uzbekistan" && (
         <>

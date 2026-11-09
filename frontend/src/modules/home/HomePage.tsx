@@ -39,7 +39,7 @@ const modes = [
     title: "O‘z darajangizda",
     text: "Darajangizga mos masalalar. Vaqt cheklanmagan.",
     icon: "Target",
-    tag: "REYTINGLI",
+    tag: "Reytingli",
     scene: "strategy" as ChessScene,
   },
   {
@@ -47,7 +47,7 @@ const modes = [
     title: "Puzzle Storm",
     text: "Ketma-ket to‘g‘ri yurishlar vaqt qo‘shadi. Xato −10 soniya.",
     icon: "Zap",
-    tag: "3 DAQIQA",
+    tag: "3 daqiqa",
     scene: "storm" as ChessScene,
   },
   {
@@ -55,7 +55,7 @@ const modes = [
     title: "Puzzle Streak",
     text: "Birinchi xatogacha. Vaqt cheklanmagan.",
     icon: "Flame",
-    tag: "BIR IMKONIYAT",
+    tag: "Bir imkoniyat",
     scene: "streak" as ChessScene,
   },
 ];

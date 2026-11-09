@@ -112,7 +112,7 @@
   font-weight: 500;
 }
 .library-guide-list .guide-card h3 {
-  font-size: 18px;
+  font-size: var(--text-card-title);
   line-height: 1.45;
   margin: 3px 0 5px;
 }
@@ -201,7 +201,7 @@
   flex: 1;
 }
 .resource-entry-heading h3 {
-  font-size: 20px;
+  font-size: var(--text-card-title);
   font-weight: 600;
   line-height: 1.45;
 }
@@ -396,9 +396,6 @@
     align-items: center;
     padding: 0;
   }
-  .library-guide-list .guide-card h3 {
-    font-size: 18px;
-  }
   .library-section .section-title h2,
   .library-group-heading h2 {
     font-size: 22px;
@@ -409,9 +406,6 @@
   }
   .resource-entry-heading {
     gap: 6px;
-  }
-  .resource-entry-heading h3 {
-    font-size: 18px;
   }
   .resource-entry-number {
     font-size: 13px;
