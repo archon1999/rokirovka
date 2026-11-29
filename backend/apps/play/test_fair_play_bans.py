@@ -5,7 +5,7 @@ from unittest.mock import Mock, patch
 
 import chess
 from django.core.management import call_command
-from django.test import TestCase
+from django.test import TestCase, TransactionTestCase
 from django.utils import timezone
 from rest_framework.test import APIClient
 
@@ -70,24 +70,30 @@ def sampled_games(player, opponents, *, verification="match"):
     return games
 
 
+class AutomaticWorkerTests(TransactionTestCase):
+    def test_worker_issues_once_with_dated_evidence_from_both_colors(self):
+        # The standalone worker recycles database connections between batches.
+        player = Account.objects.create_user(username="worker-player")
+        opponents = [Account.objects.create_user(username=f"worker-opponent-{n}") for n in range(3)]
+        games = sampled_games(player, opponents)
+        call_command("run_fair_play", "--once", verbosity=0)
+        call_command("run_fair_play", "--once", verbosity=0)
+        ban = FairPlayBan.objects.get()
+        self.assertEqual(ban.user_id, player.pk)
+        self.assertEqual(ban.expires_at - ban.issued_at, BAN_DURATION)
+        self.assertEqual(
+            (ban.evidence["matched"], ban.evidence["regular"], ban.evidence["opponents"]), (36, 36, 3)
+        )
+        self.assertEqual({g["game"] for g in ban.evidence["games"]}, {str(g.pk) for g in games})
+        self.assertFalse(issue_if_confirmed(player.pk))
+
+
 class AutomaticDecisionTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.player = Account.objects.create_user(username="tested-player")
         cls.opponents = [Account.objects.create_user(username=f"opponent-{n}") for n in range(3)]
         cls.games = sampled_games(cls.player, cls.opponents)
-
-    def test_worker_issues_once_with_dated_evidence_from_both_colors(self):
-        call_command("run_fair_play", "--once", verbosity=0)
-        call_command("run_fair_play", "--once", verbosity=0)
-        ban = FairPlayBan.objects.get()
-        self.assertEqual(ban.user_id, self.player.pk)
-        self.assertEqual(ban.expires_at - ban.issued_at, BAN_DURATION)
-        self.assertEqual(
-            (ban.evidence["matched"], ban.evidence["regular"], ban.evidence["opponents"]), (36, 36, 3)
-        )
-        self.assertEqual({g["game"] for g in ban.evidence["games"]}, {str(g.pk) for g in self.games})
-        self.assertFalse(issue_if_confirmed(self.player.pk))
 
     def test_slow_verification_can_resume_and_can_veto_the_entire_decision(self):
         FairPlaySample.objects.all().update(verification=None)

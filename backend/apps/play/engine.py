@@ -1,6 +1,7 @@
 import os
 import threading
-from contextlib import contextmanager
+from concurrent.futures import CancelledError
+from contextlib import contextmanager, suppress
 from pathlib import Path
 
 import chess.engine
@@ -8,6 +9,7 @@ from django.conf import settings
 from rest_framework.exceptions import APIException
 
 _slots = threading.BoundedSemaphore(2)
+_ENGINE_ERRORS = (chess.engine.EngineError, CancelledError, TimeoutError, OSError)
 
 
 class EngineUnavailable(APIException):
@@ -48,16 +50,19 @@ def engine_path():
 def engine():
     if not _slots.acquire(timeout=3):
         raise EngineUnavailable()
-    process = None
     try:
-        process = chess.engine.SimpleEngine.popen_uci(engine_path(), timeout=8)
-        process.configure({"Threads": 1, "Hash": 32})
-        yield process
-    except (chess.engine.EngineError, chess.engine.EngineTerminatedError, TimeoutError, OSError) as exc:
+        with chess.engine.SimpleEngine.popen_uci(engine_path(), timeout=8) as process:
+            try:
+                process.configure({"Threads": 1, "Hash": 32})
+                yield process
+            finally:
+                # A killed subprocess has already closed its protocol. The outer
+                # context still closes the transport and releases our local slot.
+                with suppress(*_ENGINE_ERRORS):
+                    process.quit()
+    except _ENGINE_ERRORS as exc:
         raise EngineUnavailable() from exc
     finally:
-        if process:
-            process.quit()
         _slots.release()
 
 
