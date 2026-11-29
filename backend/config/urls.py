@@ -23,6 +23,7 @@ urlpatterns = [
     path("api/admin/visitors/", visitor_report),
     path("api/admin/fair-play/", fair_play_views.review_queue),
     path("api/admin/fair-play/<uuid:pk>/review/", fair_play_views.acknowledge),
+    path("api/admin/fair-play/bans/<int:pk>/lift/", fair_play_views.lift_ban),
     path("api/session/guest/", accounts.guest),
     path("api/auth/register/", accounts.register),
     path("api/auth/login/", accounts.sign_in),

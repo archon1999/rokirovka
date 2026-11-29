@@ -10,6 +10,7 @@ from rest_framework.response import Response
 
 from common.api import integer, member
 
+from .fair_play_bans import lock_live_accounts, require_live_play
 from .models import Tournament, TournamentEntry
 from .services import export_pgn, finish, time_control
 from .tournament_state import complete, standings, start_round, synchronize
@@ -183,6 +184,9 @@ def collection(request):
     if not isinstance(participate, bool):
         raise ValidationError("Qatnashish sozlamasi noto‘g‘ri.")
     with transaction.atomic():
+        if participate:
+            lock_live_accounts([user.pk])
+            require_live_play(user)
         tournament = Tournament.objects.create(owner=user, **values)
         if participate:
             TournamentEntry.objects.create(tournament=tournament, user=user, rating=user.play_rating)
@@ -208,6 +212,8 @@ def detail(request, pk):
             if tournament.status not in ("registration", "active"):
                 raise ValidationError("Bu turnir yakunlangan.")
             if request.method == "POST":
+                lock_live_accounts([user.pk])
+                require_live_play(user)
                 if not can_join(tournament, entry):
                     raise ValidationError("Bu turnirga qo‘shilish vaqti tugagan.")
                 if not entry and tournament.entries.count() >= tournament.max_players:

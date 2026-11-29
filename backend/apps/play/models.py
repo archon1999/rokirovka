@@ -2,6 +2,7 @@ import uuid
 
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
 START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
 
@@ -49,6 +50,8 @@ class FairPlaySample(models.Model):
     fen = models.CharField(max_length=120)
     move = models.CharField(max_length=5)
     outcome = models.CharField(max_length=8, default="pending")
+    think_ms = models.PositiveIntegerField(null=True)
+    verification = models.CharField(max_length=8, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -64,6 +67,22 @@ class FairPlayReview(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["game", "white"], name="fairplay_game_side_review")]
+
+
+class FairPlayBan(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="fair_play_bans"
+    )
+    issued_at = models.DateTimeField(default=timezone.now)
+    expires_at = models.DateTimeField()
+    evidence = models.JSONField()
+    lifted_at = models.DateTimeField(null=True)
+    lifted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+"
+    )
+
+    class Meta:
+        indexes = [models.Index(fields=["user", "-issued_at"]), models.Index(fields=["expires_at"])]
 
 
 class MatchTicket(models.Model):

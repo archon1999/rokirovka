@@ -9,6 +9,7 @@ from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 
+from apps.play.fair_play_bans import active_bans
 from common.api import integer, member
 
 from .models import Account
@@ -31,6 +32,7 @@ def identity(user):
         "email": user.email,
         "is_guest": user.is_guest,
         "can_access_admin": user.can_access_admin,
+        "live_play_until": active_bans().filter(user=user).values_list("expires_at", flat=True).first(),
         "puzzle_rating": user.puzzle_rating,
         "play_rating": user.play_rating,
         "daily_goal": user.daily_goal,

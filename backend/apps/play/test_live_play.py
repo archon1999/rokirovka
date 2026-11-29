@@ -82,6 +82,25 @@ class PremoveTests(TestCase):
         self.assertEqual(game.moves, ["e2e4", "c7c5", "g1f3"])
         self.assertIsNone(game.premove)
 
+    def test_late_premove_is_not_sampled_as_a_deliberate_competitive_move(self):
+        board = chess.Board()
+        moves = (
+            "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 "
+            "a4b3 d7d6 c2c3 e8g8 h2h3 c6b8 d2d4 b8d7 b1d2 c8b7 a2a3"
+        ).split()
+        for move in moves:
+            board.push_uci(move)
+        Game.objects.filter(pk=self.game.pk).update(
+            mode="rated",
+            fen=board.fen(),
+            moves=moves,
+            revision=len(moves),
+            last_move_at=timezone.now() - timedelta(seconds=5),
+        )
+        game = set_premove(self.black, self.game.pk, "a6a5", len(moves) - 1)
+        self.assertEqual(game.moves[-1], "a6a5")
+        self.assertFalse(FairPlaySample.objects.filter(game=game).exists())
+
     def test_castling_and_underpromotion(self):
         for fen, pending, reply in [
             ("r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1", "e1g1", "a8b8"),

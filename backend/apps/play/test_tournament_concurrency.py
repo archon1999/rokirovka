@@ -10,7 +10,10 @@ from rest_framework.test import APIClient
 
 from apps.accounts.models import Account
 
-from .models import Game, Tournament, TournamentEntry
+from .fair_play_bans import issue_if_confirmed
+from .models import FairPlayBan, Game, Tournament, TournamentEntry
+from .services import settle_banned_players
+from .test_fair_play_bans import sampled_games
 from .tournament_state import tick_tournaments
 
 
@@ -76,6 +79,23 @@ class TournamentConcurrencyTests(TransactionTestCase):
         games = list(self.tournament.games.all())
         self.assertEqual(len(games), 2)
         self.assertEqual(len({user for game in games for user in (game.white_id, game.black_id)}), 4)
+
+    def test_concurrent_workers_and_online_admission_apply_one_ban(self):
+        player = self.users[0]
+        sampled_games(player, self.users[1:4])
+        results = self.concurrently(
+            [
+                lambda: bool(issue_if_confirmed(player.pk)),
+                lambda: bool(issue_if_confirmed(player.pk)),
+                lambda: self.request(player, "/api/games/", {"mode": "friend", "color": "white"}),
+            ]
+        )
+        self.assertCountEqual(results[:2], [True, False])
+        self.assertIn(results[2], (201, 403))
+        self.assertEqual(FairPlayBan.objects.filter(user=player).count(), 1)
+        settle_banned_players()
+        self.assertFalse(Game.objects.filter(white=player, status="waiting").exists())
+        self.assertEqual(self.request(player, "/api/games/", {"mode": "friend"}), 403)
 
     def test_multiple_workers_start_a_scheduled_round_once(self):
         self.fill()

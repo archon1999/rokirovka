@@ -5,6 +5,7 @@ from datetime import timedelta
 import chess
 import chess.pgn
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
@@ -13,6 +14,7 @@ from common.api import integer
 
 from .engine import computer_move
 from .fair_play import LIVE_MODES, sample_move
+from .fair_play_bans import active_bans, lock_live_accounts, require_live_play
 from .models import Game, MatchTicket
 
 
@@ -40,7 +42,14 @@ def finish(game, result, termination):
     game.premove = None
     game.ended_at = timezone.now()
     game.revision += 1
-    if game.rated and not game.ratings_applied and game.white_id and game.black_id:
+    if (
+        result != "*"
+        and termination != "fair_play"
+        and game.rated
+        and not game.ratings_applied
+        and game.white_id
+        and game.black_id
+    ):
         users = {
             u.pk: u
             for u in Account.objects.select_for_update()
@@ -58,7 +67,41 @@ def finish(game, result, termination):
         game.ratings_applied = True
 
 
-def expire_clock(game):
+def settle_restricted_game(game):
+    if game.mode not in LIVE_MODES or game.status not in ("waiting", "active"):
+        return False
+    restricted = set(
+        active_bans().filter(user_id__in=[game.white_id, game.black_id]).values_list("user_id", flat=True)
+    )
+    if not restricted:
+        return False
+    result = "*"
+    if game.mode == "tournament" and len(restricted) == 1 and game.white_id and game.black_id:
+        result = "0-1" if game.white_id in restricted else "1-0"
+    game.draw_offer_by = None
+    finish(game, result, "fair_play")
+    game.save()
+    return True
+
+
+def settle_banned_players():
+    banned = active_bans().values("user_id")
+    games = Game.objects.filter(
+        Q(white_id__in=banned) | Q(black_id__in=banned), mode__in=LIVE_MODES, status__in=("active", "waiting")
+    )
+    for pk in list(games.values_list("pk", flat=True)):
+        with transaction.atomic():
+            game = Game.objects.select_for_update().filter(pk=pk).first()
+            if game:
+                settle_restricted_game(game)
+    MatchTicket.objects.filter(user_id__in=banned, game__isnull=True).delete()
+
+
+def expire_clock(game, *, playing=False):
+    if playing and game.mode in LIVE_MODES and game.status == "active":
+        lock_live_accounts([game.white_id, game.black_id])
+    if settle_restricted_game(game):
+        return
     if game.status != "active" or game.mode == "local" or not game.last_move_at:
         return
     board = board_of(game)
@@ -184,6 +227,9 @@ def create_game(user, data):
     mode = data.get("mode", "computer")
     if mode not in ("computer", "friend", "local"):
         raise ValidationError("O‘yin rejimi noto‘g‘ri.")
+    if mode == "friend":
+        lock_live_accounts([user.pk])
+        require_live_play(user)
     color = data.get("color", "random")
     if color not in ("white", "black", "random"):
         raise ValidationError("Dona rangi noto‘g‘ri.")
@@ -217,6 +263,11 @@ def create_game(user, data):
 @transaction.atomic
 def join_game(user, pk):
     game = Game.objects.select_for_update().get(pk=pk)
+    if game.mode == "friend" and game.status == "waiting":
+        lock_live_accounts([user.pk, game.white_id, game.black_id])
+        require_live_play(user)
+        if settle_restricted_game(game):
+            return game
     if color_of(game, user):
         return game
     if game.mode != "friend" or game.status != "waiting" or game.tournament_id:
@@ -230,11 +281,12 @@ def join_game(user, pk):
     return game
 
 
-def play_turn(game, board, move):
+def play_turn(game, board, move, *, premove=False):
     queued = chess.Move.from_uci(game.premove) if game.premove else None
     game.premove = None
     moved_at = timezone.now()
-    sample_move(game, board, move)
+    if not premove:
+        sample_move(game, board, move, moved_at)
     apply_move(game, move, board, now=moved_at)
     if queued and game.status == "active" and queued in board.legal_moves:
         apply_move(game, queued, board, now=game.last_move_at)
@@ -243,11 +295,11 @@ def play_turn(game, board, move):
 @transaction.atomic
 def move_game(user, pk, uci, revision):
     game = Game.objects.select_for_update().get(pk=pk)
-    expire_clock(game)
     color = color_of(game, user)
     if not color:
         raise PermissionDenied("Bu o‘yinda siz ishtirokchi emassiz.")
-    if game.status == "finished" and game.termination in ("time", "no_show"):
+    expire_clock(game, playing=True)
+    if game.status == "finished" and game.termination in ("time", "no_show", "fair_play"):
         return game
     if game.status != "active":
         raise ValidationError("O‘yin hozir faol emas.")
@@ -280,7 +332,7 @@ def set_premove(user, pk, uci, ply):
         raise PermissionDenied("Bu partiyada siz ishtirokchi emassiz.")
     if game.mode not in LIVE_MODES:
         raise ValidationError("Bu rejimda serverga oldindan yurish berilmaydi.")
-    expire_clock(game)
+    expire_clock(game, playing=True)
     if game.status != "active" or (game.last_move_at and game.last_move_at > timezone.now()):
         return game
     board = board_of(game)
@@ -301,7 +353,7 @@ def set_premove(user, pk, uci, ply):
     # ordinary elapsed time in that case, and never carry intent to a later ply.
     if my_turn and current_ply == ply + 1:
         if move in board.legal_moves:
-            play_turn(game, board, move)
+            play_turn(game, board, move, premove=True)
             game.save()
         return game
     if my_turn or current_ply != ply:
@@ -324,7 +376,7 @@ def game_action(user, pk, action):
     color = color_of(game, user)
     if not color:
         raise PermissionDenied("Bu o‘yinda siz ishtirokchi emassiz.")
-    expire_clock(game)
+    expire_clock(game, playing=True)
     if game.status == "finished":
         return game
     if action == "cancel" and game.status == "waiting":
@@ -408,6 +460,7 @@ def find_match(user, data):
     )
     ticket = MatchTicket.objects.select_for_update().get(pk=ticket.pk)
     if ticket.game_id and ticket.game.status == "active":
+        require_live_play(user)
         return ticket.game
     candidate = (
         MatchTicket.objects.select_for_update(skip_locked=True)
@@ -418,9 +471,14 @@ def find_match(user, data):
             updated_at__gte=timezone.now() - timedelta(minutes=2),
         )
         .exclude(user=user)
+        .exclude(user_id__in=active_bans().values("user_id"))
         .order_by("updated_at")
         .first()
     )
+    lock_live_accounts([user.pk, candidate.user_id] if candidate else [user.pk])
+    require_live_play(user)
+    if candidate and active_bans().filter(user_id=candidate.user_id).exists():
+        candidate = None
     if candidate:
         white, black = random.sample([user, candidate.user], 2)
         game = Game.objects.create(

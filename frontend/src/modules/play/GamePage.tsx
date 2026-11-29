@@ -14,6 +14,7 @@ import {
   ButtonBase,
 } from "@mui/material";
 import { useSession } from "../../app/Session";
+import { uzbekDateTime } from "../../shared/date";
 import { api, post } from "../../shared/api";
 import { ErrorMessage, Pill } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
@@ -62,6 +63,9 @@ function GameWorkspace({ id }: { id: string }) {
   const latest = useRef({ id, revision: -1, time: "" });
   const moveList = useRef<HTMLDivElement>(null);
   const count = index ?? game?.moves.length ?? 0;
+  useEffect(() => {
+    if (game?.termination === "fair_play" && game.viewer_color) void refresh().catch(() => {});
+  }, [game?.termination, game?.viewer_color, refresh]);
   const receive = useCallback((incoming: Game) => {
     const last = latest.current;
     if (incoming.id !== last.id || incoming.revision < last.revision ||
@@ -534,6 +538,7 @@ function GameWorkspace({ id }: { id: string }) {
                     no_show: "Birinchi yurish vaqtida bajarilmadi",
                     withdrawal: "O‘yinchi turnirdan chiqdi",
                     tournament_cancelled: "Turnir bekor qilindi",
+                    fair_play: "Partiya halol o‘yin qoidalari asosida yakunlandi",
                     stalemate: "Pat",
                     insufficient_material: "Mot uchun dona yetarli emas",
                     agreement: "Kelishilgan durang",
@@ -542,6 +547,9 @@ function GameWorkspace({ id }: { id: string }) {
                   } as Record<string, string>
                 )[game.termination] || game.termination}
               </p>
+              {game.termination === "fair_play" && game.viewer_color && user?.live_play_until &&
+                Date.parse(user.live_play_until) > Date.now() &&
+                <p role="status">Jonli o‘yin siz uchun {uzbekDateTime(user.live_play_until)} gacha cheklangan (Toshkent vaqti).</p>}
               <Button
                 component={Link}
                 to={`/review/${id}`}

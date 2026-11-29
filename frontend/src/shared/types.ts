@@ -4,6 +4,7 @@ export interface User {
   email: string;
   is_guest: boolean;
   can_access_admin?: boolean;
+  live_play_until?: string | null;
   puzzle_rating: number;
   play_rating: number;
   daily_goal: number;

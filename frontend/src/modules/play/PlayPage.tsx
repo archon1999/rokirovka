@@ -25,7 +25,7 @@ import { authLink } from "../../shared/navigation";
 import { SetupModePicker, type SetupMode } from "../../shared/SetupModePicker";
 import { initialTimeControl, timePresets } from "./time-controls";
 import { useToast } from "../../app/providers/Toast";
-import { uzbekDate } from "../../shared/date";
+import { uzbekDate, uzbekDateTime } from "../../shared/date";
 
 const playModes: SetupMode[] = [
   {
@@ -57,7 +57,7 @@ const playTitles: Record<string, string> = {
 };
 
 export default function PlayPage() {
-  const { user, ensureUser, loading: sessionLoading } = useSession();
+  const { user, ensureUser, refresh, loading: sessionLoading } = useSession();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const mode = ["computer", "friend", "rated", "local"].includes(
@@ -81,6 +81,16 @@ export default function PlayPage() {
   const notify = useToast();
   const history = useResource<Game[]>(user ? "/games/" : null, user?.id || 0);
   const config = { mode, color, level, minutes, increment };
+  const liveMode = mode === "friend" || mode === "rated";
+  const until = liveMode && user?.live_play_until && Date.parse(user.live_play_until) > Date.now()
+    ? user.live_play_until : null;
+  useEffect(() => {
+    if (!until) return;
+    const update = () => { if (!document.hidden) void refresh().catch(() => {}); };
+    const timer = window.setInterval(update, 15000);
+    window.addEventListener("focus", update);
+    return () => { window.clearInterval(timer); window.removeEventListener("focus", update); };
+  }, [until, refresh]);
   useEffect(() => {
     if (!waiting) return;
     let cancelled = false;
@@ -98,6 +108,7 @@ export default function PlayPage() {
         if (!cancelled) {
           notify((e as Error).message);
           setWaiting(false);
+          void refresh().catch(() => {});
         }
       }
     }, 2500);
@@ -105,9 +116,9 @@ export default function PlayPage() {
       cancelled = true;
       clearInterval(timer);
     };
-  }, [waiting, minutes, increment, navigate, notify]);
+  }, [waiting, minutes, increment, navigate, notify, refresh]);
   const start = async () => {
-    if (creating.current || sessionLoading) return;
+    if (creating.current || sessionLoading || until) return;
     if (mode === "rated" && (!user || user.is_guest)) {
       navigate(
         authLink(
@@ -136,6 +147,7 @@ export default function PlayPage() {
       }
     } catch (e) {
       notify((e as Error).message);
+      if (liveMode) void refresh().catch(() => {});
     } finally {
       creating.current = false;
       setBusy(false);
@@ -192,7 +204,9 @@ export default function PlayPage() {
             <Typography component="h2" id="play-setup-title">
               {playTitles[mode]}
             </Typography>
-            {mode !== "computer" && (
+            {until ? (
+              <Typography component="p" role="status">Halol o‘yin tekshiruvi sababli jonli o‘yin {uzbekDateTime(until)} gacha cheklangan (Toshkent vaqti).</Typography>
+            ) : mode !== "computer" && (
               <Typography component="p">
                 {mode === "friend"
                   ? "O‘yin yaratilgach, taklif havolasi beriladi."
@@ -400,7 +414,7 @@ export default function PlayPage() {
                 type="submit"
                 variant="contained"
                 size="large"
-                disabled={busy || sessionLoading}
+                disabled={busy || sessionLoading || !!until}
               >
                 {busy
                   ? "Tayyorlanmoqda…"

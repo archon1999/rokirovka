@@ -38,7 +38,7 @@ def game_restricting_analysis(user):
     return None
 
 
-def sample_move(game, board, move):
+def sample_move(game, board, move, received_at):
     ply = len(game.moves) + 1
     if game.mode not in LIVE_MODES or not 13 <= ply <= 100:
         return
@@ -46,12 +46,20 @@ def sample_move(game, board, move):
         return
     if board.move_stack and board.is_capture(move) and board.peek().to_square == move.to_square:
         return
-    FairPlaySample.objects.create(game=game, ply=ply, white=board.turn, fen=board.fen(), move=move.uci())
+    think_ms = None
+    if game.mode in ("rated", "tournament") and game.initial_ms >= 180000 and game.last_move_at and ply >= 23:
+        elapsed = int((received_at - game.last_move_at).total_seconds() * 1000)
+        clock = game.white_ms if board.turn else game.black_ms
+        if 0 <= elapsed <= clock - 30000:
+            think_ms = elapsed
+    FairPlaySample.objects.create(
+        game=game, ply=ply, white=board.turn, fen=board.fen(), move=move.uci(), think_ms=think_ms
+    )
 
 
-def classify_sample(sample, process):
+def classify_sample(sample, process, nodes=24000):
     board = chess.Board(sample.fen)
-    lines = process.analyse(board, chess.engine.Limit(nodes=24000), multipv=2)
+    lines = process.analyse(board, chess.engine.Limit(nodes=nodes), multipv=2)
     if len(lines) < 2 or not lines[0].get("pv"):
         return "skip"
     best, second = (line["score"].pov(board.turn).score() for line in lines[:2])

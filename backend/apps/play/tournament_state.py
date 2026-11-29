@@ -5,6 +5,7 @@ from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
 
+from .fair_play_bans import active_bans, lock_live_accounts
 from .models import Game, Tournament, TournamentEntry
 from .services import expire_clock
 from .tournament_pairing import pair_round
@@ -102,9 +103,43 @@ def complete(tournament, reason="rounds_completed"):
     tournament.save()
 
 
+def withdraw_banned_entries(tournament):
+    entries = tournament.entries.filter(withdrawn=False, user_id__in=active_bans().values("user_id"))
+    if tournament.status == "registration":
+        changed, _ = entries.delete()
+    else:
+        changed = entries.update(withdrawn=True)
+    if changed:
+        tournament.revision += 1
+        tournament.save(update_fields=["revision"])
+
+
+def settle_banned_entries():
+    ids = (
+        TournamentEntry.objects.filter(
+            withdrawn=False,
+            user_id__in=active_bans().values("user_id"),
+            tournament__status__in=("registration", "active"),
+        )
+        .values_list("tournament_id", flat=True)
+        .distinct()
+    )
+    for pk in list(ids):
+        with transaction.atomic():
+            tournament = (
+                Tournament.objects.select_for_update()
+                .filter(pk=pk, status__in=("registration", "active"))
+                .first()
+            )
+            if tournament:
+                withdraw_banned_entries(tournament)
+
+
 def start_round(tournament):
     """Caller holds the tournament row lock, including when called by the worker."""
-    entries = list(tournament.entries.select_for_update().select_related("user"))
+    lock_live_accounts(tournament.entries.filter(withdrawn=False).values("user_id"))
+    withdraw_banned_entries(tournament)
+    entries = list(tournament.entries.select_related("user"))
     active = [entry for entry in entries if not entry.withdrawn]
     if len(active) < 2:
         if tournament.current_round:

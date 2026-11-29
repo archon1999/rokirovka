@@ -10,7 +10,10 @@ from django.utils import timezone
 
 from apps.play.engine import engine
 from apps.play.fair_play import REVIEW_WINDOW, score_next_sample
+from apps.play.fair_play_bans import active_bans, check_auto_bans
 from apps.play.models import FairPlaySample
+from apps.play.services import settle_banned_players
+from apps.play.tournament_state import settle_banned_entries
 
 
 class Command(BaseCommand):
@@ -26,6 +29,7 @@ class Command(BaseCommand):
             signal.signal(signal.SIGINT, lambda *_: stopping.set())
         heartbeat = Path(tempfile.gettempdir()) / "rokirovka-fair-play.heartbeat"
         next_cleanup = 0
+        next_ban_check = 0
         while not stopping.is_set():
             close_old_connections()
             processed = 0
@@ -40,6 +44,12 @@ class Command(BaseCommand):
                                 break
                             processed += 1
                             heartbeat.touch()
+                if time.monotonic() >= next_ban_check:
+                    more = check_auto_bans(heartbeat.touch)
+                    if active_bans().exists():
+                        settle_banned_players()
+                        settle_banned_entries()
+                    next_ban_check = time.monotonic() + (2 if more else 30)
                 heartbeat.touch()
             except Exception as exc:
                 if options["once"]:
