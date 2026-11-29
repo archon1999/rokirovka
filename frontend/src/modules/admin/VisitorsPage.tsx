@@ -11,6 +11,7 @@ import { authLink } from "../../shared/navigation";
 import { Empty, ErrorMessage, PageIntro } from "../../shared/ui";
 import { useResource } from "../../shared/useResource";
 import { visitorGrid, VisitorSkeleton } from "./VisitorSkeleton";
+import { FairPlayPanel } from "./FairPlayPanel";
 
 interface VisitorReport {
   guest_count: number;
@@ -147,6 +148,7 @@ export default function VisitorsPage() {
             <Metric title="Jami mehmon profillari" value={data.guest_count}
               detail={`Davr ichida ${count.format(data.new_guests)} ta yangi profil`} icon="Users" />
           </Box>
+          <FairPlayPanel />
           <section aria-labelledby="visitor-daily">
             <Typography variant="h2" id="visitor-daily" sx={{ mb: 1.5 }}>Kunlik faollik</Typography>
             <ReportTable label="Kunlik faollik" columns={["Sana", "Akkauntsiz tashrif", "Mehmon tashrifi", "Sahifa ko‘rishlari"]} maxHeight={340}>

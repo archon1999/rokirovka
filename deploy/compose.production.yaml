@@ -91,5 +91,29 @@ services:
       driver: json-file
       options: {max-size: "10m", max-file: "3"}
 
+  fair-play:
+    image: rokirovka-backend:${ROKIROVKA_RELEASE:?Set the release tag}
+    command: ["python", "manage.py", "run_fair_play"]
+    environment: *backend-env
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.path.getmtime('/tmp/rokirovka-fair-play.heartbeat') < 60"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
 volumes:
   postgres-data:

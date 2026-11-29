@@ -32,6 +32,7 @@ import { AnalysisImportDialog } from "./AnalysisImportDialog";
 import { AnalysisSourceNote } from "./AnalysisSourceNote";
 import { evaluationHeight } from "./analysis-model";
 import { useAnalysisSize } from "./useAnalysisSize";
+import { useAnalysisAccess } from "./useAnalysisAccess";
 import { BrowserStockfish, EngineSupportError } from "./engine/client";
 import { EngineSettingsPopover } from "./engine/EngineSettingsPopover";
 import { engineCacheKey, normalizeEngineSettings, readEngineSettings, type EngineSettings } from "./engine/settings";
@@ -121,7 +122,9 @@ export default function AnalysisPage() {
   const [source, setSource] = useState<AnalysisSource | null>(null);
   const fen = tree.nodes[tree.cursor].fen;
   const analysisKey = engineCacheKey(fen, engineSettings);
-  const lines = engineEnabled && engineResult?.fen === fen && engineResult.key === analysisKey ? engineResult.lines : [];
+  const access = useAnalysisAccess(engineEnabled && !loadingSource && !sourceError && !importing ? fen : null);
+  const mayAnalyze = engineEnabled && !!access && !access.game && !access.error;
+  const lines = mayAnalyze && engineResult?.fen === fen && engineResult.key === analysisKey ? engineResult.lines : [];
   const position = new Chess(fen);
   useLayoutEffect(() => {
     document.body.classList.toggle("analysis-focused", focusMode);
@@ -254,7 +257,7 @@ export default function AnalysisPage() {
     analysisRequest.current?.abort();
     analysisRequest.current = null;
     setBusy(false);
-    if (!engineEnabled || loadingSource || importing || sourceError || new Chess(fen).isGameOver()) return;
+    if (!mayAnalyze || new Chess(fen).isGameOver()) return;
     const cached = engineCache.current.get(analysisKey);
     if (cached) { setEngineResult({ fen, key: analysisKey, lines: cached }); return; }
     const controller = new AbortController();
@@ -283,7 +286,7 @@ export default function AnalysisPage() {
       }
     }, 300);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [fen, analysisKey, engineEnabled, loadingSource, importing, sourceError, engineRevision]);
+  }, [fen, analysisKey, mayAnalyze, engineRevision]);
   useEffect(() => {
     if (!playing || importing || loadingSource) return;
     if (index >= moves.length) { setPlaying(false); return; }
@@ -520,6 +523,12 @@ export default function AnalysisPage() {
   };
   const ended = position.isGameOver();
   const terminal = ended ? position.isCheckmate() ? "Mot" : position.isStalemate() ? "Pat · durang" : "Durang" : "";
+  let engineStatus = "Lokal tahlil";
+  if (access?.game) engineStatus = "Partiya davom etmoqda";
+  else if (access?.error) engineStatus = "Ulanish kutilmoqda";
+  else if (lines.length) engineStatus = `Chuqurlik ${lines[0].depth}${busy ? " · hisoblanmoqda" : ""}`;
+  else if (busy) engineStatus = "Stockfish yuklanmoqda…";
+  else if (engineEnabled) engineStatus = terminal || "Tahlil tayyorlanmoqda";
   const whiteHeight = ended ? position.isCheckmate() ? position.turn() === "b" ? 100 : 0 : 50 : evaluationHeight(lines[0]);
   const evaluation = ended ? position.isCheckmate() ? position.turn() === "b" ? "1–0" : "0–1" : "0.00" : lines[0] ? scoreText(lines[0].cp, lines[0].mate) : "—";
   const disabled = importing || loadingSource;
@@ -583,7 +592,7 @@ export default function AnalysisPage() {
           <section className={"analysis-engine" + (!engineEnabled ? " is-off" : "")} data-expanded={engineExpanded} aria-label="Stockfish tahlili">
             <div className="analysis-engine-heading">
               <span className={"analysis-engine-icon" + (engineEnabled ? " is-on" : "")}><Icon name="Cpu" size={21} /></span>
-              <div><strong>Stockfish 19 <small>1MB NNUE</small></strong><span aria-live="polite">{lines.length ? `Chuqurlik ${lines[0].depth}${busy ? " · hisoblanmoqda" : ""}` : busy ? "Engine yuklanmoqda…" : engineEnabled ? ended ? terminal : "Tahlil tayyorlanmoqda" : "Lokal tahlil"}</span></div>
+              <div><strong>Stockfish 19 <small>1MB NNUE</small></strong><span aria-live="polite">{engineStatus}</span></div>
               <Tooltip title="Tahlil sozlamalari"><IconButton size="small" aria-label="Tahlil sozlamalari" onClick={(event) => setSettingsAnchor(event.currentTarget)}><Icon name="Settings2" size={18} /></IconButton></Tooltip>
               {engineEnabled && lines.length > 1 && <Tooltip title={engineExpanded ? "Eng kuchli davomni qoldirish" : "Barcha davomlarni ko‘rsatish"}><IconButton className="analysis-engine-expand" size="small" aria-label={engineExpanded ? "Faqat eng kuchli Stockfish variantini ko‘rsatish" : "Barcha Stockfish variantlarini ko‘rsatish"} aria-expanded={engineExpanded} onClick={() => setEngineExpanded((value) => !value)}><Icon name={engineExpanded ? "ChevronUp" : "ChevronDown"} size={16} /></IconButton></Tooltip>}
               <Switch size="small" checked={engineEnabled} disabled={disabled || sourceError} onChange={(_, value) => { setError(""); if (value) analyze(); else setEngineEnabled(false); }} slotProps={{ input: { "aria-label": "Stockfish tahlilini yoqish" } }} />
@@ -591,7 +600,9 @@ export default function AnalysisPage() {
             <div className="analysis-engine-loading">{busy && <LinearProgress aria-label="Stockfish hisoblamoqda" />}</div>
             {engineError && <div className="analysis-engine-error" role="alert"><Icon name="CircleHelp" size={20} /><div><strong>Tahlil ishga tushmadi</strong><p>{engineError.message}</p><Button size="small" onClick={engineError.reload ? reloadAnalysis : analyze}><Icon name="RotateCcw" size={15} />{engineError.reload ? "Saqlab, qayta ochish" : "Qayta urinish"}</Button></div></div>}
             <div className="analysis-principal-lines">
-              {ended ? <div className="analysis-engine-empty"><Icon name={position.isCheckmate() ? "Flag" : "Swords"} size={23} /><strong>{terminal}</strong><p>Bu pozitsiyada davom yo‘q. Boshqa yurishga qayting.</p></div>
+              {access?.game ? <div className="analysis-engine-empty" role="status"><Icon name="ShieldCheck" size={20} /><strong>Jonli partiyangiz tugagach tahlil ochiladi.</strong><Button component={Link} to={`/play/${access.game}`}>Partiyaga qaytish</Button></div>
+                : access?.error ? <div className="analysis-engine-empty" role="status">{access.error}</div>
+                : ended ? <div className="analysis-engine-empty"><Icon name={position.isCheckmate() ? "Flag" : "Swords"} size={23} /><strong>{terminal}</strong><p>Bu pozitsiyada davom yo‘q. Boshqa yurishga qayting.</p></div>
                 : lines.length ? lines.map((line, i) => <div className="analysis-pv-line" key={i}>
                   <strong>{scoreText(line.cp, line.mate)}</strong>
                   <div className="analysis-pv-moves" role="group" aria-label={`Stockfish ${i + 1}-variant yurishlari`}>

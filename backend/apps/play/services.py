@@ -12,6 +12,7 @@ from apps.accounts.models import Account
 from common.api import integer
 
 from .engine import computer_move
+from .fair_play import LIVE_MODES, sample_move
 from .models import Game, MatchTicket
 
 
@@ -36,6 +37,7 @@ def finish(game, result, termination):
     if game.status == "finished":
         return
     game.status, game.result, game.termination = "finished", result, termination
+    game.premove = None
     game.ended_at = timezone.now()
     game.revision += 1
     if game.rated and not game.ratings_applied and game.white_id and game.black_id:
@@ -76,8 +78,8 @@ def expire_clock(game):
         game.save()
 
 
-def apply_move(game, move, board):
-    now = timezone.now()
+def apply_move(game, move, board, now=None):
+    now = now or timezone.now()
     if game.last_move_at and game.mode != "local":
         elapsed = max(0, int((now - game.last_move_at).total_seconds() * 1000))
         if board.turn:
@@ -96,6 +98,8 @@ def apply_move(game, move, board):
 
 def game_payload(game, user):
     board = board_of(game)
+    viewer = color_of(game, user)
+    turn = "white" if board.turn else "black"
     trial, san = chess.Board(game.start_fen), []
     for uci in game.moves:
         move = chess.Move.from_uci(uci)
@@ -133,8 +137,9 @@ def game_payload(game, user):
         "termination": game.termination,
         "white": player(game.white, "Oq"),
         "black": player(game.black, "Qora"),
-        "viewer_color": color_of(game, user),
-        "turn": "white" if board.turn else "black",
+        "viewer_color": viewer,
+        "turn": turn,
+        "premove": game.premove if game.status == "active" and viewer and viewer != turn else None,
         "white_ms": game.white_ms,
         "black_ms": game.black_ms,
         "last_move_at": game.last_move_at,
@@ -225,6 +230,16 @@ def join_game(user, pk):
     return game
 
 
+def play_turn(game, board, move):
+    queued = chess.Move.from_uci(game.premove) if game.premove else None
+    game.premove = None
+    moved_at = timezone.now()
+    sample_move(game, board, move)
+    apply_move(game, move, board, now=moved_at)
+    if queued and game.status == "active" and queued in board.legal_moves:
+        apply_move(game, queued, board, now=game.last_move_at)
+
+
 @transaction.atomic
 def move_game(user, pk, uci, revision):
     game = Game.objects.select_for_update().get(pk=pk)
@@ -249,12 +264,58 @@ def move_game(user, pk, uci, revision):
         raise ValidationError("Yurish noto‘g‘ri.")
     if move not in board.legal_moves:
         raise ValidationError("Bu yurish qoidalarga mos emas.")
-    apply_move(game, move, board)
+    play_turn(game, board, move)
     if game.mode == "computer" and game.status == "active":
         ai_move = computer_move(board, game.ai_level)
         apply_move(game, ai_move, board)
     game.save()
     return game
+
+
+@transaction.atomic
+def set_premove(user, pk, uci, ply):
+    game = Game.objects.select_for_update().get(pk=pk)
+    color = color_of(game, user)
+    if not color:
+        raise PermissionDenied("Bu partiyada siz ishtirokchi emassiz.")
+    if game.mode not in LIVE_MODES:
+        raise ValidationError("Bu rejimda serverga oldindan yurish berilmaydi.")
+    expire_clock(game)
+    if game.status != "active" or (game.last_move_at and game.last_move_at > timezone.now()):
+        return game
+    board = board_of(game)
+    my_turn = board.turn == (color == "white")
+    current_ply = len(game.moves)
+    if uci is None:
+        if not my_turn and current_ply == ply:
+            game.premove = None
+            game.save(update_fields=["premove"])
+        return game
+    if not isinstance(uci, str) or len(uci) not in (4, 5):
+        raise ValidationError("Yurish noto‘g‘ri.")
+    try:
+        move = chess.Move.from_uci(uci)
+    except ValueError:
+        raise ValidationError("Yurish noto‘g‘ri.")
+    # The opponent can move between the last poll and this request. Charge
+    # ordinary elapsed time in that case, and never carry intent to a later ply.
+    if my_turn and current_ply == ply + 1:
+        if move in board.legal_moves:
+            play_turn(game, board, move)
+            game.save()
+        return game
+    if my_turn or current_ply != ply:
+        return game
+    if board.color_at(move.from_square) == (color == "white"):
+        for opponent_move in list(board.legal_moves):
+            board.push(opponent_move)
+            possible = board.is_legal(move)
+            board.pop()
+            if possible:
+                game.premove = move.uci()
+                game.save(update_fields=["premove"])
+                return game
+    raise ValidationError("Bu yurishni oldindan belgilab bo‘lmaydi.")
 
 
 @transaction.atomic

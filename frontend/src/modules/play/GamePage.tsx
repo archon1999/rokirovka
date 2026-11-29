@@ -18,6 +18,7 @@ import { api, post } from "../../shared/api";
 import { ErrorMessage, Pill } from "../../shared/ui";
 import { Icon } from "../../shared/Icon";
 import Board from "../../shared/Board";
+import { optimisticFen } from "../../shared/board-motion";
 import { clockText, replayFen } from "./chess-utils";
 import type { Game } from "./types";
 import { usePageTitle } from "../../shared/usePageTitle";
@@ -31,6 +32,10 @@ import {
 
 export default function GamePage() {
   const { id } = useParams();
+  return <GameWorkspace key={id} id={id!} />;
+}
+
+function GameWorkspace({ id }: { id: string }) {
   const { user, ensureUser, refresh } = useSession();
   const notify = useToast();
   const [game, setGame] = useState<Game | null>(null);
@@ -47,19 +52,68 @@ export default function GamePage() {
   const [index, setIndex] = useState<number | null>(null);
   const [flipped, setFlipped] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [intent, setIntent] = useState<{ ply: number; move: string | null } | null>(null);
+  const computerReply = useRef<string | null>(null);
+  const queueRequest = useRef(Promise.resolve());
+  const queueVersion = useRef(0);
   const moving = useRef(false);
   const terminal = useRef(false);
-  const latest = useRef({ id: id || "", revision: -1 });
+  const latest = useRef({ id, revision: -1, time: "" });
   const moveList = useRef<HTMLDivElement>(null);
   const count = index ?? game?.moves.length ?? 0;
+  const receive = useCallback((incoming: Game) => {
+    const last = latest.current;
+    if (incoming.id !== last.id || incoming.revision < last.revision ||
+      (incoming.revision === last.revision && incoming.server_now < last.time)) return;
+    latest.current = { id: incoming.id, revision: incoming.revision, time: incoming.server_now };
+    terminal.current = incoming.status === "finished";
+    setError("");
+    setGame(incoming);
+    setOffset(Date.parse(incoming.server_now) - Date.now());
+  }, []);
+  const changePremove = useCallback((uci: string | null) => {
+    if (!game || !game.viewer_color) return;
+    const ply = game.moves.length;
+    if (game.mode === "computer") {
+      computerReply.current = uci;
+      setIntent({ ply, move: uci });
+      return;
+    }
+    const version = ++queueVersion.current;
+    setIntent({ ply, move: uci });
+    queueRequest.current = queueRequest.current.then(async () => {
+      if (latest.current.id !== id || version !== queueVersion.current) return;
+      try {
+        receive(await post<Game>(`/games/${id}/premove/`, { move: uci, ply }));
+      } catch (e) {
+        if (latest.current.id === id && version === queueVersion.current) notify((e as Error).message);
+      } finally {
+        if (latest.current.id === id && version === queueVersion.current) setIntent(null);
+      }
+    });
+  }, [game, id, notify, receive]);
+  const queued = game && intent?.ply === game.moves.length ? intent.move : game?.premove ?? null;
+  useEffect(() => {
+    if (!queued) return;
+    const cancel = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !document.querySelector('[role="dialog"]')) {
+        event.preventDefault();
+        changePremove(null);
+      }
+    };
+    window.addEventListener("keydown", cancel);
+    return () => window.removeEventListener("keydown", cancel);
+  }, [queued, changePremove]);
   const selectPosition = useCallback(
     (position: number | null) => {
       const total = game?.moves.length ?? 0;
+      if (position !== null && position < total && queued) changePremove(null);
       setIndex(
         position === null || position >= total ? null : Math.max(0, position),
       );
     },
-    [game?.moves.length],
+    [game?.moves.length, queued, changePremove],
   );
   useEffect(() => {
     if (!game) return;
@@ -91,24 +145,6 @@ export default function GamePage() {
     const element = moveList.current;
     if (element && index === null) element.scrollTop = element.scrollHeight;
   }, [game?.moves.length, index]);
-  const receive = useCallback((incoming: Game) => {
-    if (
-      incoming.id !== latest.current.id ||
-      incoming.revision < latest.current.revision
-    )
-      return;
-    setError("");
-    latest.current = { id: incoming.id, revision: incoming.revision };
-    terminal.current = incoming.status === "finished";
-    setGame((previous) =>
-      !previous ||
-      previous.id !== incoming.id ||
-      incoming.revision >= previous.revision
-        ? incoming
-        : previous,
-    );
-    setOffset(new Date(incoming.server_now).getTime() - Date.now());
-  }, []);
   useEffect(() => {
     let active = true;
     setGame(null);
@@ -117,7 +153,7 @@ export default function GamePage() {
     setFlipped(false);
     setConfirm(false);
     terminal.current = false;
-    latest.current = { id: id || "", revision: -1 };
+    latest.current = { id, revision: -1, time: "" };
     const controller = new AbortController();
     let loading = false;
     const load = () => {
@@ -141,6 +177,8 @@ export default function GamePage() {
     }, 200);
     return () => {
       active = false;
+      latest.current.id = "";
+      computerReply.current = null;
       controller.abort();
       clearInterval(poll);
       clearInterval(clock);
@@ -152,18 +190,29 @@ export default function GamePage() {
     setBusy(true);
     setError("");
     try {
-      receive(
-        await post<Game>(`/games/${id}/move/`, {
-          move: uci,
-          revision: game.revision,
-        }),
-      );
-      setIndex(null);
+      let position = game;
+      let next: string | null = uci;
+      while (next) {
+        setPreview(optimisticFen(position.fen, next));
+        const result: Game = await post<Game>(`/games/${id}/move/`, { move: next, revision: position.revision });
+        if (latest.current.id !== id) return;
+        receive(result);
+        // The computer's reply comes back in the same response as our move.
+        next = computerReply.current;
+        computerReply.current = null;
+        if (result.mode !== "computer" || result.status !== "active" ||
+          result.moves.length !== position.moves.length + 2 || !next || !optimisticFen(result.fen, next)) break;
+        position = result;
+        setIntent(null);
+      }
     } catch (e) {
       notify((e as Error).message);
     } finally {
       moving.current = false;
       setBusy(false);
+      setPreview(null);
+      computerReply.current = null;
+      if (game.mode === "computer") setIntent(null);
     }
   };
   const act = async (action: string) => {
@@ -227,7 +276,9 @@ export default function GamePage() {
       ? tournament.my_game
       : null;
   const fen =
-    index === null ? game.fen : replayFen(game.start_fen, game.moves, count);
+    index === null ? preview ?? game.fen : replayFen(game.start_fen, game.moves, count);
+  const canPremove = active && !!game.viewer_color && index === null && !confirm && readySeconds === 0 &&
+    (game.mode === "computer" ? !!preview : game.mode !== "local" && !myTurn && !busy);
   const orientation = flipped
     ? game.viewer_color === "black"
       ? "white"
@@ -350,9 +401,11 @@ export default function GamePage() {
                           : myTurn
                             ? "Sizning yurishingiz"
                             : "Raqibning yurishi"}
-              <small>
+              <small className={canPremove && !queued ? "premove-hint" : undefined}>
                 {index !== null && active
                   ? "Partiya davom etmoqda"
+                  : canPremove
+                    ? "Oldindan yurish mumkin"
                   : game.mode === "computer"
                     ? "Kompyuter bilan mashq"
                     : game.rated
@@ -374,6 +427,16 @@ export default function GamePage() {
               </Tooltip>
             )}
           </div>
+          {queued && active && index === null && (
+            <div className="game-premove">
+              <span role="status">Oldindan yurish <strong>{queued.slice(0, 2)} → {queued.slice(2, 4)}{queued[4]?.toUpperCase()}</strong></span>
+              <Tooltip title="Bekor qilish · Esc">
+                <IconButton aria-label="Oldindan yurishni bekor qilish" size="small" onClick={() => changePremove(null)}>
+                  <Icon name="X" size={17} />
+                </IconButton>
+              </Tooltip>
+            </div>
+          )}
           {active && firstMoveSeconds !== null && readySeconds === 0 && (
             <div className="game-first-move">
               <span>
@@ -612,9 +675,10 @@ export default function GamePage() {
             fen={fen}
             lastMove={game.moves[count - 1]}
             orientation={orientation}
-            onMove={move}
+            onMove={(uci) => { void move(uci); }}
+            premove={canPremove && game.viewer_color ? { color: game.viewer_color, queued, change: changePremove } : undefined}
             disabled={
-              !active || readySeconds > 0 || !myTurn || busy || index !== null
+              !canPremove && (!active || readySeconds > 0 || !myTurn || busy || index !== null || confirm)
             }
           />
           {playerCard(orientation === "white" ? "white" : "black")}

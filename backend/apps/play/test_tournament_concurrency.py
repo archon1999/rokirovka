@@ -87,6 +87,22 @@ class TournamentConcurrencyTests(TransactionTestCase):
         self.assertEqual(self.tournament.current_round, 1)
         self.assertEqual(self.tournament.games.count(), 2)
 
+    def test_premove_and_opponent_move_commit_once_in_either_order(self):
+        white, black = self.users[:2]
+        game = Game.objects.create(mode="friend", white=white, black=black, last_move_at=timezone.now())
+        path = f"/api/games/{game.pk}/"
+        results = self.concurrently(
+            [
+                lambda: self.request(white, path + "move/", {"move": "e2e4", "revision": 0}),
+                lambda: self.request(black, path + "premove/", {"move": "c7c5", "ply": 0}),
+            ]
+        )
+        self.assertEqual(results, [200, 200])
+        game.refresh_from_db()
+        self.assertEqual(game.moves, ["e2e4", "c7c5"])
+        self.assertIsNone(game.premove)
+        self.assertEqual(game.revision, 2)
+
     def test_duplicate_moves_and_cancellation_do_not_deadlock_or_overwrite_results(self):
         self.fill()
         self.assertEqual(self.request(self.owner, self.url + "advance/", {"expected_round": 0}), 200)

@@ -19,6 +19,7 @@ class Game(models.Model):
     fen = models.CharField(max_length=120, default=START_FEN)
     start_fen = models.CharField(max_length=120, default=START_FEN)
     moves = models.JSONField(default=list)
+    premove = models.CharField(max_length=5, null=True, editable=False)
     result = models.CharField(max_length=10, default="*")
     termination = models.CharField(max_length=40, blank=True)
     ai_level = models.PositiveSmallIntegerField(default=3)
@@ -39,6 +40,30 @@ class Game(models.Model):
     round = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     ended_at = models.DateTimeField(null=True, blank=True)
+
+
+class FairPlaySample(models.Model):
+    game = models.ForeignKey(Game, on_delete=models.CASCADE)
+    ply = models.PositiveSmallIntegerField()
+    white = models.BooleanField()
+    fen = models.CharField(max_length=120)
+    move = models.CharField(max_length=5)
+    outcome = models.CharField(max_length=8, default="pending")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["game", "ply"], name="fairplay_game_ply")]
+        indexes = [models.Index(fields=["outcome", "id"]), models.Index(fields=["created_at"])]
+
+
+class FairPlayReview(models.Model):
+    game = models.ForeignKey(Game, on_delete=models.CASCADE)
+    white = models.BooleanField()
+    reviewer = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
+    reviewed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["game", "white"], name="fairplay_game_side_review")]
 
 
 class MatchTicket(models.Model):

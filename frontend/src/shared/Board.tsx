@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Chessboard } from "react-chessboard";
 import { Chess, type Square } from "chess.js";
 import { Dialog, DialogContent, DialogTitle, Button } from "@mui/material";
-import { PIECE_MOVE_MS, optimisticFen, legalTargets } from "./board-motion";
+import { PIECE_MOVE_MS, optimisticFen, legalTargets, premoveTargets } from "./board-motion";
 
 interface Props {
   fen: string;
@@ -16,6 +16,11 @@ interface Props {
   lastMove?: string | null;
   bestMove?: string;
   bestMoves?: string[];
+  premove?: {
+    color: "white" | "black";
+    queued: string | null;
+    change: (move: string | null) => void;
+  };
 }
 export default function Board({
   fen,
@@ -29,6 +34,7 @@ export default function Board({
   lastMove,
   bestMove,
   bestMoves,
+  premove,
 }: Props) {
   const id = useId();
   const container = useRef<HTMLDivElement>(null);
@@ -49,12 +55,17 @@ export default function Board({
       return new Chess();
     }
   }, [displayFen]);
-  const targets = useMemo(() => disabled || optimistic || onSquare || hidePieces ? {} : legalTargets(game, selected), [game, selected, disabled, optimistic, onSquare, hidePieces]);
+  const isPremoving = !!premove;
+  const inputColor = premove ? (premove.color === "white" ? "w" : "b") : game.turn();
+  const targets = useMemo(() => {
+    if (disabled || optimistic || onSquare || hidePieces) return {};
+    return isPremoving ? premoveTargets(game, selected) : legalTargets(game, selected);
+  }, [game, selected, disabled, optimistic, onSquare, hidePieces, isPremoving]);
   useEffect(() => () => { submission.current += 1; }, []);
   useEffect(() => {
     setSelected(null);
     setPromotion(null);
-  }, [fen]);
+  }, [fen, isPremoving, disabled]);
   useEffect(() => {
     // The board library's draggable pieces are also focusable. Use one roving
     // square focus target and keep pointer drag behavior on those pieces.
@@ -90,6 +101,12 @@ export default function Board({
       backgroundImage:
         "radial-gradient(ellipse at center, #db6159 0%, #d65b5355 65%, transparent 80%)",
     };
+  if (premove?.queued) {
+    for (const start of [0, 2]) {
+      const square = premove.queued.slice(start, start + 2);
+      styles[square] = { ...styles[square], backgroundColor: "rgba(116, 121, 205, .64)", boxShadow: "inset 0 0 0 3px #555597" };
+    }
+  }
   const commitMove = (uci: string) => {
     if (disabled || pending.current || !onMove) return false;
     const target = optimisticFen(fen, uci);
@@ -113,6 +130,15 @@ export default function Board({
   };
   const tryMove = (from: string, to: string) => {
     if (disabled || pending.current || !onMove) return false;
+    if (premove) {
+      const piece = game.get(from as Square);
+      const possible = from === selected ? targets : premoveTargets(game, from);
+      if (piece?.color !== inputColor || !possible[to]) return false;
+      setSelected(null);
+      if (piece.type === "p" && (to[1] === "1" || to[1] === "8")) setPromotion({ from, to });
+      else premove.change(from + to);
+      return false; // Keep the piece on its actual square until the reply.
+    }
     const choices = game
       .moves({ square: from as Square, verbose: true })
       .filter((m) => m.to === to);
@@ -132,19 +158,18 @@ export default function Board({
       onSquare(square);
       return;
     }
-    if (selected && selected !== square) {
-      const possible = game
-        .moves({ square: selected as Square, verbose: true })
-        .some((m) => m.to === square);
-      if (possible) {
-        tryMove(selected, square);
-        return;
-      }
+    if (selected && targets[square]) {
+      tryMove(selected, square);
+      return;
     }
     const piece = game.get(square as Square);
-    setSelected(piece?.color === game.turn() && selected !== square ? square : null);
+    if (premove?.queued && !selected && (square === premove.queued.slice(2, 4) || piece?.color !== inputColor)) {
+      premove.change(null);
+    }
+    setSelected(piece?.color === inputColor && selected !== square ? square : null);
   };
   const keyboardSquare = (event: React.KeyboardEvent, square: string) => {
+    if (event.key === "Escape" && premove) setSelected(null);
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       event.stopPropagation();
@@ -178,9 +203,9 @@ export default function Board({
           boardOrientation: orientation,
           allowDragging: !disabled && !optimistic && !!onMove,
           dragActivationDistance: 6,
-          canDragPiece: ({ piece }) => piece.pieceType[0] === game.turn(),
+          canDragPiece: ({ piece }) => piece.pieceType[0] === inputColor,
           onPieceDrag: ({ square }) => { if (square) setSelected(square); },
-          allowDrawingArrows: true,
+          allowDrawingArrows: !isPremoving,
           arrows: [...new Set(bestMoves || (bestMove ? [bestMove] : []))].filter((move) => !!optimisticFen(displayFen, move)).map((move, rank) => ({ startSquare: move.slice(0, 2), endSquare: move.slice(2, 4), color: ["#3a8c78b8", "#597eada3", "#b58b4f9e", "#8b70a399", "#5d918b99"][rank % 5] })),
           animationDurationInMs:
             onSquare ||
@@ -234,6 +259,10 @@ export default function Board({
           onPieceDrop: ({ sourceSquare, targetSquare }) =>
             targetSquare ? tryMove(sourceSquare, targetSquare) : false,
           onSquareClick: ({ square }) => clickSquare(square),
+          onSquareRightClick: premove ? () => {
+            setSelected(null);
+            if (premove.queued) premove.change(null);
+          } : undefined,
         }}
       />
       <Dialog
@@ -256,8 +285,11 @@ export default function Board({
                 key={piece}
                 aria-label={title}
                 onClick={() => {
-                  if (promotion)
-                    commitMove(promotion.from + promotion.to + piece);
+                  if (promotion) {
+                    const uci = promotion.from + promotion.to + piece;
+                    if (premove) premove.change(uci);
+                    else commitMove(uci);
+                  }
                   setPromotion(null);
                 }}
               >

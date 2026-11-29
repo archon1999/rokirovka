@@ -8,9 +8,10 @@ from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 
-from common.api import member
+from common.api import integer, member
 
 from .engine import evaluate
+from .fair_play import game_restricting_analysis
 from .models import Game, MatchTicket
 from .services import (
     create_game,
@@ -22,6 +23,7 @@ from .services import (
     join_game,
     move_game,
     parse_pgn,
+    set_premove,
 )
 
 
@@ -54,6 +56,7 @@ def detail(request, pk):
 
 
 @api_view(["POST"])
+@transaction.atomic
 def join(request, pk):
     get_object_or_404(Game, pk=pk)
     user = member(request)
@@ -61,6 +64,7 @@ def join(request, pk):
 
 
 @api_view(["POST"])
+@transaction.atomic
 def move(request, pk):
     get_object_or_404(Game, pk=pk)
     user = member(request)
@@ -69,6 +73,18 @@ def move(request, pk):
 
 
 @api_view(["POST"])
+@transaction.atomic
+def premove(request, pk):
+    user = member(request)
+    get_object_or_404(Game, pk=pk)
+    ply = integer(request.data.get("ply"))
+    if ply < 0 or "move" not in request.data:
+        raise ValidationError("Doska holati va yurishni kiriting.")
+    return Response(game_payload(set_premove(user, pk, request.data["move"], ply), user))
+
+
+@api_view(["POST"])
+@transaction.atomic
 def action(request, pk):
     get_object_or_404(Game, pk=pk)
     user = member(request)
@@ -86,7 +102,8 @@ def pgn(request, pk):
 @api_view(["POST"])
 @throttle_classes([EngineThrottle])
 def analyze(request):
-    member(request)
+    if game_restricting_analysis(member(request)):
+        raise ValidationError("Jonli partiyangiz tugagach Stockfish tahlili ochiladi.")
     try:
         board = chess.Board(str(request.data.get("fen", "")))
     except ValueError:

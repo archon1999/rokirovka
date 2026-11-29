@@ -5,7 +5,7 @@ from apps.accounts import views as accounts
 from apps.accounts.admin_views import admin_dashboard, visitor_report
 from apps.accounts.visits import record_visit
 from apps.archive import views as archive
-from apps.play import reviews, tournaments
+from apps.play import fair_play_views, reviews, tournaments
 from apps.play import views as play
 from apps.training import drills, races, studies
 from apps.training import views as training
@@ -21,6 +21,8 @@ urlpatterns = [
     path("api/session/", accounts.session_view),
     path("api/visits/", record_visit),
     path("api/admin/visitors/", visitor_report),
+    path("api/admin/fair-play/", fair_play_views.review_queue),
+    path("api/admin/fair-play/<uuid:pk>/review/", fair_play_views.acknowledge),
     path("api/session/guest/", accounts.guest),
     path("api/auth/register/", accounts.register),
     path("api/auth/login/", accounts.sign_in),
@@ -47,9 +49,11 @@ urlpatterns = [
     path("api/games/<uuid:pk>/", play.detail),
     path("api/games/<uuid:pk>/join/", play.join),
     path("api/games/<uuid:pk>/move/", play.move),
+    path("api/games/<uuid:pk>/premove/", play.premove),
     path("api/games/<uuid:pk>/action/", play.action),
     path("api/games/<uuid:pk>/pgn/", play.pgn),
     path("api/analysis/", play.analyze),
+    path("api/analysis/access/", fair_play_views.analysis_access),
     path("api/studies/", studies.catalog),
     path("api/studies/<slug:slug>/", studies.lesson_detail),
     path("api/study-sessions/<uuid:pk>/", studies.session_detail),

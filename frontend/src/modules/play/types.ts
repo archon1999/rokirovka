@@ -11,6 +11,7 @@ export interface Game {
   fen: string;
   start_fen: string;
   moves: string[];
+  premove?: string | null;
   san: string[];
   result: string;
   termination: string;

@@ -42,5 +42,12 @@ services:
     depends_on:
       db: {condition: service_healthy}
     restart: unless-stopped
+  fair-play:
+    image: rokirovka-backend:local
+    command: ["python", "manage.py", "run_fair_play"]
+    environment: *backend-env
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
 volumes:
   postgres-data:
