@@ -466,3 +466,9 @@ kbd {
     display: block;
   }
 }
+
+@media (max-width: 360px) {
+  .site-header .header-inner { width: calc(100% - 12px); gap: 4px; }
+  .site-header .brand { font-size: 19px; gap: 3px; }
+  .site-header .header-actions .header-login { margin-inline: 0; padding-inline: 7px; }
+}
