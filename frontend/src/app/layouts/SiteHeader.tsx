@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import { SkeletonLayout, SkBlock } from "../../shared/LoadingSkeleton";
 import { Brand } from "../../shared/Brand";
+import { WinterMenu } from "../../shared/WinterMenu";
 import { ThemeButton } from "../../shared/ThemeButton";
 import { Icon } from "../../shared/Icon";
 import { authLink } from "../../shared/navigation";
@@ -89,6 +90,7 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
                 <Icon name="Search" size={19} />
               </IconButton>
             </Tooltip>
+            <WinterMenu />
             <ThemeButton className="header-theme-toggle" />
             <span className="header-action-separator" />
             {loading ? (
