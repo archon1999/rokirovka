@@ -444,20 +444,19 @@ kbd {
     display: none;
   }
 }
-@media (max-width: 360px) {
-  .brand {
-    font-size: 21px;
+@media (max-width: 420px) {
+  .site-header .header-inner {
+    width: calc(100% - 12px);
+    gap: 4px;
   }
-  .header-inner {
-    width: calc(100% - 22px);
-    gap: 6px;
+  .site-header .brand {
+    font-size: 19px;
+    gap: 3px;
   }
-  .header-actions > .MuiIconButton-root {
+  .site-header .header-actions .header-login {
     width: 44px;
-  }
-  .header-login {
-    width: 44px;
-    padding: 9px !important;
+    margin-inline: 0;
+    padding-inline: 7px;
   }
   .header-login > span {
     display: none;
@@ -467,8 +466,12 @@ kbd {
   }
 }
 
-@media (max-width: 360px) {
-  .site-header .header-inner { width: calc(100% - 12px); gap: 4px; }
-  .site-header .brand { font-size: 19px; gap: 3px; }
-  .site-header .header-actions .header-login { margin-inline: 0; padding-inline: 7px; }
+@media (max-width: 340px) {
+  .site-header .brand {
+    min-height: 44px;
+  }
+
+  .site-header .brand .brand-mark {
+    display: none;
+  }
 }
