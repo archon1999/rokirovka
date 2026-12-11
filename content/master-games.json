@@ -1,5 +1,195 @@
 [
   {
+    "slug": "sindarov-gukesh-2026-world-championship-13",
+    "white": "Javohir Sindarov",
+    "black": "Gukesh Dommaraju",
+    "date": "2026-12-10",
+    "year": 2026,
+    "result": "1/2-1/2",
+    "event_slug": "world-championship-2026",
+    "pgn": "[Event \"FIDE Jahon chempionligi bahsi 2026\"]\n[Site \"Jeneva, Shveytsariya\"]\n[Date \"2026.12.10\"]\n[Round \"13\"]\n[White \"Javohir Sindarov\"]\n[Black \"Gukesh Dommaraju\"]\n[Result \"1/2-1/2\"]\n[WhiteElo \"2782\"]\n[BlackElo \"2710\"]\n[WhiteFideId \"14205483\"]\n[BlackFideId \"46616543\"]\n[TimeControl \"120'/40m + 30'/end, 30/move from move 41\"]\n[ECO \"B22\"]\n\n1. e4 c5 2. c3 Nf6 3. e5 Nd5 4. Nf3 Nc6 5. d4 d6 6. Bc4 Nb6 7. Bb5 cxd4 8. cxd4\na6 9. Bxc6+ bxc6 10. O-O Bg4 11. h3 Bh5 12. Nc3 e6 13. Ne4 d5 14. Ng3 Bg6 15.\nBg5 Qd7 16. Rc1 h6 17. Be3 Nc4 18. Qe2 Be7 19. b3 Nxe3 20. Qxe3 O-O 21. Ne2\nRfc8 22. Nf4 Bh7 23. Nd3 Bxd3 24. Qxd3 c5 25. dxc5 Bxc5 26. Rc2 Ba3 27. Rxc8+\nQxc8 28. g4 g6 29. Re1 a5 30. Kg2 Bf8 31. Re2 Ra7 32. Rc2 Rc7 33. Rxc7 Qxc7 34.\nQb5 Bb4 35. Qe2 Kg7 36. Nd4 g5 37. Nb5 Qc6 38. a4 Kg8 39. Qf3 Bf8 40. Qe3 Bg7\n41. Nd6 Qc7 42. Qe2 Qc3 43. Qb5 Qxe5 44. Qe8+ Kh7 45. Qd7 d4 46. Nxf7 Qe4+ 47.\nKg1 d3 48. Nd8 Qe1+ 49. Kg2 d2 50. Nxe6 Qe4+ 51. Kh2 Qe5+ 52. Kg2 Qe4+ 53. Kh2\nQe5+ 54. Kg2 d1=Q 55. Nxg5+ hxg5 56. Qxd1 Qe4+ 57. f3 Qd4 58. Qc2+ Kh6 59. h4\ngxh4 60. Qc1+ Kh7 61. Qg5 Bf6 62. Qxa5 Be5 63. Qe1 Qb2+ 64. Kf1 Qh2 65. Qe4+\nKg7 66. f4 Qh3+ 67. Kf2 Qg3+ 68. Kf1 Qh3+ 69. Kf2 1/2-1/2",
+    "summary": "Gukeshning d-piyodasi farzinga aylandi. Sindarov 55.Nxg5+ dan keyin yangi farzinni oldi va farzinli endshpilda durangga erishdi. Shu yarim ochko unga jahon chempionligini olib keldi.",
+    "source_url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-13/S4C6oJ1k/KZhwFyVX",
+    "player_fide_ids": [
+      "14205483"
+    ],
+    "details": {
+      "title": "Chempionlikni hal qilgan durang",
+      "event_name": "FIDE Jahon chempionligi bahsi 2026",
+      "site": "Jeneva, Shveytsariya",
+      "round": "13-partiya",
+      "topics": [
+        "calculation",
+        "endgame"
+      ],
+      "question": "Qora piyoda d1 da farzinga aylandi. Oq yangi farzinni olishdan oldin qaysi shaxni berishi kerak?",
+      "focus_ply": 108,
+      "speed": "classical",
+      "source_label": "Lichess · turnir translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "FIDE · chempionlik lahzasi",
+          "url": "https://www.youtube.com/watch?v=Ss6zY0O4pgE"
+        }
+      ],
+      "original_date": "2026.12.10",
+      "checked_on": "2026-12-11",
+      "order": -5
+    }
+  },
+  {
+    "slug": "gukesh-sindarov-2026-world-championship-12",
+    "white": "Gukesh Dommaraju",
+    "black": "Javohir Sindarov",
+    "date": "2026-12-08",
+    "year": 2026,
+    "result": "0-1",
+    "event_slug": "world-championship-2026",
+    "pgn": "[Event \"FIDE Jahon chempionligi bahsi 2026\"]\n[Site \"Jeneva, Shveytsariya\"]\n[Date \"2026.12.08\"]\n[Round \"12\"]\n[White \"Gukesh Dommaraju\"]\n[Black \"Javohir Sindarov\"]\n[Result \"0-1\"]\n[WhiteElo \"2710\"]\n[BlackElo \"2782\"]\n[WhiteFideId \"46616543\"]\n[BlackFideId \"14205483\"]\n[TimeControl \"120'/40m + 30'/end, 30/move from move 41\"]\n[ECO \"C42\"]\n\n1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. Nc3 Nxc3 6. dxc3 Nc6 7. Be3 Bf5\n8. Qd5 Qd7 9. O-O-O Be7 10. h4 a6 11. Kb1 h6 12. Re1 Be6 13. Qd2 O-O-O 14. Nd4\nNxd4 15. Bxd4 Rhg8 16. c4 h5 17. b3 g6 18. f3 Rde8 19. Qf2 Kb8 20. Be2 Qd8 21.\ng4 Bf6 22. Bd3 Bd7 23. Reg1 Bc6 24. Rh3 Qe7 25. Kc1 Qe6 26. Kd2 Be5 27. c3 Bf4+\n28. Kc2 Re7 29. Rhh1 Rge8 30. gxh5 gxh5 31. Rg7 Bd7 32. Qg2 c5 33. Bf2 Qe2+ 0-1",
+    "summary": "Sindarov ruscha himoyada ikki ruxini e-vertikaliga joyladi. 33...Qe2+ dan keyin Gukesh taslim bo‘ldi va umumiy hisob 7–5 ga chiqdi.",
+    "source_url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-12/vRbnvNEi/AiVxfFne",
+    "player_fide_ids": [
+      "14205483"
+    ],
+    "details": {
+      "title": "Qora donalarda muhim g‘alaba",
+      "event_name": "FIDE Jahon chempionligi bahsi 2026",
+      "site": "Jeneva, Shveytsariya",
+      "round": "12-partiya",
+      "topics": [
+        "attack",
+        "calculation"
+      ],
+      "question": "Qora farzin qaysi katakka kelib shax beradi? Ruxlar shohning chekinish yo‘llarini qanday cheklab turibdi?",
+      "focus_ply": 65,
+      "speed": "classical",
+      "source_label": "Lichess · turnir translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "FIDE · 12-partiya hisoboti",
+          "url": "https://worldchampionship.fide.com/news/game-12-sindarov-scores-crucial-birthday-victory-MCLF3XK7YTGRDVJPFBZDOAHSPR6M"
+        }
+      ],
+      "original_date": "2026.12.08",
+      "checked_on": "2026-12-11",
+      "order": -4
+    }
+  },
+  {
+    "slug": "gukesh-sindarov-2026-world-championship-6",
+    "white": "Gukesh Dommaraju",
+    "black": "Javohir Sindarov",
+    "date": "2026-11-30",
+    "year": 2026,
+    "result": "0-1",
+    "event_slug": "world-championship-2026",
+    "pgn": "[Event \"FIDE Jahon chempionligi bahsi 2026\"]\n[Site \"Jeneva, Shveytsariya\"]\n[Date \"2026.11.30\"]\n[Round \"6\"]\n[White \"Gukesh Dommaraju\"]\n[Black \"Javohir Sindarov\"]\n[Result \"0-1\"]\n[WhiteElo \"2710\"]\n[BlackElo \"2782\"]\n[WhiteFideId \"46616543\"]\n[BlackFideId \"14205483\"]\n[TimeControl \"120'/40m + 30'/end, 30/move from move 41\"]\n[ECO \"B27\"]\n\n1. e4 c5 2. Nf3 g6 3. d4 cxd4 4. Qxd4 Nf6 5. e5 Nc6 6. Qa4 Nd5 7. Bd2 Bg7 8.\nNc3 Nb6 9. Qf4 O-O 10. O-O-O f6 11. exf6 Rxf6 12. Qg3 d5 13. Be3 Rxf3 14. Qxf3\nd4 15. Ne4 Be6 16. Bf4 Bd5 17. a3 Qd7 18. Nc5 Qc8 19. Ne4 Na5 20. Bd3 Qc6 21.\nQe2 Nac4 22. Rde1 Rc8 23. Qg4 Na4 24. Re2 Naxb2 25. Bxc4 Qxc4 0-1",
+    "summary": "Sindarov 13...Rxf3 bilan filni olib, ruxini berdi. Keyingi ...d4 markazni ochdi va qora otlar oq shoh atrofidagi zaif kataklarga kirdi.",
+    "source_url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-6/b0ACq4LF/q6Dz7E8d",
+    "player_fide_ids": [
+      "14205483"
+    ],
+    "details": {
+      "title": "Rux qurbonligi va markazdan hujum",
+      "event_name": "FIDE Jahon chempionligi bahsi 2026",
+      "site": "Jeneva, Shveytsariya",
+      "round": "6-partiya",
+      "topics": [
+        "sacrifice",
+        "attack"
+      ],
+      "question": "13...Rxf3 dan keyin oq farzin ruxni olsa, qora markazdagi qaysi piyodani oldinga suradi?",
+      "focus_ply": 25,
+      "speed": "classical",
+      "source_label": "Lichess · turnir translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "FIDE · partiyalar va natijalar",
+          "url": "https://worldchampionship.fide.com/games"
+        }
+      ],
+      "original_date": "2026.11.30",
+      "checked_on": "2026-12-11",
+      "order": -2
+    }
+  },
+  {
+    "slug": "sindarov-gukesh-2026-world-championship-5",
+    "white": "Javohir Sindarov",
+    "black": "Gukesh Dommaraju",
+    "date": "2026-11-29",
+    "year": 2026,
+    "result": "1-0",
+    "event_slug": "world-championship-2026",
+    "pgn": "[Event \"FIDE Jahon chempionligi bahsi 2026\"]\n[Site \"Jeneva, Shveytsariya\"]\n[Date \"2026.11.29\"]\n[Round \"5\"]\n[White \"Javohir Sindarov\"]\n[Black \"Gukesh Dommaraju\"]\n[Result \"1-0\"]\n[WhiteElo \"2782\"]\n[BlackElo \"2710\"]\n[WhiteFideId \"14205483\"]\n[BlackFideId \"46616543\"]\n[TimeControl \"120'/40m + 30'/end, 30/move from move 41\"]\n[ECO \"A05\"]\n\n1. Nf3 d5 2. g3 Nf6 3. Bg2 c5 4. O-O g6 5. d3 Bg7 6. Nbd2 O-O 7. e4 Nc6 8. c3\ndxe4 9. dxe4 Qc7 10. Qe2 Rd8 11. Nc4 b5 12. Bf4 Qb7 13. e5 Nd5 14. Ne3 Be6 15.\nRfd1 Nxf4 16. gxf4 Bh6 17. Ng5 Bxg5 18. fxg5 Qb6 19. h4 c4 20. Nd5 Bxd5 21.\nBxd5 e6 22. Bg2 Qc5 23. h5 Rac8 24. Bxc6 Qxc6 25. h6 Kf8 26. Kh2 Ke8 27. Qe3 a6\n28. Kg3 Rd5 29. Rxd5 Qxd5 30. a4 Rd8 31. f3 Qd2 32. Qxd2 Rxd2 33. axb5 axb5 34.\nRa8+ Ke7 35. Rh8 Rd8 36. Rxh7 Rb8 37. f4 Rd8 38. Rg7 Kf8 39. f5 gxf5 40. g6\nfxg6 41. Rxg6 Kf7 42. Rf6+ Kg8 43. Rxe6 Rd2 44. Re7 Rxb2 45. e6 Re2 46. Rg7+\nKh8 47. e7 1-0",
+    "summary": "To‘rtta durangdan so‘ng Sindarov 5-partiyada hisobni ochdi. Ruxli endshpilda u e-piyodani yettinchi qatorgacha olib bordi.",
+    "source_url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-5/ueVpeXxW/qF0qEop5",
+    "player_fide_ids": [
+      "14205483"
+    ],
+    "details": {
+      "title": "O‘tkinchi piyoda bilan birinchi g‘alaba",
+      "event_name": "FIDE Jahon chempionligi bahsi 2026",
+      "site": "Jeneva, Shveytsariya",
+      "round": "5-partiya",
+      "topics": [
+        "endgame",
+        "calculation"
+      ],
+      "question": "Oq e-piyodani oldinga surgach, rux bilan qaysi shax piyodaning yettinchi qatorga chiqishiga yordam beradi?",
+      "focus_ply": 88,
+      "speed": "classical",
+      "source_label": "Lichess · turnir translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "FIDE · partiyalar va natijalar",
+          "url": "https://worldchampionship.fide.com/games"
+        }
+      ],
+      "original_date": "2026.11.29",
+      "checked_on": "2026-12-11",
+      "order": -1
+    }
+  },
+  {
+    "slug": "mcshane-abdusattorov-2026-london-masters",
+    "white": "Luke McShane",
+    "black": "Nodirbek Abdusattorov",
+    "date": "2026-12-04",
+    "year": 2026,
+    "result": "0-1",
+    "event_slug": "london-classic-masters-2026",
+    "pgn": "[Event \"London Chess Classic Masters 2026\"]\n[Site \"London, Angliya\"]\n[Date \"2026.12.04\"]\n[Round \"9.3\"]\n[White \"Luke McShane\"]\n[Black \"Nodirbek Abdusattorov\"]\n[Result \"0-1\"]\n[WhiteElo \"2610\"]\n[BlackElo \"2751\"]\n[WhiteFideId \"404853\"]\n[BlackFideId \"14204118\"]\n[ECO \"C41\"]\n\n1. e4 d6 2. d4 Nf6 3. Nc3 e5 4. Nf3 Nbd7 5. Bc4 Be7 6. a4 O-O 7. O-O c6 8. a5\nh6 9. d5 b5 10. axb6 Nxb6 11. Bb3 cxd5 12. exd5 Bg4 13. h3 Bh5 14. Kh2 Nfd7 15.\ng4 Bg6 16. Be3 Qc8 17. Nd2 Nc5 18. Ba2 Bg5 19. Bxg5 hxg5 20. b4 Nb3 21. Bxb3\nQxc3 22. b5 Rfc8 23. Ra2 Qd4 24. Kg1 Qb4 25. Qe2 Rc3 26. f3 Nxd5 27. Bxd5 Qc5+\n28. Kg2 Qxd5 29. Ne4 Qxa2 30. Nxc3 Qb2 31. Nd5 Re8 32. Ne3 Qc3 33. Qe1 Qc5 34.\nc4 Bd3 35. Rf2 e4 36. f4 gxf4 37. Rxf4 Bxc4 38. Rf5 Qd4 39. Rf2 Be6 40. Rd2 Qc5\n41. Qf2 Qxb5 42. Rxd6 a5 43. Nc2 a4 44. Qe3 Qb3 45. Qd2 Kh7 46. Ra6 Qd3 47. Rd6\nQxd2+ 48. Rxd2 Rb8 49. Kf2 Rb3 0-1",
+    "summary": "Abdusattorov so‘nggi turda qora donalar bilan Luke McShaneni yengdi va 7/9 ochko bilan turnirni yakunladi. 20...Nb3 oq filning joyini o‘zgartirib, qora farzinga c3 dagi otni olish imkonini berdi.",
+    "source_url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/round-9/t7zUbgH6/nWXOa50W",
+    "player_fide_ids": [
+      "14204118"
+    ],
+    "details": {
+      "title": "London Mastersdagi so‘nggi g‘alaba",
+      "event_name": "London Chess Classic Masters 2026",
+      "site": "London, Angliya",
+      "round": "9-tur",
+      "topics": [
+        "calculation",
+        "strategy"
+      ],
+      "question": "Qora otni qayerga qo‘yib, oq fil yurishidan so‘ng c3 dagi otni farzin bilan olishi mumkin?",
+      "focus_ply": 39,
+      "speed": "classical",
+      "source_label": "Lichess · turnir translyatsiyasi",
+      "context_sources": [
+        {
+          "title": "London Chess Classic · 9-tur natijalari",
+          "url": "https://www.londonchessclassic.com/masters-pairings-results-2026"
+        }
+      ],
+      "original_date": "2026.12.04",
+      "checked_on": "2026-12-11",
+      "order": -3
+    }
+  },
+  {
     "slug": "nakamura-sindarov-2026-clutch-chess",
     "white": "Hikaru Nakamura",
     "black": "Javohir Sindarov",

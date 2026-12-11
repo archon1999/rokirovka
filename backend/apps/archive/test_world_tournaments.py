@@ -1,4 +1,5 @@
-from datetime import date, datetime, timedelta, timezone as utc
+from datetime import date, datetime, timedelta
+from datetime import timezone as utc
 from unittest.mock import patch
 
 import requests
@@ -8,7 +9,7 @@ from django.test import TestCase
 from django.utils import timezone
 
 from .broadcasts import parse_broadcast, parse_standings
-from .models import TournamentBroadcast
+from .models import Event, Player, Result, Season, TournamentBroadcast
 from .views import calendar_status
 
 
@@ -58,6 +59,36 @@ class WorldTournamentTests(TestCase):
         self.assertEqual([event["id"] for event in events], ["lichess-Master01"])
         self.assertTrue(events[0]["featured"])
         self.assertTrue(events[0]["host_uzbekistan"])
+
+    @patch("apps.archive.views.official_calendar")
+    def test_confirmed_result_replaces_stale_broadcast_and_keeps_its_replay_link(self, calendar):
+        today = timezone.localdate()
+        start = today - timedelta(days=17)
+        timestamps = [int(datetime.combine(d, datetime.min.time(), utc.utc).timestamp() * 1000)
+                      for d in (start, today + timedelta(days=1))]
+        external_id, fields = parse_broadcast({
+            "tour": {"id": "Match001", "name": "Broadcast title", "dates": timestamps},
+        })
+        TournamentBroadcast.objects.create(
+            external_id=external_id, **fields,
+            standings=parse_standings([{"name": "Challenger", "fed": "UZB", "rank": 1, "score": 7}]),
+        )
+        calendar.return_value = [{
+            "id": "championship", "match": "official title", "broadcast_ids": [external_id],
+            "start_date": start.isoformat(), "end_date": today.isoformat(),
+        }]
+        season = Season.objects.create(slug=str(today.year), year=today.year)
+        final = Event.objects.create(
+            slug="championship", season=season, title="Official title", kind="Klassik",
+            start_date=start, end_date=today, checked_on=today,
+        )
+        player = Player.objects.create(slug="winner", fide_id="123", name="Champion", title="GM", born=2005)
+        Result.objects.create(event=final, player=player, rank=1, score="7,5–5,5", award="Jahon chempioni")
+
+        (event,) = self.client.get("/api/world-tournaments/").json()["events"]
+        self.assertEqual((event["id"], event["status"], event["end_date"]), ("archive-championship", "finished", str(today)))
+        self.assertEqual((event["results"][0]["player_slug"], event["results"][0]["score"]), ("winner", "7,5–5,5"))
+        self.assertEqual(event["broadcasts"], [{"title": "Broadcast title", "url": "https://lichess.org/broadcast/-/Match001"}])
 
     @patch("apps.archive.management.commands.sync_world_tournaments.fetch_standings")
     @patch("apps.archive.management.commands.sync_world_tournaments.fetch_broadcasts")

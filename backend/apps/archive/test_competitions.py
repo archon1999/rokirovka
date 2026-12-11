@@ -25,8 +25,8 @@ class CompetitionCollectionTests(TestCase):
         cls.records = json.loads(cls.path.read_text(encoding="utf-8"))
 
     def test_collection_covers_missing_years_and_all_six_profile_histories(self):
-        self.assertEqual(Event.objects.count(), 24)
-        self.assertEqual(Result.objects.count(), 54)
+        self.assertEqual(Event.objects.count(), len(self.records))
+        self.assertEqual(Result.objects.count(), sum(len(event["results"]) for event in self.records))
         self.assertEqual(
             set(Season.objects.values_list("year", flat=True)),
             {
@@ -162,16 +162,26 @@ class CompetitionCollectionTests(TestCase):
             [{**record, "results": [record["results"][0]] * 2}],
             [{**record, "results": [{**record["results"][0], "source_url": "http://unverified.test"}]}],
             [{**record, "results": [{**record["results"][0], "rank": 0}]}],
-            [{**record, "results": [{**record["results"][0], "player_slug": "sindarov"}]}],
+            [{**record, "results": [{**record["results"][0], "name": "Ambiguous", "player_slug": "sindarov"}]}],
             [{**record, "results": []}],
             ["not-an-object"],
         ]:
             with self.subTest(records=mutation), self.assertRaises(ValueError):
                 validate_competitions(mutation, players)
 
+    def test_editorial_import_preserves_current_rating_snapshots(self):
+        rating = RatingSnapshot.objects.filter(player__slug="sindarov").latest("period")
+        rating.standard = 2782
+        rating.save(update_fields=["standard"])
+        Player.objects.filter(slug="sindarov").update(bio="Prior biography")
+        call_command("seed_archive", "--skip-ratings", stdout=io.StringIO())
+        rating.refresh_from_db()
+        self.assertEqual(rating.standard, 2782)
+        self.assertIn("jahon chempioni", Player.objects.get(slug="sindarov").bio)
+
     def test_overview_query_count_stays_bounded_for_eight_seasons(self):
         with CaptureQueriesContext(connection) as queries:
             response = self.client.get("/api/uzbekistan/")
         self.assertLessEqual(len(queries), 12)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(sum(len(season["events"]) for season in response.json()["seasons"]), 24)
+        self.assertEqual(sum(len(season["events"]) for season in response.json()["seasons"]), len(self.records))

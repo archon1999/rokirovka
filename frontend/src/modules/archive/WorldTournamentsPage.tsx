@@ -57,6 +57,7 @@ interface WorldEvent {
   standings_checked_at?: string;
   website?: string;
   standings_url?: string;
+  broadcasts?: { title: string; url: string }[];
   source_url: string;
   results: Standing[];
 }
@@ -74,7 +75,8 @@ function resultScore(score: Standing["score"]) {
 function uzbekHighlight(event: WorldEvent) {
   const player = event.results.find((row) => row.federation === "UZB");
   if (player) {
-    return [player.name, player.rank ? `${player.rank}-o‘rin` : "", resultScore(player.score)].filter(Boolean).join(" · ");
+    const placing = player.award || (player.rank ? `${player.rank}-o‘rin` : "");
+    return [player.name, placing, resultScore(player.score)].filter(Boolean).join(" · ");
   }
   return event.uzbek_participants?.join(", ") || "";
 }
@@ -92,6 +94,12 @@ function EventDetails({ event, showTitle }: { event: WorldEvent; showTitle: bool
     : event.title;
   const links = [
     ...(event.source === "lichess" ? [{ label: "Partiyalar", href: event.source_url }] : []),
+    ...(event.broadcasts ?? []).map((broadcast) => ({
+      label: event.broadcasts?.length === 1
+        ? "Partiyalar"
+        : broadcast.title.split(/\s+\|\s+/).at(-1) || broadcast.title,
+      href: broadcast.url,
+    })),
     ...(event.archive_slug ? [{ label: "Natijalar arxivi", href: `/uzbekistan/events/${event.archive_slug}`, internal: true }] : []),
     ...(event.standings_url ? [{ label: "To‘liq jadval", href: event.standings_url }] : []),
     ...(event.website ? [{ label: "Turnir sayti", href: event.website }] : []),
@@ -239,7 +247,9 @@ export default function WorldTournamentsPage() {
           </div>
           {statuses.map(([status, label]) => {
             const filtered = events.filter((event) => event.status === status).sort((a, b) =>
-              status === "finished" ? b.end_date.localeCompare(a.end_date) : a.start_date.localeCompare(b.start_date),
+              status === "finished"
+                ? b.end_date.localeCompare(a.end_date) || Number(!!b.featured) - Number(!!a.featured)
+                : a.start_date.localeCompare(b.start_date),
             );
             const groups = new Map<string, WorldEvent[]>();
             for (const event of filtered) {

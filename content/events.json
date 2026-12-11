@@ -1,5 +1,165 @@
 [
   {
+    "slug": "world-championship-2026",
+    "title": "FIDE Jahon chempionligi bahsi 2026",
+    "kind": "Klassik",
+    "location": "Jeneva, Shveytsariya",
+    "start_date": "2026-11-24",
+    "end_date": "2026-12-10",
+    "summary": "Javohir Sindarov Gukesh Dommarajuni 7,5–5,5 hisobida yengib, klassik shaxmat bo‘yicha jahon chempioni bo‘ldi. 13-partiyadagi durangdan so‘ng u chempionlik uchun yetarli 7,5 ochkoga yetdi.",
+    "source_url": "https://lichess.org/broadcast/qfkdt8mn/players",
+    "date_source_url": "https://worldchampionship.fide.com/games",
+    "checked_on": "2026-12-11",
+    "results": [
+      {
+        "player_slug": "sindarov",
+        "rank": 1,
+        "score": "7,5–5,5",
+        "award": "Jahon chempioni",
+        "category": "Klassik bahs",
+        "source_url": "https://www.youtube.com/watch?v=Ss6zY0O4pgE"
+      }
+    ]
+  },
+  {
+    "slug": "president-cup-2026",
+    "title": "5-Prezident kubogi",
+    "kind": "Klassik",
+    "location": "Toshkent, O‘zbekiston",
+    "start_date": "2026-11-28",
+    "end_date": "2026-12-06",
+    "summary": "Masters guruhida Frederik Svane 7,5/9 ochko bilan g‘olib, Muhammadzohid Suyarov 5,5/9 bilan ikkinchi bo‘ldi. Open A guruhini Rudik Makaryan 7/9 bilan, Open B guruhini Umar Isomov 8/9 bilan yutdi.",
+    "source_url": "https://s1.chess-results.com/tnr1521763.aspx?lan=1&art=1&rd=9",
+    "date_source_url": "https://presidentcup.uz/uz",
+    "checked_on": "2026-12-11",
+    "results": [
+      {
+        "name": "Muhammadzohid Suyarov",
+        "rank": 2,
+        "score": "5,5 / 9",
+        "award": "",
+        "category": "Masters"
+      },
+      {
+        "name": "Jahongir Vohidov",
+        "rank": 6,
+        "score": "4 / 9",
+        "award": "",
+        "category": "Masters"
+      },
+      {
+        "name": "Humoyun Begmuratov",
+        "rank": 7,
+        "score": "4 / 9",
+        "award": "",
+        "category": "Masters"
+      },
+      {
+        "name": "Abdumalik Abdisalimov",
+        "rank": 9,
+        "score": "3 / 9",
+        "award": "",
+        "category": "Masters"
+      },
+      {
+        "name": "Sadullo Azizov",
+        "rank": 11,
+        "score": "6 / 9",
+        "award": "",
+        "category": "Open A",
+        "source_url": "https://s1.chess-results.com/tnr1530389.aspx?lan=1&art=1&rd=9"
+      },
+      {
+        "name": "Umar Isomov",
+        "rank": 1,
+        "score": "8 / 9",
+        "award": "G‘olib",
+        "category": "Open B",
+        "source_url": "https://s1.chess-results.com/tnr1530391.aspx?lan=1&art=1&rd=9"
+      },
+      {
+        "name": "Jurabek Ibodullayev",
+        "rank": 3,
+        "score": "7,5 / 9",
+        "award": "",
+        "category": "Open B",
+        "source_url": "https://s1.chess-results.com/tnr1530391.aspx?lan=1&art=1&rd=9"
+      },
+      {
+        "name": "Malika Jumayeva",
+        "rank": 4,
+        "score": "7,5 / 9",
+        "award": "",
+        "category": "Open B",
+        "source_url": "https://s1.chess-results.com/tnr1530391.aspx?lan=1&art=1&rd=9"
+      }
+    ]
+  },
+  {
+    "slug": "london-classic-super-rapid-2026",
+    "title": "London Chess Classic Super Rapid 2026",
+    "kind": "Rapid",
+    "location": "London, Angliya",
+    "start_date": "2026-12-05",
+    "end_date": "2026-12-06",
+    "summary": "Nodirbek Abdusattorov 10 turda 8 ochko to‘plab, yakuniy jadvalda oltinchi bo‘ldi. Magnus Karlsen, Maxime Vachier-Lagrave va Nihal Sarin 9 ochkodan jamg‘arib, birinchi o‘rinni bo‘lishdi.",
+    "source_url": "https://www.londonchessclassic.com/lcc2026-super-rapid",
+    "checked_on": "2026-12-11",
+    "results": [
+      {
+        "player_slug": "abdusattorov",
+        "rank": 6,
+        "score": "8 / 10",
+        "award": "",
+        "category": "Super Rapid",
+        "source_url": "https://s1.chess-results.com/tnr1549251.aspx?lan=1&art=1&rd=10"
+      }
+    ]
+  },
+  {
+    "slug": "london-classic-masters-2026",
+    "title": "London Chess Classic Masters 2026",
+    "kind": "Klassik",
+    "location": "London, Angliya",
+    "start_date": "2026-11-25",
+    "end_date": "2026-12-04",
+    "summary": "Nodirbek Abdusattorov Masters turnirini 7/9 ochko bilan ketma-ket ikkinchi bor yutdi. U beshta partiyada g‘alaba qildi, to‘rttasida durang o‘ynadi va ikkinchi o‘rindagi Ihor Samunenkovdan bir ochko oldinda yakunladi.",
+    "source_url": "https://www.londonchessclassic.com/home",
+    "date_source_url": "https://www.londonchessclassic.com/masters-pairings-results-2026",
+    "checked_on": "2026-12-11",
+    "results": [
+      {
+        "player_slug": "abdusattorov",
+        "rank": 1,
+        "score": "7 / 9",
+        "award": "Masters g‘olibi",
+        "category": "Masters",
+        "source_url": "https://www.londonchessclassic.com/masters-pairings-results-2026"
+      }
+    ]
+  },
+  {
+    "slug": "total-chess-2026",
+    "title": "Total Chess Budapest Pilot 2026",
+    "kind": "Aralash",
+    "location": "Budapesht, Vengriya",
+    "start_date": "2026-11-10",
+    "end_date": "2026-11-20",
+    "summary": "Alireza Firuzja Anish Giri bilan armageddon partiyasida qora donalarda durang o‘ynab, g‘olib bo‘ldi. Fabiano Karuana uchinchi o‘rinni oldi. Nodirbek Abdusattorov 23-o‘rin uchun bahsda Vaishali Rameshbabuni yengdi.",
+    "source_url": "https://www.fide.com/alireza-firouzja-wins-total-chess-budapest-pilot/",
+    "date_source_url": "https://www.fide.com/unbeaten-carlsen-wins-opening-blitz-as-total-chess-pilot-gets-underway-in-budapest/",
+    "checked_on": "2026-12-11",
+    "results": [
+      {
+        "player_slug": "abdusattorov",
+        "rank": 23,
+        "score": "",
+        "award": "",
+        "category": "Umumiy natija"
+      }
+    ]
+  },
+  {
     "slug": "olympiad-2026",
     "title": "Samarqand 2026 · Shaxmat olimpiadasi",
     "kind": "Jamoaviy",

@@ -117,34 +117,10 @@ def world_tournaments(request):
             "host_uzbekistan": is_uzbekistan_location(details["location"]),
         })
 
-    def words(value):
-        return " ".join(re.findall(r"\w+", value.casefold()))
-
-    for item in official_calendar():
-        start, end = date.fromisoformat(item["start_date"]), date.fromisoformat(item["end_date"])
-        matching = [
-            event for event in entries
-            if event["source"] == "lichess"
-            and abs((event["start_date"] - start).days) <= 7
-            and item["match"] in words(event["group"] + " " + event["title"])
-        ]
-        if matching:
-            for event in matching:
-                event["featured"] = True
-                event["uzbek_participants"] = item.get("uzbek_participants", [])
-                event["host_uzbekistan"] |= item.get("host_uzbekistan", False)
-            continue
-        entries.append({
-            **{key: value for key, value in item.items() if key != "match"},
-            "source": "calendar",
-            "start_date": start,
-            "end_date": end,
-            "status": calendar_status(start, end, today),
-            "results": [],
-        })
-    for event in Event.objects.filter(end_date__lt=today).prefetch_related("results__player"):
+    archived = {}
+    for event in Event.objects.filter(end_date__lte=today).prefetch_related("results__player"):
         data = event_data(event)
-        entries.append({
+        archived[event.slug] = {
             **data,
             "id": f"archive-{event.slug}",
             "archive_slug": event.slug,
@@ -152,10 +128,58 @@ def world_tournaments(request):
             "source": "archive",
             "host_uzbekistan": is_uzbekistan_location(event.location),
             "results": [{**row, "federation": "UZB"} for row in data["results"]],
-        })
+        }
+
+    def words(value):
+        return " ".join(re.findall(r"\w+", value.casefold()))
+
+    superseded = set()
+    for item in official_calendar():
+        start, end = date.fromisoformat(item["start_date"]), date.fromisoformat(item["end_date"])
+        broadcast_ids = {f"lichess-{external_id}" for external_id in item.get("broadcast_ids", [])}
+        match = words(item["match"])
+        matching = [
+            event for event in entries
+            if event["source"] == "lichess"
+            and (
+                event["id"] in broadcast_ids
+                or (
+                    not broadcast_ids
+                    and abs((event["start_date"] - start).days) <= 7
+                    and match in words(event["group"] + " " + event["title"])
+                )
+            )
+        ]
+        if item["id"] in archived:
+            # The organizer's final result supersedes provisional broadcast standings.
+            archived[item["id"]].update(
+                featured=True,
+                website=item.get("website"),
+                broadcasts=[
+                    {"title": event["title"], "url": event["source_url"]}
+                    for event in sorted(matching, key=lambda event: (event["start_date"], event["title"]))
+                ],
+            )
+            superseded.update(event["id"] for event in matching)
+        elif matching:
+            for event in matching:
+                event["featured"] = True
+                event["uzbek_participants"] = item.get("uzbek_participants", [])
+                event["host_uzbekistan"] |= item.get("host_uzbekistan", False)
+                if len(matching) > 1:
+                    event["group"] = item["title"]
+        else:
+            entries.append({
+                **{key: value for key, value in item.items() if key not in ("match", "broadcast_ids")},
+                "source": "calendar",
+                "start_date": start,
+                "end_date": end,
+                "status": calendar_status(start, end, today, item.get("complete", False)),
+                "results": [],
+            })
     return Response({
         "checked_at": max((broadcast.checked_at for broadcast in broadcasts), default=None),
-        "events": entries,
+        "events": [event for event in entries if event["id"] not in superseded] + list(archived.values()),
     })
 
 

@@ -19,7 +19,7 @@ class ArchiveTests(TestCase):
     def test_every_curated_result_links_to_primary_source(self):
         self.assertEqual(Player.objects.count(), 10)
         self.assertEqual(Player.objects.filter(is_listed=True).count(), 9)
-        self.assertEqual(Event.objects.count(), 24)
+        self.assertEqual(Event.objects.count(), 29)
         for event in Event.objects.prefetch_related("results"):
             self.assertLessEqual(event.start_date, event.end_date)
             self.assertTrue(event.source_url.startswith("https://"))

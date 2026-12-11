@@ -30,7 +30,7 @@ PLAYERS = [
         "GM",
         2005,
         "#d9bd91",
-        "2025-yilgi FIDE Jahon kubogi va 2026-yilgi Nomzodlar turniri g‘olibi. Xalqaro musobaqalarda O‘zbekiston vakili.",
+        "2026-yilgi klassik shaxmat jahon chempioni. FIDE Jahon kubogi va Nomzodlar turniri g‘olibi.",
     ),
     (
         "yakubboev",
@@ -75,10 +75,16 @@ class Command(BaseCommand):
     help = "Import curated, sourced Uzbekistan chess profiles and competition archive without changing user data."
 
     def add_arguments(self, parser):
-        parser.add_argument(
+        scope = parser.add_mutually_exclusive_group()
+        scope.add_argument(
             "--events-only",
             action="store_true",
             help="Update competition content without changing profiles, ratings or game scores.",
+        )
+        scope.add_argument(
+            "--skip-ratings",
+            action="store_true",
+            help="Update profiles, competitions and games without loading bundled rating snapshots.",
         )
 
     @transaction.atomic
@@ -162,7 +168,7 @@ class Command(BaseCommand):
         if collection_path.exists():
             seed_master_games(collection_path, players, events)
         rating_path = settings.BASE_DIR.parent / "content" / "fide-ratings.json"
-        if rating_path.exists():
+        if not options["skip_ratings"] and rating_path.exists():
             by_fide = {p.fide_id: p for p in players.values()}
             for record in json.loads(rating_path.read_text(encoding="utf-8")):
                 row = dict(record)
@@ -171,7 +177,7 @@ class Command(BaseCommand):
                     period = row.pop("period")
                     RatingSnapshot.objects.update_or_create(player=player, period=period, defaults=row)
         world_path = settings.BASE_DIR.parent / "content" / "world-ratings.json"
-        if world_path.exists():
+        if not options["skip_ratings"] and world_path.exists():
             for record in json.loads(world_path.read_text(encoding="utf-8")):
                 checked = parse_datetime(record["checked_at"])
                 WorldRatingList.objects.get_or_create(

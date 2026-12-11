@@ -455,7 +455,7 @@ export default function HomePage() {
             <Paper component="div" className="panel">
               {[
                 "morphy-opera-1858",
-                "wei-yi-sindarov-2025-world-cup-final",
+                "sindarov-gukesh-2026-world-championship-13",
               ].map((slug) => {
                 const game = masterGames?.games.find((g) => g.slug === slug);
                 return game ? (

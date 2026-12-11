@@ -5,6 +5,8 @@
     "description": "Olti shaxmatchining turli uslublarini solishtiring: hujum, qarshi o‘yin va endshpil.",
     "goal": "Har partiyadan oldin muhim vaziyatni mustaqil yechib ko‘ring.",
     "games": [
+      "gukesh-sindarov-2026-world-championship-12",
+      "mcshane-abdusattorov-2026-london-masters",
       "nakamura-sindarov-2026-clutch-chess",
       "abdusattorov-carlsen-2021-rapid",
       "gukesh-abdusattorov-2022-olympiad",
@@ -35,6 +37,7 @@
     "description": "Klassik final va rapid tay-breklardagi muhim qarorlar.",
     "goal": "Xavf va aniqlik o‘rtasidagi tanlovni partiya vaziyati bilan birga baholang.",
     "games": [
+      "sindarov-gukesh-2026-world-championship-13",
       "kasimdzhanov-adams-2004-final2",
       "adams-kasimdzhanov-2004-rapid1",
       "carlsen-karjakin-2016-rapid4",

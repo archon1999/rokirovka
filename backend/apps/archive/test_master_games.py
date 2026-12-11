@@ -82,13 +82,13 @@ class MasterCollectionTests(TestCase):
                 self.assertEqual(game["collection"], "uzbek")
                 self.assertIn(player.slug, [p["slug"] for p in game["players"]])
         overview = self.client.get("/api/uzbekistan/").json()
-        self.assertEqual(overview["game_count"], 14)
+        self.assertEqual(overview["game_count"], 19)
         self.assertEqual(len(overview["games"]), 6)
         self.assertTrue(all(g["players"] for g in overview["games"]))
 
     def test_catalog_has_modern_rapid_and_blitz_but_defers_full_scores_to_detail(self):
         data = self.client.get("/api/master-games/").json()
-        self.assertEqual(len(data["games"]), 36)
+        self.assertEqual(len(data["games"]), 41)
         self.assertEqual(len(data["players"]), 6)
         for game in data["games"]:
             self.assertNotIn("pgn", game)

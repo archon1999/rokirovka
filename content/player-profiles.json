@@ -1,7 +1,7 @@
 {
   "14204118": {
     "official_name": "Abdusattorov, Nodirbek",
-    "intro": "Rapid va klassik shaxmatdagi natijalari bilan tanilgan O‘zbekiston grossmeysteri. 2021-yilda 17 yoshida rapid bo‘yicha jahon chempioni bo‘ldi. Terma jamoa safida Chennai va Samarqand olimpiadalarida qatnashgan.",
+    "intro": "2021-yilgi rapid jahon chempioni va O‘zbekiston terma jamoasi a’zosi. 2026-yilda London Chess Classic Masters turnirida ketma-ket ikkinchi bor g‘olib bo‘ldi.",
     "photo": {
       "url": "/players/14204118.jpg",
       "credit": "FIDE reyting profili",
@@ -28,6 +28,13 @@
     "highlights": [
       {
         "year": 2026,
+        "title": "London Mastersda ikkinchi g‘alaba",
+        "text": "To‘qqiz turdan 7 ochko jamg‘ardi va barcha partiyalarni mag‘lubiyatsiz yakunladi.",
+        "source_url": "https://www.londonchessclassic.com/home",
+        "event_slug": "london-classic-masters-2026"
+      },
+      {
+        "year": 2026,
         "title": "Samarqandda jamoaviy oltin",
         "text": "O‘zbekiston terma jamoasi o‘z maydonidagi shaxmat olimpiadasini birinchi o‘rinda yakunladi.",
         "source_url": "https://www.fide.com/uzbekistans-dream-finish-olympiad-gold-in-samarkand/",
@@ -50,7 +57,7 @@
   },
   "14205483": {
     "official_name": "Sindarov, Javokhir",
-    "intro": "Jahon kubogi g‘olibligidan so‘ng Nomzodlar turnirini ham mag‘lubiyatsiz yakunladi. FIDE bazasi va xalqaro musobaqalarda ismi Javokhir shaklida yoziladi. Jahon chempionligi uchun 2026-yilgi matchda qatnashish huquqini qo‘lga kiritgan.",
+    "intro": "Klassik shaxmat bo‘yicha 2026-yilgi jahon chempioni. 2025-yil FIDE Jahon kubogini va 2026-yil Nomzodlar turnirini yutib, Jenevada Gukesh Dommarajuga qarshi chempionlik bahsiga yo‘llanma oldi.",
     "photo": {
       "url": "/players/14205483.png",
       "credit": "FIDE reyting profili",
@@ -75,6 +82,13 @@
     ],
     "lichess_fide_url": "https://lichess.org/fide/14205483",
     "highlights": [
+      {
+        "year": 2026,
+        "title": "Klassik shaxmat bo‘yicha jahon chempioni",
+        "text": "Jenevada Gukesh Dommarajuni 7,5–5,5 hisobida yengdi. Chempionlik 13-partiyada hal bo‘ldi.",
+        "source_url": "https://www.youtube.com/watch?v=Ss6zY0O4pgE",
+        "event_slug": "world-championship-2026"
+      },
       {
         "year": 2026,
         "title": "Samarqand Olimpiadasida jamoaviy oltin",
