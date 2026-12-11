@@ -1,7 +1,6 @@
 .championship-banner {
   --championship-surface: #f2f6ee;
   --championship-glow: #f3e9ca;
-  --championship-edge: #d7dfcc;
   --championship-accent: #296047;
   --championship-gold: #856120;
   --championship-tile: #9a88472b;
@@ -17,8 +16,8 @@
   overflow: hidden;
   padding: clamp(20px, 3vw, 34px);
   margin: 0 0 clamp(16px, 2.5vw, 28px);
-  border: 1px solid var(--championship-edge);
   border-radius: 20px;
+  box-shadow: var(--shadow-panel);
   background:
     radial-gradient(ellipse at 92% 30%, var(--championship-glow), transparent 59%),
     var(--championship-surface);
@@ -27,7 +26,6 @@
 [data-theme="dark"] .championship-banner {
   --championship-surface: #182820;
   --championship-glow: #423923;
-  --championship-edge: #3c4937;
   --championship-accent: #c4dda5;
   --championship-gold: #e2c180;
   --championship-tile: #d8be761c;
