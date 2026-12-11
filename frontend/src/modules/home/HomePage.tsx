@@ -3,6 +3,7 @@ import {
   HomeSkeleton,
   HomeStagesSkeleton,
   HomePlayersSkeleton,
+  ChampionshipBannerSkeleton,
 } from "./HomeSkeleton";
 import { PlanSkeleton } from "../dashboard/DashboardSkeleton";
 import { GuideCardsSkeleton } from "../guides/GuideSkeletons";
@@ -31,6 +32,7 @@ import type { GuideSummary } from "../guides/types";
 import { GuideCard } from "../guides/GuideCard";
 import { PlayerPhoto } from "../archive/PlayerPhoto";
 import { ratingPeriod, sortPlayers } from "../archive/ratings";
+import { ChampionshipBanner, championshipReplay } from "./ChampionshipBanner";
 
 const SAMPLE = "7k/8/5KQ1/8/8/8/8/8 w - - 0 1";
 const modes = [
@@ -123,6 +125,7 @@ export default function HomePage() {
   if (sessionLoading) return <HomeSkeleton />;
   return (
     <>
+      {archiveLoading ? <ChampionshipBannerSkeleton /> : archive && <ChampionshipBanner archive={archive} />}
       {user && (
         <>
           <PageIntro
@@ -453,10 +456,7 @@ export default function HomePage() {
             <MasterRowsSkeleton />
           ) : (
             <Paper component="div" className="panel">
-              {[
-                "morphy-opera-1858",
-                "sindarov-gukesh-2026-world-championship-13",
-              ].map((slug) => {
+              {["morphy-opera-1858", championshipReplay].map((slug) => {
                 const game = masterGames?.games.find((g) => g.slug === slug);
                 return game ? (
                   <MasterGameRow game={game} key={game.slug} />

@@ -1,4 +1,4 @@
-import { Paper } from "@mui/material";
+import { Button, Paper } from "@mui/material";
 import {
   SkeletonLayout,
   SkBlock,
@@ -12,6 +12,41 @@ import {
 import { GuideCardsSkeleton } from "../guides/GuideSkeletons";
 import { MasterRowsSkeleton } from "../archive/ArchiveSkeletons";
 import { PlanSkeleton } from "../dashboard/DashboardSkeleton";
+import "./championship-banner.css";
+
+export function ChampionshipBannerSkeleton() {
+  return (
+    <div className="championship-banner championship-banner-loading" aria-hidden="true">
+      <div className="championship-banner-copy">
+        <p className="championship-banner-date">
+          <SkBlock width={16} height={16} />
+          <span><SkCopy>Jeneva · 10-dekabr 2026</SkCopy></span>
+        </p>
+        <h2>
+          <span><SkCopy>Javohir Sindarov</SkCopy></span>{" "}
+          <span className="championship-banner-title"><SkCopy>jahon chempioni</SkCopy></span>
+        </h2>
+        <p className="championship-banner-score">
+          <strong><SkCopy>7,5–5,5</SkCopy></strong>
+          <span><SkCopy>Gukesh Dommarajuga qarshi</SkCopy></span>
+        </p>
+      </div>
+      <div className="championship-banner-portrait">
+        <SkBlock className="player-photo" sizeFromClass />
+      </div>
+      <div className="championship-banner-actions">
+        <Button disabled>
+          <SkBlock width={16} height={16} />
+          <span><SkCopy>13-partiyani ko‘rish</SkCopy></span>
+        </Button>
+        <Button disabled>
+          <span><SkCopy>Natijalar</SkCopy></span>
+          <SkBlock width={15} height={15} />
+        </Button>
+      </div>
+    </div>
+  );
+}
 
 export function HomeStagesSkeleton() {
   return (
@@ -68,6 +103,7 @@ export function HomePlayersSkeleton() {
 export function HomeSkeleton({ member = false }: { member?: boolean }) {
   return (
     <SkeletonLayout>
+      <ChampionshipBannerSkeleton />
       {member ? (
         <>
           <SkIntro

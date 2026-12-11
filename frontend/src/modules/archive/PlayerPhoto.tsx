@@ -6,10 +6,12 @@ export function PlayerPhoto({
   name,
   photo,
   priority = false,
+  sizes,
 }: {
   name: string;
   photo?: PlayerPhotoData;
   priority?: boolean;
+  sizes?: string;
 }) {
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [photo?.url]);
@@ -20,7 +22,7 @@ export function PlayerPhoto({
         <img
           src={photo.url}
           srcSet={image?.variants.map((variant) => `${variant.url} ${variant.width}w`).join(", ")}
-          sizes={priority ? "(max-width: 600px) 160px, 280px" : "auto, 160px"}
+          sizes={sizes ?? (priority ? "(max-width: 600px) 160px, 280px" : "auto, 160px")}
           width={image?.width}
           height={image?.height}
           fetchPriority={priority ? "high" : undefined}
