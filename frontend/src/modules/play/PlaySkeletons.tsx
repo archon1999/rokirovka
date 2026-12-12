@@ -286,7 +286,9 @@ export function AnalysisSkeleton({
               <IconButton disabled><SkBlock width={18} height={18} /></IconButton>
             </div>
             <Tabs className="analysis-console-tabs" value={false}>
-              <Tab disabled label={<SkText width={130} />} />
+              <Tab disabled label={<SkText width={64} />} />
+              <Tab disabled label={<SkText width={66} />} />
+              {master && <Tab disabled label={<SkText width={86} />} />}
             </Tabs>
             <div className="analysis-console-content">
               <div className="analysis-tree-toolbar">

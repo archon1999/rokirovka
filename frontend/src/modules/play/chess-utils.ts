@@ -88,7 +88,11 @@ export function analysisPgn(
   return board.pgn({ maxWidth: 80 });
 }
 
-export function clockText(ms: number) {
+export function clockText(ms: number, precise = false) {
+  if (precise && ms < 10000) {
+    const tenths = Math.max(0, Math.ceil(ms / 100));
+    return `0:${String(Math.floor(tenths / 10)).padStart(2, "0")}.${tenths % 10}`;
+  }
   const seconds = Math.max(0, Math.ceil(ms / 1000));
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }

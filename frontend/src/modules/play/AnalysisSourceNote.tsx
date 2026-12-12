@@ -10,7 +10,10 @@ export function AnalysisSourceNote({ source, disabled, onSeek }: {
   if (!source.master) return null;
   return (
             <section className="master-study-note analysis-about">
-              <h2>Partiya haqida</h2>
+              <h2><span className="analysis-game-title">Partiya haqida</span>
+                <span className="analysis-short-title">{source.master.details.title || "Partiya haqida"}</span>
+              </h2>
+              {source.master.event_title && <p className="analysis-short-title">{source.master.event_title}</p>}
               {source.master.study_slug && (
                 <Button
                   component={Link}

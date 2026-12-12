@@ -1,4 +1,5 @@
 import { ButtonBase, FormControl, FormLabel, Paper } from "@mui/material";
+import { timePresets } from "../play/time-controls";
 import {
   SkeletonLayout,
   SkBlock,
@@ -91,8 +92,8 @@ export function SetupSkeleton({ puzzle = false }: { puzzle?: boolean }) {
                     <SkText width={110} />
                   </FormLabel>
                   <div className="setup-time-presets">
-                    {Array.from({ length: 6 }, (_, i) => (
-                      <SkBlock height={62} key={i} />
+                    {timePresets.map(({ minutes, increment }) => (
+                      <SkBlock height={62} key={minutes + "+" + increment} />
                     ))}
                   </div>
                 </FormControl>

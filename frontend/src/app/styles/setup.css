@@ -115,6 +115,23 @@
   padding: 0;
   margin-bottom: 10px;
 }
+.game-history-entry {
+  display: flex;
+  align-items: center;
+  padding-right: 8px;
+}
+.game-history-entry + .game-history-entry { border-top: 1px solid var(--line); }
+.game-history-entry:hover { background: var(--subtle); }
+.game-history-entry .game-history-row {
+  flex: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
+  border-bottom: 0;
+  padding-right: 8px;
+}
+.game-history-entry .game-history-row > div { min-width: 0; overflow-wrap: anywhere; }
+.game-history-entry .game-history-row .pill { max-width: none; flex-shrink: 0; }
+.game-history-entry > .MuiIconButton-root { width: 44px; height: 44px; color: var(--green); }
 .setup-colors {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -490,6 +507,10 @@
     gap: 6px;
     font-size: 14px;
     padding-inline: 5px;
+  }
+  .setup-colors {
+    grid-template-columns: minmax(0, 1fr) minmax(106px, 1.2fr) minmax(0, 1fr);
+    gap: 6px;
   }
   .setup-footer {
     flex-direction: column;

@@ -30,6 +30,7 @@ import type { MasterGame } from "../archive/types";
 import { AnalysisMoveList } from "./AnalysisMoveList";
 import { AnalysisImportDialog } from "./AnalysisImportDialog";
 import { AnalysisSourceNote } from "./AnalysisSourceNote";
+import { OpeningExplorer, OpeningSkeleton } from "./OpeningExplorer";
 import { evaluationHeight } from "./analysis-model";
 import { useAnalysisSize } from "./useAnalysisSize";
 import { useAnalysisAccess } from "./useAnalysisAccess";
@@ -60,12 +61,13 @@ export interface AnalysisSource {
   >;
 }
 export default function AnalysisPage() {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const back = params.get("back");
   const trainingBack = back && /^\/puzzles(?:\?|$|\/race\/[a-f0-9-]{36}(?:\?|$))/.test(back) && safeReturnPath(back) === back ? back : null;
   const gameId = params.get("game"),
     masterId = params.get("master"),
     linkedFen = params.get("fen"),
+    linkedLine = trainingBack && linkedFen && !gameId && !masterId ? params.get("line") : null,
     linkedPly = params.get("ply");
   const [loadingSource, setLoadingSource] = useState(!!(gameId || masterId));
   const [sourceError, setSourceError] = useState(false);
@@ -103,10 +105,17 @@ export default function AnalysisPage() {
   const [flipped, setFlipped] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [engineEnabled, setEngineEnabled] = useState(false);
-  const [engineExpanded, setEngineExpanded] = useState(() => !window.matchMedia("(max-width: 800px)").matches);
+  const [fullLines, setFullLines] = useState(() => !window.matchMedia("(max-width: 800px)").matches);
+  const [openingLines, setOpeningLines] = useState(false);
   const [engineRevision, setEngineRevision] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [panelTab, setPanelTab] = useState("moves");
+  const setPanelTab = (tab: string) => {
+    const next = new URLSearchParams(params);
+    if (tab === "moves") next.delete("tab");
+    else next.set("tab", tab);
+    if (next.toString() !== params.toString()) setParams(next, { replace: true, preventScrollReset: true });
+  };
+  const [openingPreview, setOpeningPreview] = useState<string | null>(null);
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const [moveAnchor, setMoveAnchor] = useState<HTMLElement | null>(null);
   const [noteId, setNoteId] = useState<string | null>(null);
@@ -115,14 +124,21 @@ export default function AnalysisPage() {
   const [engineError, setEngineError] = useState<{ message: string; reload: boolean } | null>(null);
   const [undoStack, setUndoStack] = useState<{ tree: VariationTree; source: AnalysisSource | null }[]>([]);
   const [redoStack, setRedoStack] = useState<{ tree: VariationTree; source: AnalysisSource | null }[]>([]);
-  const draftKey = analysisDraftKey(gameId, masterId, linkedFen, linkedPly);
+  const draftKey = analysisDraftKey(gameId, masterId, linkedFen, linkedPly, linkedLine);
   const [draftDocument, setDraftDocument] = useState("");
   const [draftState, setDraftState] = useState<"idle" | "pending" | "saved" | "error">("idle");
   const engineCache = useRef(new Map<string, AnalysisLine[]>());
   const [source, setSource] = useState<AnalysisSource | null>(null);
+  const panelTab = params.get("tab") === "openings" ? "openings"
+    : params.get("tab") === "about" && source?.master ? "about" : "moves";
   const fen = tree.nodes[tree.cursor].fen;
   const analysisKey = engineCacheKey(fen, engineSettings);
-  const access = useAnalysisAccess(engineEnabled && !loadingSource && !sourceError && !importing ? fen : null);
+  const showOpenings = panelTab === "openings";
+  const engineExpanded = showOpenings ? openingLines : fullLines;
+  const setEngineExpanded = showOpenings ? setOpeningLines : setFullLines;
+  const checkAccess = (engineEnabled || showOpenings) && !loadingSource && !sourceError && !importing;
+  const access = useAnalysisAccess(checkAccess ? fen : null);
+  useEffect(() => setOpeningPreview(null), [fen, showOpenings]);
   const mayAnalyze = engineEnabled && !!access && !access.game && !access.error;
   const lines = mayAnalyze && engineResult?.fen === fen && engineResult.key === analysisKey ? engineResult.lines : [];
   const position = new Chess(fen);
@@ -131,7 +147,7 @@ export default function AnalysisPage() {
     document.body.classList.toggle("analysis-navigation-visible", !focusMode);
     return () => { document.body.classList.remove("analysis-focused", "analysis-navigation-visible"); };
   }, [focusMode]);
-  const workspace = useAnalysisSize(!loadingSource, `${focusMode}:${engineExpanded}:${engineEnabled}:${!!engineError}`);
+  const workspace = useAnalysisSize(!loadingSource, `${focusMode}:${engineExpanded}:${engineEnabled}:${!!engineError}:${panelTab}`);
   usePageTitle(
     source ? `${source.white} — ${source.black}: tahlil` : "Tahlil doskasi",
   );
@@ -139,7 +155,10 @@ export default function AnalysisPage() {
     let saved: ReturnType<typeof decodeAnalysisDraft> = null;
     try { saved = decodeAnalysisDraft(localStorage.getItem(draftKey)); } catch { /* Storage can be unavailable. */ }
     if (saved) {
-      setTree(saved.tree);
+      // Explicit position links should open at that move even after a previous visit.
+      const requested = initial.nodes[initial.cursor];
+      const target = linkedPly !== null && mainPath(saved.tree)[requested.ply];
+      setTree(target && saved.tree.nodes[target].fen === requested.fen ? selectNode(saved.tree, target) : saved.tree);
       setSource(saved.kind === "master" && original?.master ? { ...original, headers: saved.headers }
         : saved.kind === "empty" ? null : { white: saved.headers.White || "Oq", black: saved.headers.Black || "Qora", headers: saved.headers });
       setNotice("Oldingi tahlil shu qurilmadan tiklandi.");
@@ -169,7 +188,7 @@ export default function AnalysisPage() {
     setSource(null);
     setToolsOpen(false);
     setPlaying(false);
-    setPanelTab("moves");
+    setFlipped(false);
     setError("");
     setNotice("");
     setFenInput(linkedFen || "");
@@ -182,9 +201,15 @@ export default function AnalysisPage() {
       let initial = createTree();
       if (linkedFen) {
         try {
-          initial = createTree(normalizeFen(linkedFen));
+          const start = normalizeFen(linkedFen);
+          const moves = linkedLine ? linkedLine.split(".") : [];
+          if (moves.length > 64 || moves.some((move) => !/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(move))) {
+            throw new Error("Invalid puzzle line");
+          }
+          initial = treeFromMoves(start, moves, replayIndex(linkedPly, moves.length));
+          if (trainingBack) setFlipped(start.split(" ")[1] === "b");
         } catch {
-          setError("Havoladagi FEN noto‘g‘ri. To‘g‘ri pozitsiyani kiriting.");
+          setError(linkedLine ? "Masala yurishlarini ochib bo‘lmadi. Mashqqa qaytib, qayta urining." : "Havoladagi FEN noto‘g‘ri. To‘g‘ri pozitsiyani kiriting.");
           return;
         }
       }
@@ -252,7 +277,7 @@ export default function AnalysisPage() {
         if (!controller.signal.aborted) setLoadingSource(false);
       });
     return () => controller.abort();
-  }, [gameId, masterId, linkedFen, linkedPly, sourceRevision, draftKey]);
+  }, [gameId, masterId, linkedFen, linkedLine, linkedPly, trainingBack, sourceRevision, draftKey]);
   useEffect(() => {
     analysisRequest.current?.abort();
     analysisRequest.current = null;
@@ -311,7 +336,7 @@ export default function AnalysisPage() {
         event.defaultPrevented ||
         event.altKey ||
         target?.closest(
-          "input, textarea, select, .chessboard, [contenteditable=true], [role=dialog], [role=menu], [role=slider]",
+          "input, textarea, select, .chessboard, [contenteditable=true], [role=dialog], [role=menu], [role=slider], [role=tablist]",
         ) || document.querySelector('[role="dialog"], [role="menu"]')
       )
         return;
@@ -362,10 +387,10 @@ export default function AnalysisPage() {
     setUndoStack((current) => [...current.slice(-19), { tree, source }]); setRedoStack((current) => current.slice(0, -1));
     setTree(frame.tree); setSource(frame.source); setPlaying(false); setNotice("");
   };
-  const move = (uci: string) => {
+  const playLine = (moves: string[], fromStart = false) => {
     setPlaying(false);
     try {
-      const next = addContinuation(tree, [uci]);
+      const next = addContinuation(fromStart ? selectNode(tree, "root") : tree, moves);
       editTree(next);
     } catch {
       setError(
@@ -373,6 +398,7 @@ export default function AnalysisPage() {
       );
     }
   };
+  const move = (uci: string) => playLine([uci]);
   const previewLine = (line: AnalysisLine, ply = 1) => {
     setPlaying(false);
     setPanelTab("moves");
@@ -550,7 +576,16 @@ export default function AnalysisPage() {
         <div className="analysis-heading-copy">
           {trainingBack && <Tooltip title="Mashqqa qaytish"><IconButton component={Link} to={trainingBack} aria-label="Mashqqa qaytish"><Icon name="ArrowLeft" size={19} /></IconButton></Tooltip>}
           {masterId && <Tooltip title="Mashhur partiyalarga qaytish"><IconButton component={Link} to="/master-games" aria-label="Mashhur partiyalarga qaytish"><Icon name="ArrowLeft" size={19} /></IconButton></Tooltip>}
-          <div><h1>{source?.master?.details.title || "Tahlil doskasi"}</h1>{source?.master?.event_title && <p>{source.master.event_title}</p>}</div>
+          <div>
+            <h1>{source?.master ? <>
+              <span className="analysis-game-title">{source.master.details.title || "Tahlil doskasi"}</span>
+              <span className="analysis-short-title">Tahlil</span>
+            </> : "Tahlil doskasi"}</h1>
+            {source?.master?.event_title && <p>
+              <span className="analysis-game-title">{source.master.event_title}</span>
+              {!!source.master.year && <span className="analysis-short-title">{source.master.year}-yil</span>}
+            </p>}
+          </div>
         </div>
         <div className="analysis-heading-actions">
           <Tooltip title={draftState === "error" ? "Avtomatik saqlash ishlamadi. Tahlilni PGN sifatida yuklab oling." : "Tahlil, variantlar va izohlar faqat shu brauzerda saqlanadi."}>
@@ -578,14 +613,18 @@ export default function AnalysisPage() {
               </div>
             </Tooltip>
             <Board fen={fen} lastMove={moves[index - 1]} disabled={importing} onMove={move} orientation={flipped ? "black" : "white"}
-              bestMoves={lines.slice(0, engineSettings.arrows).map((line) => line.moves[0]).filter(Boolean)} />
+              bestMoves={showOpenings && openingPreview && access && !access.game && !access.error
+                ? [openingPreview]
+                : lines.slice(0, engineSettings.arrows).map((line) => line.moves[0]).filter(Boolean)} />
           </div>
 
         </section>
         <Paper component="aside" className="analysis-console" aria-label="Tahlil va yurishlar">
           <div className="analysis-console-position">
             {source ? <div className="analysis-matchup">{player("white")}{player("black")}</div> : <div className="analysis-position-label">
-              <span className={position.turn() === "w" ? "white-dot" : "black-dot"} />{position.turn() === "w" ? "Oq" : "Qora"} yuradi
+              <span className={position.turn() === "w" ? "white-dot" : "black-dot"} />
+              {terminal || (position.turn() === "w" ? "Oq yuradi" : "Qora yuradi")}
+              {!ended && position.isCheck() && <span>· Shax</span>}
               {inVariation && <strong>Variant</strong>}
             </div>}
           </div>
@@ -600,8 +639,8 @@ export default function AnalysisPage() {
             <div className="analysis-engine-loading">{busy && <LinearProgress aria-label="Stockfish hisoblamoqda" />}</div>
             {engineError && <div className="analysis-engine-error" role="alert"><Icon name="CircleHelp" size={20} /><div><strong>Tahlil ishga tushmadi</strong><p>{engineError.message}</p><Button size="small" onClick={engineError.reload ? reloadAnalysis : analyze}><Icon name="RotateCcw" size={15} />{engineError.reload ? "Saqlab, qayta ochish" : "Qayta urinish"}</Button></div></div>}
             <div className="analysis-principal-lines">
-              {access?.game ? <div className="analysis-engine-empty" role="status"><Icon name="ShieldCheck" size={20} /><strong>Jonli partiyangiz tugagach tahlil ochiladi.</strong><Button component={Link} to={`/play/${access.game}`}>Partiyaga qaytish</Button></div>
-                : access?.error ? <div className="analysis-engine-empty" role="status">{access.error}</div>
+              {engineEnabled && access?.game ? <div className="analysis-engine-empty" role="status"><Icon name="ShieldCheck" size={20} /><strong>Jonli partiyangiz tugagach tahlil ochiladi.</strong><Button component={Link} to={`/play/${access.game}`}>Partiyaga qaytish</Button></div>
+                : engineEnabled && access?.error ? <div className="analysis-engine-empty" role="status">{access.error}</div>
                 : ended ? <div className="analysis-engine-empty"><Icon name={position.isCheckmate() ? "Flag" : "Swords"} size={23} /><strong>{terminal}</strong><p>Bu pozitsiyada davom yo‘q. Boshqa yurishga qayting.</p></div>
                 : lines.length ? lines.map((line, i) => <div className="analysis-pv-line" key={i}>
                   <strong>{scoreText(line.cp, line.mate)}</strong>
@@ -624,6 +663,7 @@ export default function AnalysisPage() {
           </div>
           <Tabs className="analysis-console-tabs" value={panelTab} onChange={(_, value) => setPanelTab(value)} aria-label="Tahlil bo‘limlari">
             <Tab value="moves" label="Yurishlar" id="analysis-moves-tab" aria-controls="analysis-moves-panel" />
+            <Tab value="openings" label="Debyutlar" id="analysis-openings-tab" aria-controls="analysis-openings-panel" />
             {source?.master && <Tab value="about" label="Partiya haqida" id="analysis-about-tab" aria-controls="analysis-about-panel" />}
           </Tabs>
           <div className="analysis-console-content" role="tabpanel" hidden={panelTab !== "moves"} id="analysis-moves-panel" aria-labelledby="analysis-moves-tab">
@@ -634,6 +674,22 @@ export default function AnalysisPage() {
             </div>
             <AnalysisMoveList tree={tree} disabled={disabled} onSelect={(id) => { setPlaying(false); setTree((current) => selectNode(current, id)); }} onImport={openImport}
               onMenu={(id, anchor) => { setPlaying(false); setTree((current) => selectNode(current, id)); setMoveAnchor(anchor); }} onNote={(id) => setNoteId(id)} />
+          </div>
+          <div className="analysis-console-content opening-panel" role="tabpanel" hidden={!showOpenings} id="analysis-openings-panel" aria-labelledby="analysis-openings-tab">
+            {showOpenings && (sourceError ? <p className="opening-list">Avval partiyani qayta yuklang.</p>
+              : !access ? <OpeningSkeleton />
+              : access.game ? <div className="opening-list" role="status">
+                <p>Jonli partiya tugagach debyutlarni ko‘rishingiz mumkin.</p>
+                <Button component={Link} to={`/play/${access.game}`}>Partiyaga qaytish</Button>
+              </div>
+              : access.error ? <p className="opening-list" role="status">{access.error}</p>
+              : <OpeningExplorer
+                path={path.slice(0, index + 1).map((id) => tree.nodes[id])}
+                onMove={move}
+                onOpening={(moves) => playLine(moves, true)}
+                onPreview={setOpeningPreview}
+                onSeek={navigate}
+              />)}
           </div>
           {source?.master && <div className="analysis-console-content analysis-about-panel" role="tabpanel" hidden={panelTab !== "about"} id="analysis-about-panel" aria-labelledby="analysis-about-tab">
             <AnalysisSourceNote source={source} disabled={disabled} onSeek={(ply) => {

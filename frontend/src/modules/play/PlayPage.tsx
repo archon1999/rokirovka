@@ -12,6 +12,8 @@ import {
   TextField,
   Typography,
   ButtonBase,
+  IconButton,
+  Tooltip,
   Paper,
 } from "@mui/material";
 import { Icon } from "../../shared/Icon";
@@ -23,7 +25,7 @@ import type { Game } from "./types";
 import { authLink } from "../../shared/navigation";
 
 import { SetupModePicker, type SetupMode } from "../../shared/SetupModePicker";
-import { initialTimeControl, timePresets } from "./time-controls";
+import { readSetup, rememberSetup, timePresets } from "./time-controls";
 import { useToast } from "../../app/providers/Toast";
 import { uzbekDate, uzbekDateTime } from "../../shared/date";
 
@@ -65,9 +67,9 @@ export default function PlayPage() {
   )
     ? params.get("mode")!
     : "computer";
-  const [color, setColor] = useState("white");
-  const [level, setLevel] = useState(3);
-  const initial = initialTimeControl(params);
+  const [initial] = useState(() => readSetup(params));
+  const [color, setColor] = useState(initial.color);
+  const [level, setLevel] = useState(initial.level);
   const [minutes, setMinutes] = useState(initial.minutes);
   const [increment, setIncrement] = useState(initial.increment);
   const [customTime, setCustomTime] = useState(
@@ -139,10 +141,12 @@ export default function PlayPage() {
       await ensureUser();
       if (mode === "rated") {
         const data = await post<{ game: Game | null }>("/matchmaking/", config);
+        rememberSetup(config);
         if (data.game) navigate(`/play/${data.game.id}`);
         else setWaiting(true);
       } else {
         const game = await post<Game>("/games/", config);
+        if (mode !== "local") rememberSetup(config);
         navigate(`/play/${game.id}`);
       }
     } catch (e) {
@@ -444,30 +448,32 @@ export default function PlayPage() {
           <SectionTitle title="So‘nggi partiyalaringiz" />
           <Paper component="div" className="game-history">
             {history.data.slice(0, 8).map((game) => (
-              <Link
-                className="game-history-row"
-                to={`/play/${game.id}`}
-                key={game.id}
-              >
-                <Icon name="Swords" />
-                <div>
-                  <strong>
-                    {game.white.name} — {game.black.name}
-                  </strong>
-                  <small>
-                    {uzbekDate(game.created_at)} · {game.san.length} yarim
-                    yurish
-                  </small>
-                </div>
-                <Pill>
-                  {game.status === "finished"
-                    ? game.result
-                    : game.status === "waiting"
-                      ? "Taklif"
-                      : "Davom etmoqda"}
-                </Pill>
-                <Icon name="ArrowUpRight" size={16} />
-              </Link>
+              <div className="game-history-entry" key={game.id}>
+                <Link className="game-history-row" to={`/play/${game.id}`}>
+                  <Icon name="Swords" />
+                  <div>
+                    <strong>{game.white.name} — {game.black.name}</strong>
+                    <small>
+                      {uzbekDate(game.created_at)}
+                      {game.san.length > 0 && ` · ${Math.ceil(game.san.length / 2)} yurish`}
+                    </small>
+                  </div>
+                  <Pill>
+                    {game.status === "finished"
+                      ? game.result === "*" ? "Bekor qilindi" : game.result === "1/2-1/2" ? "½–½" : game.result
+                      : game.status === "waiting" ? "Taklif" : "Davom etish"}
+                  </Pill>
+                  {game.status !== "finished" && <Icon name="ArrowUpRight" size={16} />}
+                </Link>
+                {game.status === "finished" && game.san.length > 0 && (
+                  <Tooltip title="Partiyani tahlil qilish">
+                    <IconButton component={Link} to={`/analysis?game=${game.id}`}
+                      aria-label={`${game.white.name} — ${game.black.name} partiyasini tahlil qilish`}>
+                      <Icon name="Focus" size={19} />
+                    </IconButton>
+                  </Tooltip>
+                )}
+              </div>
             ))}
           </Paper>
         </section>

@@ -90,7 +90,7 @@ export function SiteHeader({ onSearch }: { onSearch: () => void }) {
                 <Icon name="Search" size={19} />
               </IconButton>
             </Tooltip>
-            <WinterMenu />
+            {location.pathname !== "/analysis" && <WinterMenu />}
             <ThemeButton className="header-theme-toggle" />
             <span className="header-action-separator" />
             {loading ? (

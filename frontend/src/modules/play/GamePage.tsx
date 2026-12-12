@@ -1,5 +1,5 @@
 import { WorkspaceSkeleton } from "./PlaySkeletons";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import {
   Alert,
@@ -21,6 +21,7 @@ import { Icon } from "../../shared/Icon";
 import Board from "../../shared/Board";
 import { optimisticFen } from "../../shared/board-motion";
 import { clockText, replayFen } from "./chess-utils";
+import { materialBalance, pieceNames } from "./material";
 import type { Game } from "./types";
 import { usePageTitle } from "../../shared/usePageTitle";
 import { FocusHeader } from "../../shared/FocusHeader";
@@ -34,6 +35,48 @@ import {
 export default function GamePage() {
   const { id } = useParams();
   return <GameWorkspace key={id} id={id!} />;
+}
+
+function MaterialDifference({ pieces, advantage }: ReturnType<typeof materialBalance>["white"]) {
+  if (!pieces.length) return null;
+  const description = pieces.map(({ type, count }) => `${count} ta ${pieceNames[type]}`).join(", ");
+  const label = `Dona farqi: ${description}${advantage ? `. Material bo‘yicha +${advantage}` : ""}`;
+  return (
+    <Tooltip title={label}>
+      <span className="game-material" role="img" aria-label={label}>
+        {pieces.map(({ type, count }) => (
+          <span key={type}>
+            <img alt="" width="16" height="16" src={`/pieces/standard-v1/b${type.toUpperCase()}.svg`} />
+            {count > 1 && count}
+          </span>
+        ))}
+        {advantage > 0 && <b>+{advantage}</b>}
+      </span>
+    </Tooltip>
+  );
+}
+
+function GameClock({ game, color, offset }: { game: Game; color: "white" | "black"; offset: number }) {
+  const running = game.status === "active" && game.turn === color;
+  const start = running && game.last_move_at && game.mode !== "local" ? Date.parse(game.last_move_at) - offset : null;
+  const [now, setNow] = useState(Date.now);
+  const remaining = (color === "white" ? game.white_ms : game.black_ms) - (start ? Math.max(0, now - start) : 0);
+  const low = game.status === "active" && game.mode !== "local" && remaining < 10000;
+  useEffect(() => {
+    if (!start) return;
+    setNow(Date.now());
+    const timer = window.setInterval(() => setNow(Date.now()), low ? 100 : 250);
+    return () => window.clearInterval(timer);
+  }, [start, low]);
+  const text = game.mode === "local" ? "∞" : clockText(remaining, low);
+  return (
+    <span
+      aria-label={`${color === "white" ? "Oq" : "Qora"} vaqti: ${text}`}
+      className={`game-clock${running ? " running" : ""}${low ? " time-low" : ""}`}
+    >
+      {text}
+    </span>
+  );
 }
 
 function GameWorkspace({ id }: { id: string }) {
@@ -63,6 +106,10 @@ function GameWorkspace({ id }: { id: string }) {
   const latest = useRef({ id, revision: -1, time: "" });
   const moveList = useRef<HTMLDivElement>(null);
   const count = index ?? game?.moves.length ?? 0;
+  const replay = useMemo(() => index !== null && game ? replayFen(game.start_fen, game.moves, index) : null,
+    [game?.start_fen, game?.moves, index]);
+  const fen = replay ?? preview ?? game?.fen ?? "";
+  const material = useMemo(() => materialBalance(fen), [fen]);
   useEffect(() => {
     if (game?.termination === "fair_play" && game.viewer_color) void refresh().catch(() => {});
   }, [game?.termination, game?.viewer_color, refresh]);
@@ -147,8 +194,27 @@ function GameWorkspace({ id }: { id: string }) {
   }, [game?.id, count, selectPosition]);
   useEffect(() => {
     const element = moveList.current;
-    if (element && index === null) element.scrollTop = element.scrollHeight;
+    if (!element) return;
+    if (index === null) element.scrollTop = element.scrollHeight;
+    else if (index === 0) element.scrollTop = 0;
+    else {
+      const cell = element.querySelector('[aria-current="step"]')?.getBoundingClientRect();
+      const viewport = element.getBoundingClientRect();
+      if (cell && cell.top < viewport.top) element.scrollTop += cell.top - viewport.top;
+      else if (cell && cell.bottom > viewport.bottom) element.scrollTop += cell.bottom - viewport.bottom;
+    }
   }, [game?.moves.length, index]);
+  useEffect(() => {
+    if (game?.status !== "active" || (!game.ready_at && !game.first_move_deadline)) return;
+    const deadline = Math.max(Date.parse(game.ready_at || "") || 0, Date.parse(game.first_move_deadline || "") || 0);
+    setNow(Date.now());
+    if (deadline <= Date.now() + offset) return;
+    const timer = window.setInterval(() => {
+      setNow(Date.now());
+      if (deadline <= Date.now() + offset) window.clearInterval(timer);
+    }, 250);
+    return () => window.clearInterval(timer);
+  }, [game?.status, game?.ready_at, game?.first_move_deadline, offset]);
   useEffect(() => {
     let active = true;
     setGame(null);
@@ -176,16 +242,12 @@ function GameWorkspace({ id }: { id: string }) {
     };
     load();
     const poll = window.setInterval(load, 1500);
-    const clock = window.setInterval(() => {
-      if (!terminal.current) setNow(Date.now());
-    }, 200);
     return () => {
       active = false;
       latest.current.id = "";
       computerReply.current = null;
       controller.abort();
       clearInterval(poll);
-      clearInterval(clock);
     };
   }, [id, receive]);
   const move = async (uci: string) => {
@@ -279,8 +341,6 @@ function GameWorkspace({ id }: { id: string }) {
     tournament.my_game !== game.id
       ? tournament.my_game
       : null;
-  const fen =
-    index === null ? preview ?? game.fen : replayFen(game.start_fen, game.moves, count);
   const canPremove = active && !!game.viewer_color && index === null && !confirm && readySeconds === 0 &&
     (game.mode === "computer" ? !!preview : game.mode !== "local" && !myTurn && !busy);
   const orientation = flipped
@@ -288,17 +348,6 @@ function GameWorkspace({ id }: { id: string }) {
       ? "white"
       : "black"
     : game.viewer_color || "white";
-  const elapsed =
-    active && game.last_move_at
-      ? Math.max(0, now + offset - new Date(game.last_move_at).getTime())
-      : 0;
-  const clock = (color: "white" | "black") =>
-    game.mode === "local"
-      ? "∞"
-      : clockText(
-          (color === "white" ? game.white_ms : game.black_ms) -
-            (active && game.turn === color ? elapsed : 0),
-        );
   const playerCard = (color: "white" | "black") => (
     <div
       className={`player-bar ${active && game.turn === color ? "on-turn" : ""}`}
@@ -308,12 +357,8 @@ function GameWorkspace({ id }: { id: string }) {
         <strong>{game[color].name}</strong>
         {game[color].rating ? <small>{game[color].rating}</small> : null}
       </div>
-      <span
-        aria-label={`${color === "white" ? "Oq" : "Qora"} vaqti: ${clock(color)}`}
-        className={`game-clock ${active && game.turn === color ? "running" : ""}`}
-      >
-        {clock(color)}
-      </span>
+      <MaterialDifference {...material[color]} />
+      <GameClock game={game} color={color} offset={offset} />
     </div>
   );
   return (
@@ -560,7 +605,7 @@ function GameWorkspace({ id }: { id: string }) {
                 Xatolardan mashq qilish
                 <Icon name="Target" size={17} />
               </Button>
-              <Button component={Link} to={`/analysis?game=${id}`} fullWidth>
+              <Button component={Link} to={`/analysis?game=${id}${index === null ? "" : "&ply=" + index}`} fullWidth>
                 Partiyani tahlil qilish
                 <Icon name="Focus" size={17} />
               </Button>
@@ -569,7 +614,7 @@ function GameWorkspace({ id }: { id: string }) {
                 to={
                   game.tournament
                     ? `/play/tournaments/${game.tournament}`
-                    : "/play"
+                    : `/play?mode=${game.rated ? "rated" : game.mode}`
                 }
                 fullWidth
               >

@@ -3,8 +3,8 @@ import { selectedPath, selectNode, treeFromPgn, treePgn, type VariationTree } fr
 
 export type DraftKind = "master" | "pgn" | "empty";
 export interface AnalysisDraft { tree: VariationTree; headers: Record<string, string>; kind: DraftKind; savedAt: number }
-export const analysisDraftKey = (game: string | null, master: string | null, fen: string | null, ply: string | null = null) =>
-  `rokirovka.analysis-draft.v1:${JSON.stringify([game || "", master || "", fen || "", ply || ""])}`;
+export const analysisDraftKey = (game: string | null, master: string | null, fen: string | null, ply: string | null = null, line: string | null = null) =>
+  `rokirovka.analysis-draft.v1:${JSON.stringify([game || "", master || "", fen || "", ply || "", ...(line ? [line] : [])])}`;
 
 export function encodeAnalysisDraft(tree: VariationTree, headers: Record<string, string>, kind: DraftKind, now = Date.now()): string {
   const stack = [{ id: "root", depth: 0 }];

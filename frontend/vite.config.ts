@@ -1,8 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { openingBookPlugin } from "./scripts/opening-book";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), openingBookPlugin()],
   server: {
     headers: { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp" },
     watch: { awaitWriteFinish: { stabilityThreshold: 150, pollInterval: 50 } },

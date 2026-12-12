@@ -28,6 +28,7 @@ import type { Run, TrainingResult } from "../../shared/types";
 import { usePageTitle } from "../../shared/usePageTitle";
 import { analysisLink, trainingName } from "../../shared/training";
 import { autoAdvanceDelay } from "./auto-advance";
+import { playRetry, startRetry, type Retry } from "./retry";
 import { RaceClock } from "./RaceTrack";
 import { TrainingResults } from "./TrainingResults";
 
@@ -54,6 +55,7 @@ export function TrainingSession({
   const [startsIn, setStartsIn] = useState(3);
   const [step, setStep] = useState<number | null>(null);
   const [showSolution, setShowSolution] = useState(false);
+  const [attempt, setAttempt] = useState<Retry | null>(null);
   const boardPane = useRef<HTMLDivElement>(null);
   const { refresh } = useSession();
   const notify = useToast();
@@ -69,20 +71,16 @@ export function TrainingSession({
   usePageTitle(run ? trainingName(run.mode) : undefined);
 
   useEffect(() => {
-    if (!reviewed) return;
-    setStep(0);
-    setShowSolution(true);
+    setAttempt(null);
+    setStep(reviewed ? 0 : null);
+    setShowSolution(!!reviewed);
   }, [reviewed?.puzzle_id]);
 
   useEffect(() => {
     setRun(data);
+    setAttempt(null);
     setStep(null);
-    setShowSolution(
-      !!data?.solution &&
-        data.correct === false &&
-        data.mode !== "storm" &&
-        data.mode !== "race",
-    );
+    setShowSolution(false);
     expired.current = false;
   }, [data]);
 
@@ -145,13 +143,9 @@ export function TrainingSession({
       try {
         const updated = await post<Run>(`/training/runs/${id}/${path}/`, body);
         setRun(updated);
+        setAttempt(null);
         setStep(null);
-        setShowSolution(
-          updated.puzzle_done &&
-            updated.correct === false &&
-            updated.mode !== "storm" &&
-            updated.mode !== "race",
-        );
+        setShowSolution(path === "reveal" && !!updated.solution && !updated.expires_at);
         // Timed runs must not wait on an unrelated profile request per puzzle.
         if (
           updated.finished ||
@@ -185,6 +179,7 @@ export function TrainingSession({
     setMoveError("");
     try {
       setRun(await api<Run>(`/training/runs/${id}/`, { method: "DELETE" }));
+      setAttempt(null);
       await refresh();
     } catch (e) {
       setMoveError((e as Error).message);
@@ -232,6 +227,15 @@ export function TrainingSession({
     );
 
   const solution = reviewed?.solution || run.solution;
+  const retry = attempt && attempt.solution === solution ? attempt : null;
+  const canReview = solution && (!timed || run.finished);
+  const retryPuzzle = () => {
+    if (!solution || !canReview || busy) return;
+    setAttempt(startRetry(solution));
+    setStep(null);
+    setShowSolution(false);
+    boardPane.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  };
   const position = reviewed?.position || run.position;
   const color = reviewed ? reviewed.solution.fen.split(" ")[1] === "b" ? "black" : "white" : run.puzzle?.color;
   const selectResult = (result: TrainingResult) => {
@@ -254,7 +258,7 @@ export function TrainingSession({
     } else next.delete("mistakes");
     setParams(next, { replace: true });
   };
-  let fen = reviewed?.solution.fen || run.puzzle?.fen;
+  let fen = retry?.fen || reviewed?.solution.fen || run.puzzle?.fen;
   if (step !== null && solution) {
     const board = new Chess(solution.fen);
     for (const move of solution.moves.slice(0, step))
@@ -319,7 +323,8 @@ export function TrainingSession({
                   color === "black" ? "black-dot" : "white-dot"
                 }
               />
-              {run.finished ? "Mashq yakunlandi" : waiting ? "Startga tayyorlaning" : run.puzzle_done ? run.correct === false ? "Yechimni ko‘ring" : "Masala yechildi" : `${run.puzzle?.color === "black" ? "Qora" : "Oq"} yuradi`}
+              {retry ? retry.solved ? "Qayta yechildi" : `${color === "black" ? "Qora" : "Oq"} yuradi`
+                : run.finished ? "Mashq yakunlandi" : waiting ? "Startga tayyorlaning" : run.puzzle_done ? run.correct === false ? "Urinish yakunlandi" : "Masala yechildi" : `${color === "black" ? "Qora" : "Oq"} yuradi`}
             </span>
             <span className="puzzle-position">Vaziyat #{position}</span>
             {run.expires_at && !run.finished && !waiting && (
@@ -343,20 +348,16 @@ export function TrainingSession({
           )}
           {fen && (
             <Board
-              key={`${run.id}-${reviewed?.puzzle_id || run.puzzle?.id}`}
+              key={`${run.id}-${reviewed?.puzzle_id || run.puzzle?.id}-${!!retry}`}
               fen={fen}
               lastMove={
-                step !== null ? solution?.moves[step - 1] : reviewed ? undefined : run.last_move
+                retry ? retry.lastMove : step !== null ? solution?.moves[step - 1] : reviewed ? undefined : run.last_move
               }
               orientation={color}
-              disabled={
-                busy ||
-                run.puzzle_done ||
-                run.finished ||
-                waiting ||
-                clockExpired
-              }
-              onMove={(uci) => action("move", { move: uci })}
+              disabled={busy || (retry ? retry.solved : run.puzzle_done || run.finished || waiting || clockExpired)}
+              onMove={retry
+                ? async (uci) => setAttempt(playRetry(retry, uci))
+                : (uci) => action("move", { move: uci })}
             />
           )}
           {!run.finished && <div className="focus-board-hint">
@@ -369,6 +370,27 @@ export function TrainingSession({
           aria-label="Mashq boshqaruvi"
           aria-busy={busy}
         >
+          {retry ? (
+            <div className="puzzle-retry">
+              <strong>Reytingsiz mashq</strong>
+              <div role="status" className={"focus-feedback" + (retry.solved ? " is-correct" : retry.wrong ? " is-wrong" : "")}>
+                {(retry.solved || retry.wrong) && <Icon name={retry.solved ? "Check" : "X"} size={18} />}
+                {retry.solved ? "To‘g‘ri yechdingiz!" : retry.wrong ? "Boshqa yurishni sinang" : retry.ply ? "To‘g‘ri, davomni toping" : "Eng kuchli davomni toping"}
+              </div>
+              {retry.solved && !run.finished && (
+                <Button fullWidth variant="contained" disabled={busy} onClick={() => action("next")}>
+                  Keyingi masala <Icon name="ArrowRight" size={17} />
+                </Button>
+              )}
+              {retry.solved && <Button fullWidth disabled={busy} onClick={retryPuzzle}><Icon name="RotateCcw" size={16} /> Qayta yechish</Button>}
+              <Button fullWidth disabled={busy} onClick={() => { setAttempt(null); setStep(0); setShowSolution(true); }}>
+                <Icon name="BookOpen" size={16} /> Yechimni ko‘rish
+              </Button>
+              <Button fullWidth disabled={busy} color="inherit" onClick={() => setAttempt(null)}>
+                <Icon name="ArrowLeft" size={16} /> {run.finished ? "Natijalarga qaytish" : "Mashqqa qaytish"}
+              </Button>
+            </div>
+          ) : <>
           {run.mode === "race" ? <RaceClock seconds={seconds} finished={run.finished} waiting={waiting} /> : !run.finished && <div className="focus-primary-stat">
             <span>
               {run.expires_at && !run.finished
@@ -458,7 +480,12 @@ export function TrainingSession({
             </small>
           )}
           {!!run.results?.length && run.finished && <TrainingResults results={run.results} selectedId={reviewed?.puzzle_id || run.puzzle?.id} errorsOnly={errorsOnly} onFilterChange={filterResults} onSelect={selectResult} />}
-          {solution && (!timed || run.finished) && (
+          {canReview && (
+            <Button className="retry-puzzle" fullWidth disabled={busy} onClick={retryPuzzle}>
+              <Icon name="RotateCcw" size={16} /> Qayta yechish
+            </Button>
+          )}
+          {solution && canReview && (
             <div className="focus-solution">
               <Button
                 fullWidth
@@ -499,7 +526,7 @@ export function TrainingSession({
                   </div>
                   <Button
                     component={Link}
-                    to={analysisLink(solution.fen, location.pathname + location.search)}
+                    to={analysisLink(solution.fen, location.pathname + location.search, solution.moves, step ?? 0)}
                     fullWidth
                   >
                     Tahlilda ko‘rish <Icon name="ArrowUpRight" size={15} />
@@ -556,6 +583,7 @@ export function TrainingSession({
               Poygani yakunlash
             </Button>
           )}
+          </>}
         </Paper>
       </div>
     </>

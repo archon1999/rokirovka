@@ -45,7 +45,10 @@ export function GlobalSearch({
     Turnir: "Trophy",
     Partiya: "Crown",
   };
-  const pages = [...primaryNavigation, ...worldNavigation, ...exploreNavigation];
+  const pages = [
+    ...primaryNavigation, ...worldNavigation, ...exploreNavigation,
+    { label: "Debyutlar", to: "/analysis?tab=openings", description: "debyutlar arxivi opening" },
+  ];
   const pageMatches =
     debounced.length >= 2
       ? pages

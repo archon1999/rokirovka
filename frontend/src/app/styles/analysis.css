@@ -29,6 +29,7 @@
 .analysis-workbench-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; margin-bottom: 12px; }
 .analysis-heading-copy, .analysis-heading-actions { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .analysis-heading-copy > div { min-width: 0; }
+.analysis-short-title { display: none; }
 .analysis-heading-copy h1 { font: 500 26px/1.2 var(--font-display); letter-spacing: -.025em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .analysis-heading-copy p { color: var(--muted); font-size: 12px; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .analysis-heading-actions { flex-shrink: 0; gap: 4px; }
@@ -179,6 +180,17 @@
 }
 @media (max-width: 480px) {
   .analysis-engine-heading { gap: 5px; padding-inline: 10px; }
+  .analysis-game-title, .analysis-matchup .analysis-player-row small { display: none; }
+  .analysis-short-title { display: block; }
+  .analysis-matchup { gap: 10px; }
+  .analysis-matchup .analysis-player-row { font-size: 13px; gap: 5px; }
+  .analysis-matchup .analysis-player-row strong {
+    white-space: normal;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
   .analysis-engine-heading > .analysis-engine-icon, .analysis-engine-heading strong small { display: none; }
   .analysis-heading-copy h1 { font-size: 22px; }
   .analysis-heading-copy p { max-width: 29ch; }
@@ -193,6 +205,11 @@
   .analysis-player-row { font-size: 14px; }
 }
 @media (max-width: 360px) {
+  .analysis-heading-copy h1 { font-size: 19px; }
+  .analysis-heading-copy:has(> .MuiIconButton-root) { gap: 2px; }
+  .analysis-workbench-heading:has(.analysis-heading-copy > .MuiIconButton-root) .analysis-draft-status:not(.is-error) { display: none; }
+  .analysis-workbench-heading { gap: 4px; }
+  .analysis-heading-actions { gap: 0; }
   .analysis-board-navigation { padding-inline: 4px; }
   .analysis-board-navigation .MuiIconButton-root { width: 38px; }
   .analysis-ply-count { min-width: 32px; margin-right: 0; }

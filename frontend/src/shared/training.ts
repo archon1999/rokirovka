@@ -19,8 +19,12 @@ export function trainingLaunch(params: URLSearchParams) {
   }
   return null;
 }
-export function analysisLink(fen: string, back?: string) {
+export function analysisLink(fen: string, back?: string, moves?: string[], ply = 0) {
   const params = new URLSearchParams({ fen });
   if (back) params.set("back", back);
+  if (moves?.length) {
+    params.set("line", moves.join("."));
+    params.set("ply", String(ply));
+  }
   return "/analysis?" + params.toString();
 }

@@ -3,6 +3,7 @@ WORKDIR /app
 COPY frontend/package*.json ./
 RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
+COPY content/master-games.json /content/master-games.json
 RUN npm run build
 
 FROM nginx:stable-alpine

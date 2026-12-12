@@ -11,7 +11,9 @@ export function useAnalysisSize(active = true, layoutKey = "") {
     const measure = () => {
       if (disposed) return;
       const bounds = element.getBoundingClientRect();
-      const available = Math.floor(Math.max(200, window.innerHeight - bounds.top - window.scrollY - 22));
+      const main = element.closest(".analysis-main");
+      const bottom = main ? parseFloat(getComputedStyle(main).paddingBottom) : 18;
+      const available = Math.floor(Math.max(200, window.innerHeight - bounds.top - window.scrollY - bottom - 4));
       const mobile = window.matchMedia("(max-width: 800px)").matches;
       const gutter = 34;
       const panel = window.innerWidth <= 1100 ? 330 : 370;

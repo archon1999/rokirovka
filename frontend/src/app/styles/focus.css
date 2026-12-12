@@ -166,6 +166,17 @@
 .focus-solution {
   margin-top: 12px;
 }
+.puzzle-controls .retry-puzzle,
+.puzzle-retry .MuiButton-root {
+  min-height: 44px;
+  margin-top: 4px;
+}
+.puzzle-retry {
+  text-align: center;
+}
+.retry-puzzle + .focus-solution {
+  margin-top: 0;
+}
 .focus-solution .MuiButton-root {
   font-size: 14px;
   min-height: 44px;
