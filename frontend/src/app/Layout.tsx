@@ -7,6 +7,7 @@ import { GlobalSearch } from "./layouts/GlobalSearch";
 import { RouteErrorBoundary } from "./RouteErrorBoundary";
 import { pageTitles } from "./navigation";
 import { SiteFooter } from "./layouts/SiteFooter";
+import { ChessBackdrop } from "./layouts/ChessBackdrop";
 
 export function Layout() {
   const { error } = useSession();
@@ -58,6 +59,7 @@ export function Layout() {
     (location.pathname === "/games" && !!params.get("attempt"));
   return (
     <>
+      <ChessBackdrop />
       <a className="skip-link" href="#main">
         Asosiy kontentga o‘tish
       </a>
